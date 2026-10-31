@@ -119,10 +119,10 @@ def reference_finalize_cln(
     """Apply the two CLN cross-code override rules to the cross-proband CLN subtotal (Inc 3c),
     completing the CLN family. CSpec is authoritative.
 
-    - **CLN_CCS exclusivity** (SM 4 L25): when a ``CLN_CCS`` sub-code is present (scored, incl.
-      0.0 -- "regardless of the point value"), NA ``CLN_AFF`` / ``CLN_ALT`` / ``CLN_UAF``; keep
-      ``CLN_CCS`` + ``CLN_DNV``. A non-robust study returns ``_ND`` (no ``CLN_CCS``) so it does
-      not fire.
+    - **CLN_CCS exclusivity** (SM 4, October 2026 draft): when ``CLN_CCS`` scores above 0
+      ("assigned positive points, regardless of the point value"), NA ``CLN_AFF`` /
+      ``CLN_ALT`` / ``CLN_UAF``; keep ``CLN_CCS`` + ``CLN_DNV``. A ``CLN_CCS`` of 0.0, or a
+      non-robust study (``_ND``, no ``CLN_CCS``), leaves the other codes in place.
     - **POP_FRQ gate** (SM 4 L27/L10): award the pathogenic *counting* codes only when the VBC is
       rare (``pop_frq_points in {0.0, -1.0}``); otherwise NA ``CLN_AFF`` and ``CLN_DNV`` (DNV is
       the faithful default -- the exact branch is in the image-only SM 4 Figure 1). Benign codes
@@ -137,8 +137,8 @@ def reference_finalize_cln(
     prov = ["CLN: finalize (reference) -- CLN_CCS exclusivity + POP_FRQ gate (SM 4)."]
 
     na: set[str] = set()
-    if "CLN_CCS" in sub:
-        na |= {"CLN_AFF", "CLN_ALT", "CLN_UAF"}  # SM 4 L25: keep CLN_CCS + CLN_DNV
+    if sub.get("CLN_CCS", 0.0) > 0.0:
+        na |= {"CLN_AFF", "CLN_ALT", "CLN_UAF"}  # SM 4: keep CLN_CCS + CLN_DNV
         prov.append("CLN: CLN_CCS applied -> NA CLN_AFF/CLN_ALT/CLN_UAF (keep CLN_CCS + CLN_DNV).")
     if pop_frq_points not in (0.0, -1.0):
         na |= {"CLN_AFF", "CLN_DNV"}  # SM 4 L27 (DNV = flagged faithful default)

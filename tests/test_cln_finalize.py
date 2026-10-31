@@ -51,13 +51,14 @@ def test_ccs_not_rare_only_ccs() -> None:
     assert r.sub_code_points == {"CLN_CCS": 4.0}
 
 
-def test_ccs_zero_still_fires_exclusivity() -> None:
+def test_ccs_zero_leaves_the_other_codes() -> None:
+    # SM 4 (October 2026 draft): exclusivity applies only when CLN_CCS has positive points
     r = reference_finalize_cln(
         _sr({"CLN_AFF": 1.0, "CLN_DNV": 7.0, "CLN_UAF": -4.0}),
         _sr({"CLN_CCS": 0.0}),
         pop_frq_points=0.0,
     )
-    assert r.sub_code_points == {"CLN_CCS": 0.0, "CLN_DNV": 7.0}
+    assert r.sub_code_points == {"CLN_AFF": 1.0, "CLN_DNV": 7.0, "CLN_UAF": -4.0, "CLN_CCS": 0.0}
 
 
 def test_all_na_is_nd() -> None:
