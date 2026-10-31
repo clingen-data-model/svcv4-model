@@ -6,7 +6,7 @@ from svcv4_model.case import MOI, TriState
 from svcv4_model.population import PopulationEvidence
 from svcv4_model.scoring import reference_score_population
 
-_DAFT = 0.000118  # FBN1-Marfan golden fixture (SM 3 L28)
+_DAFT = 0.0000118  # FBN1-Marfan golden fixture (SM 3; October 2026 draft corrects 0.000118)
 
 
 def _frq(faf: float | None, daft: float | None = _DAFT) -> PopulationEvidence:
@@ -14,13 +14,13 @@ def _frq(faf: float | None, daft: float | None = _DAFT) -> PopulationEvidence:
 
 
 def test_pop_frq_fbn1_golden_bands() -> None:
-    # SM 3 L28 worked example: DAFT 0.000118
+    # SM 3 worked example: DAFT 0.0000118
     for faf, expected in [
-        (0.000100, 0.0),  # < 0.000177 (< 1.5x)
-        (0.000300, -1.0),  # 0.000177 .. 0.000590
-        (0.001000, -3.0),  # 0.000590 .. 0.001770
-        (0.001770, -6.0),  # = 15x, inclusive
-        (0.002000, -6.0),  # > 15x
+        (0.0000100, 0.0),  # < 0.0000177 (< 1.5x)
+        (0.0000300, -1.0),  # 0.0000177 .. 0.0000590
+        (0.0001000, -3.0),  # 0.0000590 .. 0.000177
+        (0.000177, -6.0),  # = 15x, inclusive (the float quotient is 14.999999999999998)
+        (0.0002000, -6.0),  # > 15x
     ]:
         r = reference_score_population(_frq(faf), moi=MOI.AD)
         assert r.parent_code == "POP"
@@ -29,8 +29,10 @@ def test_pop_frq_fbn1_golden_bands() -> None:
 
 def test_pop_frq_boundary_assumption_inclusive_lower() -> None:
     # exactly 1.5x and 5x -> the more-benign band (flagged assumption)
-    assert reference_score_population(_frq(0.000177), moi=MOI.AD).sub_code_points["POP_FRQ"] == -1.0
-    assert reference_score_population(_frq(0.000590), moi=MOI.AD).sub_code_points["POP_FRQ"] == -3.0
+    r = reference_score_population(_frq(0.0000177), moi=MOI.AD)
+    assert r.sub_code_points["POP_FRQ"] == -1.0
+    r = reference_score_population(_frq(0.0000590), moi=MOI.AD)
+    assert r.sub_code_points["POP_FRQ"] == -3.0
 
 
 def test_pop_frq_nd() -> None:

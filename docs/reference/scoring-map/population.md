@@ -92,10 +92,10 @@ low allele number, or FAF undefined at allele count 1 (SM 3 caveats), or `daft �
 
 > **Basis — Grounded DAFT inputs + manufactured FAF.** The DAFT inputs (prevalence 1/5000,
 > penetrance 0.85, heterogeneity) match SM 3's worked FBN1 example and practice `example-fbn1`
-> (DAFT ≈ 0.000118). The VBC's FAF here (0.00072 → `MOD`, −3.0) is invented to illustrate a non-zero
+> (DAFT ≈ 0.0000118). The VBC's FAF here (0.000072 → `MOD`, −3.0) is invented to illustrate a non-zero
 > band; the real `example-fbn1` VBC is below threshold (`POP_FRQ` +0.0).
 
-An FBN1 · Marfan example (SM 3's worked DAFT = 0.000118). The VBC's FAF is 0.00072, so
+An FBN1 · Marfan example (SM 3's worked DAFT = 0.0000118). The VBC's FAF is 0.000072, so
 fold ≈ 6.1 → the `MOD` band → **–3.0**. The tree is shallow — one band, one population-frequency
 observation, no multiplier:
 
@@ -112,15 +112,15 @@ Statement  POP_FRQ                     score -3.0   (single per-variant assessme
   "hasEvidenceLines": [
     { "type": "Statement", "specifiedBy": { "code": "POP_FRQ_MOD", "label": "FAF 5-15x DAFT · moderate benign" }, "score": -3.0,
       "hasEvidenceItems": [ { "id": "pop-01", "type": "population_frequency", "references": ["gnomAD:v4.1.0"],
-        "data": { "faf": 0.00072, "faf_source": "gnomAD v4.1.0",
-          "daft": 0.000118, "daft_method": "calculator",
+        "data": { "faf": 0.000072, "faf_source": "gnomAD v4.1.0",
+          "daft": 0.0000118, "daft_method": "calculator",
           "daft_calculator_inputs": { "prevalence_denominator": 5000, "penetrance": 0.85,
             "locus_heterogeneity": 1.0, "allelic_heterogeneity": 0.10, "inheritance": "monoallelic" } } } ] }
   ]
 }
 ```
 
-fold = `0.00072 / 0.000118 ≈ 6.1` → `5× ≤ FAF < 15×` → `POP_FRQ_MOD` = **–3.0**. Because only one
+fold = `0.000072 / 0.0000118 ≈ 6.1` → `5× ≤ FAF < 15×` → `POP_FRQ_MOD` = **–3.0**. Because only one
 band applies, `POP_FRQ` reports that band directly — no summation node. The single leaf still carries
 a full audit trail (the FAF and its source, the DAFT and the method + inputs used to derive it), so a
 reviewer can reproduce the fold and the resulting band.

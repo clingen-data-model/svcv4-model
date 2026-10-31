@@ -16,7 +16,7 @@ def _maximal() -> PopulationEvidence:
     return PopulationEvidence(
         faf=0.00062,
         faf_source="gnomAD v4.1.1",
-        daft=0.000118,
+        daft=0.0000118,
         daft_method=DaftMethod.CALCULATOR,
         daft_calculator_inputs=DaftCalculatorInputs(
             prevalence_denominator=5000,

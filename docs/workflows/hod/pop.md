@@ -68,8 +68,8 @@ FAF and the DAFT:
 | ≥ 15× | −6.0 |
 
 These inequalities are reproduced from SM 3, which does not crisply assign the
-exact boundary values; its worked example (FBN1-related Marfan, DAFT 0.000118)
-treats the top band as inclusive (FAF ≥ 0.001770 → −6.0).
+exact boundary values; its worked example (FBN1-related Marfan, DAFT 0.0000118)
+treats the top band as inclusive (FAF ≥ 0.000177 → −6.0).
 
 `POP_HMZ` awards benignity **per eligible occurrence, counted only from the
 2nd** — homozygous occurrences for AD/AR/semidominant MDEs, homozygous *or*

@@ -459,7 +459,7 @@ _pat(
     -6.0,
     0.0,
     ("fold_thresholds",),
-    (_di("faf", "input", "gnomAD FAF 0.00072"), _di("daft", "input", "0.000118")),
+    (_di("faf", "input", "gnomAD FAF 0.000072"), _di("daft", "input", "0.0000118")),
 )
 _pat(
     "population-observation-homo-hemizygote-assessment",
