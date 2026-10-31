@@ -84,7 +84,8 @@ def test_orange_splice_prd_negative_floor() -> None:
     assert r.parent_total == -1.0
 
 
-def test_blue_parent_cap_8() -> None:
+def test_blue_caps_9_and_10() -> None:
+    # SM 11 (October 2026 draft): blue held PRD+SPA+FXN -8..+9 (was +8), SPL_ -8..+10 (was +8)
     a = CanonicalSpliceAssessment(
         prediction_outcome=SplicePredictionOutcome.UNCERTAIN,
         predictive=SplicePredictiveEvidence(initial_points=0.0),
@@ -94,8 +95,8 @@ def test_blue_parent_cap_8() -> None:
     )
     r = reference_score_canonical_splice(a, gene_disease_validity=MOD)
     assert r.held_combined["PRD+SPA"] == 2.0
-    assert r.held_combined["PRD+SPA+FXN"] == 8.0  # cap(2+8, +8)
-    assert r.parent_total == 8.0  # cap(8+2, [-8, 8])
+    assert r.held_combined["PRD+SPA+FXN"] == 9.0  # cap(2+8, +9)
+    assert r.parent_total == 10.0  # cap(9+2, [-8, 10])
 
 
 def test_violet_benignity() -> None:

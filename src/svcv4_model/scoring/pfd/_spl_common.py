@@ -59,6 +59,7 @@ class SplBranchSpec:
     prd_spa_lo: float = -8.0
     prd_spa_hi: float = 10.0
     prd_spa_fxn_hi: float = 9.0
+    fxn_hi: float | None = None  # caps the coded SPL_FXN on the positive side when set
     inf_lo: float = -8.0
     inf_hi: float = 8.0
     parent_lo: float = -8.0
@@ -121,8 +122,12 @@ def score_spl_workflow(
     if fxn is None:
         prov.append("SPL_FXN: _ND (no coded fxn_points; OddsPath not recomputed)")
     else:
+        if branch is not None and branch.fxn_hi is not None and fxn > branch.fxn_hi:
+            prov.append(f"SPL_FXN: coded value {fxn} capped at {branch.fxn_hi}")
+            fxn = branch.fxn_hi
+        else:
+            prov.append(f"SPL_FXN: consumed coded value {fxn}")
         sub["FXN"] = fxn
-        prov.append(f"SPL_FXN: consumed coded value {fxn}")
 
     # held PRD+SPA+FXN
     prd_spa_fxn_hi = branch.prd_spa_fxn_hi if branch else 9.0

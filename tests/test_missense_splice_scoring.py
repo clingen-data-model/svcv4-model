@@ -44,8 +44,8 @@ def test_yellow_maximal() -> None:
     assert r.parent_total == 10.0  # cap(9+5, +10)
 
 
-def test_blue_parent_clamped_to_zero() -> None:
-    # THE ODDITY (blue): an uncertain variant's positive evidence is zeroed at the parent
+def test_blue_parent_reaches_plus_ten() -> None:
+    # SM 6 (October 2026 draft) corrects blue SPL_ to -8..+10 (was -8..0), matching SM 11/12
     a = MissenseSpliceAssessment(
         prediction_outcome=SplicePredictionOutcome.UNCERTAIN,
         predictive=SplicePredictiveEvidence(initial_points=0.0),
@@ -56,19 +56,20 @@ def test_blue_parent_clamped_to_zero() -> None:
     r = reference_score_missense_splice(a, gene_disease_validity=MOD)
     assert r.held_combined["PRD+SPA"] == 2.0  # cap(0+2, [-2, 2])
     assert r.held_combined["PRD+SPA+FXN"] == 9.0  # cap(2+8, +9)
-    assert r.parent_total == 0.0  # cap(9+INF, [-8, 0]) -> 0 (the oddity)
+    assert r.parent_total == 10.0  # cap(9+INF, [-8, 10])
 
 
-def test_violet_reaches_positive_seven() -> None:
-    # THE ODDITY (violet): an unlikely variant reaches +7 via FXN (parent_hi=8 never binds)
+def test_violet_is_benignity_only() -> None:
+    # SM 6 (October 2026 draft): violet SPL_FXN -8..0, held PRD+SPA+FXN -8..0, SPL_ -8..0
     a = MissenseSpliceAssessment(
         prediction_outcome=SplicePredictionOutcome.UNLIKELY,
         predictive=SplicePredictiveEvidence(initial_points=-1.0),
         fxn_points=8.0,
     )
     r = reference_score_missense_splice(a, gene_disease_validity=MOD)
-    assert r.held_combined["PRD+SPA+FXN"] == 7.0  # cap(-1+8, +9)
-    assert r.parent_total == 7.0  # cap(7, [-8, 8])
+    assert r.sub_code_points["FXN"] == 0.0  # positive FXN capped at 0
+    assert r.held_combined["PRD+SPA+FXN"] == -1.0  # cap(-1+0, [-8, 0])
+    assert r.parent_total == -1.0
 
 
 def test_violet_inf_benignity_only() -> None:
@@ -82,7 +83,7 @@ def test_violet_inf_benignity_only() -> None:
 
 
 def test_orange_prd_floor_and_held_cap() -> None:
-    # upper-orange populated: prd_lo=-1 floor; held PRD+SPA 0..+6 cap
+    # upper-orange populated: prd_lo=-1 floor; held PRD+SPA -1..+6 cap (SM 6, Oct 2026 draft)
     a = MissenseSpliceAssessment(
         prediction_outcome=SplicePredictionOutcome.FRAMESHIFT_NO_NMD,
         predictive=SplicePredictiveEvidence(initial_points=-5.0),  # SM18 no-op on negatives
@@ -90,16 +91,16 @@ def test_orange_prd_floor_and_held_cap() -> None:
     )
     r = reference_score_missense_splice(a, gene_disease_validity=MOD)
     assert r.sub_code_points["PRD"] == -1.0  # cap(-5, [-1, 3])
-    assert r.held_combined["PRD+SPA"] == 0.0  # cap(-1+0, [0, 6]) -> 0 (floored at 0)
+    assert r.held_combined["PRD+SPA"] == -1.0  # cap(-1+0, [-1, 6]); was floored at 0
 
 
-def test_oddity_note_is_flagged_in_provenance() -> None:
-    # the headline behaviour: the suspected SM 6 blue/violet inconsistency is flagged
+def test_no_inversion_note_now_caps_match_sm11_12() -> None:
+    # the August blue/violet inversion is fixed in SM 6, so no inconsistency note is added
     r = reference_score_missense_splice(
         MissenseSpliceAssessment(prediction_outcome=SplicePredictionOutcome.UNCERTAIN),
         gene_disease_validity=MOD,
     )
-    assert any("suspected SM 6 inconsistency" in p for p in r.provenance)
+    assert not any("inconsistency" in p for p in r.provenance)
 
 
 def test_all_five_outcomes() -> None:

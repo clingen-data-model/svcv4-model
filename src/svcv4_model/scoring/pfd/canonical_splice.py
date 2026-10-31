@@ -12,7 +12,8 @@ _BRANCH: dict[SplicePredictionOutcome, SplBranchSpec] = {
     SplicePredictionOutcome.NMD_PREDICTED: SplBranchSpec(0.0, 6.0),
     SplicePredictionOutcome.FRAMESHIFT_NO_NMD: SplBranchSpec(-1.0, 6.0),
     SplicePredictionOutcome.SPLICE_NO_FRAMESHIFT: SplBranchSpec(-1.0, 6.0),
-    SplicePredictionOutcome.UNCERTAIN: SplBranchSpec(0.0, 0.0, prd_spa_fxn_hi=8.0, parent_hi=8.0),
+    # blue: held -8..+9 and SPL_ -8..+10, the defaults (SM 11, Oct 2026 draft; both were +8)
+    SplicePredictionOutcome.UNCERTAIN: SplBranchSpec(0.0, 0.0),
     SplicePredictionOutcome.UNLIKELY: SplBranchSpec(
         -1.0, 0.0, prd_spa_lo=-3.0, prd_spa_hi=0.0, prd_spa_fxn_hi=0.0, inf_hi=0.0, parent_hi=0.0
     ),
