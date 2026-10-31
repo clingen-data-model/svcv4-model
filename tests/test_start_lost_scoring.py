@@ -46,8 +46,8 @@ def test_yellow_maximal() -> None:
     assert r.parent_total == 8.0
 
 
-def test_yellow_minus4_floor() -> None:
-    # PRD suppressed (predictive=None -> held None); 5 benign -> INF -6.0 -> parent floored at -4
+def test_yellow_minus8_floor() -> None:
+    # SM 15 (October 2026 draft) floors the yellow parent at -8.0 (was -4.0): INF -6.0 passes
     a = StartLostAssessment(
         prediction_outcome=StartLostOutcome.NO_ALT_START,
         informative=_benign(5),
@@ -55,7 +55,7 @@ def test_yellow_minus4_floor() -> None:
     r = reference_score_start_lost(a, gene_disease_validity=MOD)
     assert "PRD" not in r.sub_code_points
     assert r.sub_code_points["INF"] == -6.0
-    assert r.parent_total == -4.0  # shared -8 floor would give -6.0
+    assert r.parent_total == -6.0  # the old -4 floor would have cut this to -4.0
 
 
 def test_orange_held_cap_9() -> None:
@@ -83,14 +83,14 @@ def test_violet_benignity_only() -> None:
     assert r.parent_total == -3.0  # within [-8, 0]
 
 
-def test_orange_minus4_floor() -> None:
-    # orange also floors the parent total at -4.0 (PRD suppressed so the floor can bite)
+def test_orange_minus8_floor() -> None:
+    # orange also floors the parent total at -8.0 (SM 15, October 2026 draft; was -4.0)
     a = StartLostAssessment(
         prediction_outcome=StartLostOutcome.ALT_START_UNPROVEN,
         informative=_benign(5),  # INF -6.0
     )
     r = reference_score_start_lost(a, gene_disease_validity=MOD)
-    assert r.parent_total == -4.0
+    assert r.parent_total == -6.0
 
 
 def test_violet_pathogenic_inf_clamped_to_zero() -> None:
