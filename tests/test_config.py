@@ -25,8 +25,8 @@ from svcv4_model.config import (
     mechanism_band,
 )
 
-BASELINE_ID = "svc:MIS_PRD_INIT_INSILICO:4.0"
-MYH7_ID = "svc-gene-MYH7:MIS_PRD_INIT_INSILICO:4.0"
+BASELINE_ID = "aacc-svc:MIS_PRD_INIT_INSILICO:4.0"
+MYH7_ID = "vcep-cm-svc:MIS_PRD_INIT_INSILICO:1.0"
 
 
 class TestScoreBand:
@@ -207,10 +207,10 @@ def test_invalid_config_rejects_unknown_field():
 
 
 EXON_REL_IDS = [
-    "svc:MIS_PRD_EXON_REL:4.0",
-    "svc:NUL_PRD_EXON_REL:4.0",
-    "svc:CDS_PRD_EXON_REL:4.0",
-    "svc:SPL_PRD_EXON_REL:4.0",
+    "aacc-svc:MIS_PRD_EXON_REL:4.0",
+    "aacc-svc:NUL_PRD_EXON_REL:4.0",
+    "aacc-svc:CDS_PRD_EXON_REL:4.0",
+    "aacc-svc:SPL_PRD_EXON_REL:4.0",
 ]
 
 
@@ -248,7 +248,7 @@ class TestExonRelevanceConfig:
 
     def test_mechanism_by_family(self):
         # missense has no mechanism; null / in-frame / splice configure "LOF"
-        mis = exon_relevance_config(RULESETS["svc:MIS_PRD_EXON_REL:4.0"].params)
+        mis = exon_relevance_config(RULESETS["aacc-svc:MIS_PRD_EXON_REL:4.0"].params)
         assert mis.has_mechanism is False
         for rid in EXON_REL_IDS[1:]:
             cfg = exon_relevance_config(RULESETS[rid].params)
@@ -410,7 +410,7 @@ class TestInformativeVariantsConfig:
         assert MIS_INF_V4.group_names() == [
             "a_clin_sig_same_aa",
             "b_clin_sig_distinct_aa_nonneg_grantham",
-            "c_not_sig_distinct_aa_pos_grantham",
+            "c_not_sig_distinct_aa_nonpos_grantham",
             "d_not_sig_same_aa",
             "e_other",
         ]
@@ -473,13 +473,17 @@ class TestInformativeVariantsConfig:
         v = self._v(C.PATHOGENIC, AA.DISTINCT, grantham=120, vid="hi")
         assert MIS_INF_V4.classify(v, vbc_grantham=99) == "e_other"
         assert MIS_INF_V4.evaluate([v], vbc_grantham=99) == 0.0
-        # not-sig distinct-AA needs VBC−INF > 0 (strictly); diff 0 → e
+        # not-sig distinct-AA needs INF Grantham ≥ VBC (SM 6 Fig 4), i.e. VBC−INF ≤ 0
         eq = self._v(C.BENIGN, AA.DISTINCT, grantham=99, vid="eq")
-        assert MIS_INF_V4.classify(eq, vbc_grantham=99) == "e_other"
-        lt = self._v(C.BENIGN, AA.DISTINCT, grantham=40, vid="lt")
-        assert MIS_INF_V4.classify(lt, vbc_grantham=99) == "c_not_sig_distinct_aa_pos_grantham"
+        assert MIS_INF_V4.classify(eq, vbc_grantham=99) == "c_not_sig_distinct_aa_nonpos_grantham"
+        gt = self._v(C.BENIGN, AA.DISTINCT, grantham=150, vid="gt")
+        assert MIS_INF_V4.classify(gt, vbc_grantham=99) == "c_not_sig_distinct_aa_nonpos_grantham"
         # group c: 1 × −1 + definitive(Benign) bonus −1 = −2
-        assert MIS_INF_V4.evaluate([lt], vbc_grantham=99) == -2.0
+        assert MIS_INF_V4.evaluate([gt], vbc_grantham=99) == -2.0
+        # a benign variant more conservative than the VBC (INF < VBC) is not informative → e
+        lt = self._v(C.BENIGN, AA.DISTINCT, grantham=40, vid="lt")
+        assert MIS_INF_V4.classify(lt, vbc_grantham=99) == "e_other"
+        assert MIS_INF_V4.evaluate([lt], vbc_grantham=99) == 0.0
 
     def test_dedup_keeps_highest_star(self):
         from svcv4_model.config import MIS_INF_V4
@@ -507,14 +511,14 @@ class TestInformativeVariantsConfig:
         from svcv4_model.config import informative_config
 
         for code in ("NUL_INF", "CDS_INF", "SPL_INF"):
-            cfg = informative_config(RULESETS[f"svc:{code}:4.0"].params)
+            cfg = informative_config(RULESETS[f"aacc-svc:{code}:4.0"].params)
             assert cfg.group_names() == [
                 "clinically_significant",
                 "not_clinically_significant",
                 "other",
             ]
-        assert "svc:SPL_INF:4.0" in RULESETS
-        mis = informative_config(RULESETS["svc:MIS_INF:4.0"].params)
+        assert "aacc-svc:SPL_INF:4.0" in RULESETS
+        mis = informative_config(RULESETS["aacc-svc:MIS_INF:4.0"].params)
         assert "a_clin_sig_same_aa" in mis.group_names()
 
     def test_specialisation_can_reweight_a_group(self):
