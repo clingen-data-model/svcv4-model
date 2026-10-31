@@ -101,7 +101,7 @@ directly change the rule for *what counts as an informative variant*:
 
 | family | informative-variant characteristic | status |
 |---|---|---|
-| `MIS_INF` | same vs distinct amino-acid change + Grantham(inf) ≤/≥ VBC | ✅ **modeled** (five-group config, SM 19) |
+| `MIS_INF` | same vs distinct amino-acid change + Grantham(inf) ≤/≥ VBC | ✅ **modeled** (five-group config, SM 6 Fig 4 + SM 19 gates) |
 | `SPL_INF` | similar splice effect (a nearby splice-site change with the same predicted consequence) | ⏳ provisional generic paths |
 | `NUL_INF` | a distinct P/LP LoF variant in the **same exon** — with the SM 19 *distinct-evidence* caveat (it must not rest on the same `x_PRD`-only evidence as the VBC) | ⏳ provisional generic paths |
 | `CDS_INF` | **branch-dependent** — differs across in-frame indel, rescue-Met, extension, alt-start, tandem-dup origins | ⏳ provisional generic paths |
