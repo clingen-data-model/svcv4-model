@@ -296,6 +296,30 @@ MOI); its effect lands in PFD scoring and final-tier gating.
 `GeneDiseaseValidity`, a `StrEnum` with the six ClinGen tiers plus
 `NOT_CLASSIFIED`.
 
+## Specification release (SVC, AACC, SVCv4)
+
+**What it is.** A namespace plus a version, such as `aacc-svc:4.0`, that fixes
+every code's rule and points.
+
+- **SVC** is ACMG/AMP/CAP/ClinGen Sequence Variant Classification.
+- **AACC** names its four authoring groups: ACMG, AMP, CAP and ClinGen.
+- The master namespace `aacc-svc` has releases `4.0`, `4.1`, …; the major
+  number (4) is what the label **SVCv4** names. "SVCv4" means the current 4.x
+  release, not 4.0 in particular.
+- A derived specification has its own namespace (`<group>-svc`, e.g.
+  `vcep-hl-svc`) and its own version, starting at `1.0`.
+
+**Why it matters.** The same code can be scored by different rules in different
+releases. Only the release tells a reader which rule ran, so records always cite
+the exact release; prose may say "SVCv4".
+
+**Which workflows use it.** All of them. Every ruleset id is
+`<namespace>:<CODE>:<version>`, e.g. `aacc-svc:POP_FRQ:4.0`.
+
+**Current representation.** `Specification` and `Ruleset` in
+`svcv4_model.assessment` (`MASTER_NAMESPACE`, `MASTER_VERSION`). See
+[Specialization & the registry](specialization.md#namespaces-and-versions).
+
 ## See also
 
 - [Starting curation activities](../collecting/curation-activities.md) —
