@@ -204,7 +204,7 @@ Refinements still open (tracked in each section and in `known-gaps`):
 
 - **`NCG` / `REG`** PFD parent codes (non-coding / regulatory) — not yet modeled.
 - Image-only spec details reproduced as flagged assumptions: `LOC_SEG` Figure-2 per-affected tiers,
-  the `LOC_PHE` `+2.0` band, the SM 18 `Suspected × Most` cell, the SM 6 blue/violet cap inversion.
+  the `LOC_PHE` `+2.0` band, the SM 6 blue/violet cap inversion.
 - Reconciling the **practice-set illustrative targets** with the finalized cell/pipeline values.
 
 See the [Summary Table](../summary-table.md) for the code / combination / category caps that bound each

@@ -417,13 +417,13 @@ MIS_PRD_INIT_INSILICO_V4 = InsilicoPredictorConfig(
         "VARITY_R": ladder(
             (-4, None),
             (-3, 0.037),
-            (-2, 0.063),
+            (-2, 0.064),  # SM 6 Fig 2, Oct 2026 draft (was 0.063)
             (-1, 0.117),
             (0, 0.252),
             (1, 0.675),
             (2, 0.842),
             (3, 0.915),
-            (4, 0.966),
+            (4, 0.965),  # SM 6 Fig 2, Oct 2026 draft (was 0.966)
         ),
         # OTHER_CALIBRATED carries no baseline bands — a specialisation supplies them.
     },
@@ -725,7 +725,7 @@ _P = VariantClassification.PATHOGENIC
 _B = VariantClassification.BENIGN
 MIS_INF_V4 = InformativeVariantsConfig(
     min_star_rating=3,
-    motif_points=2.0,  # SM 7 robust deleterious motif = one virtual group-b definitive P
+    motif_points=1.0,  # SM 6/7 (Oct 2026 drafts): robust deleterious motif, +1 once (was +2)
     groups=[
         InfGroup(  # a) clinically significant, same AA
             name="a_clin_sig_same_aa",

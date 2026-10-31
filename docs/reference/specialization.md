@@ -306,7 +306,7 @@ it holds at least one **definitive** (Path / Benign) call; group sums add, cap �
 
 **Motif variants** (SM 7): a VBC in a robustly-defined deleterious motif — the
 Gly-X-Y motif of collagen triple-helical domains, or functional Cys/His in a C2H2
-DNA-binding domain — awards `motif_points` (MIS = **+2**) **once** via
+DNA-binding domain — awards `motif_points` (MIS = **+1**) **once** via
 `evaluate(..., motif_qualifying=True)`, acting as a virtual group-b Pathogenic
 variant. It applies only when there are **no** clinically-significant informative
 variants (it substitutes for a missing one) and is **suppressed by any benign**

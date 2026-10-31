@@ -83,7 +83,7 @@ observed. The two Grantham distances (`grantham_wt_to_vbc`,
 `grantham_wt_to_informative`) gate categories 2 and 3 only. The categories key on
 P/LP/B/LB; a `VUS` informative variant is out-of-band for `MIS_INF_` scoring (the
 reused `VariantClassification` enum permits it, but it maps to no category). The
-**motif-variant** special case (category 2, +2.0 once) leans on
+**motif-variant** special case (+1.0 once) leans on
 [Determining Critical Amino Acids (SM 7)](../../reference/spec-alignment.md) and is
 deferred to that increment.
 

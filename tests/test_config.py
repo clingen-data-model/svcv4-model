@@ -94,6 +94,11 @@ class TestBaselineConfig:
             ("MutPred2", 0.005, -4.0),
             ("VEST4", 0.5, 0.0),
             ("VARITY_R", 0.97, 4.0),
+            # SM 6 Figure 2 (October 2026 draft): +4 starts at 0.965, -2 at 0.064
+            ("VARITY_R", 0.965, 4.0),
+            ("VARITY_R", 0.964, 3.0),
+            ("VARITY_R", 0.064, -2.0),
+            ("VARITY_R", 0.063, -3.0),
         ],
     )
     def test_points_for(self, tool, score, expected):
@@ -546,17 +551,18 @@ class TestInformativeVariantsConfig:
         from svcv4_model.informative import AminoAcidRelation as AA
         from svcv4_model.informative import VariantClassification as C
 
-        # COL3A1-style: VBC in a robust motif, no informative variants → +2 once (not ND)
-        assert MIS_INF_V4.evaluate([], motif_qualifying=True) == 2.0
+        # COL3A1-style: VBC in a robust motif, no informative variants → +1 once (not ND)
+        # (SM 6/7, October 2026 drafts; was +2)
+        assert MIS_INF_V4.evaluate([], motif_qualifying=True) == 1.0
         assert MIS_INF_V4.evaluate([]) is None  # no motif → ND
         # suppressed by a benign informative variant at the codon
         assert MIS_INF_V4.evaluate([self._v(C.BENIGN, AA.SAME)], motif_qualifying=True) == -4.0
         # not added when a P/LP informative variant already exists
         assert MIS_INF_V4.evaluate([self._v(C.PATHOGENIC, AA.SAME)], motif_qualifying=True) == 4.0
         # VUS does not block the motif award
-        assert MIS_INF_V4.evaluate([self._v(C.VUS, AA.SAME)], motif_qualifying=True) == 2.0
+        assert MIS_INF_V4.evaluate([self._v(C.VUS, AA.SAME)], motif_qualifying=True) == 1.0
         # awarded only once
-        assert MIS_INF_V4.evaluate([], motif_qualifying=True) == 2.0
+        assert MIS_INF_V4.evaluate([], motif_qualifying=True) == 1.0
 
     def test_generic_families_have_no_motif_points(self):
         from svcv4_model.config import CDS_INF_V4, NUL_INF_V4, SPL_INF_V4
