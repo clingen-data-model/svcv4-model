@@ -12,12 +12,12 @@ evaluated impact (e.g. missense, nonsense, splice, indel).
 *The Variant Impact (Predictive & Functional Data) section of the SVCv4 Summary
 Table, with its code workflows. (Figure provided by the SVCv4 Standards group.)*
 
-!!! note "Modeling landed — submodules, scaffold, and all ten workflows"
+!!! note "Modeling landed — submodules, scaffold, and all eleven workflows"
 
     The **four shared PFD submodules** — Determining Critical Amino Acids (SM 7),
     Molecular Mechanism & Exon Relevance (SM 18), Informative Variants (SM 19),
     Functional Assays (SM 20) — the **variant-agnostic scaffold** (`PfdCodeAssessment`)
-    that composes them, and **all ten released per-variant-type workflows** are now
+    that composes them, and **all eleven released per-variant-type workflows** are now
     modeled (inputs captured, scoring documented not computed); see
     [below](#the-shape-of-the-remaining-work). What remains is the cross-cutting scoring
     computation. This page summarizes the concepts and tracks what has landed.
@@ -34,6 +34,8 @@ Each concept uses a common code pattern: **`_PRD`** (prediction), **`_FXN`**
 | **Alteration/elongation/truncation to RNA (CDS)** | `CDS_PRD`, `CDS_FXN`, `CDS_INF` |
 | **Absent protein (NUL)** | `NUL_PRD`, `NUL_FXN`, `NUL_INF` |
 | **Alteration to splicing (SPL)** | `SPL_PRD`, `SPL_SPA`, `SPL_FXN`, `SPL_INF` |
+| **Altered regulation or expression (REG)** | `REG_PRD`, `REG_FXN`, `REG_INF` |
+| **Alteration to a non-coding RNA gene (NCG)** | `NCG_PRD`, `NCG_FXN`, `NCG_INF` |
 
 Scoring for these codes is defined in
 ClinGen CSpec.
@@ -192,6 +194,7 @@ the [Frameshift](frameshift.md) workflow (`NUL_`/`CDS_`, five branches), the
 the [Exon Deletion](exon-deletion.md) workflow (`NUL_`/`CDS_`, six branches), and the
 [Exon Duplication](exon-duplication.md) workflow (`NUL_`/`CDS_`, four table branches, an
 expert-assigned path for breakpoints outside the CDS, and the whole gene), the [Start-Lost](start-lost.md) workflow (`NUL_`/`CDS_`, three
-branches), and the [Stop-Lost](stop-lost.md) workflow (`NUL_`/`CDS_`, two branches). This
-completes every variant-type workflow the Working Group has released (Non-Coding, SM 17, is
-not yet released); the cross-cutting scoring computation is still to come.
+branches), the [Stop-Lost](stop-lost.md) workflow (`NUL_`/`CDS_`, two branches), and the
+[Regulatory & Non-coding](regulatory-noncoding.md) workflow (`REG_`/`NCG_`, plus the whole-gene
+`NUL_` path for an ncRNA gene). This completes every variant-type workflow the Working Group
+has released; the cross-cutting scoring computation is still to come.

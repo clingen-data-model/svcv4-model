@@ -19,7 +19,8 @@ the `HOD` total to make the (VBC, MDE) score.
 | **`CDS`** | Coding-sequence LoF that escapes NMD (rescue / no-NMD) | −8.0 … +10.0 |
 | **`SPL`** | Splice effect | −8.0 … +10.0 |
 | **`MIS`** | Missense (amino-acid effect) | −8.0 … +9.0 |
-| `NCG` / `REG` | Non-coding / regulatory | *(not yet modeled)* |
+| **`REG`** | Regulatory (promoter, UTR, distal CRE) | −8.0 … +10.0 |
+| **`NCG`** | Non-coding RNA gene | −8.0 … +10.0 |
 
 **A pipeline, not cells × a multiplier.** Where the CLN counting codes multiply cases across cells,
 a PFD parent code is built by a **fixed sequence of sub-code steps**, each **capped**, then combined:

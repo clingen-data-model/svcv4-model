@@ -146,6 +146,6 @@ genomic coordinates (so a breakpoint in intron 1 upstream of the start codon is 
 
 Three situations are handled elsewhere and are **not** scored here: **multi-gene
 duplications** (→ the CNV standards, PMID 31690835), **duplications in non-coding genes**
-(→ the regulatory and non-coding workflow, SM 17), and **duplications
+(→ the [Regulatory & Non-coding](regulatory-noncoding.md) workflow), and **duplications
 beginning and ending within a single exon** (→ [In-Frame InDel](inframe-indel.md) SM 10).
 Gain-of-function effects are not addressed.

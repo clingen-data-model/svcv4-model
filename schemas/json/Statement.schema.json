@@ -246,7 +246,7 @@
       "type": "object"
     },
     "MolecularConsequence": {
-      "description": "The VBC's predicted molecular consequence \u2014 the evidence that routes it to a\nPFD variant-impact family (MIS / NUL / CDS / SPL).\n\nThis is the routing input read by the ``variant-impact-router`` node under PFD.\nSeveral consequences resolve to NUL *or* CDS via a branch inside their own\nvariant-type workflow (NMD / non-stop-decay / alt-start / whole-gene); the\nrouter names the candidate family set and that branch picks the final one.\nMissense is unambiguous \u2192 MIS.",
+      "description": "The VBC's predicted molecular consequence \u2014 the evidence that routes it to a\nPFD variant-impact family (MIS / NUL / CDS / SPL / REG / NCG).\n\nThis is the routing input read by the ``variant-impact-router`` node under PFD.\nSeveral consequences resolve to NUL *or* CDS via a branch inside their own\nvariant-type workflow (NMD / non-stop-decay / alt-start / whole-gene); the\nrouter names the candidate family set and that branch picks the final one.\nMissense is unambiguous \u2192 MIS. A promoter, UTR or distal-CRE variant \u2192 REG; a variant in\na non-coding RNA gene \u2192 NCG, or NUL for a whole-gene deletion (SM 17).",
       "enum": [
         "MISSENSE",
         "NONSENSE",
@@ -258,7 +258,11 @@
         "EXON_DELETION",
         "EXON_DUPLICATION",
         "INTRONIC",
-        "SYNONYMOUS"
+        "SYNONYMOUS",
+        "PROMOTER",
+        "UTR",
+        "DISTAL_CRE",
+        "NONCODING_RNA_GENE"
       ],
       "title": "MolecularConsequence",
       "type": "string"
@@ -518,7 +522,7 @@
             }
           ],
           "default": null,
-          "description": "The VBC's predicted molecular consequence (e.g. from VEP against the relevant transcript). This is the evidence the PFD variant-impact router reads to select the MIS / NUL / CDS / SPL family. None = not captured."
+          "description": "The VBC's predicted molecular consequence (e.g. from VEP against the relevant transcript). This is the evidence the PFD variant-impact router reads to select the MIS / NUL / CDS / SPL / REG / NCG family. None = not captured."
         },
         "variation": {
           "additionalProperties": true,

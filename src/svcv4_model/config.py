@@ -22,6 +22,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from svcv4_model.informative import InformativeVariant, VariantClassification
+from svcv4_model.regulatory_noncoding import NCG_PRD_INITIAL_ROWS, REG_PRD_INITIAL_ROWS
 
 
 class UnknownTool(ValueError):
@@ -793,3 +794,82 @@ def _inf_generic() -> InformativeVariantsConfig:
 NUL_INF_V4 = _inf_generic()
 CDS_INF_V4 = _inf_generic()
 SPL_INF_V4 = _inf_generic()
+
+
+# --------------------------------------------------------------------------- #
+# Regulatory (REG_) and non-coding RNA gene (NCG_) configuration — SM 17
+# (October 2026 draft).
+# --------------------------------------------------------------------------- #
+
+
+class CriterionRow(BaseModel):
+    """One row of an ordered initial-points table: the criterion and its points."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    criterion: str
+    points: float
+
+
+class FirstApplicableRowsConfig(BaseModel):
+    """An ordered initial-points table read top to bottom; the first row that applies scores.
+
+    The last row is the fallback that applies when no earlier row does.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    reading: Literal["first_applicable"] = "first_applicable"
+    rows: list[CriterionRow]
+
+
+def _rows(table: tuple[tuple[object, str, float], ...]) -> FirstApplicableRowsConfig:
+    return FirstApplicableRowsConfig(
+        rows=[CriterionRow(criterion=label, points=pts) for _key, label, pts in table]
+    )
+
+
+# REG_PRD_INIT: SM 17 Figure 4. In-silico evidence earns at most +1.0 and is never negative.
+REG_PRD_INIT_V4 = _rows(REG_PRD_INITIAL_ROWS)
+# NCG_PRD_INIT: SM 17 Figure 12. No in-silico option for ncRNA genes.
+NCG_PRD_INIT_V4 = _rows(NCG_PRD_INITIAL_ROWS)
+
+# The REG/NCG matrix column reads "MDE mechanism is consistent with the predicted variant
+# effect": the mechanism axis follows the direction of effect (reduced expression is scored
+# against a loss-of-function mechanism, increased expression against a gain or
+# over-expression mechanism), so it is not hard-wired to LOF.
+EFFECT_CONSISTENT_MECHANISM_BAND = MechanismBand(
+    mechanism_type="CONSISTENT_WITH_EFFECT",
+    classifications=[
+        MechanismClassification(
+            classification="Established",
+            weight=1.0,
+            description="the mechanism matching the direction of effect is established",
+        ),
+        MechanismClassification(
+            classification="Likely",
+            weight=0.5,
+            description="the mechanism matching the direction of effect is likely",
+        ),
+        MechanismClassification(
+            classification="Suspected",
+            weight=0.25,
+            description="the mechanism matching the direction of effect is suspected",
+        ),
+        MechanismClassification(
+            classification="Uncertain or Inconsistent",
+            weight=0.0,
+            description="mechanism uncertain, or inconsistent with the direction of effect",
+        ),
+    ],
+)
+# The relevance tier is the promoter / UTR-exon relevance on REG, exon relevance on NCG.
+REG_PRD_EXON_REL_V4 = exon_relevance_baseline(
+    only_positive=True, mechanism_bands=[EFFECT_CONSISTENT_MECHANISM_BAND]
+)
+NCG_PRD_EXON_REL_V4 = exon_relevance_baseline(
+    only_positive=True, mechanism_bands=[EFFECT_CONSISTENT_MECHANISM_BAND]
+)
+
+REG_INF_V4 = _inf_generic()  # cap ±8 (SM 17 Figure 6)
+NCG_INF_V4 = _inf_generic().model_copy(update={"cap_min": -3.0, "cap_max": 3.0})  # Figure 14

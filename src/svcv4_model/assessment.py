@@ -39,7 +39,13 @@ from svcv4_model.config import (
     MIS_INF_V4,
     MIS_PRD_EXON_REL_V4,
     MIS_PRD_INIT_INSILICO_V4,
+    NCG_INF_V4,
+    NCG_PRD_EXON_REL_V4,
+    NCG_PRD_INIT_V4,
     NUL_INF_V4,
+    REG_INF_V4,
+    REG_PRD_EXON_REL_V4,
+    REG_PRD_INIT_V4,
     SPL_INF_V4,
 )
 
@@ -763,6 +769,37 @@ _pat(
     0.0,
     6.0,
 )
+# SM 17 (October 2026 draft): regulatory (REG) and non-coding RNA gene (NCG) families.
+_pat("regulatory-variant-assessment", "Regulatory variant (REG)", "rollup", "points")
+_pat(
+    "regulatory-prediction-assessment",
+    "Regulatory predictive roll-up (REG_PRD)",
+    "rollup",
+    "points",
+    0.0,
+    6.0,
+)
+_pat("noncoding-gene-variant-assessment", "Non-coding RNA gene variant (NCG)", "rollup", "points")
+_pat(
+    "noncoding-gene-prediction-assessment",
+    "Non-coding RNA gene predictive roll-up (NCG_PRD)",
+    "rollup",
+    "points",
+    0.0,
+    2.0,
+)
+_pat(
+    "ordered-criteria-assessment",
+    "Ordered initial-points criteria (first applicable row)",
+    "initial",
+    "points",
+    0.0,
+    6.0,
+    # an ordered table read top to bottom; the first row whose criterion holds scores, even
+    # when a later row would score more. The last row is the fallback.
+    ("reading", "rows"),
+    (_di("criteria_met", "input", "the table criteria the VBC meets, in any order"),),
+)
 
 
 _pat(
@@ -935,6 +972,10 @@ ruleset(
             "EXON_DUPLICATION": ["NUL", "CDS"],
             "INTRONIC": ["SPL"],
             "SYNONYMOUS": ["SPL"],
+            "PROMOTER": ["REG"],
+            "UTR": ["REG"],
+            "DISTAL_CRE": ["REG"],
+            "NONCODING_RNA_GENE": ["NCG", "NUL"],
         }
     },
     description=(
@@ -942,8 +983,11 @@ ruleset(
         "(VBC.molecular_consequence). MISSENSE → MIS; SPLICE/INTRONIC/SYNONYMOUS → SPL; "
         "INFRAME_INDEL → CDS; the remaining LoF-type consequences route to a candidate "
         "{NUL, CDS} set that the variant-type workflow's own branch (NMD / non-stop decay "
-        "/ alt-start / whole-gene) resolves to one lane. Provisional modeling node — the "
-        "routing is implicit in the SM flow diagrams, not an official SVCv4 code."
+        "/ alt-start / whole-gene) resolves to one lane. PROMOTER/UTR/DISTAL_CRE → REG; "
+        "NONCODING_RNA_GENE → NCG, or NUL for a whole-gene deletion (SM 17). A VBC that "
+        "also overlaps coding sequence is scored on both paths and the higher result kept. "
+        "Provisional modeling node — the routing is implicit in the SM flow diagrams, not "
+        "an official SVCv4 code."
     ),
 )
 # MIS: MIS = (MIS_PRD + MIS_FXN -> MIS_PRD_FXN) + MIS_INF
@@ -1211,6 +1255,133 @@ ruleset(
 # Frameshift, exon del/dup, start/stop-lost route into the NUL / CDS trees above —
 # they add no new code families, only variant-type entry points, and select among the
 # x_PRD_INIT_* spectra (protein-impact, alt-start, mechanism) per pathway.
+
+# REG and NCG (SM 17, October 2026 draft). REG, NCG and their _PRD/_FXN/_INF codes are SM 17
+# codes; the _PRD_FXN combination node, the _PRD_INIT table and the _PRD_EXON_REL adjuster
+# are model-introduced (provisional). A whole-gene ncRNA deletion routes to the NUL tree.
+# REG: REG = (REG_PRD + REG_FXN -> REG_PRD_FXN) + REG_INF
+ruleset("REG", "Regulatory variant", "regulatory-variant-assessment", parent="PFD_ROUTER")
+ruleset(
+    "REG_PRD_FXN",
+    "Regulatory predictive + functional (combination cap)",
+    "predictive-functional-combination-assessment",
+    parent="REG",
+    provisional=True,
+    description=(
+        "Held REG_PRD + REG_FXN, capped −8.0 to +9.0 (SM 17 Figures 1 and 5). The text gives "
+        "+10.0 in one place; the figure value is used and the conflict is an open question."
+    ),
+)
+ruleset(
+    "REG_PRD",
+    "Regulatory prediction",
+    "regulatory-prediction-assessment",
+    parent="REG_PRD_FXN",
+)
+ruleset(
+    "REG_PRD_INIT",
+    "Regulatory initial points (promoter / UTR)",
+    "ordered-criteria-assessment",
+    parent="REG_PRD",
+    params=REG_PRD_INIT_V4.model_dump(),
+    provisional=True,
+    description=(
+        "REG_PRD initial points (SM 17 Figure 4), read top to bottom, first row that applies: "
+        "TSS removed with ≥500 bp upstream +6; part of the promoter, or an entire UTR or "
+        "implicated element +4; critical motif +2; upstream AUG created in the 5′ UTR +2; "
+        "predictive tool damaging +1; no or benign impact, or no prediction 0. In-silico "
+        "evidence earns at most +1 and is never negative."
+    ),
+)
+ruleset(
+    "REG_PRD_EXON_REL",
+    "Region relevance and mechanism (regulatory)",
+    "exon-relevance-assessment",
+    parent="REG_PRD",
+    params=REG_PRD_EXON_REL_V4.model_dump(),
+    provisional=True,
+    description=(
+        "Mechanism × region-relevance matrix (SM 17 Figure 4): the promoter or UTR exon "
+        "holding the VBC is relevant to All/Most/Few disease-relevant transcripts, and the "
+        "mechanism must be consistent with the direction of effect. Positive points only."
+    ),
+)
+ruleset(
+    "REG_FXN", "Regulatory functional assay", "functional-assay-assessment", parent="REG_PRD_FXN"
+)
+ruleset(
+    "REG_INF",
+    "Regulatory informative variants",
+    "informative-variants-assessment",
+    parent="REG",
+    params=REG_INF_V4.model_dump(),
+    description=(
+        "Informative variants in the same binding site or motif, with the same mechanism "
+        "(SM 17 Figure 6): +2 first P / +1 first LP / +1 each further; −2 first B / −1 first "
+        "LB / −1 each further; VUS 0; cap ±8."
+    ),
+)
+# NCG: NCG = (NCG_PRD + NCG_FXN -> NCG_PRD_FXN) + NCG_INF
+ruleset(
+    "NCG", "Non-coding RNA gene variant", "noncoding-gene-variant-assessment", parent="PFD_ROUTER"
+)
+ruleset(
+    "NCG_PRD_FXN",
+    "Non-coding RNA gene predictive + functional (combination cap)",
+    "predictive-functional-combination-assessment",
+    parent="NCG",
+    provisional=True,
+    description=(
+        "Held NCG_PRD + NCG_FXN, capped −8.0 to +9.0 (SM 17 Figures 8 and 13). The text gives "
+        "+10.0 in one place; the figure value is used and the conflict is an open question."
+    ),
+)
+ruleset(
+    "NCG_PRD",
+    "Non-coding RNA gene prediction",
+    "noncoding-gene-prediction-assessment",
+    parent="NCG_PRD_FXN",
+)
+ruleset(
+    "NCG_PRD_INIT",
+    "Non-coding RNA gene initial points",
+    "ordered-criteria-assessment",
+    parent="NCG_PRD",
+    params=NCG_PRD_INIT_V4.model_dump(),
+    provisional=True,
+    description=(
+        "NCG_PRD initial points (SM 17 Figure 12): a critical motif, structure or region "
+        "experimentally implicated in the molecular mechanism +2; otherwise 0. No in-silico "
+        "option."
+    ),
+)
+ruleset(
+    "NCG_PRD_EXON_REL",
+    "Exon relevance and mechanism (non-coding RNA gene)",
+    "exon-relevance-assessment",
+    parent="NCG_PRD",
+    params=NCG_PRD_EXON_REL_V4.model_dump(),
+    provisional=True,
+)
+ruleset(
+    "NCG_FXN",
+    "Non-coding RNA gene functional assay",
+    "functional-assay-assessment",
+    parent="NCG_PRD_FXN",
+)
+ruleset(
+    "NCG_INF",
+    "Non-coding RNA gene informative variants",
+    "informative-variants-assessment",
+    parent="NCG",
+    params=NCG_INF_V4.model_dump(),
+    description=(
+        "Informative variants with the same impact on the non-coding gene (SM 17 Figure 14), "
+        "not counted only because they share the critical region already used for PRD: "
+        "+2 first P / +1 first LP / +1 each further; −2 first B / −1 first LB / −1 each "
+        "further; VUS 0; cap ±3."
+    ),
+)
 
 
 # --------------------------------------------------------------------------- #

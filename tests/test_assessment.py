@@ -41,7 +41,14 @@ def test_svcv4_method_composes_hod_and_prd() -> None:
     assert {c.code for c in children("svcv4:SVCV4:4.0")} == {"HOD", "PFD"}
     assert {c.code for c in children("svcv4:HOD:4.0")} == {"POP", "CLN", "LOC"}
     assert {c.code for c in children("svcv4:PFD:4.0")} == {"PFD_ROUTER"}
-    assert {c.code for c in children("svcv4:PFD_ROUTER:4.0")} == {"MIS", "NUL", "CDS", "SPL"}
+    assert {c.code for c in children("svcv4:PFD_ROUTER:4.0")} == {
+        "MIS",
+        "NUL",
+        "CDS",
+        "SPL",
+        "REG",
+        "NCG",
+    }
 
 
 def test_id_round_trips() -> None:

@@ -1,9 +1,9 @@
 # Variant-impact pathways
 
 The [PFD variant-impact router](specialization.md#the-configuration-model) selects
-one of four families — **MIS · NUL · CDS · SPL** — from the VBC's molecular
+one of six families — **MIS · NUL · CDS · SPL · REG · NCG** — from the VBC's molecular
 consequence. But a family is never reached directly: the VBC enters through one of
-**ten variant-type pathways**, each of which branches internally before it resolves
+**eleven variant-type pathways**, each of which branches internally before it resolves
 to a family. **That pathway — the entry type _and_ the branch taken — is what
 shapes the subcodes**, not the family alone.
 
@@ -17,7 +17,7 @@ pathway**, not with a single family-level rule.
 
 !!! note "Scope"
 
-    This page maps the pathways and their branches (from SM 6, 8–16) as the
+    This page maps the pathways and their branches (from SM 6, 8–17) as the
     foundation for per-pathway subcode design. Family assignments per branch are
     read from the `svcv4_model` variant-type modules; the per-pathway **INF** rules
     are noted where the SM text implies them and flagged **TBD** where a
@@ -55,6 +55,7 @@ x_PRD_INIT (initial points)  ─×─  SM 18 mechanism/exon matrix  ──▶  x
 | **Stop-lost** (SM 16) | `STOP_LOST` | **NUL** \| **CDS** | `NSD_PREDICTED`→NUL · `NO_NSD`→CDS | extension length / similar variants — TBD |
 | **Exon deletion** (SM 13) | `EXON_DELETION` | **NUL** \| **CDS** | `WHOLE_GENE`→NUL *(mechanism-only)* · `SUBGENIC_NMD`→NUL · `SUBGENIC_NO_NMD`→CDS · start-codon ×3 (alt-start logic) | **whole-gene deletion** (distinct breakpoints ok) — TBD |
 | **Exon duplication** (SM 14) | `EXON_DUPLICATION` | **NUL** \| **CDS** | `TANDEM_*` / `GAIN_*` × NMD, both breakpoints inside the CDS (4) · `BREAKPOINT_OUTSIDE_CDS` (expert-assigned) · `WHOLE_GENE`→CDS | **tandem duplication** — TBD |
+| **Regulatory & non-coding** (SM 17) | `PROMOTER` · `UTR` · `DISTAL_CRE` · `NONCODING_RNA_GENE` | **REG** \| **NCG** \| **NUL** | `PROXIMAL_REGULATORY`→REG · `DISTAL_CRE`→REG *(expert, gated)* · `NCRNA_OTHER`→NCG · `NCRNA_WHOLE_GENE`→NUL *(SM 13 whole gene)*; coding overlap scored both ways, higher kept | same binding site / motif and mechanism (REG); same impact on the ncRNA gene (NCG) ✅ |
 
 ## Families in detail
 
@@ -105,6 +106,8 @@ directly change the rule for *what counts as an informative variant*:
 | `SPL_INF` | similar splice effect (a nearby splice-site change with the same predicted consequence) | ⏳ provisional generic paths |
 | `NUL_INF` | a distinct P/LP LoF variant in the **same exon** — with the SM 19 *distinct-evidence* caveat (it must not rest on the same `x_PRD`-only evidence as the VBC) | ⏳ provisional generic paths |
 | `CDS_INF` | **branch-dependent** — differs across in-frame indel, rescue-Met, extension, alt-start, tandem-dup origins | ⏳ provisional generic paths |
+| `REG_INF` | same binding site or motif, same mechanism, same or less severe effect (P/LP) or same or more severe (B/LB); cap ±8 | ✅ SM 19 schedule (SM 17) |
+| `NCG_INF` | same impact on the ncRNA gene, not counted merely for sharing the critical region used in PRD; cap ±3 | ✅ SM 19 schedule (SM 17) |
 
 Notes that already fall out of the pathway map:
 

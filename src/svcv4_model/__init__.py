@@ -154,6 +154,14 @@ from svcv4_model.population import (
     PopulationEvidence,
 )
 from svcv4_model.proposition import Predicate, Proposition
+from svcv4_model.regulatory_noncoding import (
+    RegulatoryImpactCriterion,
+    RegulatoryNoncodingAssessment,
+    RegulatoryNoncodingOutcome,
+    RegulatoryNoncodingPredictiveEvidence,
+    regulatory_initial_points,
+    regulatory_noncoding_parent_code,
+)
 from svcv4_model.splice import (
     SpliceAssayEvidence,
     SpliceAssayResult,
@@ -199,6 +207,8 @@ __all__ = [
     "make_ruleset_id",
     "make_spec_id",
     "parse_ruleset_id",
+    "regulatory_initial_points",
+    "regulatory_noncoding_parent_code",
     "register_specification",
     "resolve",
     "roots",
@@ -279,6 +289,10 @@ __all__ = [
     "Proposition",
     "ProteinAssayType",
     "ProteinFunctionalAssay",
+    "RegulatoryImpactCriterion",
+    "RegulatoryNoncodingAssessment",
+    "RegulatoryNoncodingOutcome",
+    "RegulatoryNoncodingPredictiveEvidence",
     "RelevanceTier",
     "ScoreBand",
     "ScoreOutOfRange",

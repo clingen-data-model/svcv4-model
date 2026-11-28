@@ -30,6 +30,9 @@ _BRANCH: dict[ExonDeletionOutcome, BranchSpec] = {
     ),
 }
 
+# The whole-gene NUL_ path, reused unchanged for a whole-gene ncRNA deletion (SM 17).
+WHOLE_GENE_BRANCH = _BRANCH[ExonDeletionOutcome.WHOLE_GENE]
+
 
 def reference_score_exon_deletion(
     assessment: ExonDeletionAssessment,
