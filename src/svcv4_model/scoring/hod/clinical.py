@@ -232,6 +232,47 @@ def reference_score_cln_aff_mono(
     )
 
 
+# SM 4 Table 1 hotspot row (October 2026 draft): (minimum report count, points).
+_CLN_AFF_HOTSPOT_BINS = ((10, 2.0), (2, 1.0))
+
+
+def reference_score_cln_aff_hotspot(vbc: Vbc | None, *, moi: MOI | None) -> ScoreResult:
+    """Compute the reference (NON-AUTHORITATIVE) CLN_AFF points from the SM 4 Table 1 cancer
+    hotspot row (October 2026 draft). CSpec is authoritative.
+
+    VBC reported >= 10 times in a cancer hotspot database: +2.0; 2-9 times: +1.0; fewer, or not
+    captured: no row (``_ND``). ASSUMPTION (open question for the authors): the row sits under
+    "points per proband" but a hotspot count is a property of the variant, so it is scored
+    **once per VBC**. The caller adds this result once to ``reference_aggregate_cln_cases``
+    alongside the per-proband results (the per-proband combine does not add it). Table 1 is the
+    monoallelic table, so an AR MDE has no hotspot row. The Tables 1-3 transcript gate applies.
+    """
+    prov: list[str] = [
+        'CLN: "CLN" is the HOD grouping label; the hotspot row is scored once per VBC '
+        "(an open question: SM 4 lists it under points per proband)."
+    ]
+    if moi == MOI.AR:
+        prov.append("CLN_AFF hotspot: NA (AR MDE -- the hotspot row is in Table 1, monoallelic)")
+        return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
+    count = vbc.cancer_hotspot_report_count if vbc is not None else None
+    if count is None:
+        prov.append("CLN_AFF hotspot: _ND (vbc.cancer_hotspot_report_count not captured)")
+        return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
+    pts = next((p for n, p in _CLN_AFF_HOTSPOT_BINS if count >= n), None)
+    if pts is None:
+        prov.append(f"CLN_AFF hotspot: _ND ({count} report(s); the row needs at least 2)")
+        return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
+    prov.append(f"CLN_AFF hotspot: {pts} ({count} reports in a cancer hotspot database)")
+    pts = _transcript_gate("CLN_AFF", pts, vbc, prov)
+    return ScoreResult(
+        parent_code="CLN",
+        sub_code_points={"CLN_AFF": pts},
+        parent_total=pts,
+        provenance=prov,
+        authoritative=False,
+    )
+
+
 _TABLE2 = {
     "A1": {"conf_plp": 3.0, "assumed_plp": 1.5, "conf_vus": 1.5, "hom": 1.0, "none": 0.0},
     "A2": {"conf_plp": 2.0, "assumed_plp": 1.0, "conf_vus": 1.0, "hom": 1.0, "none": 0.0},

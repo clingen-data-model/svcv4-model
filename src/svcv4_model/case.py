@@ -342,6 +342,14 @@ class Vbc(BaseModel):
             "halved for MOST, the row does not apply otherwise. None = not captured."
         ),
     )
+    cancer_hotspot_report_count: int | None = Field(
+        default=None,
+        ge=0,
+        description=(
+            "How many times the VBC is reported in a cancer hotspot database (somatic). "
+            "Feeds the SM 4 Table 1 hotspot row: >=10 +2.0, 2-9 +1.0. None = not captured."
+        ),
+    )
 
 
 class Mde(BaseModel):

@@ -53,6 +53,12 @@ vbc.exon_in_relevant_transcripts:
   value: "ALL, MOST, FEW"
   notes: "presence of the VBC's exon(s) in the clinically relevant transcripts; SM 4 Tables 1-3 award full points for ALL, half for MOST, none otherwise"
 
+vbc.cancer_hotspot_report_count:
+  model: workflow_parameters
+  applicability: { CLN_AFF: o, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
+  value: "integer >= 0"
+  notes: "times the VBC is reported in a cancer hotspot database; SM 4 Table 1 hotspot row (>=10 +2.0, 2-9 +1.0), scored once per VBC"
+
 mde:
   model: workflow_parameters
   applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }

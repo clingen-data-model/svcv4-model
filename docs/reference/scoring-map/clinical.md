@@ -172,7 +172,17 @@ VUS · `HOM` homozygous · `NON` none. **Official?** ✅ = official code · ⬦ 
 | `CLN_AFF_MONO_CONS_LIM` | Consistent · limited | **+0.25** | `n × +0.25` | ⬦ | consistent; limited |
 | `CLN_AFF_MONO_ALT` | P/LP alt explains phenotype → `CLN_ALT` | **+0.0** | `n × +0.0` | ⬦ | L29: add'l P/LP fully accounts for phenotype |
 | `CLN_AFF_MONO_UAF` | Not consistent / unaffected → `CLN_UAF` | **+0.0** | `n × +0.0` | ⬦ | phenotype not consistent |
-| `CLN_AFF_MONO` | **Monoallelic subtotal** | — | `Σ (n × per-case)` | ⬦ | L29/L80 |
+| `CLN_AFF_MONO_HOT_HIGH` | Hotspot somatic cancer data · ≥ 10 reports | **+2.0** | once per VBC | ⬦ | VBC reported ≥ 10 times in a cancer hotspot database |
+| `CLN_AFF_MONO_HOT_LOW` | Hotspot somatic cancer data · 2–9 reports | **+1.0** | once per VBC | ⬦ | VBC reported 2–9 times in a cancer hotspot database |
+| `CLN_AFF_MONO` | **Monoallelic subtotal** | — | `Σ (n × per-case)` + hotspot | ⬦ | L29/L80 |
+
+**Hotspot row.** The input is `vbc.cancer_hotspot_report_count`, the number of times the VBC is
+reported in a cancer hotspot database. Fewer than 2 reports means the row does not apply. A count
+belongs to the variant, not to a proband, so the reference scorer awards the row **once per VBC**
+(`reference_score_cln_aff_hotspot`) and adds it to the cross-proband `CLN_AFF` sum. The transcript
+gate applies, and the row is monoallelic only (it sits in Table 1). **Open question:** SM 4 lists
+the row under "points per proband"; whether it is once per VBC or per proband, and which databases
+count, are for the authors to confirm.
 
 #### Biallelic — Table 2 *(when the MDE is biallelic-inherited)*
 
