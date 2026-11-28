@@ -1,0 +1,51 @@
+{
+  "$defs": {
+    "ExpertCode": {
+      "description": "Codes an analyst may assign on the SM 14 expert paths (outside-CDS breakpoint; known\ntriplosensitive whole gene). Same-breakpoint individuals are captured as Cases (CLN_*),\nnot here.",
+      "enum": [
+        "CDS_PRD",
+        "NUL_PRD",
+        "SPL_PRD",
+        "SPL_SPA",
+        "CDS_FXN",
+        "NUL_FXN",
+        "CDS_INF",
+        "NUL_INF"
+      ],
+      "title": "ExpertCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One analyst-assigned code and its points on an SM 14 expert path.",
+  "properties": {
+    "code": {
+      "$ref": "#/$defs/ExpertCode",
+      "description": "The code assigned."
+    },
+    "points": {
+      "description": "The points the analyst assigned.",
+      "title": "Points",
+      "type": "number"
+    },
+    "rationale": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Why these points were assigned.",
+      "title": "Rationale"
+    }
+  },
+  "required": [
+    "code",
+    "points"
+  ],
+  "title": "ExpertAssignedCode",
+  "type": "object"
+}

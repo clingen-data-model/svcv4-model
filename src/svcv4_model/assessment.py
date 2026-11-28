@@ -750,7 +750,8 @@ _pat(
     "Coding-sequence prediction (CDS_PRD)",
     "rollup",
     "points",
-    -1.0,
+    # -4.0: SM 14 whole-gene duplication of a gene shown not to be triplosensitive
+    -4.0,
     6.0,
 )
 _pat("splice-variant-assessment", "Splice variant (SPL)", "rollup", "points")

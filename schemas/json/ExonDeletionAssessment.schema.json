@@ -116,6 +116,17 @@
       "title": "AnimalModelType",
       "type": "string"
     },
+    "CriticalDomainImpact": {
+      "description": "How the deletion (or use of the alternative start) affects an experimentally implicated\ncritical domain \u2014 the second criterion of each SM 13 percentage row.\n\n``ENTIRE`` removes/alters an entire critical domain; ``PORTION`` a portion of one;\n``SOME_EVIDENCE`` a functional region with some evidence of a role; ``UNKNOWN`` a region of\nunknown function.",
+      "enum": [
+        "ENTIRE",
+        "PORTION",
+        "SOME_EVIDENCE",
+        "UNKNOWN"
+      ],
+      "title": "CriticalDomainImpact",
+      "type": "string"
+    },
     "ExonDeletionOutcome": {
       "description": "Which of the six exon-deletion branches applies to the VBC (SM 13).",
       "enum": [
@@ -172,6 +183,18 @@
           "description": "Predictive basis (e.g. whole-gene LoF; NMD; % protein lost).",
           "title": "Basis"
         },
+        "critical_domain_impact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CriticalDomainImpact"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Effect on an experimentally implicated critical domain (the domain criterion of the violet/blue initial-points rows)."
+        },
         "initial_points": {
           "anyOf": [
             {
@@ -188,6 +211,8 @@
         "protein_fraction_removed": {
           "anyOf": [
             {
+              "maximum": 1.0,
+              "minimum": 0.0,
               "type": "number"
             },
             {
@@ -195,7 +220,7 @@
             }
           ],
           "default": null,
-          "description": "Fraction of protein removed (the violet/blue initial-points table).",
+          "description": "Fraction of protein removed, 0-1 (the violet/blue initial-points table).",
           "title": "Protein Fraction Removed"
         }
       },

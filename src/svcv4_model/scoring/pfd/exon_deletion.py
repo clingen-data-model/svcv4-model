@@ -2,8 +2,16 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from svcv4_model.case import GeneDiseaseValidity
-from svcv4_model.exon_deletion import ExonDeletionAssessment, ExonDeletionOutcome
+from svcv4_model.exon_deletion import (
+    BLUE_INITIAL_ROWS,
+    ExonDeletionAssessment,
+    ExonDeletionOutcome,
+    ExonDeletionPredictiveEvidence,
+    first_applicable_row,
+)
 from svcv4_model.scoring.pfd._common import BranchSpec, score_nul_cds_workflow
 from svcv4_model.scoring.result import ScoreResult
 
@@ -31,6 +39,42 @@ def reference_score_exon_deletion(
     """Compute the reference (NON-AUTHORITATIVE) Exon Deletion point total (SM 13, six branches).
     CSpec is authoritative. ``gene_disease_validity`` is required (pass explicit None for a
     not-classified / below-Moderate MDE). The whole-gene branch applies SM 18 mechanism-only
-    (exon-relevance removed); the grey functional-alt-start branch is benignity-only.
+    (exon-relevance removed); the grey functional-alt-start branch is benignity-only. On the
+    blue branch the initial points come from the FIRST applicable row of the SM 13 table (read
+    top to bottom), when the protein fraction or critical-domain impact is captured.
     """
-    return score_nul_cds_workflow(assessment, _BRANCH, gene_disease_validity=gene_disease_validity)
+    prov: list[str] = []
+    if assessment.prediction_outcome == ExonDeletionOutcome.START_CODON_ALT_START_UNPROVEN:
+        assessment = _blue_initial_points(assessment, prov)
+    r = score_nul_cds_workflow(assessment, _BRANCH, gene_disease_validity=gene_disease_validity)
+    if not prov:
+        return r
+    return replace(r, provenance=[*prov, *r.provenance])
+
+
+def _has_table_inputs(p: ExonDeletionPredictiveEvidence) -> bool:
+    return p.protein_fraction_removed is not None or p.critical_domain_impact is not None
+
+
+def _blue_initial_points(
+    assessment: ExonDeletionAssessment, prov: list[str]
+) -> ExonDeletionAssessment:
+    """Blue path: derive the initial points from the first applicable SM 13 Figure 14 row.
+
+    Used when the table inputs (protein fraction, critical-domain impact) are captured; the
+    derived value replaces any captured ``initial_points``. Without the inputs the captured
+    ``initial_points`` stand.
+    """
+    pred = assessment.predictive
+    if pred is None or not _has_table_inputs(pred):
+        return assessment
+    hit = first_applicable_row(BLUE_INITIAL_ROWS, pred)
+    if hit is None:  # pragma: no cover - the last blue row always applies
+        return assessment
+    label, pts = hit
+    prov.append(f"PRD initial (blue): {pts} from the first applicable row ({label}; SM 13)")
+    if pred.initial_points is not None and pred.initial_points != pts:
+        prov.append(f"NOTE: captured initial_points {pred.initial_points} replaced by {pts}")
+    return assessment.model_copy(
+        update={"predictive": pred.model_copy(update={"initial_points": pts})}
+    )

@@ -117,15 +117,14 @@
       "type": "string"
     },
     "ExonDuplicationOutcome": {
-      "description": "Which of the six scored duplication/gain branches (or whole-gene NA) applies (SM 14).",
+      "description": "Which duplication/gain path applies (SM 14, October 2026 draft).\n\n``BREAKPOINT_OUTSIDE_CDS`` is the green path, reached by tandem and unproven gains alike\nwhen at least one breakpoint lies outside the CDS start and end points.",
       "enum": [
         "TANDEM_NMD",
         "TANDEM_NO_NMD",
-        "TANDEM_TERMINAL_EXON",
         "GAIN_NMD",
         "GAIN_NO_NMD",
-        "GAIN_TERMINAL_EXON",
-        "WHOLE_GENE_NA"
+        "BREAKPOINT_OUTSIDE_CDS",
+        "WHOLE_GENE"
       ],
       "title": "ExonDuplicationOutcome",
       "type": "string"
@@ -160,6 +159,19 @@
           "description": "Predictive basis (e.g. tandem NMD; % ORF duplicated; critical domain).",
           "title": "Basis"
         },
+        "both_breakpoints_inside_cds": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Both breakpoints lie inside the start and end points of the CDS. False sends tandem and gain alike to the green (expert) path.",
+          "title": "Both Breakpoints Inside Cds"
+        },
         "duplicated_domain_critical": {
           "anyOf": [
             {
@@ -172,19 +184,6 @@
           "default": null,
           "description": "Duplicated amino acids alter a proven critical disease-relevant domain.",
           "title": "Duplicated Domain Critical"
-        },
-        "includes_terminal_exon_or_utr": {
-          "anyOf": [
-            {
-              "type": "boolean"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Duplication includes the first exon, last exon, or either UTR.",
-          "title": "Includes Terminal Exon Or Utr"
         },
         "initial_points": {
           "anyOf": [
@@ -237,6 +236,31 @@
           "default": null,
           "description": "Fraction of ORF duplicated / protein disrupted (the >50%..<10% table).",
           "title": "Orf Fraction Duplicated"
+        },
+        "triplosensitivity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Triplosensitivity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dosage evidence for a whole-gene duplication."
+        },
+        "whole_gene": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The duplication includes the whole gene.",
+          "title": "Whole Gene"
         }
       },
       "title": "ExonDuplicationPredictiveEvidence",
@@ -250,6 +274,55 @@
         "FEW"
       ],
       "title": "ExonRelevance",
+      "type": "string"
+    },
+    "ExpertAssignedCode": {
+      "additionalProperties": false,
+      "description": "One analyst-assigned code and its points on an SM 14 expert path.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ExpertCode",
+          "description": "The code assigned."
+        },
+        "points": {
+          "description": "The points the analyst assigned.",
+          "title": "Points",
+          "type": "number"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why these points were assigned.",
+          "title": "Rationale"
+        }
+      },
+      "required": [
+        "code",
+        "points"
+      ],
+      "title": "ExpertAssignedCode",
+      "type": "object"
+    },
+    "ExpertCode": {
+      "description": "Codes an analyst may assign on the SM 14 expert paths (outside-CDS breakpoint; known\ntriplosensitive whole gene). Same-breakpoint individuals are captured as Cases (CLN_*),\nnot here.",
+      "enum": [
+        "CDS_PRD",
+        "NUL_PRD",
+        "SPL_PRD",
+        "SPL_SPA",
+        "CDS_FXN",
+        "NUL_FXN",
+        "CDS_INF",
+        "NUL_INF"
+      ],
+      "title": "ExpertCode",
       "type": "string"
     },
     "FunctionalAssayEvidence": {
@@ -693,6 +766,16 @@
       "title": "SimilarityBasis",
       "type": "string"
     },
+    "Triplosensitivity": {
+      "description": "Dosage evidence for a whole-gene duplication (SM 14; e.g. the ClinGen Dosage map).\n\n``NO_EVIDENCE`` \u2014 no evidence of triplosensitivity (CDS_PRD 0.0).\n``NOT_TRIPLOSENSITIVE`` \u2014 evidence the gene is not triplosensitive (CDS_PRD -1.0 to -4.0,\nanalyst-assigned). ``KNOWN_TRIPLOSENSITIVE`` \u2014 e.g. PMP22, PLP1: individual expert\nevaluation.",
+      "enum": [
+        "NO_EVIDENCE",
+        "NOT_TRIPLOSENSITIVE",
+        "KNOWN_TRIPLOSENSITIVE"
+      ],
+      "title": "Triplosensitivity",
+      "type": "string"
+    },
     "VariantClassification": {
       "description": "A variant's pathogenicity classification. Introduced for informative\nvariants (SM 19), whose scoring keys on P/LP vs B/LB. Not (yet) applied to\nthe placeholder ``classification`` strings on other Case sub-models.",
       "enum": [
@@ -707,8 +790,16 @@
     }
   },
   "additionalProperties": false,
-  "description": "A single/multi-exon duplication/gain (NUL_/CDS_) assessment (SM 14).\n\nOne entity for all six scored branches plus the whole-gene NA outcome, parameterized by\n``prediction_outcome``; reuses the SM 18/19/20 submodules and the shared ``PfdParentCode``\n(NUL/CDS). Permissive superset; the per-branch pipeline and its caps are documented, not\ncomputed. ``functional`` is left unset on the gain paths (blue/violet/green), where SM 14\ncodes functional data as NA.",
+  "description": "A single/multi-exon duplication/gain (NUL_/CDS_) assessment (SM 14).\n\nOne entity for every path, parameterized by ``prediction_outcome`` (derivable from the\npredictive inputs, see ``exon_duplication_outcome``); reuses the SM 18/19/20 submodules and\nthe shared ``PfdParentCode``. ``functional`` is left unset on the gain table paths\n(blue/violet), where SM 14 codes functional data as NA. The expert paths record\n``expert_assigned`` codes instead of a table value.",
   "properties": {
+    "expert_assigned": {
+      "description": "Analyst-assigned codes and points on the expert paths (breakpoint outside the CDS; known triplosensitive whole gene).",
+      "items": {
+        "$ref": "#/$defs/ExpertAssignedCode"
+      },
+      "title": "Expert Assigned",
+      "type": "array"
+    },
     "functional": {
       "anyOf": [
         {
@@ -832,7 +923,7 @@
         }
       ],
       "default": null,
-      "description": "Which of the six scored branches (or whole-gene NA) applies."
+      "description": "Which duplication path applies."
     },
     "predictive": {
       "anyOf": [

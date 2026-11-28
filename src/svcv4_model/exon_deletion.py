@@ -12,6 +12,7 @@ documented, not computed.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -33,6 +34,21 @@ class ExonDeletionOutcome(StrEnum):
     START_CODON_ALT_START_FUNCTIONAL = "START_CODON_ALT_START_FUNCTIONAL"
 
 
+class CriticalDomainImpact(StrEnum):
+    """How the deletion (or use of the alternative start) affects an experimentally implicated
+    critical domain — the second criterion of each SM 13 percentage row.
+
+    ``ENTIRE`` removes/alters an entire critical domain; ``PORTION`` a portion of one;
+    ``SOME_EVIDENCE`` a functional region with some evidence of a role; ``UNKNOWN`` a region of
+    unknown function.
+    """
+
+    ENTIRE = "ENTIRE"
+    PORTION = "PORTION"
+    SOME_EVIDENCE = "SOME_EVIDENCE"
+    UNKNOWN = "UNKNOWN"
+
+
 class ExonDeletionPredictiveEvidence(BaseModel):
     """The exon-deletion predictive (PRD) step of a deletion branch (SM 13).
 
@@ -52,7 +68,16 @@ class ExonDeletionPredictiveEvidence(BaseModel):
     )
     protein_fraction_removed: float | None = Field(
         default=None,
-        description="Fraction of protein removed (the violet/blue initial-points table).",
+        ge=0.0,
+        le=1.0,
+        description="Fraction of protein removed, 0-1 (the violet/blue initial-points table).",
+    )
+    critical_domain_impact: CriticalDomainImpact | None = Field(
+        default=None,
+        description=(
+            "Effect on an experimentally implicated critical domain (the domain criterion of "
+            "the violet/blue initial-points rows)."
+        ),
     )
     alternative_start_functional: bool | None = Field(
         default=None,
@@ -100,3 +125,50 @@ class ExonDeletionAssessment(BaseModel):
     parent_total: float | None = Field(
         default=None, description="Capped parent-code total for this branch."
     )
+
+
+InitialRow = tuple[str, Callable[[ExonDeletionPredictiveEvidence], bool], float]
+
+
+def _frac_gt(p: ExonDeletionPredictiveEvidence, edge: float) -> bool:
+    return p.protein_fraction_removed is not None and p.protein_fraction_removed > edge
+
+
+def _domain_is(p: ExonDeletionPredictiveEvidence, impact: CriticalDomainImpact) -> bool:
+    return p.critical_domain_impact == impact
+
+
+# SM 13 Figure 14 (blue path; October 2026 draft), in figure order. The figure says to evaluate
+# the rows top to bottom and use the first criterion that is satisfied.
+BLUE_INITIAL_ROWS: tuple[InitialRow, ...] = (
+    (
+        ">50% of protein, or an entire critical domain",
+        lambda p: _frac_gt(p, 0.5) or _domain_is(p, CriticalDomainImpact.ENTIRE),
+        6.0,
+    ),
+    (
+        ">25% of protein, or a portion of a critical domain",
+        lambda p: _frac_gt(p, 0.25) or _domain_is(p, CriticalDomainImpact.PORTION),
+        4.0,
+    ),
+    (
+        ">10% of protein, or a functional region with some evidence",
+        lambda p: _frac_gt(p, 0.10) or _domain_is(p, CriticalDomainImpact.SOME_EVIDENCE),
+        2.0,
+    ),
+    ("<10% of protein, or a region of unknown function", lambda _p: True, 0.0),
+)
+
+
+def first_applicable_row(
+    rows: tuple[InitialRow, ...], predictive: ExonDeletionPredictiveEvidence
+) -> tuple[str, float] | None:
+    """Return ``(label, points)`` for the FIRST row whose condition holds, top to bottom.
+
+    This is the SM 13 reading rule (October 2026 draft): the first criterion satisfied wins,
+    even when a later row would score more. None when no row applies.
+    """
+    for label, applies, pts in rows:
+        if applies(predictive):
+            return label, pts
+    return None

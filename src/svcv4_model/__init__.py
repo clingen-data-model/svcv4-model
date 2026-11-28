@@ -79,6 +79,7 @@ from svcv4_model.critical_amino_acid import (
 )
 from svcv4_model.data_item import DataItem, EvidenceData, EvidenceItem
 from svcv4_model.exon_deletion import (
+    CriticalDomainImpact,
     ExonDeletionAssessment,
     ExonDeletionOutcome,
     ExonDeletionPredictiveEvidence,
@@ -87,6 +88,9 @@ from svcv4_model.exon_duplication import (
     ExonDuplicationAssessment,
     ExonDuplicationOutcome,
     ExonDuplicationPredictiveEvidence,
+    ExpertAssignedCode,
+    ExpertCode,
+    Triplosensitivity,
 )
 from svcv4_model.frameshift import (
     FrameshiftAssessment,
@@ -213,12 +217,16 @@ __all__ = [
     "DataItem",
     "EvidenceData",
     "EvidenceItem",
+    "CriticalDomainImpact",
     "ExonDeletionAssessment",
     "ExonDeletionOutcome",
     "ExonDeletionPredictiveEvidence",
     "ExonDuplicationAssessment",
     "ExonDuplicationOutcome",
     "ExonDuplicationPredictiveEvidence",
+    "ExpertAssignedCode",
+    "ExpertCode",
+    "Triplosensitivity",
     "ExonRelevance",
     "ExonRelevanceConfig",
     "FrameshiftAssessment",

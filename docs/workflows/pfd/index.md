@@ -190,8 +190,8 @@ the [Frameshift](frameshift.md) workflow (`NUL_`/`CDS_`, five branches), the
 [Canonical Splice](canonical-splice.md) workflow (`SPL_`, five color paths), the
 [Intronic & Synonymous](intronic-synonymous.md) workflow (`SPL_`, five splice paths),
 the [Exon Deletion](exon-deletion.md) workflow (`NUL_`/`CDS_`, six branches), and the
-[Exon Duplication](exon-duplication.md) workflow (`NUL_`/`CDS_`, six scored branches plus
-a whole-gene NA outcome), the [Start-Lost](start-lost.md) workflow (`NUL_`/`CDS_`, three
+[Exon Duplication](exon-duplication.md) workflow (`NUL_`/`CDS_`, four table branches, an
+expert-assigned path for breakpoints outside the CDS, and the whole gene), the [Start-Lost](start-lost.md) workflow (`NUL_`/`CDS_`, three
 branches), and the [Stop-Lost](stop-lost.md) workflow (`NUL_`/`CDS_`, two branches). This
 completes every variant-type workflow the Working Group has released (Non-Coding, SM 17, is
 not yet released); the cross-cutting scoring computation is still to come.

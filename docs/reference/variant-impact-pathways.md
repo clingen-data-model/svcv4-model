@@ -54,7 +54,7 @@ x_PRD_INIT (initial points)  ─×─  SM 18 mechanism/exon matrix  ──▶  x
 | **Start-lost** (SM 15) | `START_LOST` | **NUL** \| **CDS** | `NO_ALT_START`→NUL · `ALT_START_UNPROVEN`→CDS · `ALT_START_FUNCTIONAL`→CDS *(fixed −1, benign-only)* | branch-restricted — TBD |
 | **Stop-lost** (SM 16) | `STOP_LOST` | **NUL** \| **CDS** | `NSD_PREDICTED`→NUL · `NO_NSD`→CDS | extension length / similar variants — TBD |
 | **Exon deletion** (SM 13) | `EXON_DELETION` | **NUL** \| **CDS** | `WHOLE_GENE`→NUL *(mechanism-only)* · `SUBGENIC_NMD`→NUL · `SUBGENIC_NO_NMD`→CDS · start-codon ×3 (alt-start logic) | **whole-gene deletion** (distinct breakpoints ok) — TBD |
-| **Exon duplication** (SM 14) | `EXON_DUPLICATION` | **NUL** \| **CDS** | `TANDEM_*` / `GAIN_*` × NMD × terminal-exon (6) · `WHOLE_GENE_NA`→NA | **tandem duplication** — TBD |
+| **Exon duplication** (SM 14) | `EXON_DUPLICATION` | **NUL** \| **CDS** | `TANDEM_*` / `GAIN_*` × NMD, both breakpoints inside the CDS (4) · `BREAKPOINT_OUTSIDE_CDS` (expert-assigned) · `WHOLE_GENE`→CDS | **tandem duplication** — TBD |
 
 ## Families in detail
 
@@ -88,7 +88,7 @@ share the pathway, they can share a single `SPL_INF` rule set.
 | Start-lost (SM 15) | `NO_ALT_START` | `ALT_START_UNPROVEN`, `ALT_START_FUNCTIONAL` |
 | Stop-lost (SM 16) | `NSD_PREDICTED` | `NO_NSD` |
 | Exon deletion (SM 13) | `WHOLE_GENE`, `SUBGENIC_NMD`, `START_CODON_NO_ALT_START` | `SUBGENIC_NO_NMD`, `START_CODON_ALT_START_*` |
-| Exon duplication (SM 14) | `TANDEM_NMD`, `GAIN_NMD` | `TANDEM_NO_NMD`, `TANDEM_TERMINAL_EXON`, `GAIN_NO_NMD`, `GAIN_TERMINAL_EXON` |
+| Exon duplication (SM 14) | `TANDEM_NMD`, `GAIN_NMD` | `TANDEM_NO_NMD`, `GAIN_NO_NMD`, `WHOLE_GENE` (`BREAKPOINT_OUTSIDE_CDS` is expert-assigned: NUL, CDS or SPL) |
 
 (Branch→family assignments are read from the variant-type module docstrings and
 follow the NMD / alt-start / non-stop-decay logic; they should be confirmed

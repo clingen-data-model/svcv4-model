@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import pytest
+
 from svcv4_model.case import GeneDiseaseValidity
 from svcv4_model.exon_duplication import (
     ExonDuplicationAssessment,
     ExonDuplicationOutcome,
     ExonDuplicationPredictiveEvidence,
+    ExpertAssignedCode,
+    ExpertCode,
+    Triplosensitivity,
 )
 from svcv4_model.informative import (
     InformativeVariant,
@@ -30,6 +35,10 @@ def _inf(cls: VariantClassification, n: int) -> InformativeVariantsEvidence:
     return InformativeVariantsEvidence(
         variants=[InformativeVariant(id=f"v{i}", classification=cls) for i in range(n)]
     )
+
+
+def _expert(*pairs: tuple[ExpertCode, float]) -> list[ExpertAssignedCode]:
+    return [ExpertAssignedCode(code=c, points=p) for c, p in pairs]
 
 
 def test_tandem_yellow_maximal() -> None:
@@ -89,33 +98,6 @@ def test_gain_blue_inf_ceiling_6() -> None:
     assert r.parent_total == 6.0  # cap(4+6, [-1, 6]) -> 6.0
 
 
-def test_gain_green_benignity_only() -> None:
-    a = ExonDuplicationAssessment(
-        prediction_outcome=ExonDuplicationOutcome.GAIN_TERMINAL_EXON,
-        informative=_inf(P, 1),  # a P tally +2 clamped to 0 by inf_hi=0
-    )
-    r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
-    assert r.parent_code == "CDS"
-    assert "FXN" not in r.sub_code_points
-    assert r.sub_code_points["INF"] == 0.0
-    assert r.parent_total == 0.0
-
-
-def test_lower_orange_terminal_exon() -> None:
-    # TANDEM_TERMINAL_EXON: tandem (consumes FXN), CDS_, PRD fixed 0, held +9
-    a = ExonDuplicationAssessment(
-        prediction_outcome=ExonDuplicationOutcome.TANDEM_TERMINAL_EXON,
-        predictive=ExonDuplicationPredictiveEvidence(initial_points=0.0),
-        mechanism_exon_relevance=_mer(GenccMechanism.ESTABLISHED, ExonRelevance.ALL),
-        fxn_points=8.0,
-    )
-    r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
-    assert r.parent_code == "CDS"
-    assert r.sub_code_points["PRD"] == 0.0
-    assert r.sub_code_points["FXN"] == 8.0  # tandem path consumes FXN
-    assert r.held_combined["PRD+FXN"] == 8.0  # 0+8 (within held cap +9)
-
-
 def test_violet_gain_no_nmd_floor() -> None:
     # violet GAIN_NO_NMD: CDS_, FXN-NA, parent floors at -1 (PRD suppressed, benign INF)
     a = ExonDuplicationAssessment(
@@ -129,24 +111,163 @@ def test_violet_gain_no_nmd_floor() -> None:
     assert r.parent_total == -1.0  # cap(-2, [-1, 6]) -> -1.0
 
 
-def test_whole_gene_na() -> None:
-    a = ExonDuplicationAssessment(prediction_outcome=ExonDuplicationOutcome.WHOLE_GENE_NA)
+# --- green: at least one breakpoint outside the CDS (October 2026 draft) ------------------- #
+
+
+def test_outside_cds_is_expert_assigned_and_can_be_pathogenic() -> None:
+    # SM 14 green path: no table; the analyst assigns codes and points. No 0.0 ceiling.
+    a = ExonDuplicationAssessment(
+        prediction_outcome=ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS,
+        expert_assigned=_expert((ExpertCode.SPL_PRD, 2.0), (ExpertCode.SPL_SPA, 3.0)),
+    )
+    r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
+    assert r.parent_code == "SPL"  # inferred: every code is in one family
+    assert r.sub_code_points == {"SPL_PRD": 2.0, "SPL_SPA": 3.0}
+    assert r.parent_total == 5.0
+    assert any("expert" in p for p in r.provenance)
+
+
+def test_outside_cds_uses_the_captured_parent_code_for_mixed_families() -> None:
+    a = ExonDuplicationAssessment(
+        prediction_outcome=ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS,
+        parent_code=PfdParentCode.CDS,
+        expert_assigned=_expert((ExpertCode.CDS_PRD, 1.0), (ExpertCode.SPL_SPA, 1.0)),
+    )
     r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
     assert r.parent_code == "CDS"
-    assert r.parent_total is None
+    assert r.parent_total == 2.0
+
+
+def test_outside_cds_mixed_families_without_parent_is_flagged() -> None:
+    a = ExonDuplicationAssessment(
+        prediction_outcome=ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS,
+        expert_assigned=_expert((ExpertCode.CDS_PRD, 1.0), (ExpertCode.SPL_SPA, 1.0)),
+    )
+    r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
+    assert r.parent_code is None
+    assert any("parent_code" in p for p in r.provenance)
+
+
+def test_outside_cds_without_expert_codes_is_nd() -> None:
+    a = ExonDuplicationAssessment(prediction_outcome=ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS)
+    r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
     assert r.sub_code_points == {}
-    assert any("NA" in p for p in r.provenance)
+    assert r.parent_total is None
 
 
-def test_all_seven_outcomes_score_without_error() -> None:
+def test_outside_cds_parent_held_in_the_generic_range() -> None:
+    a = ExonDuplicationAssessment(
+        prediction_outcome=ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS,
+        expert_assigned=_expert((ExpertCode.CDS_PRD, 6.0), (ExpertCode.CDS_FXN, 8.0)),
+    )
+    r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
+    assert r.parent_total == 10.0
+
+
+# --- whole-gene duplication (October 2026 draft) ------------------------------------------ #
+
+
+def _whole_gene(
+    triplo: Triplosensitivity | None, initial: float | None = None, **kw: object
+) -> ExonDuplicationAssessment:
+    return ExonDuplicationAssessment(
+        prediction_outcome=ExonDuplicationOutcome.WHOLE_GENE,
+        predictive=ExonDuplicationPredictiveEvidence(
+            whole_gene=True, triplosensitivity=triplo, initial_points=initial
+        ),
+        **kw,
+    )
+
+
+def test_whole_gene_no_triplo_evidence_is_zero() -> None:
+    r = reference_score_exon_duplication(
+        _whole_gene(Triplosensitivity.NO_EVIDENCE, 3.0), gene_disease_validity=MOD
+    )
+    assert r.parent_code == "CDS"
+    assert r.sub_code_points["PRD"] == 0.0  # analyst points ignored: SM 14 says 0.0
+    assert r.parent_total == 0.0
+
+
+@pytest.mark.parametrize("initial", [-1.0, -2.5, -4.0])
+def test_whole_gene_not_triplosensitive_is_analyst_assigned(initial: float) -> None:
+    r = reference_score_exon_duplication(
+        _whole_gene(Triplosensitivity.NOT_TRIPLOSENSITIVE, initial), gene_disease_validity=MOD
+    )
+    assert r.parent_code == "CDS"
+    assert r.sub_code_points["PRD"] == initial
+    assert r.parent_total == initial
+
+
+@pytest.mark.parametrize(("initial", "held"), [(-6.0, -4.0), (0.0, -1.0), (2.0, -1.0)])
+def test_whole_gene_not_triplosensitive_is_held_in_range(initial: float, held: float) -> None:
+    r = reference_score_exon_duplication(
+        _whole_gene(Triplosensitivity.NOT_TRIPLOSENSITIVE, initial), gene_disease_validity=MOD
+    )
+    assert r.sub_code_points["PRD"] == held
+    assert any("-1.0 to -4.0" in p for p in r.provenance)
+
+
+def test_whole_gene_not_triplosensitive_needs_points() -> None:
+    r = reference_score_exon_duplication(
+        _whole_gene(Triplosensitivity.NOT_TRIPLOSENSITIVE), gene_disease_validity=MOD
+    )
+    assert "PRD" not in r.sub_code_points
+
+
+def test_whole_gene_takes_fxn_and_inf() -> None:
+    r = reference_score_exon_duplication(
+        _whole_gene(
+            Triplosensitivity.NOT_TRIPLOSENSITIVE, -2.0, fxn_points=-1.0, informative=_inf(B, 1)
+        ),
+        gene_disease_validity=MOD,
+    )
+    assert r.sub_code_points == {"PRD": -2.0, "FXN": -1.0, "INF": -2.0}
+    assert r.parent_total == -5.0
+
+
+def test_whole_gene_known_triplosensitive_is_expert() -> None:
+    a = _whole_gene(
+        Triplosensitivity.KNOWN_TRIPLOSENSITIVE,
+        expert_assigned=_expert((ExpertCode.CDS_PRD, 4.0)),
+    )
+    r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
+    assert r.sub_code_points == {"CDS_PRD": 4.0}
+    assert r.parent_total == 4.0
+
+
+def test_outcome_derived_when_not_captured() -> None:
+    a = ExonDuplicationAssessment(
+        predictive=ExonDuplicationPredictiveEvidence(
+            initial_points=6.0,
+            molecularly_tandem=True,
+            nmd_predicted=True,
+            both_breakpoints_inside_cds=True,
+        ),
+        mechanism_exon_relevance=_mer(GenccMechanism.ESTABLISHED, ExonRelevance.ALL),
+    )
+    r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
+    assert r.parent_code == "NUL"
+    assert r.sub_code_points["PRD"] == 6.0
+
+
+def test_all_outcomes_score_without_error() -> None:
     for outcome in ExonDuplicationOutcome:
         r = reference_score_exon_duplication(
             ExonDuplicationAssessment(prediction_outcome=outcome), gene_disease_validity=MOD
         )
-        assert r.parent_code in {"NUL", "CDS"}
+        assert r.parent_code in {"NUL", "CDS", None}
 
 
 def test_empty_is_all_nd() -> None:
     r = reference_score_exon_duplication(ExonDuplicationAssessment(), gene_disease_validity=MOD)
     assert r.sub_code_points == {}
     assert r.parent_total is None
+
+
+def test_cds_prd_range_holds_the_whole_gene_floor() -> None:
+    # SM 14 whole-gene duplication (not triplosensitive) reaches CDS_PRD -4.0.
+    from svcv4_model.assessment import ASSESSMENT_TYPES, RULESETS
+
+    pattern = ASSESSMENT_TYPES[RULESETS["svcv4:CDS_PRD:4.0"].method_type]
+    assert pattern.score_min is not None
+    assert pattern.score_min <= -4.0
