@@ -19,6 +19,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from svcv4_model.mechanism import ExonRelevance
+
 
 class Workflow(StrEnum):
     """The evidence-assessment workflows.
@@ -330,6 +332,14 @@ class Vbc(BaseModel):
         description=(
             "Coding (incl. adjacent intronic, within −16 acceptor / +5 donor) or non-coding. "
             "Selects the SM 4 Table 3 non-coding de novo row. None = not captured."
+        ),
+    )
+    exon_in_relevant_transcripts: ExonRelevance | None = Field(
+        default=None,
+        description=(
+            "Whether the exon(s) containing the VBC are present in ALL, MOST or FEW of the "
+            "clinically relevant transcripts. Gates SM 4 Tables 1-3: full points for ALL, "
+            "halved for MOST, the row does not apply otherwise. None = not captured."
         ),
     )
 

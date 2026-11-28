@@ -47,6 +47,12 @@ vbc.region:
   value: "CODING, NON_CODING"
   notes: "coding (incl. adjacent intronic, within -16 acceptor / +5 donor) or non-coding; NON_CODING selects the SM 4 Table 3 non-coding de novo row"
 
+vbc.exon_in_relevant_transcripts:
+  model: workflow_parameters
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
+  value: "ALL, MOST, FEW"
+  notes: "presence of the VBC's exon(s) in the clinically relevant transcripts; SM 4 Tables 1-3 award full points for ALL, half for MOST, none otherwise"
+
 mde:
   model: workflow_parameters
   applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }

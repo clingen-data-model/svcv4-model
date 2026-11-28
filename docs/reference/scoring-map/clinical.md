@@ -13,9 +13,10 @@ sub-codes that survive two cross-code override rules**.
 
 Both are *removals*, applied to the summed CLN sub-codes (order-independent):
 
-**1 — `CLN_CCS` exclusivity** (SM 4). When a `CLN_CCS` code is present — *regardless of its value,
-even 0.0* — mark **`CLN_AFF`, `CLN_ALTV`/`CLN_ALTG`, `CLN_UAF` as NA**; keep only **`CLN_CCS` +
-`CLN_DNV`**. A robust case-control study supersedes individual proband counting.
+**1 — `CLN_CCS` exclusivity** (SM 4). When `CLN_CCS` is assigned **positive points** — whatever
+the positive value — mark **`CLN_AFF`, `CLN_ALTV`/`CLN_ALTG`, `CLN_UAF` as NA**; keep only
+**`CLN_CCS` + `CLN_DNV`**. A robust study that scores `0.0` leaves the other codes in place. A
+robust case-control study with positive points supersedes individual proband counting.
 
 **2 — `POP_FRQ` gate** (SM 4 Fig 1 / L27). The pathogenic **counting** codes **`CLN_AFF` + `CLN_DNV`**
 are awarded **only when the VBC is rare** — `pop_frq_vbc_score ∈ {0.0, −1.0}`. If the VBC is common
@@ -53,6 +54,27 @@ fails → both codes flip to NA → the `CLN` subtotal changes → the (VBC, MDE
 classification band can change. A scoring engine must **re-run the gate on every edit**; the tree
 records the dependency so nothing silently goes stale. The three roll-ups below show the same cases
 landing at `+6.5`, `−11.0`, or `+16.0` depending only on *other* evidence lines.
+
+### Per-cell gate: the VBC's exon in the relevant transcripts (Tables 1–3)
+
+Every pathogenic cell of SM 4 Tables 1, 2 and 3 (`CLN_AFF` mono and biallelic, `CLN_DNV`) carries
+the same header condition: points are assigned only when the exon(s) containing the VBC are present
+in **all** clinically relevant transcripts, and are **halved** when the exon is in **most** of them.
+The model reads `vbc.exon_in_relevant_transcripts` (`ALL` / `MOST` / `FEW`, the SM 18 exon-relevance
+vocabulary):
+
+| `vbc.exon_in_relevant_transcripts` | Effect on each Table 1–3 cell |
+|---|---|
+| `ALL` | full points |
+| `MOST` | × 0.5 (e.g. `SPEC_THOR` +1.0 → +0.5, `DNV_SPEC_CONF` +7.0 → +3.5) |
+| `FEW` | the row does not apply: `0.0`, recorded with the reason |
+| *(not captured)* | full points, flagged in provenance |
+
+The gate is applied per proband, before the cross-proband sum. A proband whose `CLN_AFF` is gated to
+`0.0` is not counted, so it earns no `CLN_DNV` either. **Open questions:** whether this is the same
+All/Most/Few classification as SM 18, what applies when the exon is in only some or none of the
+transcripts (the reference scorer treats both as `FEW`), and whether the SM 18 exon weighting for
+`CLN_DNV` comes on top of this halving.
 
 ### Condensed roll-up (references the sub-section examples)
 
@@ -214,6 +236,7 @@ The precise set of captured attributes every `CLN_AFF` cell reads — named as t
 | `case.compound_het_variant.co_occurrence_likelihood` | `CoOccurrenceLikelihood` | Biallelic row for a compound-het: rare / uncommon | *(unset in ATM)* |
 | `case.id` | `str` | Per-proband counting (`n`) | `"PVS-v5-MYH7-proband-2"` |
 | `case.family_id` | `str` | Unrelated determination (one index proband per family) | `"PVS-v5-MYH7-FAM-2"` |
+| `vbc.exon_in_relevant_transcripts` | `ExonRelevance` | Transcript gate: `ALL` full, `MOST` × 0.5, `FEW` 0.0 | *(unset)* |
 
 **Common to every cell:** `moi` + `case.sex` (routing) and `case.id` + `case.family_id`
 (aggregation). The cross-references below list only the **cell-discriminating** attributes.

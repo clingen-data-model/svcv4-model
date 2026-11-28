@@ -1,5 +1,15 @@
 {
   "$defs": {
+    "ExonRelevance": {
+      "description": "Clinical relevance of the exon containing (or affected by) the VBC across\ndisease-relevant transcripts (SM 18): ALL (\u00d71.0), MOST (\u00d70.5), FEW (\u00d70).",
+      "enum": [
+        "ALL",
+        "MOST",
+        "FEW"
+      ],
+      "title": "ExonRelevance",
+      "type": "string"
+    },
     "Gene": {
       "additionalProperties": false,
       "description": "A gene reference (symbol/id/transcript); ``mde_associated_gene`` flags\nwhether it is the MDE-associated gene (set when it differs from the VBC gene).",
@@ -140,6 +150,18 @@
       "additionalProperties": false,
       "description": "Variant Being Considered \u2014 the curation-level reference to the variant\nunder evaluation, shared across workflows as a parameter (id + gene).\n\nCuration-level counterpart to the formal VA-Spec ``inputs.VBC``; the two\nreconcile in a later phase.",
       "properties": {
+        "exon_in_relevant_transcripts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExonRelevance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the exon(s) containing the VBC are present in ALL, MOST or FEW of the clinically relevant transcripts. Gates SM 4 Tables 1-3: full points for ALL, halved for MOST, the row does not apply otherwise. None = not captured."
+        },
         "gene": {
           "anyOf": [
             {

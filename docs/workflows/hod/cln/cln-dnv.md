@@ -34,6 +34,9 @@ Points for `CLN_DNV` come from its CSpec workflow. The reference scorer follows 
 - **Non-coding VBC** (beyond −16 at the acceptor or +5 at the donor): confirmed at most +1.0,
   unconfirmed 0.0.
 - **Mitochondrial MDEs:** de novo evidence does not apply.
+- **Transcript gate:** as for `CLN_AFF`, the points are halved when the VBC's exon is in only
+  most of the clinically relevant transcripts (`vbc.exon_in_relevant_transcripts = MOST`), and
+  the row does not apply when it is in fewer.
 
 The printed rate bands leave gaps (49–50%, 9–10%). The reference scorer treats each lower edge
 as inclusive and each band as running up to the next edge; this is an open question (see the
