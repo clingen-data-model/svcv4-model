@@ -525,9 +525,12 @@ awarded based on phenotypically unaffected parents who have not been genotyped"*
 "confirmed / unconfirmed" column is *not* the eligibility gate — it asks whether identity/genomic
 testing proved the samples came from the biological parents. Both columns require genotyped
 VBC-negative parents; they differ only in whether parentage was confirmed. (The current reference
-scorer's `_is_de_novo` additionally requires `confirmed_parental_relationship == TRUE`, which would
-make the *unconfirmed* cells unreachable — a discrepancy to reconcile; this map models the
-SM 4-correct structure where both columns are reachable.)
+scorer's `_is_de_novo` reads only the genotyped parents, so both columns are reachable.)
+
+**Which disorders.** Confirmed parentage applies to AD, SD, AR, XLD and XLR MDEs. Unconfirmed
+parentage applies to AD, SD, XLD and XLR (males only): in a biallelic (recessive) disorder an
+unconfirmed de novo scores `0.0`, and a confirmed one uses only the CONSISTENT row. De novo
+evidence is not used for mitochondrial MDEs (`moi = MT`).
 
 ### The three levels
 
@@ -540,21 +543,42 @@ SM 4-correct structure where both columns are reachable.)
 
 ### The cells
 
-Table 3 is a single grid: rows = phenotype consistency, columns = parentage confirmation. The
+Table 3 is a grid: rows = phenotype consistency, columns = parentage confirmation. The
 **SPECIFIC row is mono-allelic only** — biallelic disorders fold `SPECIFIC → CONSISTENT` (Table 2
 has no SPECIFIC tier), so the `SPEC_*` cells are reachable only for monoallelic MOIs.
 
-| Proposed code | phenotype | parentage | per-case | note |
-|---|---|---|---|---|
-| `CLN_DNV_SPEC_CONF`   | SPECIFIC *(mono only)*   | confirmed   | **+7.0** ** | ** reduce if the VBC is outside coding / adjacent-intronic regions (no VBC-region annotation → awarded in full + flagged) |
-| `CLN_DNV_SPEC_UNCONF` | SPECIFIC *(mono only)*   | unconfirmed | **+2.0** | |
-| `CLN_DNV_CONS_CONF`   | CONSISTENT               | confirmed   | **+4.0** | biallelic-SPECIFIC probands land here |
-| `CLN_DNV_CONS_UNCONF` | CONSISTENT               | unconfirmed | **+1.0** | |
-| `CLN_DNV_INCON`       | not consistent           | *(either)*  | **+0.0** | column-invariant → route to `CLN_UAF` |
+The **unconfirmed** column is binned by the MDE's overall de novo rate
+(`mde.de_novo_rate_percent`, the percentage of cases shown to be de novo). The lower de novo
+the rate, the likelier it is that a social parent carries the variant, so the points fall. The
+**confirmed** column does not depend on the rate.
 
-Five cells — 6 grid positions (3 rows × 2 columns) collapse to 5 because the **not-consistent row is
-column-invariant** (+0 whether or not parentage is confirmed), so it is one merged code (same rule
-as `CLN_AFF`'s `NON`/`ALT`/`UAF`). Post-zygotic mosaic events use the **same weights** (SM 4
+| Proposed code | phenotype | MDE de novo rate | confirmed | unconfirmed |
+|---|---|---|---|---|
+| `CLN_DNV_SPEC_*` | SPECIFIC *(mono only)* | ≥ 50% | **+7.0** | **+6.0** |
+| | | 10% to 49% | **+7.0** | **+4.0** |
+| | | ≥ 5% to 9% | **+7.0** | **+3.0** |
+| | | < 5% or unknown | **+7.0** | **0.0** |
+| `CLN_DNV_CONS_*` | CONSISTENT | ≥ 50% | **+4.0** | **+3.0** |
+| | | 10% to 49% | **+4.0** | **+2.0** |
+| | | ≤ 9% or unknown | **+4.0** | **0.0** |
+| `CLN_DNV_NONCODING` | SPECIFIC or CONSISTENT, VBC non-coding | *(any)* | **+1.0** (max) | **0.0** |
+| `CLN_DNV_INCON` | not consistent | *(any)* | **+0.0** | **+0.0** |
+
+- **Non-coding** means `vbc.region = NON_CODING`: outside coding and adjacent intronic sequence,
+  beyond the −16 position at the splice acceptor or the +5 position at the donor, where de novo
+  events are more frequent. When `vbc.region` is not captured the coding rows apply (flagged in
+  provenance).
+- **Bin edges.** The table's underlined `>` reads as `≥`. The printed bands leave gaps (49–50%,
+  9–10%); the reference scorer treats each lower edge as inclusive and each band as running up to
+  the next edge, so 49.5% scores in the 10–49% band and 9.5% in the 5–9% band (SPECIFIC) or the
+  ≤ 9% band (CONSISTENT). This is an **open question** for the authors (see
+  [Known gaps](../known-gaps.md)).
+- The `SPEC_*` and `CONS_*` rows split into one cell per rate bin for the unconfirmed column;
+  the proposed codes above name the row only.
+- The not-consistent row is column-invariant and routes the individual to `CLN_UAF`.
+
+The **not-consistent row is column-invariant** (+0 whether or not parentage is confirmed), so it
+is one merged code (same rule as `CLN_AFF`'s `NON`/`ALT`/`UAF`). Post-zygotic mosaic events use the **same weights** (SM 4
 caveats: exclude CHIP variants, monogenic mosaic entities only, watch revertants) — a mosaic proband
 resolves to the same cells, not new codes.
 
@@ -564,8 +588,10 @@ resolves to the same cells, not new codes.
 |---|---|---|
 | `case.pheno_specificity_for_mde` | row | `SPECIFIC` / `CONSISTENT` / `INCONSISTENT` (folds to `CONSISTENT` for biallelic MOI) |
 | `case.confirmed_parental_relationship` | column | `TRUE` → confirmed; anything else → unconfirmed |
+| `mde.de_novo_rate_percent` | unconfirmed bin | 0–100; absent = unknown (scores 0.0) |
+| `vbc.region` | non-coding row | `CODING` / `NON_CODING`; absent → coding rows |
 | `case.relatives[]` | eligibility gate | ≥2 with `parent_of_proband == TRUE`, each `vbc_exists == FALSE` and `affected_w_mde == FALSE` |
-| `moi` | SPEC→CONS fold | mono MOIs keep `SPEC_*`; biallelic MOIs fold to `CONS_*` |
+| `moi` | SPEC→CONS fold; applicability | mono MOIs keep `SPEC_*`; biallelic MOIs fold to `CONS_*` and score 0.0 when unconfirmed; `MT` is not applicable |
 | *(additive)* `case.id` | ties this proband to its `CLN_AFF` case | same proband, two codes |
 
 ### Code ← data-item cross-reference
@@ -583,20 +609,20 @@ resolves to the same cells, not new codes.
 ### `CLN_DNV` as a GKS `Statement` tree (Approach 1)
 
 > **Basis — Manufactured (cap demonstration).** PTPN11 · Noonan is SM 4's worked de-novo example;
-> the multi-proband set here is invented so the raw Σ (`+17.0`) overflows the `+12` code cap. A
+> the multi-proband set here is invented so the raw Σ (`+21.0`) overflows the `+12` code cap. A
 > **real** de-novo instance lives in the practice set — `example-fbn1` proband 2 (ectopia lentis,
 > confirmed de novo, SPECIFIC → `CLN_DNV_SPEC_CONF` +7.0).
 
 A demonstration proband set for a monoallelic MDE (e.g. PTPN11 · Noonan · AD). `CONS_CONF` carries
-two probands to show the `n × per-case` multiplier; the raw child sum (`+17.0`) exceeds the code cap,
+two probands to show the `n × per-case` multiplier; the raw child sum (`+21.0`) exceeds the code cap,
 so the roll-up is **capped to +12.0** — the "non-leaf = capped Σ children" rule in action. `data` is
 abbreviated to the discriminators + the de-novo gate.
 
 ```text
-Statement  CLN_DNV                        score +12.0  (Σ hasEvidenceLines capped 0…+12; raw +17.0)
+Statement  CLN_DNV                        score +12.0  (Σ hasEvidenceLines capped 0…+12; raw +21.0)
 └─ hasEvidenceLines:
    ├─ Statement  CLN_DNV_SPEC_CONF          score +7.0 → hasEvidenceItems: [1 case]
-   ├─ Statement  CLN_DNV_SPEC_UNCONF        score +2.0 → hasEvidenceItems: [1 case]
+   ├─ Statement  CLN_DNV_SPEC_UNCONF        score +6.0 → hasEvidenceItems: [1 case]  (MDE de novo rate ≥ 50%)
    ├─ Statement  CLN_DNV_CONS_CONF          score +8.0 → hasEvidenceItems: [2 cases]  (2 × +4.0)
    └─ Statement  CLN_DNV_INCON              score +0.0 → hasEvidenceItems: [1 case]  (→ CLN_UAF)
 ```
@@ -604,7 +630,7 @@ Statement  CLN_DNV                        score +12.0  (Σ hasEvidenceLines capp
 ```json
 {
   "type": "Statement", "specifiedBy": { "code": "CLN_DNV", "label": "De novo observations" }, "score": 12.0,
-  "note": "raw Σ children = +17.0; Evidence Code Cap 0 to +12 → +12.0",
+  "note": "raw Σ children = +21.0; Evidence Code Cap 0 to +12 → +12.0",
   "hasEvidenceLines": [
     { "type": "Statement", "specifiedBy": { "code": "CLN_DNV_SPEC_CONF", "label": "specific · confirmed parentage" }, "score": 7.0,
       "hasEvidenceItems": [ { "id": "dnv-01", "type": "clinical_observation", "references": ["PMID:16358218"],
@@ -612,7 +638,7 @@ Statement  CLN_DNV                        score +12.0  (Σ hasEvidenceLines capp
           "confirmed_parental_relationship": "TRUE",
           "relatives": [ { "parent_of_proband": "TRUE", "vbc_exists": "FALSE", "affected_w_mde": "FALSE" },
                          { "parent_of_proband": "TRUE", "vbc_exists": "FALSE", "affected_w_mde": "FALSE" } ] } } ] },
-    { "type": "Statement", "specifiedBy": { "code": "CLN_DNV_SPEC_UNCONF", "label": "specific · unconfirmed parentage" }, "score": 2.0,
+    { "type": "Statement", "specifiedBy": { "code": "CLN_DNV_SPEC_UNCONF", "label": "specific · unconfirmed parentage" }, "score": 6.0,
       "hasEvidenceItems": [ { "id": "dnv-02", "type": "clinical_observation", "references": ["PMID:16358218"],
         "data": { "id": "proband-B", "family_id": "fam-B", "pop_frq_vbc_score": 0.0, "pheno_specificity_for_mde": "SPECIFIC",
           "confirmed_parental_relationship": "FALSE",
@@ -641,7 +667,7 @@ Statement  CLN_DNV                        score +12.0  (Σ hasEvidenceLines capp
 }
 ```
 
-`CONS_CONF` scores `2 × +4.0 = +8.0` (multiplier). Raw child sum `7.0 + 2.0 + 8.0 + 0.0 = +17.0`
+`CONS_CONF` scores `2 × +4.0 = +8.0` (multiplier). Raw child sum `7.0 + 6.0 + 8.0 + 0.0 = +21.0`
 exceeds the `0 to +12` code cap, so `CLN_DNV` reports **+12.0** — the first worked cap in this map,
 and the reason a non-leaf keeps *both* the raw sum (in `note`) and the capped `score`. The
 `INCON` leaf is kept even at `+0.0`: it records *why* an eligible de-novo proband contributed no

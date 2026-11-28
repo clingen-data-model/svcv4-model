@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import pytest
+from pydantic import ValidationError
+
 from svcv4_model.case import (
     MOI,
     AdditionalVariant,
@@ -9,10 +12,13 @@ from svcv4_model.case import (
     Case,
     CaseRelative,
     CaseTesting,
+    Mde,
     PhenoSeverity,
     PhenoSpecificity,
     Sex,
     TriState,
+    Vbc,
+    VbcRegion,
     Zygosity,
 )
 from svcv4_model.scoring import reference_score_cln_proband
@@ -166,3 +172,33 @@ def test_nd_proband() -> None:
     r = reference_score_cln_proband(Case(), moi=None)  # unaffected path, UAF unroutable
     assert r.parent_total is None
     assert r.sub_code_points == {}
+
+
+def test_unconfirmed_de_novo_is_reachable_and_rate_binned() -> None:
+    # Both parents genotyped VBC-negative but parentage not confirmed -> the unconfirmed column
+    # (SM 4 Table 3), binned by the MDE's de novo rate.
+    case = _affected(relatives=_DENOVO_PARENTS, confirmed_parental_relationship=TriState.FALSE)
+    high = reference_score_cln_proband(case, moi=MOI.AD, mde=Mde(de_novo_rate_percent=80.0))
+    unknown = reference_score_cln_proband(case, moi=MOI.AD)
+    assert high.sub_code_points["CLN_DNV"] == 6.0
+    assert unknown.sub_code_points["CLN_DNV"] == 0.0
+
+
+def test_proband_passes_vbc_region_to_dnv() -> None:
+    case = _affected(relatives=_DENOVO_PARENTS, confirmed_parental_relationship=TriState.TRUE)
+    r = reference_score_cln_proband(case, moi=MOI.AD, vbc=Vbc(region=VbcRegion.NON_CODING))
+    assert r.sub_code_points["CLN_DNV"] == 1.0
+
+
+def test_parents_not_genotyped_never_reach_dnv() -> None:
+    parents = [CaseRelative(parent_of_proband=TriState.TRUE)] * 2  # vbc_exists not captured
+    r = reference_score_cln_proband(
+        _affected(relatives=parents, confirmed_parental_relationship=TriState.TRUE), moi=MOI.AD
+    )
+    assert "CLN_DNV" not in r.sub_code_points
+
+
+@pytest.mark.parametrize("bad", [-1.0, 100.5])
+def test_de_novo_rate_percent_bounds(bad: float) -> None:
+    with pytest.raises(ValidationError):
+        Mde(de_novo_rate_percent=bad)

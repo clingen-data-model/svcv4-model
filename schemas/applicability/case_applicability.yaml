@@ -41,6 +41,12 @@ vbc.gene.transcript:
   applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
   notes: "transcript reference (e.g. RefSeq accession)"
 
+vbc.region:
+  model: workflow_parameters
+  applicability: { CLN_AFF: x, CLN_DNV: o, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
+  value: "CODING, NON_CODING"
+  notes: "coding (incl. adjacent intronic, within -16 acceptor / +5 donor) or non-coding; NON_CODING selects the SM 4 Table 3 non-coding de novo row"
+
 mde:
   model: workflow_parameters
   applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
@@ -55,11 +61,17 @@ mde.label:
   model: workflow_parameters
   applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
 
+mde.de_novo_rate_percent:
+  model: workflow_parameters
+  applicability: { CLN_AFF: x, CLN_DNV: o, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
+  value: "0 to 100; absent = unknown"
+  notes: "the MDE's overall de novo rate (% of cases shown de novo); bins the SM 4 Table 3 points for a de novo with unconfirmed parentage"
+
 moi:
   model: workflow_parameters
   applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: x, LOC_SEG: r }
-  value: "AD, AR, XLD, XLR, SD"
-  notes: "ALTV does not yet support AR/XLR"
+  value: "AD, AR, XLD, XLR, SD, MT"
+  notes: "ALTV does not yet support AR/XLR; MT (mitochondrial) is excluded from CLN_DNV"
 
 pop_frq_points:
   model: workflow_parameters

@@ -75,13 +75,14 @@
       "type": "string"
     },
     "MOI": {
-      "description": "Mode of inheritance. ALTV does not yet support AR/XLR.",
+      "description": "Mode of inheritance. ALTV does not yet support AR/XLR.\n\n``MT`` is mitochondrial inheritance. SM 4 excludes it from de novo evidence (CLN_DNV).",
       "enum": [
         "AD",
         "AR",
         "XLD",
         "XLR",
-        "SD"
+        "SD",
+        "MT"
       ],
       "title": "MOI",
       "type": "string"
@@ -102,6 +103,21 @@
           "default": null,
           "description": "Disease CURIE (e.g. `MONDO:0007254`, `OMIM:114480`).",
           "title": "Curie"
+        },
+        "de_novo_rate_percent": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The MDE's overall de novo rate: the percentage of cases shown to be de novo. Bins the SM 4 Table 3 points for a de novo with unconfirmed parentage. None = unknown.",
+          "title": "De Novo Rate Percent"
         },
         "label": {
           "anyOf": [
@@ -148,10 +164,31 @@
           "default": null,
           "description": "Identifier for the variant being considered.",
           "title": "Id"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VbcRegion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Coding (incl. adjacent intronic, within \u221216 acceptor / +5 donor) or non-coding. Selects the SM 4 Table 3 non-coding de novo row. None = not captured."
         }
       },
       "title": "Vbc",
       "type": "object"
+    },
+    "VbcRegion": {
+      "description": "Where the VBC sits relative to the coding sequence (SM 4 CLN_DNV).\n\n``CODING`` is coding or adjacent intronic: within the \u221216 position at the splice acceptor\nand the +5 position at the splice donor. ``NON_CODING`` is anything beyond those\npositions, where de novo events are more frequent; SM 4 Table 3 gives it its own row.",
+      "enum": [
+        "CODING",
+        "NON_CODING"
+      ],
+      "title": "VbcRegion",
+      "type": "string"
     }
   },
   "additionalProperties": false,

@@ -15,11 +15,14 @@ from svcv4_model.case import (
     AgeMatchedPenetrance,
     Case,
     CoOccurrenceLikelihood,
+    Mde,
     PhaseConfidence,
     PhenoSeverity,
     PhenoSpecificity,
     Sex,
     TriState,
+    Vbc,
+    VbcRegion,
     Zygosity,
 )
 from svcv4_model.case_control import CaseControlStudyEvidence
@@ -280,24 +283,61 @@ def reference_score_cln_aff_biallelic(case: Case, *, moi: MOI | None) -> ScoreRe
     )
 
 
-_CLN_DNV_POINTS = {
-    PhenoSpecificity.SPECIFIC: (7.0, 2.0),  # (confirmed, unconfirmed)
-    PhenoSpecificity.CONSISTENT: (4.0, 1.0),
-    PhenoSpecificity.INCONSISTENT: (0.0, 0.0),
+_CLN_DNV_CONFIRMED = {
+    PhenoSpecificity.SPECIFIC: 7.0,
+    PhenoSpecificity.CONSISTENT: 4.0,
+    PhenoSpecificity.INCONSISTENT: 0.0,
 }
+# SM 4 Table 3 (October 2026 draft): unconfirmed parentage, binned by the MDE's overall de novo
+# rate (percent). Each entry is (lower edge, points); a rate scores the first entry whose lower
+# edge it reaches. The table's underlined ">" reads as ">=", so 50% and 5% are inclusive lower
+# edges. ASSUMPTION (open question for the authors): the printed bands leave gaps (49-50%,
+# 9-10%). Each lower edge is treated as inclusive and each band runs up to the next edge, so
+# 49.5% is in the 10-49% band and 9.5% is in the 5-9% band (SPECIFIC) or the <=9% band
+# (CONSISTENT). An unknown rate scores the bottom band (0.0).
+_CLN_DNV_UNCONFIRMED_BINS: dict[PhenoSpecificity, tuple[tuple[float, float], ...]] = {
+    PhenoSpecificity.SPECIFIC: ((50.0, 6.0), (10.0, 4.0), (5.0, 3.0), (0.0, 0.0)),
+    PhenoSpecificity.CONSISTENT: ((50.0, 3.0), (10.0, 2.0), (0.0, 0.0)),
+}
+_CLN_DNV_NON_CODING_CONFIRMED_MAX = 1.0
 _BIALLELIC_MOI = frozenset({MOI.AR, MOI.XLR})
 
 
+def _unconfirmed_dnv_points(row: PhenoSpecificity, rate: float | None) -> tuple[float, str]:
+    """Points and a bin label for an unconfirmed-parentage de novo (SM 4 Table 3)."""
+    if row == PhenoSpecificity.INCONSISTENT:
+        return 0.0, "phenotype not consistent"
+    if rate is None:
+        return 0.0, "de novo rate unknown"
+    for edge, pts in _CLN_DNV_UNCONFIRMED_BINS[row]:
+        if rate >= edge:
+            return pts, f"de novo rate {rate}% (bin >= {edge}%)"
+    return 0.0, f"de novo rate {rate}%"  # unreachable (the bottom edge is 0.0)
+
+
 def reference_score_cln_dnv(
-    case: Case, *, moi: MOI | None, is_biallelic: bool | None = None
+    case: Case,
+    *,
+    moi: MOI | None,
+    is_biallelic: bool | None = None,
+    vbc: Vbc | None = None,
+    mde: Mde | None = None,
 ) -> ScoreResult:
     """Compute the reference (NON-AUTHORITATIVE) CLN_DNV de-novo points for one affected proband
-    (SM 4 Table 3), additive on CLN_AFF. CSpec is authoritative. The mono-vs-biallelic
-    phenotype-consistency fold (biallelic disorders use the CONSISTENT row; SPECIFIC is mono-only)
-    is driven by ``is_biallelic`` when given -- the per-proband combiner passes its routing
-    decision, which correctly handles XLR-by-sex and SD-by-zygosity. When ``is_biallelic`` is None
-    (standalone callers) it falls back to the sex-agnostic ``moi in {AR, XLR}`` heuristic. The +7.0
-    region caveat is not applied (no VBC-region annotation).
+    (SM 4 Table 3, October 2026 draft), additive on CLN_AFF. CSpec is authoritative.
+
+    - **Confirmed parentage:** SPECIFIC +7.0, CONSISTENT +4.0.
+    - **Unconfirmed parentage:** binned by ``mde.de_novo_rate_percent`` (SPECIFIC +6/+4/+3/0,
+      CONSISTENT +3/+2/0; unknown rate -> 0.0). In a biallelic (recessive) disorder an
+      unconfirmed de novo scores 0.0.
+    - **Non-coding VBC** (``vbc.region == NON_CODING``, beyond -16 acceptor / +5 donor):
+      confirmed at most +1.0, unconfirmed 0.0.
+    - **Mitochondrial MOI:** not applicable (no points recorded).
+
+    The mono-vs-biallelic fold (biallelic disorders use the CONSISTENT row; SPECIFIC is
+    mono-only) is driven by ``is_biallelic`` when given -- the per-proband combiner passes its
+    routing decision, which handles XLR-by-sex and SD-by-zygosity. When ``is_biallelic`` is None
+    (standalone callers) it falls back to the sex-agnostic ``moi in {AR, XLR}`` heuristic.
     """
     prov: list[str] = [
         'CLN: "CLN" is the HOD grouping label; scored per Case (cross-proband sum + summing '
@@ -307,6 +347,9 @@ def reference_score_cln_dnv(
     if pheno is None:
         prov.append("CLN_DNV: _ND (no pheno_specificity_for_mde)")
         return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
+    if moi == MOI.MT:
+        prov.append("CLN_DNV: NA (mitochondrial MDE -- SM 4 does not use de novo evidence)")
+        return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
 
     biallelic = moi in _BIALLELIC_MOI if is_biallelic is None else is_biallelic
     row = pheno
@@ -315,13 +358,35 @@ def reference_score_cln_dnv(
         prov.append("CLN_DNV: biallelic disorder -> SPECIFIC folds to CONSISTENT.")
 
     confirmed = case.confirmed_parental_relationship == TriState.TRUE
-    pts = _CLN_DNV_POINTS[row][0 if confirmed else 1]
-    if row == PhenoSpecificity.SPECIFIC and confirmed:
+    region = vbc.region if vbc is not None else None
+    rate = mde.de_novo_rate_percent if mde is not None else None
+
+    if region == VbcRegion.NON_CODING:
+        if row == PhenoSpecificity.INCONSISTENT or not confirmed:
+            pts = 0.0
+        else:
+            pts = _CLN_DNV_NON_CODING_CONFIRMED_MAX
         prov.append(
-            "CLN_DNV: +7.0 ** -- SM 4 recommends reducing this if the VBC is outside "
-            "coding/adjacent-intronic regions; not applied (no VBC-region annotation)."
+            f"CLN_DNV: {pts} (non-coding VBC row, confirmed_parental={confirmed}; "
+            "SM 4: confirmed at most +1.0, unconfirmed 0.0)"
         )
-    prov.append(f"CLN_DNV: {pts} (row={row.value}, confirmed_parental={confirmed})")
+    elif confirmed:
+        pts = _CLN_DNV_CONFIRMED[row]
+        prov.append(f"CLN_DNV: {pts} (row={row.value}, confirmed parentage)")
+    elif biallelic:
+        pts = 0.0
+        prov.append(
+            "CLN_DNV: 0.0 (unconfirmed parentage in a biallelic disorder -- SM 4 awards no "
+            "evidence; the de novo rate is not consulted)"
+        )
+    else:
+        pts, label = _unconfirmed_dnv_points(row, rate)
+        prov.append(f"CLN_DNV: {pts} (row={row.value}, unconfirmed parentage, {label})")
+    if region is None:
+        prov.append(
+            "CLN_DNV: VBC region not captured -> the coding rows apply (SM 4's non-coding row "
+            "needs vbc.region = NON_CODING)."
+        )
 
     return ScoreResult(
         parent_code="CLN",
@@ -418,13 +483,11 @@ def _route_cln_aff(case: Case, moi: MOI | None) -> Callable[..., ScoreResult] | 
 
 def _is_de_novo(case: Case) -> bool:
     """Infer de-novo occurrence (no ``de_novo`` field on Case -- a flagged model gap): both parents
-    present as relatives and both lacking the VBC, with confirmed parentage."""
+    present as relatives and both genotyped VBC-negative (SM 4: no evidence from parents who were
+    not genotyped). Parentage confirmation is not part of eligibility -- it selects the Table 3
+    column (confirmed vs unconfirmed)."""
     parents = [r for r in case.relatives if r.parent_of_proband == TriState.TRUE]
-    return (
-        len(parents) >= 2
-        and all(r.vbc_exists == TriState.FALSE for r in parents)
-        and case.confirmed_parental_relationship == TriState.TRUE
-    )
+    return len(parents) >= 2 and all(r.vbc_exists == TriState.FALSE for r in parents)
 
 
 def _merge(merged: dict[str, float], result: ScoreResult, prov: list[str]) -> None:
@@ -439,7 +502,9 @@ def _merge(merged: dict[str, float], result: ScoreResult, prov: list[str]) -> No
     prov.extend(lines)
 
 
-def reference_score_cln_proband(case: Case, *, moi: MOI | None) -> ScoreResult:
+def reference_score_cln_proband(
+    case: Case, *, moi: MOI | None, vbc: Vbc | None = None, mde: Mde | None = None
+) -> ScoreResult:
     """Compute the reference (NON-AUTHORITATIVE) per-proband CLN combine (aggregation Inc 3a).
 
     Routes the affected-counting table (mono/biallelic by MOI/sex/zygosity), then imposes the SM 4
@@ -447,7 +512,9 @@ def reference_score_cln_proband(case: Case, *, moi: MOI | None) -> ScoreResult:
     (``pheno_specificity_for_mde in {SPECIFIC, CONSISTENT}``) -> CLN_AFF (routed) + CLN_ALT (unless
     AR, SM 4 L186) + CLN_DNV (only if de-novo inferred and CLN_AFF scored); else -> CLN_UAF. Merges
     the scored CLN_* sub-codes into one per-proband ScoreResult. Cross-proband summation (3b) and
-    CLN_CCS exclusivity + POP_FRQ gating (3c) follow. CSpec is authoritative.
+    CLN_CCS exclusivity + POP_FRQ gating (3c) follow. ``vbc`` / ``mde`` carry the variant- and
+    disease-level inputs (VBC region, MDE de novo rate) the CLN_DNV table reads. CSpec is
+    authoritative.
     """
     prov: list[str] = [
         "CLN: per-proband combine (reference); cross-proband sum + CLN_CCS exclusivity + "
@@ -472,7 +539,9 @@ def reference_score_cln_proband(case: Case, *, moi: MOI | None) -> ScoreResult:
                 if _is_de_novo(case):
                     _merge(
                         merged,
-                        reference_score_cln_dnv(case, moi=moi, is_biallelic=is_biallelic),
+                        reference_score_cln_dnv(
+                            case, moi=moi, is_biallelic=is_biallelic, vbc=vbc, mde=mde
+                        ),
                         prov,
                     )
                 else:
