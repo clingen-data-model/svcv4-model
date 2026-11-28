@@ -20,12 +20,12 @@
       }
     ]
   },
-  "score": 6.0,
-  "outcome": "likely_pathogenic",
+  "score": 4.0,
+  "outcome": "variant_of_uncertain_significance",
   "strength": null,
   "direction": "supports",
   "contribution": null,
-  "description": "PVS-v10-SCN2A rolled-up SVCv4 classification. Illustrative \u2014 scoring lives in CSpec. Source tab: 'v10: SCN2A'. A de novo occurrence (CLN_DNV) plus strong in-silico missense support.",
+  "description": "PVS-v10-SCN2A rolled-up SVCv4 classification. Illustrative \u2014 scoring lives in CSpec. Source tab: 'v10: SCN2A'. Strong in-silico missense support; the unconfirmed de novo (CLN_DNV) earns 0.0 because the MDE's de novo rate is not given (VUS-high).",
   "specifiedBy": {
     "code": "svcv4:baseline",
     "label": "ACMG/AMP/CAP/ClinGen SVCv4 Standard (baseline)",
@@ -64,12 +64,12 @@
     },
     {
       "code": "CLN_DNV",
-      "score": 2.0,
-      "strength": "moderate",
-      "direction": "supports",
-      "outcome": "CLN_DNV_+2",
-      "contribution": 2.0,
-      "description": "De novo occurrence (illustrative).",
+      "score": 0.0,
+      "strength": null,
+      "direction": "neutral",
+      "outcome": "CLN_DNV_+0",
+      "contribution": 0.0,
+      "description": "De novo occurrence (illustrative). Unconfirmed parentage: the points depend on the MDE's overall de novo rate, which is not given, so 0.0.",
       "specifiedBy": {
         "code": "svcv4:CLN_DNV",
         "label": "De novo occurrence (CLN_DNV)",
@@ -83,6 +83,7 @@
           "subtype": "clinical_observation",
           "value": {
             "de_novo": "one individual (parental relationships unconfirmed)",
+            "de_novo_rate_percent": null,
             "pheno_specificity_for_mde": "CONSISTENT",
             "phenotype": "early infantile developmental and epileptic encephalopathy; exome, no other variants",
             "pop_frq_points": 0
