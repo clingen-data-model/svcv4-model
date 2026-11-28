@@ -1,6 +1,6 @@
 {
   "additionalProperties": false,
-  "description": "One release of a namespace: the master SVCv4 specification or a derived one.\n\nThe master (``aacc-svc``) has no ``base``. A derived specification names the master\nrelease it copies in ``base`` (``\"aacc-svc:4.0\"``); its own ``version`` is independent\n(``vcep-hl-svc`` 1.0, 1.1, \u2026 may all rest on ``aacc-svc:4.0``).",
+  "description": "One release of a namespace: the master SVCv4 specification or a derived one.\n\nThe master (``svcv4``) has no ``base``. A derived specification names the master\nrelease it copies in ``base`` (``\"svcv4:4.0\"``); its own ``version`` is independent\n(``vcep-hl-svcv4`` 1.0, 1.1, \u2026 may all rest on ``svcv4:4.0``).",
   "properties": {
     "base": {
       "anyOf": [
@@ -12,7 +12,7 @@
         }
       ],
       "default": null,
-      "description": "Derived only: the master release copied, as `aacc-svc:<version>`.",
+      "description": "Derived only: the master release copied, as `svcv4:<version>`.",
       "title": "Base"
     },
     "description": {
@@ -40,7 +40,7 @@
       "title": "Label"
     },
     "namespace": {
-      "description": "`aacc-svc` (master) or `<group>-svc` (derived).",
+      "description": "`svcv4` (master) or `<group>-svcv4` (derived).",
       "title": "Namespace",
       "type": "string"
     },

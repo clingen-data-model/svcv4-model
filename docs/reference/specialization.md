@@ -12,18 +12,17 @@ disease area) reuses the *same* `methodType` but registers its own
 | Field | Purpose | Example |
 |---|---|---|
 | `specifiedBy.methodType` | *What kind of rule this is* — stable across the master and every derived specification; this is what makes results **comparable**. | `insilico-predictor-assessment` |
-| `specifiedBy.id` | *Which configured ruleset actually ran* — namespaced + versioned; this is what makes results **reproducible**. | `aacc-svc:MIS_PRD_INIT_INSILICO:4.0` |
+| `specifiedBy.id` | *Which configured ruleset actually ran* — namespaced + versioned; this is what makes results **reproducible**. | `svcv4:MIS_PRD_INIT_INSILICO:4.0` |
 
 The id scheme is **`<namespace>:<CODE>:<version>`**.
 
 ## Namespaces and versions
 
-**SVC** is ACMG/AMP/CAP/ClinGen Sequence Variant Classification. **AACC** names
-the four groups that author it: ACMG, AMP, CAP and ClinGen.
+**SVC** is ACMG/AMP/CAP/ClinGen Sequence Variant Classification.
 
-- **The master namespace is `aacc-svc`.** Its releases are `4.0`, `4.1`, `4.2`,
-  … A ruleset id reads `aacc-svc:MIS_PRD_INIT_INSILICO:4.0`, and the release
-  itself is `aacc-svc:4.0`.
+- **The master namespace is `svcv4`.** Its releases are `4.0`, `4.1`, `4.2`,
+  … A ruleset id reads `svcv4:MIS_PRD_INIT_INSILICO:4.0`, and the release
+  itself is `svcv4:4.0`.
     - The namespace names the guideline family; the version carries the major.
     - "SVCv4" is the label for the 4.x line: in prose it means the current 4.x
       release, not 4.0 in particular.
@@ -32,16 +31,15 @@ the four groups that author it: ACMG, AMP, CAP and ClinGen.
       release notes, not in its id.
     - Records (`specifiedBy.id`, `Specification.base`, fixtures) always cite the
       exact release. Prose may say "SVCv4".
-- **A derived namespace is `<group>-svc`**, in lowercase tokens joined by
-  hyphens: `vcep-hl-svc` for the ClinGen Hearing Loss VCEP, `vcep-cm-svc` for the
-  Cardiomyopathy VCEP. The `-svc` suffix marks it as an SVC derivative, and the
-  `aacc-` prefix is reserved for the master.
+- **A derived namespace is `<group>-svcv4`**, in lowercase tokens joined by
+  hyphens: `vcep-hl-svcv4` for the ClinGen Hearing Loss VCEP, `vcep-cm-svcv4` for the
+  Cardiomyopathy VCEP. The `-svcv4` suffix marks it as a derivative of SVCv4, the master `svcv4`.
 - **A derived version is the group's own** and starts at `1.0`. It does not track
   the master version, because a group may publish several releases on one master
   release:
-    - `vcep-hl-svc:1.0` → `aacc-svc:4.0`
-    - `vcep-hl-svc:1.1` → `aacc-svc:4.0` (a hearing-loss rule fix)
-    - `vcep-hl-svc:2.0` → `aacc-svc:4.1` (moved to a new master release)
+    - `vcep-hl-svcv4:1.0` → `svcv4:4.0`
+    - `vcep-hl-svcv4:1.1` → `svcv4:4.0` (a hearing-loss rule fix)
+    - `vcep-hl-svcv4:2.0` → `svcv4:4.1` (moved to a new master release)
 
     The pin lives in the release's `Specification.base`, not in the id. To learn
     which master release a derived id rests on, read its specification record.
@@ -58,17 +56,17 @@ the four groups that author it: ACMG, AMP, CAP and ClinGen.
 ## Specifications: master and derived releases
 
 Each namespace release is a registered `Specification`. A derived release names
-the one master release it is built from — `vcep-hl-svc` `1.0` is based on
-`aacc-svc` `4.0` — so every code in it is tied to a specific master release.
+the one master release it is built from — `vcep-hl-svcv4` `1.0` is based on
+`svcv4` `4.0` — so every code in it is tied to a specific master release.
 
 - **Two levels at most.** A derived release can only be based on a master
-  (`aacc-svc`) release, never on another derived one.
+  (`svcv4`) release, never on another derived one.
 - **A lazy full copy.** A derived release starts as a copy of its master
   release. It registers only what it changes: **overrides** (a master code with
   new params; same `methodType`, same place in the tree), **additions** (codes the
   master does not have), and **removed codes** (dropped with their subtrees).
   Every other code resolves to the master node under the derived id, so
-  `vcep-hl-svc:CLN_AFF:1.0` exists even if the VCEP never touched it.
+  `vcep-hl-svcv4:CLN_AFF:1.0` exists even if the VCEP never touched it.
 
 ## Worked example — same evidence, two configurations
 
@@ -76,7 +74,7 @@ A missense VBC in *MYH7* with an in-silico predictor **raw score of 0.91**. The
 subcode is the tool-agnostic `MIS_PRD_INIT_INSILICO` — the predictor tool (REVEL,
 here) is selected in the ruleset's params, not baked into the code. The master
 calibration reaches `+4.0` only at `≥ 0.932`, so 0.91 lands in the next band down;
-the Cardiomyopathy VCEP's derived specification (`vcep-cm-svc`) was re-calibrated for *MYH7* and reaches `+4.0`
+the Cardiomyopathy VCEP's derived specification (`vcep-cm-svcv4`) was re-calibrated for *MYH7* and reaches `+4.0`
 at `≥ 0.90`. Same evidence item, same assessment — different configured threshold,
 different score.
 
@@ -88,14 +86,14 @@ different score.
     points-only change stays within a derived namespace. This example predates that
     proposal and is kept until range-named subcodes are modeled.
 
-=== "Master (aacc-svc 4.0)"
+=== "Master (svcv4 4.0)"
 
     ```jsonc
     {
       "type": "Statement",
       "code": "MIS_PRD_INIT_INSILICO",
       "specifiedBy": {
-        "id": "aacc-svc:MIS_PRD_INIT_INSILICO:4.0",
+        "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
         "methodType": "insilico-predictor-assessment",
         "version": "4.0"
       },
@@ -109,14 +107,14 @@ different score.
     }
     ```
 
-=== "Derived (vcep-cm-svc 1.0)"
+=== "Derived (vcep-cm-svcv4 1.0)"
 
     ```jsonc
     {
       "type": "Statement",
       "code": "MIS_PRD_INIT_INSILICO",
       "specifiedBy": {
-        "id": "vcep-cm-svc:MIS_PRD_INIT_INSILICO:1.0",
+        "id": "vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0",
         "methodType": "insilico-predictor-assessment",
         "version": "1.0"
       },
@@ -182,7 +180,7 @@ class InsilicoPredictorConfig:         # the configuration behind the code
 Each tool's bands are **contiguous and cover 100%** of its `[min, max]` domain —
 adjacent bands meet exactly (a boundary value belongs to the higher band), with
 no gaps or overlaps. This is checked on construction, so a specialization that
-leaves a hole is rejected. The master `aacc-svc:MIS_PRD_INIT_INSILICO:4.0` carries
+leaves a hole is rejected. The master `svcv4:MIS_PRD_INIT_INSILICO:4.0` carries
 all seven ClinGen-approved tools (four reach `−3.0`, three reach `−4.0`; ESM1b's
 scale is inverted, so its intervals run the other way). For example REVEL, whose
 bands tile the whole real line:
@@ -196,7 +194,7 @@ bands tile the whole real line:
 | 0 | [0.291, 0.644) | | |
 
 A specialization stores the **same** shape under its namespaced id, overriding
-only what it needs — e.g. `vcep-cm-svc:MIS_PRD_INIT_INSILICO:1.0` narrows
+only what it needs — e.g. `vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0` narrows
 `selectable_tools` to `["REVEL"]`, pins `selected_tool`, and re-thresholds
 REVEL's bands so `+4.0` begins at `≥ 0.900`. The config validates the same way
 in either namespace, so a reader can diff two configurations field-for-field.
@@ -322,11 +320,11 @@ a group, sets `motif_points`, or swaps in its own groups.
 The registry lives in `svcv4_model.assessment`: `AssessmentType` (the pattern),
 `Ruleset` (a pathway node) and `Specification` (a namespace release), with
 `register_specification` / `ruleset` / `make_ruleset_id` / `parse_ruleset_id` /
-`resolve` / `children` / `roots` helpers. The master release `aacc-svc` `4.0` is seeded
+`resolve` / `children` / `roots` helpers. The master release `svcv4` `4.0` is seeded
 for the whole method tree. A derived release registers only its overrides, additions
 and removed codes; `resolve`, `children` and `roots` fill in the rest from its master
 release, so a derived namespace reads as a full copy.
 
 ## Top-level wiring
 
-The whole method is a single root ruleset — `aacc-svc:SVCV4:4.0` — that composes two evidence categories — **HOD** (`aacc-svc:HOD:4.0`, rolling up POP + CLN + LOC) and **PFD** (`aacc-svc:PFD:4.0`, the selected variant-impact outcome across MIS/NUL/CDS/SPL). HOD + PRD roll up to the final `score`/`outcome`. The **top-level classification `Statement`** carries `specifiedBy.id = aacc-svc:SVCV4:4.0` (the applied SVCv4 method); each **evidence-line `Statement`** carries `specifiedBy.id` = its own ruleset node (e.g. `aacc-svc:MIS_PRD_EXON_REL:4.0`). A derived specification swaps the namespace (`vcep-hl-svc:SVCV4:1.0`) without changing any `methodType`.
+The whole method is a single root ruleset — `svcv4:SVCV4:4.0` — that composes two evidence categories — **HOD** (`svcv4:HOD:4.0`, rolling up POP + CLN + LOC) and **PFD** (`svcv4:PFD:4.0`, the selected variant-impact outcome across MIS/NUL/CDS/SPL). HOD + PRD roll up to the final `score`/`outcome`. The **top-level classification `Statement`** carries `specifiedBy.id = svcv4:SVCV4:4.0` (the applied SVCv4 method); each **evidence-line `Statement`** carries `specifiedBy.id` = its own ruleset node (e.g. `svcv4:MIS_PRD_EXON_REL:4.0`). A derived specification swaps the namespace (`vcep-hl-svcv4:SVCV4:1.0`) without changing any `methodType`.

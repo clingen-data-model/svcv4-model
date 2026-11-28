@@ -11,11 +11,11 @@ Two layers, deliberately separated:
   registered ruleset is **never reused** — each pathway node is its own id, even when
   two nodes share a ``method_type`` pattern (they may carry different values).
 
-Rulesets belong to a ``Specification`` — one release of a namespace. ``aacc-svc`` is
-the reserved **master** namespace — ACMG/AMP/CAP/ClinGen (AACC) Sequence Variant
-Classification (SVC) — with releases ``4.0``, ``4.1``, …; "SVCv4" is the human label
+Rulesets belong to a ``Specification`` — one release of a namespace. ``svcv4`` is
+the reserved **master** namespace for SVCv4 Sequence Variant Classification (SVC),
+with releases ``4.0``, ``4.1``, …; "SVCv4" is the human label
 for that 4.x line. The master defines every code with its default rules, values and
-points. A **derived** specification (``<group>-svc``, e.g. ``vcep-hl-svc``) has its own
+points. A **derived** specification (``<group>-svcv4``, e.g. ``vcep-hl-svcv4``) has its own
 version, independent of the master's, and is based on exactly one master release —
 never on another derived one, so there are two levels at most. A derived specification is a
 **lazy full copy** of its master release: it registers only its overrides, additions
@@ -47,11 +47,10 @@ GROUP = Literal["rollup", "router", "initial", "adjuster", "module"]
 DATA_ROLE = Literal["input", "gate", "router", "provenance"]
 OUTPUT_KIND = Literal["points", "multiplier", "route"]
 
-MASTER_NAMESPACE = "aacc-svc"
+MASTER_NAMESPACE = "svcv4"
 MASTER_VERSION = "4.0"
-# lowercase group tokens joined by single hyphens, ending in -svc (e.g. vcep-hl-svc);
-# the aacc- prefix is reserved for the master
-_DERIVED_NAMESPACE = re.compile(r"^(?!aacc-)[a-z0-9]+(?:-[a-z0-9]+)*-svc$")
+# lowercase group tokens joined by single hyphens, ending in -svcv4 (e.g. vcep-hl-svcv4)
+_DERIVED_NAMESPACE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-svcv4$")
 _VERSION = re.compile(r"^[0-9]+(?:\.[0-9]+)*$")
 
 
@@ -59,7 +58,7 @@ def _check_namespace(namespace: str) -> str:
     if namespace != MASTER_NAMESPACE and not _DERIVED_NAMESPACE.match(namespace):
         raise ValueError(
             f"namespace '{namespace}' must be '{MASTER_NAMESPACE}' (master) or "
-            "'<group>-svc' with lowercase tokens, e.g. 'vcep-hl-svc' (derived)"
+            "'<group>-svcv4' with lowercase tokens, e.g. 'vcep-hl-svcv4' (derived)"
         )
     return namespace
 
@@ -100,20 +99,20 @@ class AssessmentType(BaseModel):
 class Specification(BaseModel):
     """One release of a namespace: the master SVCv4 specification or a derived one.
 
-    The master (``aacc-svc``) has no ``base``. A derived specification names the master
-    release it copies in ``base`` (``"aacc-svc:4.0"``); its own ``version`` is independent
-    (``vcep-hl-svc`` 1.0, 1.1, … may all rest on ``aacc-svc:4.0``).
+    The master (``svcv4``) has no ``base``. A derived specification names the master
+    release it copies in ``base`` (``"svcv4:4.0"``); its own ``version`` is independent
+    (``vcep-hl-svcv4`` 1.0, 1.1, … may all rest on ``svcv4:4.0``).
     """
 
     model_config = ConfigDict(extra="forbid")
 
-    namespace: str = Field(description="`aacc-svc` (master) or `<group>-svc` (derived).")
+    namespace: str = Field(description="`svcv4` (master) or `<group>-svcv4` (derived).")
     version: str = Field(
         description="This release's version, e.g. `4.0` (master) or `1.0` (derived)."
     )
     base: str | None = Field(
         default=None,
-        description="Derived only: the master release copied, as `aacc-svc:<version>`.",
+        description="Derived only: the master release copied, as `svcv4:<version>`.",
     )
     removed_codes: list[str] = Field(
         default_factory=list,
@@ -143,7 +142,7 @@ class Specification(BaseModel):
         base_ns, _, base_version = self.base.partition(":")
         if base_ns != MASTER_NAMESPACE or not _VERSION.match(base_version):
             raise ValueError(
-                f"base '{self.base}' must be a master release 'aacc-svc:<version>' — "
+                f"base '{self.base}' must be a master release 'svcv4:<version>' — "
                 "a derived specification cannot be derived from another derived one"
             )
         return self
@@ -164,7 +163,7 @@ class Ruleset(BaseModel):
     method_type: str = Field(description="The AssessmentType (pattern) this instantiates.")
     namespace: str = Field(
         default=MASTER_NAMESPACE,
-        description="`aacc-svc` (master) or a derived namespace, e.g. `vcep-hl-svc`.",
+        description="`svcv4` (master) or a derived namespace, e.g. `vcep-hl-svcv4`.",
     )
     version: str = Field(default=MASTER_VERSION, description="The specification release.")
     parent: str | None = Field(default=None, description="Parent ruleset id (hierarchy).")
@@ -196,8 +195,8 @@ class Ruleset(BaseModel):
 
 
 def make_ruleset_id(namespace: str, code: str, version: str = MASTER_VERSION) -> str:
-    """Ruleset ids are ``<namespace>:<CODE>:<version>`` — ``aacc-svc:POP_FRQ:4.0`` (master),
-    ``vcep-hl-svc:POP_FRQ:1.0`` (derived)."""
+    """Ruleset ids are ``<namespace>:<CODE>:<version>`` — ``svcv4:POP_FRQ:4.0`` (master),
+    ``vcep-hl-svcv4:POP_FRQ:1.0`` (derived)."""
     return f"{namespace}:{code}:{version}"
 
 
@@ -808,7 +807,7 @@ _pat(
 register_specification(
     MASTER_NAMESPACE,
     MASTER_VERSION,
-    label="SVCv4 (aacc-svc 4.0) master specification",
+    label="SVCv4 (svcv4 4.0) master specification",
     description="Every SVCv4 code and subcode with its default rules, values and points.",
 )
 
@@ -1217,14 +1216,14 @@ ruleset(
 # example derived specification — override ONE node by id (same methodType, own namespace)
 # --------------------------------------------------------------------------- #
 
-# A derived release is a lazy full copy of aacc-svc 4.0: every code it does not override
-# or remove resolves to the master node under vcep-cm-svc:<CODE>:1.0. The derived
+# A derived release is a lazy full copy of svcv4 4.0: every code it does not override
+# or remove resolves to the master node under vcep-cm-svcv4:<CODE>:1.0. The derived
 # version (1.0) is the group's own, independent of the master release it rests on.
 # NOTE: this example re-thresholds REVEL's bands. Under the proposed range-named
 # subcode policy that is a definitional change (a new subcode), not a points-only
 # override; it stays here as the registry example until those subcodes are modeled.
 register_specification(
-    "vcep-cm-svc",
+    "vcep-cm-svcv4",
     "1.0",
     base=make_spec_id(MASTER_NAMESPACE, MASTER_VERSION),
     label="Example Cardiomyopathy VCEP specification (MYH7)",
@@ -1234,7 +1233,7 @@ ruleset(
     "MIS_PRD_INIT_INSILICO",
     "In-silico predictor initial points (MYH7-recalibrated)",
     "insilico-predictor-assessment",
-    namespace="vcep-cm-svc",
+    namespace="vcep-cm-svcv4",
     version="1.0",
     params={
         # narrow the menu to the gene's validated predictor and pin it,

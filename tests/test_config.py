@@ -25,8 +25,8 @@ from svcv4_model.config import (
     mechanism_band,
 )
 
-BASELINE_ID = "aacc-svc:MIS_PRD_INIT_INSILICO:4.0"
-MYH7_ID = "vcep-cm-svc:MIS_PRD_INIT_INSILICO:1.0"
+BASELINE_ID = "svcv4:MIS_PRD_INIT_INSILICO:4.0"
+MYH7_ID = "vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0"
 
 
 class TestScoreBand:
@@ -212,10 +212,10 @@ def test_invalid_config_rejects_unknown_field():
 
 
 EXON_REL_IDS = [
-    "aacc-svc:MIS_PRD_EXON_REL:4.0",
-    "aacc-svc:NUL_PRD_EXON_REL:4.0",
-    "aacc-svc:CDS_PRD_EXON_REL:4.0",
-    "aacc-svc:SPL_PRD_EXON_REL:4.0",
+    "svcv4:MIS_PRD_EXON_REL:4.0",
+    "svcv4:NUL_PRD_EXON_REL:4.0",
+    "svcv4:CDS_PRD_EXON_REL:4.0",
+    "svcv4:SPL_PRD_EXON_REL:4.0",
 ]
 
 
@@ -253,7 +253,7 @@ class TestExonRelevanceConfig:
 
     def test_mechanism_by_family(self):
         # missense has no mechanism; null / in-frame / splice configure "LOF"
-        mis = exon_relevance_config(RULESETS["aacc-svc:MIS_PRD_EXON_REL:4.0"].params)
+        mis = exon_relevance_config(RULESETS["svcv4:MIS_PRD_EXON_REL:4.0"].params)
         assert mis.has_mechanism is False
         for rid in EXON_REL_IDS[1:]:
             cfg = exon_relevance_config(RULESETS[rid].params)
@@ -516,14 +516,14 @@ class TestInformativeVariantsConfig:
         from svcv4_model.config import informative_config
 
         for code in ("NUL_INF", "CDS_INF", "SPL_INF"):
-            cfg = informative_config(RULESETS[f"aacc-svc:{code}:4.0"].params)
+            cfg = informative_config(RULESETS[f"svcv4:{code}:4.0"].params)
             assert cfg.group_names() == [
                 "clinically_significant",
                 "not_clinically_significant",
                 "other",
             ]
-        assert "aacc-svc:SPL_INF:4.0" in RULESETS
-        mis = informative_config(RULESETS["aacc-svc:MIS_INF:4.0"].params)
+        assert "svcv4:SPL_INF:4.0" in RULESETS
+        mis = informative_config(RULESETS["svcv4:MIS_INF:4.0"].params)
         assert "a_clin_sig_same_aa" in mis.group_names()
 
     def test_specialisation_can_reweight_a_group(self):

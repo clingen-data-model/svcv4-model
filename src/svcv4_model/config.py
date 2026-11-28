@@ -1,10 +1,10 @@
 """Typed **configuration model** behind SVCv4 codes.
 
-A code (e.g. ``aacc-svc:MIS_PRD_INIT_INSILICO``) is only a name; the *behaviour* behind
+A code (e.g. ``svcv4:MIS_PRD_INIT_INSILICO``) is only a name; the *behaviour* behind
 it — the numbers that turn evidence into points — lives in the ruleset's
 ``params``. This module gives those params a typed shape so the baseline
 configuration can be validated, documented, and **modified** by a specialisation
-(a derived specification in its own namespace, e.g. ``vcep-hl-svc``) without changing
+(a derived specification in its own namespace, e.g. ``vcep-hl-svcv4``) without changing
 the code itself.
 
 The first configured family is the in-silico predictor initial-points code. Its
@@ -327,7 +327,7 @@ def ladder(*rows: tuple[float, float | None]) -> list[ScoreBand]:
 
 
 # --------------------------------------------------------------------------- #
-# Master configuration for aacc-svc:MIS_PRD_INIT_INSILICO:4.0
+# Master configuration for svcv4:MIS_PRD_INIT_INSILICO:4.0
 #
 # Transcribed from SM 6, Figure 2 ("Initial evidence points for missense variants
 # based on in-silico prediction"), as contiguous bands (each band's lower = the
@@ -431,7 +431,7 @@ MIS_PRD_INIT_INSILICO_V4 = InsilicoPredictorConfig(
 
 
 # --------------------------------------------------------------------------- #
-# Master configuration for the exon-relevance codes (aacc-svc:*_PRD_EXON_REL:4.0)
+# Master configuration for the exon-relevance codes (svcv4:*_PRD_EXON_REL:4.0)
 #
 # The tier → fraction matrix from SM 6, Figure 2 (right box, "Exon Relevance
 # Matrix. Multiply Number From Prior Box by this Fraction."). The exon(s)
@@ -527,7 +527,7 @@ EXON_REL_LOF_V4 = exon_relevance_baseline(only_positive=True, mechanism_bands=[L
 
 
 # --------------------------------------------------------------------------- #
-# Informative-variants configuration (aacc-svc:*_INF:4.0) — SM 19
+# Informative-variants configuration (svcv4:*_INF:4.0) — SM 19
 #
 # An informative variant is a distinct, ranked-classified variant at the SAME
 # CODON as the VBC but a DIFFERENT nucleotide change (on an equivalent transcript).
