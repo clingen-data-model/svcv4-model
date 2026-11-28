@@ -7,7 +7,7 @@
     "geneQualifier": "TP53",
     "moiQualifier": "AD"
   },
-  "method": "svc:SVCV4:4.0",
+  "method": "svcv4:SVCV4:4.0",
   "direction": "supports",
   "strength": "likely",
   "score": 5.0,

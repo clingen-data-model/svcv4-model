@@ -20,7 +20,7 @@
       "title": "Description"
     },
     "id": {
-      "description": "`svc-<scope>:<CODE>:<version>` \u2014 value of `specifiedBy.id`.",
+      "description": "`<namespace>:<CODE>:<version>` \u2014 value of `specifiedBy.id`.",
       "title": "Id",
       "type": "string"
     },
@@ -32,6 +32,12 @@
     "method_type": {
       "description": "The AssessmentType (pattern) this instantiates.",
       "title": "Method Type",
+      "type": "string"
+    },
+    "namespace": {
+      "default": "svcv4",
+      "description": "`svcv4` (master) or a derived namespace, e.g. `vcep-hl-svcv4`.",
+      "title": "Namespace",
       "type": "string"
     },
     "params": {
@@ -58,13 +64,9 @@
       "title": "Provisional",
       "type": "boolean"
     },
-    "scope": {
-      "description": "`baseline` or a specialisation scope, e.g. `gene-MYH7`.",
-      "title": "Scope",
-      "type": "string"
-    },
     "version": {
       "default": "4.0",
+      "description": "The specification release.",
       "title": "Version",
       "type": "string"
     }
@@ -73,8 +75,7 @@
     "id",
     "code",
     "label",
-    "method_type",
-    "scope"
+    "method_type"
   ],
   "title": "Ruleset",
   "type": "object"

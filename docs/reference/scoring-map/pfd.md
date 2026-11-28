@@ -73,8 +73,8 @@ Applied to **positive** initial points only (`≤ 0` passes through unchanged):
 | Suspected | 0.25 | | Few | 0.0 |
 | Uncertain / none | 0.0 | | *(none given)* | 1.0 (generous default) |
 
-- **Special case:** `Suspected × Most` is set to **0.25** (a Figure-1-pending assumption), not the
-  `0.125` product. Whole-gene deletions (SM 13) use **mechanism only** (no exon axis).
+- Every cell is the product of the two fractions, so `Suspected × Most` is **0.125** (SM 18
+  Figure 1). Whole-gene deletions (SM 13) use **mechanism only** (no exon axis).
 
 The missense amino-acid path is the exception: `MIS_PRD` uses **transcript relevance only** (the exon
 fraction), **no** mechanism axis and **no** GDV gate — predictors already capture LoF + GoF.

@@ -15,7 +15,8 @@ _BRANCH: dict[SplicePredictionOutcome, SplBranchSpec] = {
     SplicePredictionOutcome.NMD_PREDICTED: SplBranchSpec(0.0, 3.0),
     SplicePredictionOutcome.FRAMESHIFT_NO_NMD: _ORANGE,
     SplicePredictionOutcome.SPLICE_NO_FRAMESHIFT: _ORANGE,
-    SplicePredictionOutcome.UNCERTAIN: SplBranchSpec(0.0, 0.0, parent_hi=8.0),
+    # blue: SPL_ -8..+10, the default (SM 12, Oct 2026 draft; was +8)
+    SplicePredictionOutcome.UNCERTAIN: SplBranchSpec(0.0, 0.0),
     SplicePredictionOutcome.UNLIKELY: SplBranchSpec(
         -1.0, 0.0, prd_spa_lo=-3.0, prd_spa_hi=0.0, prd_spa_fxn_hi=0.0, inf_hi=0.0, parent_hi=0.0
     ),
@@ -31,7 +32,7 @@ def reference_score_intronic_synonymous(
 
     CSpec is authoritative. ``gene_disease_validity`` is required (pass explicit None for a
     not-classified / below-Moderate MDE). Field-identical to Canonical Splice but with a lower
-    +3 PRD ceiling, an explicit orange held ``prd_spa`` cap (SPA scales the PRD up here), and a
-    +9 blue second-held cap. SPA is consumed raw. The lilac (UNLIKELY) path is benignity-only.
+    +3 PRD ceiling and an explicit orange held ``prd_spa`` cap (SPA scales the PRD up here).
+    SPA is consumed raw. The lilac (UNLIKELY) path is benignity-only.
     """
     return score_spl_workflow(assessment, _BRANCH, gene_disease_validity=gene_disease_validity)

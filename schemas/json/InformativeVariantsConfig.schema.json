@@ -2,7 +2,7 @@
   "$defs": {
     "InfGroup": {
       "additionalProperties": false,
-      "description": "One informative-variant scoring group (SM 19).\n\nA variant joins the FIRST group whose criteria it meets: ``clinical``\n(significant P/LP \u00b7 not_significant B/LB \u00b7 any), ``aa`` (same \u00b7 distinct \u00b7 any),\nand ``grantham`` \u2014 the sign of ``VBC_grantham \u2212 informative_grantham``\n(``non_negative`` \u2265 0 \u00b7 ``positive`` > 0 \u00b7 any). The group scores\n``count \u00d7 points_per_variant``, plus ``definitive_bonus`` once if any member\ncarries ``definitive_classification`` (Path or Benign \u2014 the 'established' call).",
+      "description": "One informative-variant scoring group (SM 19).\n\nA variant joins the FIRST group whose criteria it meets: ``clinical``\n(significant P/LP \u00b7 not_significant B/LB \u00b7 any), ``aa`` (same \u00b7 distinct \u00b7 any),\nand ``grantham`` \u2014 the sign of ``VBC_grantham \u2212 informative_grantham``\n(``non_negative`` \u2265 0, INF no more severe than the VBC \u00b7 ``non_positive`` \u2264 0,\nINF at least as severe as the VBC \u00b7 any). The group scores\n``count \u00d7 points_per_variant``, plus ``definitive_bonus`` once if any member\ncarries ``definitive_classification`` (Path or Benign \u2014 the 'established' call).",
       "properties": {
         "aa": {
           "default": "any",
@@ -44,7 +44,7 @@
           "default": "any",
           "enum": [
             "non_negative",
-            "positive",
+            "non_positive",
             "any"
           ],
           "title": "Grantham",

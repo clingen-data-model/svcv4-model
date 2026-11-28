@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "description": "One release of a namespace: the master SVCv4 specification or a derived one.\n\nThe master (``svcv4``) has no ``base``. A derived specification names the master\nrelease it copies in ``base`` (``\"svcv4:4.0\"``); its own ``version`` is independent\n(``vcep-hl-svcv4`` 1.0, 1.1, \u2026 may all rest on ``svcv4:4.0``).",
+  "properties": {
+    "base": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Derived only: the master release copied, as `svcv4:<version>`.",
+      "title": "Base"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Label"
+    },
+    "namespace": {
+      "description": "`svcv4` (master) or `<group>-svcv4` (derived).",
+      "title": "Namespace",
+      "type": "string"
+    },
+    "removed_codes": {
+      "description": "Derived only: master codes dropped from the copy (with their subtrees).",
+      "items": {
+        "type": "string"
+      },
+      "title": "Removed Codes",
+      "type": "array"
+    },
+    "version": {
+      "description": "This release's version, e.g. `4.0` (master) or `1.0` (derived).",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "namespace",
+    "version"
+  ],
+  "title": "Specification",
+  "type": "object"
+}

@@ -37,12 +37,12 @@ flowchart TD
 
 | Branch (`prediction_outcome`) | Alt-start | Parent | PRD initial | Parent total |
 |---|---|---|---|---|
-| `NO_ALT_START` (yellow) | none, or blocked by P/LP PTC | `NUL_` | `+6.0` | `−4.0 to +10.0` |
-| `ALT_START_UNPROVEN` (orange) | potential, unproven | `CDS_` | `0.0 to +6.0` | `−4.0 to +10.0` |
+| `NO_ALT_START` (yellow) | none, or blocked by P/LP PTC | `NUL_` | `+6.0` | `−8.0 to +10.0` |
+| `ALT_START_UNPROVEN` (orange) | potential, unproven | `CDS_` | `0.0 to +6.0` | `−8.0 to +10.0` |
 | `ALT_START_FUNCTIONAL` (violet) | proven functional | `CDS_` | `−1.0` (no SM 18) | `−8.0 to 0.0` |
 
-The parent code reuses `PfdParentCode` (`NUL` / `CDS`). Note the parent floor is **−4.0**
-on the yellow/orange branches (not −8.0). The `alternative_start_present`,
+The parent code reuses `PfdParentCode` (`NUL` / `CDS`). The parent floor is **−8.0**
+on every branch (SM 15 lowered it from −4.0 on yellow and orange). The `alternative_start_present`,
 `rescue_blocked_by_ptc`, and `alternative_start_functional` predictive fields record the
 first-branch-point decision.
 
@@ -95,8 +95,8 @@ Two SM 15 specifics apply to the informative step:
 
 On the yellow and orange branches the model records **both** the separate coded values and
 the one held `PRD + FXN` combined value (`prd_fxn_combined`, no distinct code — orange caps
-it `−8.0 to +9.0`). The parent total (`parent_total`) is coded `NUL_ −4.0 to +10.0`
-(yellow), `CDS_ −4.0 to +10.0` (orange), or `CDS_ −8.0 to 0.0` (violet).
+it `−8.0 to +9.0`). The parent total (`parent_total`) is coded `NUL_ −8.0 to +10.0`
+(yellow), `CDS_ −8.0 to +10.0` (orange), or `CDS_ −8.0 to 0.0` (violet).
 
 ## Out of scope
 

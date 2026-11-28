@@ -83,7 +83,7 @@ observed. The two Grantham distances (`grantham_wt_to_vbc`,
 `grantham_wt_to_informative`) gate categories 2 and 3 only. The categories key on
 P/LP/B/LB; a `VUS` informative variant is out-of-band for `MIS_INF_` scoring (the
 reused `VariantClassification` enum permits it, but it maps to no category). The
-**motif-variant** special case (category 2, +2.0 once) leans on
+**motif-variant** special case (+1.0 once) leans on
 [Determining Critical Amino Acids (SM 7)](../../reference/spec-alignment.md) and is
 deferred to that increment.
 
@@ -107,8 +107,8 @@ paths (`SplicePredictionOutcome`), and all five run the same pipeline: **SPL_PRD
 | `NMD_PREDICTED` (yellow) | frameshift + NMD | `+3.0` | `−8.0 to +10.0` |
 | `FRAMESHIFT_NO_NMD` (upper orange) | frameshift, no NMD | `−1.0 to +3.0` | `−8.0 to +10.0` |
 | `SPLICE_NO_FRAMESHIFT` (lower orange) | splice, no frameshift/NMD | `−1.0 to +3.0` | `−8.0 to +10.0` |
-| `UNCERTAIN` (blue) | uncertain | `0.0` | `−8.0 to 0.0` |
-| `UNLIKELY` (violet) | unlikely | `−1.0` | `−8.0 to +8.0` |
+| `UNCERTAIN` (blue) | uncertain | `0.0` | `−8.0 to +10.0` |
+| `UNLIKELY` (violet) | unlikely | `−1.0` | `−8.0 to 0.0` |
 
 ### Splice prediction (`SPL_PRD_`)
 

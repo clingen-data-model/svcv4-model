@@ -1,7 +1,8 @@
 """Shared, workflow-agnostic reference-scoring primitives (non-authoritative).
 
-CSpec is authoritative. The SM 18 multiplier's Suspected x Most matrix cell is 0.0 per
-SM 18 Figure 1 (resolved 2026-09-18); see ``apply_sm18_multiplier``.
+CSpec is authoritative. The SM 18 multiplier is the mechanism fraction times the
+exon-relevance fraction in every cell (SM 18 Figure 1, October 2026 draft); see
+``apply_sm18_multiplier``.
 """
 
 from __future__ import annotations
@@ -87,11 +88,10 @@ def apply_sm18_multiplier(
     None/<=0 pass through. GDV below Moderate (incl. None) -> mechanism treated as Uncertain
     -> x0 (documented project gate, SM 18 L11). None mechanism -> 0.0; None exon -> no
     reduction (x1.0, the generous default, asymmetric with mechanism by project choice).
-    Suspected x Most is special-cased to 0.0 per SM 18 Figure 1 (resolved 2026-09-18): the
-    matrix zeroes this cell rather than using either the 0.25 Suspected fraction or the 0.125
-    product. ``mechanism_only`` removes the exon-relevance axis (SM 13 whole-gene deletion):
-    the reduction is the mechanism fraction alone (exon and the Suspected x Most special-case
-    are not consulted).
+    Every cell is the product of the two fractions; Suspected x Most is 0.125 per SM 18
+    Figure 1 (October 2026 draft), which dropped the August note that zeroed it.
+    ``mechanism_only`` removes the exon-relevance axis (SM 13 whole-gene deletion): the
+    reduction is the mechanism fraction alone.
     """
     if points is None or points <= 0:
         return points
@@ -101,11 +101,7 @@ def apply_sm18_multiplier(
     if mechanism_only:
         return points * mech
     exon = 1.0 if exon_relevance is None else _EXON_FRACTION.get(exon_relevance, 1.0)
-    if gencc_mechanism == GenccMechanism.SUSPECTED and exon_relevance == ExonRelevance.MOST:
-        fraction = 0.0  # SM 18 Figure 1: this cell is zeroed, not the 0.125 product
-    else:
-        fraction = mech * exon
-    return points * fraction
+    return points * mech * exon
 
 
 def transcript_relevance_points(

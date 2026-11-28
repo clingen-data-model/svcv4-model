@@ -10,10 +10,14 @@ _X_LINKED = frozenset({MOI.XLD, MOI.XLR})
 
 
 def _pop_frq_points(faf: float | None, daft: float | None) -> float | None:
-    """POP_FRQ benignity by FAF/DAFT fold (SM 3). None when no fold is computable."""
+    """POP_FRQ benignity by FAF/DAFT fold (SM 3). None when no fold is computable.
+
+    Band lower edges are inclusive (SM 3 Figure 1). The fold is rounded to 9 decimal places
+    so a FAF at exactly 1.5x, 5x or 15x is not pushed below the edge by float division.
+    """
     if faf is None or daft is None or daft <= 0:
         return None
-    fold = faf / daft
+    fold = round(faf / daft, 9)
     if fold < 1.5:
         return 0.0
     if fold < 5.0:

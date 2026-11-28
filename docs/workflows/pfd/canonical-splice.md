@@ -44,7 +44,7 @@ flowchart TD
 | `NMD_PREDICTED` (yellow) | frameshift + NMD | `+6.0` | `−8.0 to +10.0` |
 | `FRAMESHIFT_NO_NMD` (upper orange) | frameshift, no NMD | `−1.0 to +6.0` | `−8.0 to +10.0` |
 | `SPLICE_NO_FRAMESHIFT` (lower orange) | no frameshift, no NMD | `−1.0 to +6.0` | `−8.0 to +10.0` |
-| `UNCERTAIN` (blue) | uncertain | `0.0` | `−8.0 to +8.0` |
+| `UNCERTAIN` (blue) | uncertain | `0.0` | `−8.0 to +10.0` |
 | `UNLIKELY` (violet) | unlikely | `−1.0` | `−8.0 to 0.0` |
 
 ### Predictive (`SPL_PRD_`)

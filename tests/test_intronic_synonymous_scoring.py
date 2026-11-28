@@ -58,7 +58,7 @@ def test_orange_held_prd_spa_cap_6() -> None:
 
 
 def test_blue_second_held_9() -> None:
-    # THE SM12-vs-SM11 difference: blue second held caps at +9 (canonical was +8)
+    # SM 12 blue: second held caps at +9; SPL_ caps at +10 (October 2026 draft; was +8)
     a = IntronicSynonymousAssessment(
         prediction_outcome=SplicePredictionOutcome.UNCERTAIN,
         predictive=SplicePredictiveEvidence(initial_points=0.0),
@@ -66,8 +66,8 @@ def test_blue_second_held_9() -> None:
         fxn_points=8.0,
     )
     r = reference_score_intronic_synonymous(a, gene_disease_validity=MOD)
-    assert r.held_combined["PRD+SPA+FXN"] == 9.0  # cap(2+8, +9) -- not +8
-    assert r.parent_total == 8.0  # parent clamps to +8
+    assert r.held_combined["PRD+SPA+FXN"] == 9.0  # cap(2+8, +9)
+    assert r.parent_total == 9.0  # no longer clamped to +8
 
 
 def test_lilac_benignity() -> None:

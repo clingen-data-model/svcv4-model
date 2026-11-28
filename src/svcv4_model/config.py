@@ -1,10 +1,11 @@
 """Typed **configuration model** behind SVCv4 codes.
 
-A code (e.g. ``svc:MIS_PRD_INIT_INSILICO``) is only a name; the *behaviour* behind
+A code (e.g. ``svcv4:MIS_PRD_INIT_INSILICO``) is only a name; the *behaviour* behind
 it — the numbers that turn evidence into points — lives in the ruleset's
 ``params``. This module gives those params a typed shape so the baseline
 configuration can be validated, documented, and **modified** by a specialisation
-(a scoped ruleset in its own namespace) without changing the code itself.
+(a derived specification in its own namespace, e.g. ``vcep-hl-svcv4``) without changing
+the code itself.
 
 The first configured family is the in-silico predictor initial-points code. Its
 model is a dictionary keyed by predictor tool, each holding an ordered list of
@@ -326,7 +327,7 @@ def ladder(*rows: tuple[float, float | None]) -> list[ScoreBand]:
 
 
 # --------------------------------------------------------------------------- #
-# Baseline configuration for svc:MIS_PRD_INIT_INSILICO:4.0
+# Master configuration for svcv4:MIS_PRD_INIT_INSILICO:4.0
 #
 # Transcribed from SM 6, Figure 2 ("Initial evidence points for missense variants
 # based on in-silico prediction"), as contiguous bands (each band's lower = the
@@ -416,13 +417,13 @@ MIS_PRD_INIT_INSILICO_V4 = InsilicoPredictorConfig(
         "VARITY_R": ladder(
             (-4, None),
             (-3, 0.037),
-            (-2, 0.063),
+            (-2, 0.064),  # SM 6 Fig 2, Oct 2026 draft (was 0.063)
             (-1, 0.117),
             (0, 0.252),
             (1, 0.675),
             (2, 0.842),
             (3, 0.915),
-            (4, 0.966),
+            (4, 0.965),  # SM 6 Fig 2, Oct 2026 draft (was 0.966)
         ),
         # OTHER_CALIBRATED carries no baseline bands — a specialisation supplies them.
     },
@@ -430,7 +431,7 @@ MIS_PRD_INIT_INSILICO_V4 = InsilicoPredictorConfig(
 
 
 # --------------------------------------------------------------------------- #
-# Baseline configuration for the exon-relevance codes (svc:*_PRD_EXON_REL:4.0)
+# Master configuration for the exon-relevance codes (svcv4:*_PRD_EXON_REL:4.0)
 #
 # The tier → fraction matrix from SM 6, Figure 2 (right box, "Exon Relevance
 # Matrix. Multiply Number From Prior Box by this Fraction."). The exon(s)
@@ -526,7 +527,7 @@ EXON_REL_LOF_V4 = exon_relevance_baseline(only_positive=True, mechanism_bands=[L
 
 
 # --------------------------------------------------------------------------- #
-# Informative-variants configuration (svc:*_INF:4.0) — SM 19
+# Informative-variants configuration (svcv4:*_INF:4.0) — SM 19
 #
 # An informative variant is a distinct, ranked-classified variant at the SAME
 # CODON as the VBC but a DIFFERENT nucleotide change (on an equivalent transcript).
@@ -574,7 +575,8 @@ class InfGroup(BaseModel):
     A variant joins the FIRST group whose criteria it meets: ``clinical``
     (significant P/LP · not_significant B/LB · any), ``aa`` (same · distinct · any),
     and ``grantham`` — the sign of ``VBC_grantham − informative_grantham``
-    (``non_negative`` ≥ 0 · ``positive`` > 0 · any). The group scores
+    (``non_negative`` ≥ 0, INF no more severe than the VBC · ``non_positive`` ≤ 0,
+    INF at least as severe as the VBC · any). The group scores
     ``count × points_per_variant``, plus ``definitive_bonus`` once if any member
     carries ``definitive_classification`` (Path or Benign — the 'established' call).
     """
@@ -584,7 +586,7 @@ class InfGroup(BaseModel):
     name: str
     clinical: Literal["significant", "not_significant", "any"] = "any"
     aa: Literal["same", "distinct", "any"] = "any"
-    grantham: Literal["non_negative", "positive", "any"] = "any"
+    grantham: Literal["non_negative", "non_positive", "any"] = "any"
     points_per_variant: float = 0.0
     definitive_bonus: float = 0.0
     definitive_classification: VariantClassification | None = None
@@ -647,7 +649,7 @@ class InformativeVariantsConfig(BaseModel):
             return True
         if diff is None:
             return False
-        return diff >= 0 if cond == "non_negative" else diff > 0
+        return diff >= 0 if cond == "non_negative" else diff <= 0
 
     def classify(self, v: InformativeVariant, vbc_grantham: float | None = None) -> str | None:
         """The name of the first group this variant matches, or None."""
@@ -716,14 +718,14 @@ def informative_config(params: dict) -> InformativeVariantsConfig:
     return InformativeVariantsConfig.model_validate(params)
 
 
-# --- MIS_INF: the five-group missense model (SM 19) ------------------------- #
+# --- MIS_INF: the missense groups (SM 6 Fig 4; SM 19 gates) ----------------- #
 # aa = same|distinct amino-acid change vs the VBC (same codon, different nt).
 # grantham diff = VBC_grantham − informative_grantham (distinct-AA groups only).
 _P = VariantClassification.PATHOGENIC
 _B = VariantClassification.BENIGN
 MIS_INF_V4 = InformativeVariantsConfig(
     min_star_rating=3,
-    motif_points=2.0,  # SM 7 robust deleterious motif = one virtual group-b definitive P
+    motif_points=1.0,  # SM 6/7 (Oct 2026 drafts): robust deleterious motif, +1 once (was +2)
     groups=[
         InfGroup(  # a) clinically significant, same AA
             name="a_clin_sig_same_aa",
@@ -742,11 +744,11 @@ MIS_INF_V4 = InformativeVariantsConfig(
             definitive_bonus=1.0,
             definitive_classification=_P,
         ),
-        InfGroup(  # c) not clinically significant, distinct AA, VBC−INF > 0
-            name="c_not_sig_distinct_aa_pos_grantham",
+        InfGroup(  # c) not clinically significant, distinct AA, VBC−INF <= 0 (INF >= VBC)
+            name="c_not_sig_distinct_aa_nonpos_grantham",
             clinical="not_significant",
             aa="distinct",
-            grantham="positive",
+            grantham="non_positive",
             points_per_variant=-1.0,
             definitive_bonus=-1.0,
             definitive_classification=_B,

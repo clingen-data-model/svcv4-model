@@ -6,20 +6,32 @@ Two layers, deliberately separated:
   is the ``methodType`` on an evidence-line ``Statement``. A pattern is **reusable**:
   the same pattern (e.g. ``functional-assay-assessment``) appears in many pathways.
 - ``Ruleset`` — a **specific, registered ruleset**: one node of a workflow pathway,
-  with a unique id ``svc-<scope>:<CODE>:<version>`` named for its SVCv4 code, its
+  with a unique id ``<namespace>:<CODE>:<version>`` named for its SVCv4 code, its
   own configured ``params``, and a ``parent`` (its place in the hierarchy). A
   registered ruleset is **never reused** — each pathway node is its own id, even when
   two nodes share a ``method_type`` pattern (they may carry different values).
 
-The whole **SVCv4 method** is therefore the tree of baseline ``Ruleset`` nodes; a
-specialization overrides individual nodes by id (same ``method_type``, new scoped id).
+Rulesets belong to a ``Specification`` — one release of a namespace. ``svcv4`` is
+the reserved **master** namespace for SVCv4 Sequence Variant Classification (SVC),
+with releases ``4.0``, ``4.1``, …; "SVCv4" is the human label
+for that 4.x line. The master defines every code with its default rules, values and
+points. A **derived** specification (``<group>-svcv4``, e.g. ``vcep-hl-svcv4``) has its own
+version, independent of the master's, and is based on exactly one master release —
+never on another derived one, so there are two levels at most. A derived specification is a
+**lazy full copy** of its master release: it registers only its overrides, additions
+and removed codes, and every other code resolves to the master node, re-namespaced.
+
+The whole **SVCv4 method** is therefore the tree of master ``Ruleset`` nodes; a
+derived specification overrides individual nodes by id (same ``method_type``, its own
+namespace).
 """
 
 from __future__ import annotations
 
+import re
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from svcv4_model.config import (
     CDS_INF_V4,
@@ -34,6 +46,27 @@ from svcv4_model.config import (
 GROUP = Literal["rollup", "router", "initial", "adjuster", "module"]
 DATA_ROLE = Literal["input", "gate", "router", "provenance"]
 OUTPUT_KIND = Literal["points", "multiplier", "route"]
+
+MASTER_NAMESPACE = "svcv4"
+MASTER_VERSION = "4.0"
+# lowercase group tokens joined by single hyphens, ending in -svcv4 (e.g. vcep-hl-svcv4)
+_DERIVED_NAMESPACE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-svcv4$")
+_VERSION = re.compile(r"^[0-9]+(?:\.[0-9]+)*$")
+
+
+def _check_namespace(namespace: str) -> str:
+    if namespace != MASTER_NAMESPACE and not _DERIVED_NAMESPACE.match(namespace):
+        raise ValueError(
+            f"namespace '{namespace}' must be '{MASTER_NAMESPACE}' (master) or "
+            "'<group>-svcv4' with lowercase tokens, e.g. 'vcep-hl-svcv4' (derived)"
+        )
+    return namespace
+
+
+def _check_version(version: str) -> str:
+    if not _VERSION.match(version):
+        raise ValueError(f"version '{version}' must be dotted numbers, e.g. '4.0'")
+    return version
 
 
 class DataItemSpec(BaseModel):
@@ -63,17 +96,76 @@ class AssessmentType(BaseModel):
     description: str | None = None
 
 
+class Specification(BaseModel):
+    """One release of a namespace: the master SVCv4 specification or a derived one.
+
+    The master (``svcv4``) has no ``base``. A derived specification names the master
+    release it copies in ``base`` (``"svcv4:4.0"``); its own ``version`` is independent
+    (``vcep-hl-svcv4`` 1.0, 1.1, … may all rest on ``svcv4:4.0``).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    namespace: str = Field(description="`svcv4` (master) or `<group>-svcv4` (derived).")
+    version: str = Field(
+        description="This release's version, e.g. `4.0` (master) or `1.0` (derived)."
+    )
+    base: str | None = Field(
+        default=None,
+        description="Derived only: the master release copied, as `svcv4:<version>`.",
+    )
+    removed_codes: list[str] = Field(
+        default_factory=list,
+        description="Derived only: master codes dropped from the copy (with their subtrees).",
+    )
+    label: str | None = None
+    description: str | None = None
+
+    @field_validator("namespace")
+    @classmethod
+    def _namespace_shape(cls, v: str) -> str:
+        return _check_namespace(v)
+
+    @field_validator("version")
+    @classmethod
+    def _version_shape(cls, v: str) -> str:
+        return _check_version(v)
+
+    @model_validator(mode="after")
+    def _two_levels(self) -> Specification:
+        if self.namespace == MASTER_NAMESPACE:
+            if self.base is not None or self.removed_codes:
+                raise ValueError("the master specification has no base and removes no codes")
+            return self
+        if self.base is None:
+            raise ValueError(f"derived specification {self.id} needs a base master release")
+        base_ns, _, base_version = self.base.partition(":")
+        if base_ns != MASTER_NAMESPACE or not _VERSION.match(base_version):
+            raise ValueError(
+                f"base '{self.base}' must be a master release 'svcv4:<version>' — "
+                "a derived specification cannot be derived from another derived one"
+            )
+        return self
+
+    @property
+    def id(self) -> str:
+        return f"{self.namespace}:{self.version}"
+
+
 class Ruleset(BaseModel):
     """A specific registered ruleset — one node of a pathway. Its id is never reused."""
 
     model_config = ConfigDict(extra="forbid")
 
-    id: str = Field(description="`svc-<scope>:<CODE>:<version>` — value of `specifiedBy.id`.")
+    id: str = Field(description="`<namespace>:<CODE>:<version>` — value of `specifiedBy.id`.")
     code: str = Field(description="The SVCv4 code this node produces, e.g. `MIS_PRD_EXON_REL`.")
     label: str = Field(description="Human method name for this exact pathway node.")
     method_type: str = Field(description="The AssessmentType (pattern) this instantiates.")
-    scope: str = Field(description="`baseline` or a specialisation scope, e.g. `gene-MYH7`.")
-    version: str = Field(default="4.0")
+    namespace: str = Field(
+        default=MASTER_NAMESPACE,
+        description="`svcv4` (master) or a derived namespace, e.g. `vcep-hl-svcv4`.",
+    )
+    version: str = Field(default=MASTER_VERSION, description="The specification release.")
     parent: str | None = Field(default=None, description="Parent ruleset id (hierarchy).")
     params: dict[str, Any] = Field(default_factory=dict)
     provisional: bool = Field(
@@ -86,12 +178,15 @@ class Ruleset(BaseModel):
     @field_validator("id")
     @classmethod
     def _id_shape(cls, v: str) -> str:
-        if not (v.startswith("svc:") or v.startswith("svc-")) or v.count(":") != 2:
-            raise ValueError(
-                "Ruleset id must be 'svc:<CODE>:<version>' (baseline) or "
-                "'svc-<scope>:<CODE>:<version>' (specialisation)"
-            )
+        parse_ruleset_id(v)
         return v
+
+    @model_validator(mode="after")
+    def _id_matches_fields(self) -> Ruleset:
+        expected = make_ruleset_id(self.namespace, self.code, self.version)
+        if self.id != expected:
+            raise ValueError(f"ruleset id '{self.id}' disagrees with its fields ('{expected}')")
+        return self
 
 
 # --------------------------------------------------------------------------- #
@@ -99,17 +194,19 @@ class Ruleset(BaseModel):
 # --------------------------------------------------------------------------- #
 
 
-def make_ruleset_id(scope: str, code: str, version: str = "4.0") -> str:
-    """Baseline ids are ``svc:<CODE>:<version>``; specialisations
-    ``svc-<scope>:<CODE>:<version>``."""
-    ns = "svc" if scope == "baseline" else f"svc-{scope}"
-    return f"{ns}:{code}:{version}"
+def make_ruleset_id(namespace: str, code: str, version: str = MASTER_VERSION) -> str:
+    """Ruleset ids are ``<namespace>:<CODE>:<version>`` — ``svcv4:POP_FRQ:4.0`` (master),
+    ``vcep-hl-svcv4:POP_FRQ:1.0`` (derived)."""
+    return f"{namespace}:{code}:{version}"
 
 
 def parse_ruleset_id(rid: str) -> tuple[str, str, str]:
-    ns, code, version = rid.split(":")
-    scope = "baseline" if ns == "svc" else ns.removeprefix("svc-")
-    return scope, code, version
+    """Split ``<namespace>:<CODE>:<version>``; raises ``ValueError`` on a malformed id."""
+    parts = rid.split(":")
+    if len(parts) != 3 or not parts[1]:
+        raise ValueError(f"ruleset id '{rid}' must be '<namespace>:<CODE>:<version>'")
+    namespace, code, version = parts
+    return _check_namespace(namespace), code, _check_version(version)
 
 
 # --------------------------------------------------------------------------- #
@@ -118,6 +215,39 @@ def parse_ruleset_id(rid: str) -> tuple[str, str, str]:
 
 ASSESSMENT_TYPES: dict[str, AssessmentType] = {}
 RULESETS: dict[str, Ruleset] = {}
+SPECIFICATIONS: dict[str, Specification] = {}
+
+
+def register_specification(
+    namespace: str,
+    version: str,
+    *,
+    base: str | None = None,
+    removed_codes: list[str] | tuple[str, ...] = (),
+    label: str | None = None,
+    description: str | None = None,
+) -> Specification:
+    """Register one specification release. A derived release's ``base`` must already be
+    a registered master release, and every removed code must exist in it."""
+    spec = Specification(
+        namespace=namespace,
+        version=version,
+        base=base,
+        removed_codes=list(removed_codes),
+        label=label,
+        description=description,
+    )
+    if spec.id in SPECIFICATIONS:
+        raise ValueError(f"specification already registered (no reuse): {spec.id}")
+    if spec.base is not None:
+        if spec.base not in SPECIFICATIONS:
+            raise ValueError(f"base {spec.base} of {spec.id} is not a registered release")
+        base_ns, _, base_version = spec.base.partition(":")
+        for code in spec.removed_codes:
+            if make_ruleset_id(base_ns, code, base_version) not in RULESETS:
+                raise ValueError(f"cannot remove {code}: not a code of {spec.base}")
+    SPECIFICATIONS[spec.id] = spec
+    return spec
 
 
 def _pat(
@@ -152,26 +282,57 @@ def ruleset(
     method_type: str,
     *,
     parent: str | None = None,
-    scope: str = "baseline",
-    version: str = "4.0",
+    namespace: str = MASTER_NAMESPACE,
+    version: str | None = None,
     params: dict[str, Any] | None = None,
     provisional: bool = False,
     description: str | None = None,
 ) -> Ruleset:
+    """Register one ruleset node in a registered specification release.
+
+    In a derived release, a code the master also defines is an **override**: it must
+    keep the master's ``method_type`` and, when no ``parent`` is given, keeps the
+    master's place in the tree. Any other code is an **addition**. Removed codes can
+    be neither overridden nor used as a parent.
+
+    ``version`` defaults to the master release only for the master namespace; a derived
+    release's version is its own, so it must be given explicitly.
+    """
+    if version is None:
+        if namespace != MASTER_NAMESPACE:
+            raise ValueError(f"{namespace}:{code} needs an explicit version (derived release)")
+        version = MASTER_VERSION
     if method_type not in ASSESSMENT_TYPES:
         raise ValueError(f"unknown method_type '{method_type}' for {code}")
-    rid = make_ruleset_id(scope, code, version)
+    spec = SPECIFICATIONS.get(make_spec_id(namespace, version))
+    if spec is None:
+        raise ValueError(f"specification {namespace}:{version} is not registered")
+    rid = make_ruleset_id(namespace, code, version)
     if rid in RULESETS:
         raise ValueError(f"ruleset id already registered (no reuse): {rid}")
-    parent_id = make_ruleset_id(scope, parent, version) if parent else None
-    if parent_id and parent_id not in RULESETS:
-        raise ValueError(f"parent {parent_id} not registered before {rid}")
+    if spec.base is not None:
+        if _removed_in(spec, code):
+            raise ValueError(f"{code} is removed in {spec.id}; it cannot be overridden")
+        master = _master_node(spec, code)
+        if master is not None:
+            if master.method_type != method_type:
+                raise ValueError(
+                    f"override {rid} must keep the master method_type '{master.method_type}'"
+                )
+            if parent is None and master.parent is not None:
+                parent = parse_ruleset_id(master.parent)[1]
+    parent_id = make_ruleset_id(namespace, parent, version) if parent else None
+    if parent_id is not None:
+        try:
+            resolve(parent_id)
+        except KeyError:
+            raise ValueError(f"parent {parent_id} not registered before {rid}") from None
     r = Ruleset(
         id=rid,
         code=code,
         label=label,
         method_type=method_type,
-        scope=scope,
+        namespace=namespace,
         version=version,
         parent=parent_id,
         params=params or {},
@@ -182,16 +343,97 @@ def ruleset(
     return r
 
 
+def make_spec_id(namespace: str = MASTER_NAMESPACE, version: str = MASTER_VERSION) -> str:
+    return f"{namespace}:{version}"
+
+
+def _master_node(spec: Specification, code: str) -> Ruleset | None:
+    """The master node a derived release copies for ``code`` (None if it has none)."""
+    base_ns, _, base_version = (spec.base or "").partition(":")
+    return RULESETS.get(make_ruleset_id(base_ns, code, base_version))
+
+
+def _removed_in(spec: Specification, code: str) -> bool:
+    """True when ``code`` or any of its master ancestors is removed in ``spec``."""
+    node = _master_node(spec, code)
+    if code in spec.removed_codes:
+        return True
+    while node is not None and node.parent is not None:
+        node = RULESETS[node.parent]
+        if node.code in spec.removed_codes:
+            return True
+    return False
+
+
 def resolve(rid: str) -> Ruleset:
-    return RULESETS[rid]
+    """The ruleset behind an id. In a derived release, a code it does not override
+    resolves to its master node, copied under the derived id (the lazy full copy).
+    Raises ``KeyError`` for an unknown or removed code."""
+    if rid in RULESETS:
+        return RULESETS[rid]
+    namespace, code, version = parse_ruleset_id(rid)
+    spec = SPECIFICATIONS.get(make_spec_id(namespace, version))
+    if spec is None or spec.base is None:
+        raise KeyError(rid)
+    if _removed_in(spec, code):
+        raise KeyError(f"{rid} (removed in {spec.id})")
+    master = _master_node(spec, code)
+    if master is None:
+        raise KeyError(rid)
+    parent = (
+        make_ruleset_id(namespace, parse_ruleset_id(master.parent)[1], version)
+        if master.parent
+        else None
+    )
+    return master.model_copy(
+        update={"id": rid, "namespace": namespace, "version": version, "parent": parent}
+    )
 
 
 def children(rid: str) -> list[Ruleset]:
-    return [r for r in RULESETS.values() if r.parent == rid]
+    """The child nodes of ``rid``; in a derived release, overrides and additions
+    first, then the master's remaining children as lazy copies."""
+    kids = [r for r in RULESETS.values() if r.parent == rid]
+    namespace, code, version = parse_ruleset_id(rid)
+    spec = SPECIFICATIONS.get(make_spec_id(namespace, version))
+    if spec is None or spec.base is None:
+        return kids
+    master = _master_node(spec, code)
+    if master is None:
+        return kids
+    seen = {r.code for r in kids}
+    for m in [r for r in RULESETS.values() if r.parent == master.id]:
+        if m.code in seen:
+            continue
+        try:
+            copy = resolve(make_ruleset_id(namespace, m.code, version))
+        except KeyError:
+            continue  # removed in this release
+        if copy.parent == rid:  # an override may have moved elsewhere
+            kids.append(copy)
+    return kids
 
 
-def roots(scope: str = "baseline") -> list[Ruleset]:
-    return [r for r in RULESETS.values() if r.parent is None and r.scope == scope]
+def roots(namespace: str = MASTER_NAMESPACE, version: str = MASTER_VERSION) -> list[Ruleset]:
+    """The top-level nodes of a specification release."""
+    spec = SPECIFICATIONS.get(make_spec_id(namespace, version))
+    if spec is None or spec.base is None:
+        return [
+            r
+            for r in RULESETS.values()
+            if r.parent is None and r.namespace == namespace and r.version == version
+        ]
+    base_ns, _, base_version = spec.base.partition(":")
+    found: dict[str, Ruleset] = {}
+    for m in roots(base_ns, base_version):
+        try:
+            found[m.code] = resolve(make_ruleset_id(namespace, m.code, version))
+        except KeyError:
+            continue
+    for r in RULESETS.values():
+        if r.parent is None and r.namespace == namespace and r.version == version:
+            found[r.code] = r
+    return list(found.values())
 
 
 # --------------------------------------------------------------------------- #
@@ -216,7 +458,7 @@ _pat(
     -6.0,
     0.0,
     ("fold_thresholds",),
-    (_di("faf", "input", "gnomAD FAF 0.00072"), _di("daft", "input", "0.000118")),
+    (_di("faf", "input", "gnomAD FAF 0.000072"), _di("daft", "input", "0.0000118")),
 )
 _pat(
     "population-observation-homo-hemizygote-assessment",
@@ -559,8 +801,15 @@ _pat(
 
 
 # --------------------------------------------------------------------------- #
-# baseline rulesets (the SVCv4 method as a hierarchy) — parent-first
+# master rulesets (the SVCv4 method as a hierarchy) — parent-first
 # --------------------------------------------------------------------------- #
+
+register_specification(
+    MASTER_NAMESPACE,
+    MASTER_VERSION,
+    label="SVCv4 (svcv4 4.0) master specification",
+    description="Every SVCv4 code and subcode with its default rules, values and points.",
+)
 
 # SVCV4 — the whole method: the top-level classification Statement's specifiedBy.
 ruleset("SVCV4", "SVCv4 classification method", "svcv4-method-assessment")
@@ -758,7 +1007,7 @@ ruleset(
         "SAME codon (different nucleotide, ≥ 3-star / expert panel) joins one of five "
         "groups by clinical significance, same/distinct AA, and the Grantham difference "
         "(VBC−INF): (a) clin-sig same-AA +2 (b) clin-sig distinct-AA, VBC−INF≥0 +1 "
-        "(c) not-sig distinct-AA, VBC−INF>0 −1 (d) not-sig same-AA −2 (e) other 0. Each "
+        "(c) not-sig distinct-AA, VBC−INF≤0 −1 (d) not-sig same-AA −2 (e) other 0. Each "
         "group scores count×points, +an equal 'definitive' bonus if it holds a Path (or "
         "Benign) call; sums add, cap ±8. A VBC in a robust deleterious motif (SM 7, "
         "motif_qualifying) awards +2 once as a virtual group-b P — only when there are no "
@@ -964,14 +1213,28 @@ ruleset(
 
 
 # --------------------------------------------------------------------------- #
-# example specialisation — override ONE node by id (same methodType, new scoped id)
+# example derived specification — override ONE node by id (same methodType, own namespace)
 # --------------------------------------------------------------------------- #
+
+# A derived release is a lazy full copy of svcv4 4.0: every code it does not override
+# or remove resolves to the master node under vcep-cm-svcv4:<CODE>:1.0. The derived
+# version (1.0) is the group's own, independent of the master release it rests on.
+# NOTE: this example re-thresholds REVEL's bands. Under the proposed range-named
+# subcode policy that is a definitional change (a new subcode), not a points-only
+# override; it stays here as the registry example until those subcodes are modeled.
+register_specification(
+    "vcep-cm-svcv4",
+    "1.0",
+    base=make_spec_id(MASTER_NAMESPACE, MASTER_VERSION),
+    label="Example Cardiomyopathy VCEP specification (MYH7)",
+)
 
 ruleset(
     "MIS_PRD_INIT_INSILICO",
     "In-silico predictor initial points (MYH7-recalibrated)",
     "insilico-predictor-assessment",
-    scope="gene-MYH7",
+    namespace="vcep-cm-svcv4",
+    version="1.0",
     params={
         # narrow the menu to the gene's validated predictor and pin it,
         "selectable_tools": ["REVEL"],
