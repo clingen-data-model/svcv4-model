@@ -202,7 +202,9 @@ classification** roll-up above.
 
 Refinements still open (tracked in each section and in `known-gaps`):
 
-- **`NCG` / `REG`** PFD parent codes (non-coding / regulatory) — not yet modeled.
+- **`NCG` / `REG`** PFD parent codes (non-coding / regulatory) — modeled with a reference scorer
+  (see the [Regulatory & Non-coding](../../workflows/pfd/regulatory-noncoding.md) workflow); not
+  yet in the scoring map's worked cells.
 - Image-only spec details reproduced as flagged assumptions: `LOC_SEG` Figure-2 per-affected tiers,
   the `LOC_PHE` `+2.0` band, the SM 6 blue/violet cap inversion.
 - Reconciling the **practice-set illustrative targets** with the finalized cell/pipeline values.

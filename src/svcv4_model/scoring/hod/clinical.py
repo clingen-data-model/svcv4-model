@@ -15,14 +15,18 @@ from svcv4_model.case import (
     AgeMatchedPenetrance,
     Case,
     CoOccurrenceLikelihood,
+    Mde,
     PhaseConfidence,
     PhenoSeverity,
     PhenoSpecificity,
     Sex,
     TriState,
+    Vbc,
+    VbcRegion,
     Zygosity,
 )
 from svcv4_model.case_control import CaseControlStudyEvidence
+from svcv4_model.mechanism import ExonRelevance
 from svcv4_model.scoring.result import ScoreResult
 
 _RECESSIVE_XL = frozenset({MOI.AR, MOI.XLD, MOI.XLR})
@@ -52,6 +56,35 @@ def _classify(classification: str | None) -> str | None:
     if c in {"LB", "LIKELY_BENIGN"}:
         return "LB"
     return None
+
+
+def _transcript_gate(code: str, pts: float, vbc: Vbc | None, prov: list[str]) -> float:
+    """Apply the SM 4 Tables 1-3 header gate (October 2026 draft) to a pathogenic CLN cell.
+
+    Points are assigned only when the exon(s) containing the VBC are in **all** clinically
+    relevant transcripts, and are halved for **most**. Any other presence (``FEW``) means the
+    row does not apply: 0.0, recorded with provenance. When the presence is not captured the
+    points stand and provenance says so. Whether this is the same All/Most/Few classification
+    as SM 18, and what applies to "some" or "none", are open questions for the authors.
+    """
+    presence = vbc.exon_in_relevant_transcripts if vbc is not None else None
+    if presence is None:
+        prov.append(
+            f"{code}: transcript gate not captured (vbc.exon_in_relevant_transcripts) -> "
+            "points stand as if the exon is in all relevant transcripts."
+        )
+        return pts
+    if presence == ExonRelevance.ALL:
+        return pts
+    if presence == ExonRelevance.MOST:
+        gated = pts * 0.5
+        prov.append(f"{code}: {pts} x0.5 = {gated} (exon in MOST relevant transcripts, SM 4)")
+        return gated
+    prov.append(
+        f"{code}: 0.0 -- the row does not apply (exon in {presence.value} relevant transcripts; "
+        "SM 4 assigns points only for ALL, halved for MOST)."
+    )
+    return 0.0
 
 
 def reference_score_cln_uaf(case: Case, *, moi: MOI | None) -> ScoreResult:
@@ -152,10 +185,13 @@ _CLN_AFF_POINTS = {
 }
 
 
-def reference_score_cln_aff_mono(case: Case, *, moi: MOI | None) -> ScoreResult:
+def reference_score_cln_aff_mono(
+    case: Case, *, moi: MOI | None, vbc: Vbc | None = None
+) -> ScoreResult:
     """Compute the reference (NON-AUTHORITATIVE) CLN_AFF pathogenic points for one affected
     monoallelic proband (SM 4 Table 1). CSpec is authoritative. ``moi`` accepted for signature
     parity (Table 1 has no MOI axis; table selection/routing is deferred to aggregation).
+    ``vbc`` carries the transcript gate (``exon_in_relevant_transcripts``).
     """
     prov: list[str] = [
         'CLN: "CLN" is the HOD grouping label; scored per Case (table selection + cross-proband '
@@ -185,7 +221,49 @@ def reference_score_cln_aff_mono(case: Case, *, moi: MOI | None) -> ScoreResult:
             tier = "middle"
         pts = _CLN_AFF_POINTS[pheno][tier]
         prov.append(f"CLN_AFF: {pts} (phenotype={pheno}, tier={tier})")
+        pts = _transcript_gate("CLN_AFF", pts, vbc, prov)
 
+    return ScoreResult(
+        parent_code="CLN",
+        sub_code_points={"CLN_AFF": pts},
+        parent_total=pts,
+        provenance=prov,
+        authoritative=False,
+    )
+
+
+# SM 4 Table 1 hotspot row (October 2026 draft): (minimum report count, points).
+_CLN_AFF_HOTSPOT_BINS = ((10, 2.0), (2, 1.0))
+
+
+def reference_score_cln_aff_hotspot(vbc: Vbc | None, *, moi: MOI | None) -> ScoreResult:
+    """Compute the reference (NON-AUTHORITATIVE) CLN_AFF points from the SM 4 Table 1 cancer
+    hotspot row (October 2026 draft). CSpec is authoritative.
+
+    VBC reported >= 10 times in a cancer hotspot database: +2.0; 2-9 times: +1.0; fewer, or not
+    captured: no row (``_ND``). ASSUMPTION (open question for the authors): the row sits under
+    "points per proband" but a hotspot count is a property of the variant, so it is scored
+    **once per VBC**. The caller adds this result once to ``reference_aggregate_cln_cases``
+    alongside the per-proband results (the per-proband combine does not add it). Table 1 is the
+    monoallelic table, so an AR MDE has no hotspot row. The Tables 1-3 transcript gate applies.
+    """
+    prov: list[str] = [
+        'CLN: "CLN" is the HOD grouping label; the hotspot row is scored once per VBC '
+        "(an open question: SM 4 lists it under points per proband)."
+    ]
+    if moi == MOI.AR:
+        prov.append("CLN_AFF hotspot: NA (AR MDE -- the hotspot row is in Table 1, monoallelic)")
+        return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
+    count = vbc.cancer_hotspot_report_count if vbc is not None else None
+    if count is None:
+        prov.append("CLN_AFF hotspot: _ND (vbc.cancer_hotspot_report_count not captured)")
+        return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
+    pts = next((p for n, p in _CLN_AFF_HOTSPOT_BINS if count >= n), None)
+    if pts is None:
+        prov.append(f"CLN_AFF hotspot: _ND ({count} report(s); the row needs at least 2)")
+        return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
+    prov.append(f"CLN_AFF hotspot: {pts} ({count} reports in a cancer hotspot database)")
+    pts = _transcript_gate("CLN_AFF", pts, vbc, prov)
     return ScoreResult(
         parent_code="CLN",
         sub_code_points={"CLN_AFF": pts},
@@ -223,10 +301,13 @@ def _biallelic_column(case: Case) -> str | None:
     return "none"
 
 
-def reference_score_cln_aff_biallelic(case: Case, *, moi: MOI | None) -> ScoreResult:
+def reference_score_cln_aff_biallelic(
+    case: Case, *, moi: MOI | None, vbc: Vbc | None = None
+) -> ScoreResult:
     """Compute the reference (NON-AUTHORITATIVE) CLN_AFF pathogenic points for one affected
     biallelic proband (SM 4 Table 2). CSpec is authoritative. ``moi`` accepted for signature
     parity (Table 2 has no MOI axis; table selection/routing is deferred to aggregation).
+    ``vbc`` carries the transcript gate (``exon_in_relevant_transcripts``).
     """
     prov: list[str] = [
         'CLN: "CLN" is the HOD grouping label; scored per Case (table selection + cross-proband '
@@ -271,6 +352,7 @@ def reference_score_cln_aff_biallelic(case: Case, *, moi: MOI | None) -> ScoreRe
 
     pts = _TABLE2[row][col]
     prov.append(f"CLN_AFF: {pts} (biallelic Table 2, column={col}, row={row})")
+    pts = _transcript_gate("CLN_AFF", pts, vbc, prov)
     return ScoreResult(
         parent_code="CLN",
         sub_code_points={"CLN_AFF": pts},
@@ -280,24 +362,63 @@ def reference_score_cln_aff_biallelic(case: Case, *, moi: MOI | None) -> ScoreRe
     )
 
 
-_CLN_DNV_POINTS = {
-    PhenoSpecificity.SPECIFIC: (7.0, 2.0),  # (confirmed, unconfirmed)
-    PhenoSpecificity.CONSISTENT: (4.0, 1.0),
-    PhenoSpecificity.INCONSISTENT: (0.0, 0.0),
+_CLN_DNV_CONFIRMED = {
+    PhenoSpecificity.SPECIFIC: 7.0,
+    PhenoSpecificity.CONSISTENT: 4.0,
+    PhenoSpecificity.INCONSISTENT: 0.0,
 }
+# SM 4 Table 3 (October 2026 draft): unconfirmed parentage, binned by the MDE's overall de novo
+# rate (percent). Each entry is (lower edge, points); a rate scores the first entry whose lower
+# edge it reaches. The table's underlined ">" reads as ">=", so 50% and 5% are inclusive lower
+# edges. ASSUMPTION (open question for the authors): the printed bands leave gaps (49-50%,
+# 9-10%). Each lower edge is treated as inclusive and each band runs up to the next edge, so
+# 49.5% is in the 10-49% band and 9.5% is in the 5-9% band (SPECIFIC) or the <=9% band
+# (CONSISTENT). An unknown rate scores the bottom band (0.0).
+_CLN_DNV_UNCONFIRMED_BINS: dict[PhenoSpecificity, tuple[tuple[float, float], ...]] = {
+    PhenoSpecificity.SPECIFIC: ((50.0, 6.0), (10.0, 4.0), (5.0, 3.0), (0.0, 0.0)),
+    PhenoSpecificity.CONSISTENT: ((50.0, 3.0), (10.0, 2.0), (0.0, 0.0)),
+}
+_CLN_DNV_NON_CODING_CONFIRMED_MAX = 1.0
 _BIALLELIC_MOI = frozenset({MOI.AR, MOI.XLR})
 
 
+def _unconfirmed_dnv_points(row: PhenoSpecificity, rate: float | None) -> tuple[float, str]:
+    """Points and a bin label for an unconfirmed-parentage de novo (SM 4 Table 3)."""
+    if row == PhenoSpecificity.INCONSISTENT:
+        return 0.0, "phenotype not consistent"
+    if rate is None:
+        return 0.0, "de novo rate unknown"
+    for edge, pts in _CLN_DNV_UNCONFIRMED_BINS[row]:
+        if rate >= edge:
+            return pts, f"de novo rate {rate}% (bin >= {edge}%)"
+    return 0.0, f"de novo rate {rate}%"  # unreachable (the bottom edge is 0.0)
+
+
 def reference_score_cln_dnv(
-    case: Case, *, moi: MOI | None, is_biallelic: bool | None = None
+    case: Case,
+    *,
+    moi: MOI | None,
+    is_biallelic: bool | None = None,
+    vbc: Vbc | None = None,
+    mde: Mde | None = None,
 ) -> ScoreResult:
     """Compute the reference (NON-AUTHORITATIVE) CLN_DNV de-novo points for one affected proband
-    (SM 4 Table 3), additive on CLN_AFF. CSpec is authoritative. The mono-vs-biallelic
-    phenotype-consistency fold (biallelic disorders use the CONSISTENT row; SPECIFIC is mono-only)
-    is driven by ``is_biallelic`` when given -- the per-proband combiner passes its routing
-    decision, which correctly handles XLR-by-sex and SD-by-zygosity. When ``is_biallelic`` is None
-    (standalone callers) it falls back to the sex-agnostic ``moi in {AR, XLR}`` heuristic. The +7.0
-    region caveat is not applied (no VBC-region annotation).
+    (SM 4 Table 3, October 2026 draft), additive on CLN_AFF. CSpec is authoritative.
+
+    - **Confirmed parentage:** SPECIFIC +7.0, CONSISTENT +4.0.
+    - **Unconfirmed parentage:** binned by ``mde.de_novo_rate_percent`` (SPECIFIC +6/+4/+3/0,
+      CONSISTENT +3/+2/0; unknown rate -> 0.0). In a biallelic (recessive) disorder an
+      unconfirmed de novo scores 0.0.
+    - **Non-coding VBC** (``vbc.region == NON_CODING``, beyond -16 acceptor / +5 donor):
+      confirmed at most +1.0, unconfirmed 0.0.
+    - **Mitochondrial MOI:** not applicable (no points recorded).
+    - **Transcript gate** (Tables 1-3 header): halved when the VBC's exon is in MOST relevant
+      transcripts, 0.0 when in FEW.
+
+    The mono-vs-biallelic fold (biallelic disorders use the CONSISTENT row; SPECIFIC is
+    mono-only) is driven by ``is_biallelic`` when given -- the per-proband combiner passes its
+    routing decision, which handles XLR-by-sex and SD-by-zygosity. When ``is_biallelic`` is None
+    (standalone callers) it falls back to the sex-agnostic ``moi in {AR, XLR}`` heuristic.
     """
     prov: list[str] = [
         'CLN: "CLN" is the HOD grouping label; scored per Case (cross-proband sum + summing '
@@ -307,6 +428,9 @@ def reference_score_cln_dnv(
     if pheno is None:
         prov.append("CLN_DNV: _ND (no pheno_specificity_for_mde)")
         return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
+    if moi == MOI.MT:
+        prov.append("CLN_DNV: NA (mitochondrial MDE -- SM 4 does not use de novo evidence)")
+        return ScoreResult(parent_code="CLN", provenance=prov, authoritative=False)
 
     biallelic = moi in _BIALLELIC_MOI if is_biallelic is None else is_biallelic
     row = pheno
@@ -315,13 +439,36 @@ def reference_score_cln_dnv(
         prov.append("CLN_DNV: biallelic disorder -> SPECIFIC folds to CONSISTENT.")
 
     confirmed = case.confirmed_parental_relationship == TriState.TRUE
-    pts = _CLN_DNV_POINTS[row][0 if confirmed else 1]
-    if row == PhenoSpecificity.SPECIFIC and confirmed:
+    region = vbc.region if vbc is not None else None
+    rate = mde.de_novo_rate_percent if mde is not None else None
+
+    if region == VbcRegion.NON_CODING:
+        if row == PhenoSpecificity.INCONSISTENT or not confirmed:
+            pts = 0.0
+        else:
+            pts = _CLN_DNV_NON_CODING_CONFIRMED_MAX
         prov.append(
-            "CLN_DNV: +7.0 ** -- SM 4 recommends reducing this if the VBC is outside "
-            "coding/adjacent-intronic regions; not applied (no VBC-region annotation)."
+            f"CLN_DNV: {pts} (non-coding VBC row, confirmed_parental={confirmed}; "
+            "SM 4: confirmed at most +1.0, unconfirmed 0.0)"
         )
-    prov.append(f"CLN_DNV: {pts} (row={row.value}, confirmed_parental={confirmed})")
+    elif confirmed:
+        pts = _CLN_DNV_CONFIRMED[row]
+        prov.append(f"CLN_DNV: {pts} (row={row.value}, confirmed parentage)")
+    elif biallelic:
+        pts = 0.0
+        prov.append(
+            "CLN_DNV: 0.0 (unconfirmed parentage in a biallelic disorder -- SM 4 awards no "
+            "evidence; the de novo rate is not consulted)"
+        )
+    else:
+        pts, label = _unconfirmed_dnv_points(row, rate)
+        prov.append(f"CLN_DNV: {pts} (row={row.value}, unconfirmed parentage, {label})")
+    if region is None:
+        prov.append(
+            "CLN_DNV: VBC region not captured -> the coding rows apply (SM 4's non-coding row "
+            "needs vbc.region = NON_CODING)."
+        )
+    pts = _transcript_gate("CLN_DNV", pts, vbc, prov)
 
     return ScoreResult(
         parent_code="CLN",
@@ -418,13 +565,11 @@ def _route_cln_aff(case: Case, moi: MOI | None) -> Callable[..., ScoreResult] | 
 
 def _is_de_novo(case: Case) -> bool:
     """Infer de-novo occurrence (no ``de_novo`` field on Case -- a flagged model gap): both parents
-    present as relatives and both lacking the VBC, with confirmed parentage."""
+    present as relatives and both genotyped VBC-negative (SM 4: no evidence from parents who were
+    not genotyped). Parentage confirmation is not part of eligibility -- it selects the Table 3
+    column (confirmed vs unconfirmed)."""
     parents = [r for r in case.relatives if r.parent_of_proband == TriState.TRUE]
-    return (
-        len(parents) >= 2
-        and all(r.vbc_exists == TriState.FALSE for r in parents)
-        and case.confirmed_parental_relationship == TriState.TRUE
-    )
+    return len(parents) >= 2 and all(r.vbc_exists == TriState.FALSE for r in parents)
 
 
 def _merge(merged: dict[str, float], result: ScoreResult, prov: list[str]) -> None:
@@ -439,7 +584,9 @@ def _merge(merged: dict[str, float], result: ScoreResult, prov: list[str]) -> No
     prov.extend(lines)
 
 
-def reference_score_cln_proband(case: Case, *, moi: MOI | None) -> ScoreResult:
+def reference_score_cln_proband(
+    case: Case, *, moi: MOI | None, vbc: Vbc | None = None, mde: Mde | None = None
+) -> ScoreResult:
     """Compute the reference (NON-AUTHORITATIVE) per-proband CLN combine (aggregation Inc 3a).
 
     Routes the affected-counting table (mono/biallelic by MOI/sex/zygosity), then imposes the SM 4
@@ -447,7 +594,9 @@ def reference_score_cln_proband(case: Case, *, moi: MOI | None) -> ScoreResult:
     (``pheno_specificity_for_mde in {SPECIFIC, CONSISTENT}``) -> CLN_AFF (routed) + CLN_ALT (unless
     AR, SM 4 L186) + CLN_DNV (only if de-novo inferred and CLN_AFF scored); else -> CLN_UAF. Merges
     the scored CLN_* sub-codes into one per-proband ScoreResult. Cross-proband summation (3b) and
-    CLN_CCS exclusivity + POP_FRQ gating (3c) follow. CSpec is authoritative.
+    CLN_CCS exclusivity + POP_FRQ gating (3c) follow. ``vbc`` / ``mde`` carry the variant- and
+    disease-level inputs (VBC region, MDE de novo rate) the CLN_DNV table reads. CSpec is
+    authoritative.
     """
     prov: list[str] = [
         "CLN: per-proband combine (reference); cross-proband sum + CLN_CCS exclusivity + "
@@ -461,26 +610,28 @@ def reference_score_cln_proband(case: Case, *, moi: MOI | None) -> ScoreResult:
             prov.append("CLN_AFF: _ND (unroutable -- moi None, or XLR without a known sex)")
         else:
             is_biallelic = aff_scorer is reference_score_cln_aff_biallelic
-            _merge(merged, aff_scorer(case, moi=moi), prov)
+            _merge(merged, aff_scorer(case, moi=moi, vbc=vbc), prov)
             if moi != MOI.AR:  # SM 4 L186: no CLN_ALT for AR
                 _merge(merged, reference_score_cln_alt(case, moi=moi), prov)
-            # DNV rides on an AFF-counted proband (SM 4 L143). AFF==0.0 on the affected path means
-            # the phenotype is explained by a P/LP alternate cause (plp_alt tier) -> not counted,
-            # so DNV does not apply.
+            # DNV rides on a proband with positive CLN_AFF points (SM 4). AFF==0.0 on the affected
+            # path means the phenotype is explained by a P/LP alternate cause (plp_alt tier), or the
+            # transcript gate took the row out -> not counted, so DNV does not apply.
             aff_pts = merged.get("CLN_AFF")
             if aff_pts is not None and aff_pts > 0.0:
                 if _is_de_novo(case):
                     _merge(
                         merged,
-                        reference_score_cln_dnv(case, moi=moi, is_biallelic=is_biallelic),
+                        reference_score_cln_dnv(
+                            case, moi=moi, is_biallelic=is_biallelic, vbc=vbc, mde=mde
+                        ),
                         prov,
                     )
                 else:
                     prov.append("CLN_DNV: not scored (proband not inferred de-novo)")
             elif aff_pts == 0.0:
                 prov.append(
-                    "CLN_DNV: not scored (CLN_AFF 0.0 -- phenotype explained by alternate cause; "
-                    "proband not counted under CLN_AFF)."
+                    "CLN_DNV: not scored (CLN_AFF 0.0 -- phenotype explained by alternate cause "
+                    "or the transcript gate; proband not counted under CLN_AFF)."
                 )
     else:
         prov.append("CLN: unaffected/inconsistent path (pheno not SPECIFIC/CONSISTENT) -> CLN_UAF")

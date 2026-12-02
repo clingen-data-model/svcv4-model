@@ -241,11 +241,16 @@ Each subcode also **introspects** its valid inputs — `tiers()`,
 `mechanism_types()`, and `classifications(mechanism_type)` — so a caller can
 discover the allowed tiers and the allowed classification values for a type.
 
-The four families share the tier matrix. Master **missense** configures **no
+The six families share the tier matrix. Master **missense** configures **no
 mechanism** (its predictors already capture mechanism); **null / in-frame /
 splice** each configure a **`LOF`** mechanism type (the gene-disease
 molecular-mechanism cross-reference), whose classifications are **Established**
 (100%), **Likely** (50%), **Suspected** (25%), and **Uncertain or Not LOF** (0%).
+**Regulatory** and **non-coding RNA gene** configure a **`CONSISTENT_WITH_EFFECT`**
+type instead: the same weights, but the mechanism must match the variant's direction of
+effect (e.g. reduced expression against a loss-of-function mechanism), with **Uncertain
+or Inconsistent** at 0%. On the regulatory family the tier is the relevance of the
+promoter or UTR exon rather than a coding exon.
 
 A mechanism band is a **reusable component**: define it once and pass it into any
 number of exon-relevance configs (the null/in-frame/splice families share one

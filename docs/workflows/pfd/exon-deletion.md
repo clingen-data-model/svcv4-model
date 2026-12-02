@@ -64,9 +64,14 @@ matrix **mechanism-only** — the exon-relevance axis is *removed* because the V
 the entire gene. The **NMD (orange)** and **start-exon-no-alt (green)** branches
 award a fixed **+6.0**, then the full SM 18 matrix. The **no-NMD (violet)** and
 **unproven-alt-start (blue)** branches read `0.0 to +6.0` from a table keyed on the
-fraction of protein removed (`protein_fraction_removed`) or critical-domain loss —
-violet applies the criteria strictly in order, blue may take the highest applicable —
-then the SM 18 matrix. The **functional-alt-start (grey)** branch awards a fixed
+fraction of protein removed (`protein_fraction_removed`, 0–1) or the effect on a critical
+domain (`critical_domain_impact`). Both tables are read **top to bottom, and the first row
+that applies scores** — not the highest-scoring row. The blue rows are: >50% of the protein,
+or use of the alternative start removes an entire critical domain → `+6.0`; >25%, or a
+portion of one → `+4.0`; >10%, or a functional region with some evidence → `+2.0`; <10%, or
+a region of unknown function → `0.0`. When either input is captured the reference scorer
+derives the blue initial points from these rows; otherwise it uses the captured
+`initial_points`. Then the SM 18 matrix applies. The **functional-alt-start (grey)** branch awards a fixed
 **−1.0** (the alternative start yields normal function, `alternative_start_functional`)
 and **skips** the SM 18 matrix.
 

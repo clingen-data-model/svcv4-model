@@ -25,6 +25,15 @@ presented with, how they were tested, and how they carry the VBC:
   **`compound_het_variant`** (with `co_occurrence_likelihood`, SM 4) and
   **`additional_variant_exists`** / **`additional_variants`**.
 
+Two variant-level parameters, captured once per VBC rather than per proband, refine
+the points:
+
+- **`vbc.exon_in_relevant_transcripts`** — whether the exon(s) containing the VBC are
+  in `ALL`, `MOST` or `FEW` of the clinically relevant transcripts. Points are halved for
+  `MOST`; with `FEW` the CLN_AFF rows do not apply.
+- **`vbc.cancer_hotspot_report_count`** — how many times the VBC is reported in a cancer
+  hotspot database (2–9 reports +1.0, 10 or more +2.0, monoallelic MDEs).
+
 Parameters: **`moi`** is required (it selects the monoallelic vs. biallelic
 scoring path) and **`pop_frq_points`** is required and **gated** — see below.
 

@@ -46,3 +46,14 @@ co-occurrence bucket and the non-genetic-etiology flag), which are **captured,
 not computed** here. See [Case model & applicability](../../case-model.md) for the
 exact `CLN_AFF` field applicability and [Case & segregation data collection](../../../collecting/case/index.md)
 for a worked example.
+
+**Transcript gate (SM 4 Tables 1 and 2).** Points are assigned only when the exon(s) containing the
+VBC are in all clinically relevant transcripts, and are halved when the exon is in most of them.
+Record this as `vbc.exon_in_relevant_transcripts` (`ALL` / `MOST` / `FEW`); with `FEW` the row
+does not apply. The rule is set out in the
+[scoring map](../../../reference/scoring-map/clinical.md).
+
+**Cancer hotspot row (SM 4 Table 1).** For a monoallelic MDE, a VBC reported 10 or more times in a
+cancer hotspot database adds +2.0 to `CLN_AFF`, and 2 to 9 reports add +1.0. Record the count as
+`vbc.cancer_hotspot_report_count`. The reference scorer adds the row once per VBC, not once per
+proband; that reading is an open question for the authors.

@@ -1,5 +1,15 @@
 {
   "$defs": {
+    "ExonRelevance": {
+      "description": "Clinical relevance of the exon containing (or affected by) the VBC across\ndisease-relevant transcripts (SM 18): ALL (\u00d71.0), MOST (\u00d70.5), FEW (\u00d70).",
+      "enum": [
+        "ALL",
+        "MOST",
+        "FEW"
+      ],
+      "title": "ExonRelevance",
+      "type": "string"
+    },
     "Gene": {
       "additionalProperties": false,
       "description": "A gene reference (symbol/id/transcript); ``mde_associated_gene`` flags\nwhether it is the MDE-associated gene (set when it differs from the VBC gene).",
@@ -75,13 +85,14 @@
       "type": "string"
     },
     "MOI": {
-      "description": "Mode of inheritance. ALTV does not yet support AR/XLR.",
+      "description": "Mode of inheritance. ALTV does not yet support AR/XLR.\n\n``MT`` is mitochondrial inheritance. SM 4 excludes it from de novo evidence (CLN_DNV).",
       "enum": [
         "AD",
         "AR",
         "XLD",
         "XLR",
-        "SD"
+        "SD",
+        "MT"
       ],
       "title": "MOI",
       "type": "string"
@@ -102,6 +113,21 @@
           "default": null,
           "description": "Disease CURIE (e.g. `MONDO:0007254`, `OMIM:114480`).",
           "title": "Curie"
+        },
+        "de_novo_rate_percent": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The MDE's overall de novo rate: the percentage of cases shown to be de novo. Bins the SM 4 Table 3 points for a de novo with unconfirmed parentage. None = unknown.",
+          "title": "De Novo Rate Percent"
         },
         "label": {
           "anyOf": [
@@ -124,6 +150,32 @@
       "additionalProperties": false,
       "description": "Variant Being Considered \u2014 the curation-level reference to the variant\nunder evaluation, shared across workflows as a parameter (id + gene).\n\nCuration-level counterpart to the formal VA-Spec ``inputs.VBC``; the two\nreconcile in a later phase.",
       "properties": {
+        "cancer_hotspot_report_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How many times the VBC is reported in a cancer hotspot database (somatic). Feeds the SM 4 Table 1 hotspot row: >=10 +2.0, 2-9 +1.0. None = not captured.",
+          "title": "Cancer Hotspot Report Count"
+        },
+        "exon_in_relevant_transcripts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExonRelevance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the exon(s) containing the VBC are present in ALL, MOST or FEW of the clinically relevant transcripts. Gates SM 4 Tables 1-3: full points for ALL, halved for MOST, the row does not apply otherwise. None = not captured."
+        },
         "gene": {
           "anyOf": [
             {
@@ -148,10 +200,31 @@
           "default": null,
           "description": "Identifier for the variant being considered.",
           "title": "Id"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VbcRegion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Coding (incl. adjacent intronic, within \u221216 acceptor / +5 donor) or non-coding. Selects the SM 4 Table 3 non-coding de novo row. None = not captured."
         }
       },
       "title": "Vbc",
       "type": "object"
+    },
+    "VbcRegion": {
+      "description": "Where the VBC sits relative to the coding sequence (SM 4 CLN_DNV).\n\n``CODING`` is coding or adjacent intronic: within the \u221216 position at the splice acceptor\nand the +5 position at the splice donor. ``NON_CODING`` is anything beyond those\npositions, where de novo events are more frequent; SM 4 Table 3 gives it its own row.",
+      "enum": [
+        "CODING",
+        "NON_CODING"
+      ],
+      "title": "VbcRegion",
+      "type": "string"
     }
   },
   "additionalProperties": false,

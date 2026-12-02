@@ -8,6 +8,10 @@ from svcv4_model.exon_duplication import (
     ExonDuplicationAssessment,
     ExonDuplicationOutcome,
     ExonDuplicationPredictiveEvidence,
+    ExpertAssignedCode,
+    ExpertCode,
+    Triplosensitivity,
+    exon_duplication_outcome,
 )
 from svcv4_model.functional import FunctionalAssayEvidence, ProteinFunctionalAssay
 from svcv4_model.informative import (
@@ -28,7 +32,7 @@ def _maximal_assessment() -> ExonDuplicationAssessment:
             initial_points=6.0,
             molecularly_tandem=True,
             nmd_predicted=True,
-            includes_terminal_exon_or_utr=False,
+            both_breakpoints_inside_cds=True,
             orf_fraction_duplicated=0.4,
             duplicated_domain_critical=False,
             adjusted_points=6.0,
@@ -53,18 +57,19 @@ def _maximal_assessment() -> ExonDuplicationAssessment:
     )
 
 
-def _gain_terminal_exon_assessment() -> ExonDuplicationAssessment:
-    """The green (GAIN_TERMINAL_EXON) branch: CDS_, no SM 18, FXN-NA, benignity-only INF."""
+def _outside_cds_assessment() -> ExonDuplicationAssessment:
+    """The green (BREAKPOINT_OUTSIDE_CDS) path: expert-assigned codes and points."""
     return ExonDuplicationAssessment(
-        prediction_outcome=ExonDuplicationOutcome.GAIN_TERMINAL_EXON,
+        prediction_outcome=ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS,
         parent_code=PfdParentCode.CDS,
         predictive=ExonDuplicationPredictiveEvidence(
-            basis="Not proven tandem; includes first exon/UTR; no initial points",
-            initial_points=0.0,
+            basis="Not proven tandem; one breakpoint in the 5' UTR",
             molecularly_tandem=False,
-            includes_terminal_exon_or_utr=True,
-            adjusted_points=0.0,
+            both_breakpoints_inside_cds=False,
         ),
+        expert_assigned=[
+            ExpertAssignedCode(code=ExpertCode.CDS_PRD, points=1.0, rationale="analyst"),
+        ],
         informative=InformativeVariantsEvidence(
             variants=[
                 InformativeVariant(
@@ -89,7 +94,7 @@ def _tandem_no_nmd_assessment() -> ExonDuplicationAssessment:
             initial_points=3.0,
             molecularly_tandem=True,
             nmd_predicted=False,
-            includes_terminal_exon_or_utr=False,
+            both_breakpoints_inside_cds=True,
             orf_fraction_duplicated=0.6,
             adjusted_points=3.0,
         ),
@@ -128,8 +133,8 @@ def test_tandem_no_nmd_assessment_round_trips_json() -> None:
     assert rehydrated.prd_fxn_combined == 5.0
 
 
-def test_gain_terminal_exon_assessment_round_trips_json() -> None:
-    original = _gain_terminal_exon_assessment()
+def test_outside_cds_assessment_round_trips_json() -> None:
+    original = _outside_cds_assessment()
     rehydrated = ExonDuplicationAssessment.model_validate(original.model_dump(mode="json"))
     assert rehydrated == original
     assert rehydrated.parent_code is PfdParentCode.CDS
@@ -174,5 +179,50 @@ def test_importable_from_package_root() -> None:
         "ExonDuplicationAssessment",
         "ExonDuplicationOutcome",
         "ExonDuplicationPredictiveEvidence",
+        "ExpertAssignedCode",
+        "ExpertCode",
+        "Triplosensitivity",
     ):
         assert name in svcv4_model.__all__
+
+
+def _outcome(**kw: object) -> ExonDuplicationOutcome | None:
+    return exon_duplication_outcome(ExonDuplicationPredictiveEvidence(**kw))
+
+
+def test_outcome_is_keyed_on_both_breakpoints_inside_cds() -> None:
+    # SM 14 (October 2026 draft): one criterion for tandem and gain alike.
+    o = ExonDuplicationOutcome
+    inside = {"both_breakpoints_inside_cds": True}
+    assert _outcome(molecularly_tandem=True, nmd_predicted=True, **inside) == o.TANDEM_NMD
+    assert _outcome(molecularly_tandem=True, nmd_predicted=False, **inside) == o.TANDEM_NO_NMD
+    assert _outcome(molecularly_tandem=False, nmd_predicted=True, **inside) == o.GAIN_NMD
+    assert _outcome(molecularly_tandem=False, nmd_predicted=False, **inside) == o.GAIN_NO_NMD
+    # tandem or gain with a breakpoint outside the CDS -> the green expert path
+    for tandem in (True, False, None):
+        assert (
+            _outcome(molecularly_tandem=tandem, both_breakpoints_inside_cds=False)
+            == o.BREAKPOINT_OUTSIDE_CDS
+        )
+    assert _outcome(whole_gene=True, both_breakpoints_inside_cds=False) == o.WHOLE_GENE
+
+
+def test_outcome_needs_the_keying_inputs() -> None:
+    assert exon_duplication_outcome(None) is None
+    assert _outcome(molecularly_tandem=True, nmd_predicted=True) is None
+    assert _outcome(both_breakpoints_inside_cds=True, molecularly_tandem=True) is None
+
+
+def test_triplosensitivity_values() -> None:
+    assert {t.value for t in Triplosensitivity} == {
+        "NO_EVIDENCE",
+        "NOT_TRIPLOSENSITIVE",
+        "KNOWN_TRIPLOSENSITIVE",
+    }
+
+
+def test_expert_code_excludes_case_level_codes() -> None:
+    # CLN_* evidence for same-breakpoint individuals is captured as Cases, not here.
+    assert not any(c.value.startswith("CLN") for c in ExpertCode)
+    with pytest.raises(ValueError):
+        ExpertAssignedCode(code="CLN_AFF", points=1.0)

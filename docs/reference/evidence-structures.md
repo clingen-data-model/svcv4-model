@@ -350,7 +350,8 @@ to [`CanonicalSpliceAssessment`](#canonicalspliceassessment); only the point val
 |---|---|---|
 | `basis` | `str \| None` | Predictive basis (e.g. whole-gene LoF; NMD; % protein lost) |
 | `initial_points` | `float \| None` | Initial `PRD` points before the SM 18 adjustment |
-| `protein_fraction_removed` | `float \| None` | Fraction of protein removed (the violet/blue initial-points table) |
+| `protein_fraction_removed` | `float \| None` | Fraction of protein removed, 0–1 (the violet/blue initial-points table) |
+| `critical_domain_impact` | `CriticalDomainImpact \| None` | Effect on a critical domain: ENTIRE, PORTION, SOME_EVIDENCE, UNKNOWN |
 | `alternative_start_functional` | `bool \| None` | Demonstrated functional alternative in-frame start (the grey branch) |
 | `adjusted_points` | `float \| None` | Coded `PRD` points after the SM 18 adjustment |
 
@@ -366,13 +367,17 @@ ExonDeletionOutcome` — six branches.)
 | `initial_points` | `float \| None` | Initial `PRD` points before the SM 18 adjustment |
 | `molecularly_tandem` | `bool \| None` | VBC molecularly proven tandem (vs an unproven copy-number gain) |
 | `nmd_predicted` | `bool \| None` | Introduced PTC >50 bp upstream of the last exon-intron boundary predicts NMD |
-| `includes_terminal_exon_or_utr` | `bool \| None` | Duplication includes the first exon, last exon, or either UTR |
+| `whole_gene` | `bool \| None` | The duplication includes the whole gene |
+| `both_breakpoints_inside_cds` | `bool \| None` | Both breakpoints lie inside the CDS start and end; False → the green expert path |
+| `triplosensitivity` | `Triplosensitivity \| None` | Whole-gene dosage evidence: NO_EVIDENCE, NOT_TRIPLOSENSITIVE, KNOWN_TRIPLOSENSITIVE |
 | `orf_fraction_duplicated` | `float \| None` | Fraction of ORF duplicated / protein disrupted (the >50%..<10% table) |
 | `duplicated_domain_critical` | `bool \| None` | Duplicated amino acids alter a proven critical disease-relevant domain |
 | `adjusted_points` | `float \| None` | Coded `PRD` points after the SM 18 adjustment |
 
 (`ExonDuplicationAssessment` mirrors the NUL_/CDS_ shape, with `prediction_outcome:
-ExonDuplicationOutcome` — six scored branches + whole-gene NA; `functional` is NA on the gain paths.)
+ExonDuplicationOutcome` — four table branches, the outside-CDS expert path and the whole gene;
+`functional` is NA on the gain paths. `expert_assigned: list[ExpertAssignedCode]` holds the
+analyst's `code` (`ExpertCode`), `points` and `rationale` on the expert paths.)
 
 #### `StartLostPredictiveEvidence`
 *The start-lost predictive (`PRD`) step (SM 15).* Module: `start_lost.py`.
@@ -621,7 +626,7 @@ The fields above reference these enumerations (module in parentheses):
 | `MissenseInfCategory` (`missense`) | SAME_AA_PATHOGENIC, DISTINCT_AA_PATHOGENIC, DISTINCT_AA_BENIGN, SAME_AA_BENIGN |
 | `MissenseSelectedPath` (`missense`) | AMINO_ACID, SPLICE |
 | `ExonDeletionOutcome` (`exon_deletion`) | WHOLE_GENE, SUBGENIC_NMD, SUBGENIC_NO_NMD, START_CODON_NO_ALT_START, START_CODON_ALT_START_UNPROVEN, START_CODON_ALT_START_FUNCTIONAL |
-| `ExonDuplicationOutcome` (`exon_duplication`) | TANDEM_NMD, TANDEM_NO_NMD, TANDEM_TERMINAL_EXON, GAIN_NMD, GAIN_NO_NMD, GAIN_TERMINAL_EXON, WHOLE_GENE_NA |
+| `ExonDuplicationOutcome` (`exon_duplication`) | TANDEM_NMD, TANDEM_NO_NMD, GAIN_NMD, GAIN_NO_NMD, BREAKPOINT_OUTSIDE_CDS, WHOLE_GENE |
 | `StartLostOutcome` (`start_lost`) | NO_ALT_START, ALT_START_UNPROVEN, ALT_START_FUNCTIONAL |
 | `StopLostOutcome` (`stop_lost`) | NSD_PREDICTED, NO_NSD |
 | `StopLostInterference` (`stop_lost`) | LOSS_OF_FUNCTION, SOME_INTERFERENCE, NONE |

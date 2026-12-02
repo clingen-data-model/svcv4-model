@@ -1,4 +1,16 @@
 {
+  "$defs": {
+    "Triplosensitivity": {
+      "description": "Dosage evidence for a whole-gene duplication (SM 14; e.g. the ClinGen Dosage map).\n\n``NO_EVIDENCE`` \u2014 no evidence of triplosensitivity (CDS_PRD 0.0).\n``NOT_TRIPLOSENSITIVE`` \u2014 evidence the gene is not triplosensitive (CDS_PRD -1.0 to -4.0,\nanalyst-assigned). ``KNOWN_TRIPLOSENSITIVE`` \u2014 e.g. PMP22, PLP1: individual expert\nevaluation.",
+      "enum": [
+        "NO_EVIDENCE",
+        "NOT_TRIPLOSENSITIVE",
+        "KNOWN_TRIPLOSENSITIVE"
+      ],
+      "title": "Triplosensitivity",
+      "type": "string"
+    }
+  },
   "additionalProperties": false,
   "description": "The duplication/gain predictive (PRD) step of a branch (SM 14).\n\nTandem NMD starts at +6.0; gain NMD at +4.0; the tandem/gain no-NMD branches derive\ninitial points from the fraction of ORF duplicated (upper orange) or protein disrupted\n(violet) or the criticality of the duplicated amino acids; the terminal-exon branches\naward no initial points (SM 18 not applicable). Positive points are reduced by the\nSM 18 matrix on the branches that award them.",
   "properties": {
@@ -28,6 +40,19 @@
       "description": "Predictive basis (e.g. tandem NMD; % ORF duplicated; critical domain).",
       "title": "Basis"
     },
+    "both_breakpoints_inside_cds": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Both breakpoints lie inside the start and end points of the CDS. False sends tandem and gain alike to the green (expert) path.",
+      "title": "Both Breakpoints Inside Cds"
+    },
     "duplicated_domain_critical": {
       "anyOf": [
         {
@@ -40,19 +65,6 @@
       "default": null,
       "description": "Duplicated amino acids alter a proven critical disease-relevant domain.",
       "title": "Duplicated Domain Critical"
-    },
-    "includes_terminal_exon_or_utr": {
-      "anyOf": [
-        {
-          "type": "boolean"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "description": "Duplication includes the first exon, last exon, or either UTR.",
-      "title": "Includes Terminal Exon Or Utr"
     },
     "initial_points": {
       "anyOf": [
@@ -105,6 +117,31 @@
       "default": null,
       "description": "Fraction of ORF duplicated / protein disrupted (the >50%..<10% table).",
       "title": "Orf Fraction Duplicated"
+    },
+    "triplosensitivity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Triplosensitivity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Dosage evidence for a whole-gene duplication."
+    },
+    "whole_gene": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The duplication includes the whole gene.",
+      "title": "Whole Gene"
     }
   },
   "title": "ExonDuplicationPredictiveEvidence",

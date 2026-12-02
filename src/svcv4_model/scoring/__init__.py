@@ -19,6 +19,7 @@ from svcv4_model.scoring.classification import (
 )
 from svcv4_model.scoring.hod.clinical import (
     reference_score_cln_aff_biallelic,
+    reference_score_cln_aff_hotspot,
     reference_score_cln_aff_mono,
     reference_score_cln_alt,
     reference_score_cln_ccs,
@@ -37,6 +38,10 @@ from svcv4_model.scoring.pfd.missense import reference_score_missense
 from svcv4_model.scoring.pfd.missense_amino_acid import reference_score_missense_amino_acid
 from svcv4_model.scoring.pfd.missense_splice import reference_score_missense_splice
 from svcv4_model.scoring.pfd.nonsense import reference_score_nonsense
+from svcv4_model.scoring.pfd.regulatory_noncoding import (
+    reference_keep_higher_pathogenicity,
+    reference_score_regulatory_noncoding,
+)
 from svcv4_model.scoring.pfd.start_lost import reference_score_start_lost
 from svcv4_model.scoring.pfd.stop_lost import reference_score_stop_lost
 from svcv4_model.scoring.result import MissenseScoreResult, ScoreResult
@@ -52,8 +57,10 @@ __all__ = [
     "reference_classify",
     "reference_combine_case",
     "reference_finalize_cln",
+    "reference_keep_higher_pathogenicity",
     "reference_score_canonical_splice",
     "reference_score_cln_aff_biallelic",
+    "reference_score_cln_aff_hotspot",
     "reference_score_cln_aff_mono",
     "reference_score_cln_alt",
     "reference_score_cln_ccs",
@@ -71,6 +78,7 @@ __all__ = [
     "reference_score_missense_splice",
     "reference_score_nonsense",
     "reference_score_population",
+    "reference_score_regulatory_noncoding",
     "reference_score_start_lost",
     "reference_score_stop_lost",
 ]
