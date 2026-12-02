@@ -60,13 +60,21 @@ first or only focus: the site teaches the structure first and uses the PVS to sh
    `specifiedBy.id` (e.g. `svcv4:CLN_AFF:4.0`) and its bare code (`CLN_AFF`) can be found with site
    search. Every evidence line links to the page for its method code. That page links back to
    every evidence line, across all PVS bundles, that is specified by it. The mechanism is in §3.4.
-6. **Draft IA:**
+7. **Foundations, not Concepts** (Larry, 2026-12-02). The hand-written section after Start here
+   is called **Foundations** and has two groups. *What is being classified* comes first: variant
+   (VBC), disease (MDE), gene, MOI, transcript and penetrance, each tied to its Proposition slot and
+   its bundle `variants` / `concepts` entry. *How the evidence is structured* comes second. The
+   word "concepts" is kept for the bundle's `concepts` section and the concept-type building
+   blocks. Outline in §7.2.
+8. **Draft IA:**
 
 ```
 Start here         What this is · who it's for · the problem (summary → fully evidenced) ·
                    SVCv4 in brief · Classification vs Method model · how to read this site
-Concepts           Statement & Proposition · Evidence lines (combining vs leaf) · Data items ·
-                   Records & the bundle · Specs & namespaces
+Foundations        What is being classified: the Proposition · variant (VBC) · disease (MDE) ·
+                     gene · MOI · transcript · penetrance
+                   How the evidence is structured: Statement · Evidence lines (combining vs
+                     leaf) · Data items · Records & the bundle · Specs & namespaces
 Explore            Map (interactive tree) · Guided tour (one anchor variant, likely HNF4A,
                    walked top to bottom, with detours for branches it lacks)
   code pages       SVCV4 → HOD/PFD → … → leaf: what it means · line shape · data items ·
@@ -436,7 +444,7 @@ the embargo branch until the embargo lifts.
 
 ---
 
-## 7. Start here and Concepts — PROPOSED — awaiting Larry's review
+## 7. Start here and Foundations — PROPOSED — awaiting Larry's review
 
 ### 7.1 Start here (hand-written)
 
@@ -449,12 +457,33 @@ the embargo branch until the embargo lifts.
 | Classification vs Method model | who owns what; where the two meet (`specifiedBy`) | `overview/scope.md`, `reference/cspec-interop.md` |
 | How to read this site | badges and markers, Compact \| JSON, pointers, provisional nodes, ND / NA | `overview/review-guide.md` (reading path) |
 
-### 7.2 Concepts (hand-written, short; each links into Explore)
+### 7.2 Foundations (hand-written, short; each links into Explore)
+
+The section name and its two groups are **APPROVED** (decision 7). The page outlines are
+**PROPOSED**.
+
+**Group 1 — What is being classified.** These are what every classification rests on, so they
+come before the evidence structure. Each page gives three things: what the thing means in SVCv4;
+its slot in the Proposition; and its entry in the bundle, linked to its concept-type
+building-block page (§4), which holds the shape and the "used by" list. The Foundations page
+teaches; the building-block page shows the structure and examples. Neither repeats the other.
+
+| Page | Proposition slot | Bundle entry | Outline |
+|---|---|---|---|
+| The Proposition | — | `classification` → `proposition` | SPOQ in one picture: which slot each page below fills; why the same variant can have different classifications for different diseases or MOIs |
+| Variant (VBC) | `subjectVariant` | `variants` (VRS Allele; ClinVar / CAID ids) | the variant being classified; other variants the evidence names also live in `variants` |
+| Disease (MDE) | `objectCondition` | `concepts` (MONDO; a VCEP's own condition is its own concept) | Mendelian Disease Entity; why "don't assume the same condition" |
+| Gene | `geneContextQualifier` | `concepts` (HGNC) | gene context; gene-level records (dosage, transcripts) point to it |
+| MOI | `modeOfInheritanceQualifier` | `concepts` (HPO inheritance terms) | how MOI changes which codes apply (e.g. monoallelic vs biallelic CLN_AFF cells) |
+| Transcript | `transcriptQualifier` (proposed for the next VariantPathogenicityProposition version) | `concepts` (RefSeq NM_) | the transcript the PFD evidence is read against |
+| Penetrance | `penetranceQualifier` | inline HPO term | the HPO penetrance terms; relation to the DAFT on the POP code pages |
+
+**Group 2 — How the evidence is structured.**
 
 | Page | Outline |
 |---|---|
-| Statement & Proposition | SPOQ; subject = VBC, object = MDE, qualifiers (MOI, gene, penetrance); the `Statement` as the `SVCV4` root; classification and score |
-| Evidence lines | combining vs leaf; `specifiedBy` (`id` / `name` / `description` / `methodType`); scored lines vs ND / NA coded outcomes; direction |
+| Statement | the `Statement` as the `SVCV4` root; classification and score; `specifiedBy` `svcv4:SVCV4:4.0`; `hasEvidenceLines` holds `HOD` and `PFD` |
+| Evidence lines | combining vs leaf; `specifiedBy` (`id` / `name` / `description` / `methodType`); scored lines vs ND / NA coded outcomes; direction; links to code pages (§3.4) |
 | Data items | the curated structure on a leaf line; `sourceRecords`; data items vs records |
 | Records & the bundle | the four sections; keyed by id; JSON Pointers; key rules; what may point to what; `bundleFormat` |
 | Specs & namespaces | master `svcv4:4.0`; derived `<group>-svcv4` with its own version; lazy full copy; overrides by id; copy-on-change |
@@ -499,15 +528,15 @@ redirect stub or deleted. **Retire** = removed.
 | Home — `index.md` | Move | Start here › What this is | Already the front door; trim the "Start here" list to the new IA. |
 | Reviewing this site — `overview/review-guide.md` | Merge | Start here › How to read this site; feedback list → `reference/known-gaps.md` | Written for the July review round; its reading path is superseded by the new IA. |
 | SVCv4 Standards in brief — `overview/svcv4-in-brief.md` | Move | Start here › SVCv4 in brief | Still the right primer. |
-| How SVCv4 maps to the model — `overview/alignment.md` | Merge | Concepts › Evidence lines; Statement & Proposition | Its Summary-Table ↔ entity table is the core of the Concepts section; it still uses ballot-era wording. |
+| How SVCv4 maps to the model — `overview/alignment.md` | Merge | Foundations › Evidence lines; The Proposition; Statement | Its Summary-Table ↔ entity table is the core of Foundations group 2; it still uses ballot-era wording. |
 | What this project is — and isn't — `overview/scope.md` | Move | Start here › Classification vs Method model | Still accurate; it is the scope page. |
 
 ### 8.2 Collecting the evidence
 
 | Current page | Action | Target | Reason |
 |---|---|---|---|
-| `collecting/index.md` | Merge | Start here › The problem; Concepts › Evidence lines | The "one shape" story becomes the depth ladder. |
-| 1 · Starting curation activities — `collecting/curation-activities.md` | Merge | Concept-type pages (Gene, Condition, MOI, Transcript); Concepts › Records & the bundle | VBC / MDE / MOI / gene / transcript are bundle `variants` and `concepts` entries; the gates and sources sections go to the POP / CLN code pages. |
+| `collecting/index.md` | Merge | Start here › The problem; Foundations › Evidence lines | The "one shape" story becomes the depth ladder. |
+| 1 · Starting curation activities — `collecting/curation-activities.md` | Merge | Foundations › What is being classified (all pages); Foundations › Records & the bundle | VBC / MDE / MOI / gene / transcript are the Proposition's slots and the bundle's `variants` and `concepts` entries; the gates and sources sections go to the POP / CLN code pages. |
 | 2 · Population observations — `collecting/population.md` | Merge | code pages `POP`, `POP_FRQ`, `POP_HMZ` | One page per code replaces the narrative. |
 | 3 · Case & segregation — `collecting/case/index.md` | Merge | record-type page `CaseObservation`; code pages `CLN`, `LOC` | The Case superset is now a collected record; judged fields moved to leaf data items. The per-code subpages (`collecting/case/cln-*.md`, `loc-*.md`, not in nav) merge into the matching code pages. |
 | 4 · Variant Impact — `collecting/variant-impact.md` | Merge | code pages `PFD`, `PFD_ROUTER`, families | The shared pipeline is the PFD subtree itself. |
@@ -552,14 +581,14 @@ redirect stub or deleted. **Retire** = removed.
 | Current page | Action | Target | Reason |
 |---|---|---|---|
 | Spec coverage — `reference/spec-alignment.md` | Keep | Reference | Coverage against the SM set is still useful. |
-| Workflow scoring map — `reference/scoring-map/index.md` | Merge, then retire | Concepts › Evidence lines (its structural principles); code pages (its per-cell catalogue) | Predates the bundle format (`method.code`, `hasEvidenceItems` + `data`); most of it is rule content. |
+| Workflow scoring map — `reference/scoring-map/index.md` | Merge, then retire | Foundations › Evidence lines (its structural principles); code pages (its per-cell catalogue) | Predates the bundle format (`method.code`, `hasEvidenceItems` + `data`); most of it is rule content. |
 | Structuring case evidence — `scoring-map/structuring-case-evidence.md` | Retire | decision record → `docs/superpowers/context/` | The three approaches are settled by the bundle format. |
 | Scoring map: Population / Clinical / Locus / PFD (4 pages) | Retire | code pages | Superseded by per-code pages; the point tables are Method-Model content. |
 | Summary Table — `reference/summary-table.md` | Merge | Start here › SVCv4 in brief; map page (figure) | Short; restates the hierarchy found elsewhere. |
 | Variant-impact pathways — `reference/variant-impact-pathways.md` | Move | Explore › Variant-type pathways (index) | It is already the index for the ten variant-type pages. |
 | VA-Spec community profile — `reference/va-spec-profile.md` | Keep | Reference | Needs updating to VA-Spec 1.1.0 final (it still describes the ballot shape). |
-| Specialization & the registry — `reference/specialization.md` | Merge + keep | Concepts › Specs & namespaces (narrative); Reference › Registry & configuration (configuration model) | The narrative half is a concept; the configuration half is reference. |
-| Core concepts — `reference/concepts.md` | Merge | concept-type pages; Concepts | VBC, MDE, Gene, MOI and the rest become building blocks. |
+| Specialization & the registry — `reference/specialization.md` | Merge + keep | Foundations › Specs & namespaces (narrative); Reference › Registry & configuration (configuration model) | The narrative half is a concept; the configuration half is reference. |
+| Core concepts — `reference/concepts.md` | Merge | Foundations › What is being classified (VBC, MDE, Gene, MOI); building blocks (the rest) | VBC, MDE, Gene and MOI become Foundations pages. Zygosity & phase and Case go to the Case record-type page; Cohort Allele Frequency to the gnomAD record type; DAFT to its data-item type; Gene-Disease Validity to its record type; Specification release to Foundations › Specs & namespaces. |
 | Glossary — `reference/glossary.md` | Keep | Reference | Still needed; entries link to building-block pages. |
 | Presentations — `reference/presentations.md` | Keep | Reference | Unchanged. |
 | Credits & acknowledgements — `reference/credits.md` | Keep | Reference | Unchanged. |
@@ -582,8 +611,11 @@ redirect stub or deleted. **Retire** = removed.
 nav:
   - Start here: [what this is, who it's for, the problem, SVCv4 in brief,
                  Classification vs Method model, how to read this site]
-  - Concepts: [Statement & Proposition, Evidence lines, Data items,
-               Records & the bundle, Specs & namespaces]
+  - Foundations:
+      - What is being classified: [The Proposition, Variant (VBC), Disease (MDE),
+                                   Gene, MOI, Transcript, Penetrance]
+      - How the evidence is structured: [Statement, Evidence lines, Data items,
+                                         Records & the bundle, Specs & namespaces]
   - Explore:
       - Map: explore/index.md
       - Guided tour: explore/tour.md
@@ -633,7 +665,7 @@ derived from them.
 
 | Content | Branch | Pushed? |
 |---|---|---|
-| Generator code, `explorer-tree.json`, page templates, map widget, Start here and Concepts prose with no PVS values, building-block and code pages generated **without** bundles | `docs/explorer-design` and follow-ups | Yes |
+| Generator code, `explorer-tree.json`, page templates, map widget, Start here and Foundations prose with no PVS values, building-block and code pages generated **without** bundles | `docs/explorer-design` and follow-ups | Yes |
 | `bundle.json`, `notes.md`, `pvs-index.json`, generated bundle pages, "in practice" sections, the guided tour, the catalog's class column, the map's variant overlay | a local branch, e.g. `local/explorer-bundles`, rebased onto the structure branch | **No**, until the embargo lifts |
 
 Rules:
