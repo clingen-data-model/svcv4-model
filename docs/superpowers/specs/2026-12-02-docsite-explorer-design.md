@@ -8,7 +8,7 @@ decisions (`svcv4:<CODE>:4.0`), and the practice-variant evidence-line drafts (b
 2026-11-26).
 
 The first piece of code is in place: `scripts/export_explorer.py` walks the master registry and
-writes `docs/_generated/explorer-tree.json` (§3.5). No pages, nav or existing docs are changed by
+writes `docs/_generated/explorer-tree.json` (§5.1). No pages, nav or existing docs are changed by
 this branch.
 
 ---
@@ -56,6 +56,10 @@ first or only focus: the site teaches the structure first and uses the PVS to sh
 5. **Full coverage.** The explorer covers every code. A code no variant exercises gets a page
    marked *no practice example yet*. A code used only in bundles (page-minted, e.g.
    `NUL_INF_PLP`) is marked *not in registry*.
+6. **Method codes are searchable and linked both ways** (Larry, 2026-12-02). A line's
+   `specifiedBy.id` (e.g. `svcv4:CLN_AFF:4.0`) and its bare code (`CLN_AFF`) can be found with site
+   search. Every evidence line links to the page for its method code. That page links back to
+   every evidence line, across all PVS bundles, that is specified by it. The mechanism is in §3.4.
 6. **Draft IA:**
 
 ```
@@ -84,7 +88,7 @@ Reference          registry, schemas, glossary, known gaps, credits …
 |---|---|---|
 | `examples/practice-variant-set/<slug>/bundle.json` | One bundle per PVS entry (32). | Yes — the repo becomes the source of truth for the examples. |
 | `examples/practice-variant-set/<slug>/notes.md` | Page prose for that bundle: curation calls, caveats, open questions. | Yes (prose). |
-| `docs/_generated/explorer-tree.json` | The registry as a tree (§3.5). | Generated. |
+| `docs/_generated/explorer-tree.json` | The registry as a tree (§5.1). | Generated. |
 | `docs/_generated/pvs-index.json` | Derived index across all bundles (§2.4). | Generated. |
 
 The bundles are recovered later, locally, from the draft evidence-line pages. This branch
@@ -149,7 +153,7 @@ Skeleton (structure only; `…` marks values):
 
 | Key | Lists | Each entry gives |
 |---|---|---|
-| `lines` | lines by code | variant slug, pointer to the line, status (scored / ND / NA) |
+| `lines` | lines by `specifiedBy.id` | `specifiedBy.id`, bare code, variant slug, pointer to the line, anchor on the bundle page (§3.4), parent line's code and anchor, status (scored / ND / NA / not contributing), number of child lines or data items |
 | `dataItems` | data items by type | variant, pointer, the fields seen |
 | `records` | records by type | variant, pointer |
 | `concepts` | concepts by type | variant, pointer |
@@ -207,7 +211,7 @@ The generator merges it in. With no sidecar, the page uses the registry `label` 
 | 8 | Records it draws on | — | record types reached through `sourceRecords`, linked to record-type pages | index |
 | 9 | Specification | ruleset id, `methodType`, pattern title, output kind; derived specifications that override this code (e.g. `vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0`) | same | registry |
 | 10 | Outcomes without a score | when the line can be ND or NA, and what each means for this code | same | profile |
-| 11 | In practice | table of PVS variants with a line for this code: variant, status (scored / ND / NA), link to the block on the bundle page; one JSON excerpt from the guided-tour variant if it has one | same, plus the data items from that excerpt | bundles |
+| 11 | In practice | one row per evidence line, across all bundles, whose `specifiedBy.id` is this code's id (§3.4); one JSON excerpt from the guided-tour variant if it has one | same, plus the data items from that excerpt | `pvs-index.json` |
 | 12 | Workflow detail | link to the existing capture page while it exists (§6) | same | nav |
 
 Markers, shown as admonitions under the title:
@@ -224,6 +228,60 @@ Markers, shown as admonitions under the title:
 Point tables, thresholds, ranges, multipliers, caps and per-tool bands. These are the rule
 beneath the code and belong to the specification (CSpec). The page names the pattern and links to
 the registry page.
+
+### 3.4 Method code search and two-way links
+
+The requirement is **APPROVED** (Larry, 2026-12-02; decision 6 in §1.4). The mechanism below is
+**PROPOSED — awaiting Larry's review**.
+
+**Identity.** The key that joins a line to its code page is the line's full `specifiedBy.id`.
+- A master id, `svcv4:<CODE>:4.0`, maps to `explore/codes/<CODE>.md`.
+- A derived id, such as `vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0`, maps to its own section on the
+  master code's page, anchor `#<namespace>-<version>`. The section says which master node it
+  overrides and has its own back-reference rows.
+- A page-minted id maps to a page with the *not in registry* marker (§3.2).
+
+**Search.**
+
+| Piece | Proposal |
+|---|---|
+| Code page header | Under the title, a fixed line `Method id: svcv4:CLN_AFF:4.0`, in plain text so search indexes it, plus each derived id that overrides the code. |
+| Ranking | Code pages set `search: {boost: 2}` in front matter (Material for MkDocs supports this). A search for a code lists its page above the bundle pages whose JSON mentions it. |
+| Tokens | The theme's default search separator already splits on `:`. `svcv4:CLN_AFF:4.0` therefore indexes as `svcv4`, `CLN_AFF` and `4.0`, and `_` is not split, so `CLN_AFF` stays whole. No separator change is needed, but CI checks it (§9). |
+| Code index | `explore/codes/index.md`, generated: one row per code, giving code, full id, label, combining or leaf, number of lines in the PVS and number of variants. Rows link to the code pages. The table has a text filter. This is the A–Z lookup when search is not enough. |
+| Map | The map's filter box (§5.2) matches a code or a full id and opens the tree to that node. |
+
+**Forward links (line → code page).** On each bundle page:
+- In the Compact view and the JSON view, every `specifiedBy.id` value is a link to its code page,
+  or to the derived section. The JSON view is pre-rendered HTML, so the link wraps only the string
+  value. The text stays valid JSON when copied, and the Download link (§6.2) gives the plain file.
+- Each line's block header shows its code as a link badge.
+- Each node in the "At a glance" tree links to both the code page and the line's own block.
+
+**Line anchors.** A line's anchor is its code path from the root, not its JSON Pointer, so it
+stays put when lines are reordered.
+- Form: `#line-<code>.<code>…`, e.g. `#line-SVCV4.HOD.CLN.CLN_AFF`.
+- A repeat of the same code under the same parent gets `-2`, `-3` in document order, e.g. two
+  `CLN_AFF_BIAL_INCP_CTP` lines.
+- The JSON Pointer is shown in the block header for anyone who needs it.
+
+**Back references (code page → lines).** The code page's "In practice" section (§3.2 row 11) is
+built from `pvs-index.json` `lines`. It has one row per line, not per variant:
+
+| Column | Content |
+|---|---|
+| Variant | PVS id and gene + HGVS, linked to the bundle page |
+| Line | link to the line's anchor on that bundle page |
+| Parent | the parent line's code, linked to that parent's anchor |
+| Status | scored / ND / NA / not contributing |
+| Score | the line's score. Embargo branch only (§10). |
+| Contents | number of child lines (combining) or data items (leaf) |
+
+- Rows are grouped by variant when one variant has several lines with the same id.
+- The title badge shows the count, e.g. "7 lines in 5 variants".
+- Combining codes get back references too, up to `SVCV4`, which lists every bundle's `Statement`.
+- With no bundles present (the public structure branch), the section shows the *Practice examples
+  not yet published* note (§10) and the count badge is left out.
 
 ---
 
@@ -313,7 +371,7 @@ for page-minted codes), `pvsCount`. Keys are sorted in the file; children keep r
   the interactive tree; the JSON is only needed for overlays.
 - Opens at depth 2 (`SVCV4`, `HOD`/`PFD`, families). Per-node +/−; Expand all / Collapse all;
   "show to depth N" buttons (the same pattern as `docs/assets/javascripts/applicability.js`).
-- A filter box matches code or label and opens the ancestors of each match.
+- A filter box matches code, full `specifiedBy.id` or label and opens the ancestors of each match.
 - Filter chips: group, provisional, has a practice example.
 - Each node shows code, label and text badges (leaf / combining, provisional, PVS count). Colour
   is never the only signal.
@@ -364,9 +422,11 @@ hand-authored `v5-myh7.md` exemplar is no longer skipped; it is generated like t
 - Compact format, as in the draft pages: `value (attribute), … - Type (type)`; nested objects
   indented; pointers shown as `→ id` and linked to the block that holds the target; VRS digest ids
   shortened with the full id on hover.
-- Each block's anchor is derived from its pointer (e.g. `#evidence-svcv4.record-pvs-v4-hnf4a.epidemiology`).
-  Code pages and building-block pages link to these anchors; each block header links back up to
-  its code or building-block page.
+- Evidence-line blocks use the code-path anchors and the `specifiedBy.id` links of §3.4.
+- Record, concept and variant blocks take their anchor from their key, e.g.
+  `#evidence-svcv4.record-pvs-v4-hnf4a.epidemiology`.
+- Code pages and building-block pages link to these anchors, and each block header links back up
+  to its code or building-block page.
 
 ### 6.4 Catalog
 
@@ -551,6 +611,10 @@ index and breadcrumbs (MkDocs reports them as "not in nav", which is not a stric
 | Tree drift | `ci.yml`: `uv run python scripts/export_explorer.py --check` (**added on this branch**) and `tests/test_export_explorer.py` | `docs/_generated/explorer-tree.json` differs from the registry |
 | Page drift | the same `--check`, extended to every generated page and `pvs-index.json` | a committed generated file differs from a fresh run |
 | Bundle validation | `scripts/validate_bundles.py`, run in CI on the embargo branch only | unknown `bundleFormat`; envelope schema fails; a key ≠ `id`; a key contains `/` or `~`; a pointer does not resolve; a `Statement` fails upstream VA-Spec 1.1.0; a `specifiedBy.id` neither resolves in the registry nor is on the page-minted list; a scored line has an `evidenceOutcome`; an ND / NA line has a score; sums, caps or class disagree with the reference scorer |
+| Code links, forward | `validate_bundles.py` and the generator | a `specifiedBy.id` in a bundle has no code page or derived section to link to |
+| Code links, back | generator unit test, plus `--check` on the embargo branch | a code page's "In practice" rows are not exactly the `pvs-index.json` lines with that id; one is missing, one extra, or one duplicated |
+| Line anchors | strict build with `validation: {anchors: warn}` | a back reference points at a line anchor that is not on the bundle page |
+| Code search | `tests/test_search_tokens.py`, which runs the built `search_index.json` | a search for `CLN_AFF`, or for `svcv4:CLN_AFF:4.0`, does not return `explore/codes/CLN_AFF/` (sampled over every code page) |
 | Unused entries | the same script, as a warning | an entry in `variants`, `concepts` or `evidence` that nothing points to |
 | Migrations | `tests/test_bundle_migrations.py` on synthetic bundles | a migration is not idempotent or does not reach the target schema |
 | Generator units | tests for page rendering on a small synthetic bundle (not PVS data) | section order, markers, Compact rendering, anchors |
