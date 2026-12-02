@@ -53,5 +53,8 @@ jobs:
             exit 1
           fi
 
+      - name: Check the explorer code tree is current
+        run: uv run python scripts/export_explorer.py --check
+
       - name: Validate examples
         run: uv run python scripts/validate_examples.py
