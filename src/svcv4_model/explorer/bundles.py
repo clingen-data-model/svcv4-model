@@ -40,9 +40,12 @@ def load_bundles(root: Path) -> dict[str, dict]:
     return out
 
 
-def _status(line: dict) -> str:
+def _status(slug: str, line: dict) -> str:
     if "evidenceOutcome" in line:
-        return line["evidenceOutcome"]["primaryCoding"]["code"]
+        code = line["evidenceOutcome"]["primaryCoding"]["code"]
+        if code not in ("ND", "NA"):
+            raise ValueError(f"{slug}: unexpected evidenceOutcome code {code!r}")
+        return code
     for ext in line.get("extensions", []):
         if ext.get("name") == "svcv4Contributing" and ext.get("value") is False:
             return "not contributing"
@@ -50,6 +53,9 @@ def _status(line: dict) -> str:
 
 
 def _children_key(line: dict) -> str:
+    if "hasEvidenceLines" in line and "hasEvidenceItems" in line:
+        code = line.get("specifiedBy", {}).get("name", "?")
+        raise ValueError(f"line {code} has both hasEvidenceLines and hasEvidenceItems")
     return "hasEvidenceLines" if "hasEvidenceLines" in line else "hasEvidenceItems"
 
 
@@ -80,7 +86,7 @@ def index_lines(bundles: dict[str, dict]) -> list[LineRef]:
             pointer=pointer,
             parent_code=parent.code if parent else None,
             parent_anchor=parent.anchor if parent else None,
-            status=_status(line),
+            status=_status(slug, line),
             score=score,
             n_child_lines=sum(1 for i in items if i.get("type") == "EvidenceLine"),
             data_items=tuple(i for i in items if i.get("type") == "DataItem"),
@@ -92,15 +98,21 @@ def index_lines(bundles: dict[str, dict]) -> list[LineRef]:
                 walk(slug, item, [*path, code], f"{pointer}/{key}/{i}", ref, taken)
 
     for slug, bundle in sorted(bundles.items()):
-        sid, statement = next(iter(bundle["classification"].items()))
+        statements = bundle["classification"]
+        if len(statements) != 1:
+            raise ValueError(f"{slug}: expected one Statement, found {len(statements)}")
+        sid, statement = next(iter(statements.items()))
         walk(slug, statement, [], f"#/classification/{_escape(sid)}", None, set())
     return out
 
 
 def build_index(bundles: dict[str, dict], lines: list[LineRef]) -> dict:
     """The pvs-index.json content: lines, data items, records and concepts (§2.4)."""
+    formats = {b["bundleFormat"] for b in bundles.values()}
+    if len(formats) > 1:
+        raise ValueError(f"bundles mix bundleFormat values {sorted(formats)}")
     idx: dict = {
-        "bundleFormat": "0.1.0",
+        "bundleFormat": formats.pop() if formats else max(SUPPORTED_BUNDLE_FORMATS),
         "lines": {},
         "dataItems": {},
         "records": {},
@@ -131,16 +143,22 @@ def build_index(bundles: dict[str, dict], lines: list[LineRef]) -> dict:
                     "slug": ref.slug,
                     "pointer": f"{ref.pointer}/{key}/{i}",
                     "lineCode": ref.code,
+                    "lineAnchor": ref.anchor,
+                    "lineId": ref.id,
                     "fields": sorted(value) if isinstance(value, dict) else [],
                 }
             )
     for slug, bundle in sorted(bundles.items()):
         for key, rec in bundle.get("evidence", {}).items():
             rtype = rec["name"] if rec.get("type") == "DataItem" else rec.get("type", "")
-            idx["records"].setdefault(rtype, []).append({"slug": slug, "key": key})
+            idx["records"].setdefault(rtype, []).append(
+                {"slug": slug, "key": key, "pointer": f"#/evidence/{_escape(key)}"}
+            )
         for key, con in bundle.get("concepts", {}).items():
             ctype = con.get("conceptType", "MappableConcept")
-            idx["concepts"].setdefault(ctype, []).append({"slug": slug, "key": key})
+            idx["concepts"].setdefault(ctype, []).append(
+                {"slug": slug, "key": key, "pointer": f"#/concepts/{_escape(key)}"}
+            )
     return idx
 
 
