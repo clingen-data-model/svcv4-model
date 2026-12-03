@@ -166,11 +166,22 @@ Skeleton (structure only; `…` marks values):
 | `records` | records by type | variant, pointer |
 | `concepts` | concepts by type | variant, pointer |
 
-### 2.5 Generator
+### 2.5 Generator — revised 2026-12-02
 
-One generator, `scripts/export_explorer.py`, following the pattern of
-`scripts/export_case_views.py`, with a CI drift check. Step one (this branch) is `build_tree()`
-and the `--check` flag. Later steps add the bundle loader, `pvs-index.json` and the pages.
+The generator is a package, `src/svcv4_model/explorer/`, run by an MkDocs hook
+(`docs/hooks/explorer.py`, `on_pre_build`) on every build and serve. Its outputs are **not
+committed**: `docs/explore/codes/`, `docs/explore/blocks/`, `docs/explore/map.md`,
+`docs/examples/practice-variant-set/*.md` and `docs/_generated/pvs-index.json` are gitignored and
+written only when their content changes, so `mkdocs serve` does not loop.
+
+Why: the public branch and the local embargo branch then carry the **same code**. The local branch
+adds only data (`bundle.json`, `notes.md`) and the embargoed hand-written pages (the tours). With
+committed outputs, every rebase of the local branch would conflict on generated pages.
+
+`scripts/export_explorer.py` keeps `build_tree()` and its `--check` drift gate for the committed
+`explorer-tree.json`, which needs no bundles. With no bundles present, the generator still writes
+every code and building-block page, with *Practice examples not yet published* in place of the
+"In practice" sections (§10).
 
 ### 2.6 Bundle-format versioning
 
@@ -787,3 +798,27 @@ Rules:
     `affected-observation-assessment`; the bundles' `specifiedBy.methodType` values are
     `count_times_points`, `range_lookup`, `sum_with_cap`. Which set does the profile publish, and
     does the other become a mapping? (Same kind of drift as Q7.)
+
+## 12. Defaults taken 2026-12-02 — revisit
+
+Larry asked to continue with everything (2026-12-02). These open questions were settled with the
+defaults below so the build can proceed. Each can be changed later; the plan notes where.
+
+| Q | Default | Why |
+|---|---|---|
+| 1 `PFD_ROUTER` | Hidden on the map and given no page. Bundles carry no `PFD_ROUTER` line (PFD's children are the families). Removing it from the registry is a follow-up (it touches the scorer and its tests). | The shared doc collapsed it into PFD on 2026-11-04. |
+| 2 Combination-cap nodes | Own code pages. Bundles carry these lines (e.g. `NUL_PRD_FXN`, `SPL_PRD_SPA_FXN`). | They are lines with their own `specifiedBy.id`. |
+| 4 Group vs position | Combining / leaf by position; the pattern's group shown as a small badge. | Position is what a reader sees in a bundle. |
+| 5 Page-minted codes | Shown as rows (beneath a leaf) or pages with the *not in registry* marker; not added to the registry yet. | Adding codes to the registry is a specification decision. |
+| 6 Type keys | Data-item type = `DataItem.name`. Record type = `type`, or `name` when `type` is `DataItem` (e.g. `epidemiologyRecord`). Concept type = `conceptType`, else `MappableConcept`. | These are what the 32 bundles use. |
+| 10 Bundle format | The 2026-11-26 shape is `0.1.0`. `transcriptQualifier` is set aside by the validator before the upstream Statement check. | `validate_bundles.py`: 32/32 pass. |
+| 11 Minimum classification | Deferred; the depth ladder (§7.3) describes the rungs without ruling on validity. | Not needed for the build. |
+| 12 Upstream schemas | Vendored: a pinned copy of the GKS 1.1.0 schemas under `schemas/vendor/gks/` (gkm-core, va-spec, vrs, cat-vrs). | CI must not depend on a sibling checkout. |
+| 14 Ballot-era wording | A separate task after the explorer lands. | Keeps this change reviewable. |
+| 15 Code page paths | Flat, `explore/codes/<CODE>.md`. | URLs survive tree moves. |
+| 16 `methodType` names | Code pages show both (registry pattern; bundle `methodType`). | Needs a profile decision. |
+
+Also decided 2026-12-02 (Larry): POP_HMZ carries one `homozygoteTally` per line: `count`, plus
+optional `observations` (zygosity, group, karyotypicSex) when individuals are recorded. Recovery
+validation: 32/32 bundles pass; 9 gnomAD `locusCount` values (required by VA-Spec) are placeholders
+pending a gnomAD lookup.
