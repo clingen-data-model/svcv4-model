@@ -1,0 +1,163 @@
+"""Load practice-variant bundles, index their evidence lines, build pvs-index.json (spec §2.4)."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+SUPPORTED_BUNDLE_FORMATS = frozenset({"0.1.0"})
+
+
+@dataclass(frozen=True)
+class LineRef:
+    slug: str
+    code: str
+    id: str
+    anchor: str
+    pointer: str
+    parent_code: str | None
+    parent_anchor: str | None
+    status: str  # scored | ND | NA | not contributing
+    score: float | None
+    n_child_lines: int
+    data_items: tuple[dict, ...]
+    line: dict
+
+
+def load_bundles(root: Path) -> dict[str, dict]:
+    """Read ``<root>/<slug>/bundle.json`` for every slug, refusing unknown formats."""
+    out: dict[str, dict] = {}
+    for path in sorted(root.glob("*/bundle.json")):
+        bundle = json.loads(path.read_text())
+        fmt = bundle.get("bundleFormat")
+        if fmt not in SUPPORTED_BUNDLE_FORMATS:
+            raise ValueError(
+                f"{path}: bundleFormat {fmt!r} not in {sorted(SUPPORTED_BUNDLE_FORMATS)}"
+            )
+        out[path.parent.name] = bundle
+    return out
+
+
+def _status(line: dict) -> str:
+    if "evidenceOutcome" in line:
+        return line["evidenceOutcome"]["primaryCoding"]["code"]
+    for ext in line.get("extensions", []):
+        if ext.get("name") == "svcv4Contributing" and ext.get("value") is False:
+            return "not contributing"
+    return "scored"
+
+
+def _children_key(line: dict) -> str:
+    return "hasEvidenceLines" if "hasEvidenceLines" in line else "hasEvidenceItems"
+
+
+def _escape(key: str) -> str:
+    return key.replace("~", "~0").replace("/", "~1")
+
+
+def index_lines(bundles: dict[str, dict]) -> list[LineRef]:
+    """Every evidence line (and the root Statement) in every bundle, parents first."""
+    out: list[LineRef] = []
+
+    def walk(slug, line, path, pointer, parent, taken):
+        code = line["specifiedBy"]["name"]
+        base = "line-" + ".".join([*path, code])
+        anchor, n = base, 1
+        while anchor in taken:
+            n += 1
+            anchor = f"{base}-{n}"
+        taken.add(anchor)
+        key = _children_key(line)
+        items = line.get(key, [])
+        score = line.get("scoreOfEvidenceProvided", line.get("score"))
+        ref = LineRef(
+            slug=slug,
+            code=code,
+            id=line["specifiedBy"]["id"],
+            anchor=anchor,
+            pointer=pointer,
+            parent_code=parent.code if parent else None,
+            parent_anchor=parent.anchor if parent else None,
+            status=_status(line),
+            score=score,
+            n_child_lines=sum(1 for i in items if i.get("type") == "EvidenceLine"),
+            data_items=tuple(i for i in items if i.get("type") == "DataItem"),
+            line=line,
+        )
+        out.append(ref)
+        for i, item in enumerate(items):
+            if item.get("type") == "EvidenceLine":
+                walk(slug, item, [*path, code], f"{pointer}/{key}/{i}", ref, taken)
+
+    for slug, bundle in sorted(bundles.items()):
+        sid, statement = next(iter(bundle["classification"].items()))
+        walk(slug, statement, [], f"#/classification/{_escape(sid)}", None, set())
+    return out
+
+
+def build_index(bundles: dict[str, dict], lines: list[LineRef]) -> dict:
+    """The pvs-index.json content: lines, data items, records and concepts (§2.4)."""
+    idx: dict = {
+        "bundleFormat": "0.1.0",
+        "lines": {},
+        "dataItems": {},
+        "records": {},
+        "concepts": {},
+    }
+    for ref in lines:
+        idx["lines"].setdefault(ref.code, []).append(
+            {
+                "slug": ref.slug,
+                "id": ref.id,
+                "anchor": ref.anchor,
+                "pointer": ref.pointer,
+                "parentCode": ref.parent_code,
+                "parentAnchor": ref.parent_anchor,
+                "status": ref.status,
+                "score": ref.score,
+                "nChildLines": ref.n_child_lines,
+                "nDataItems": len(ref.data_items),
+            }
+        )
+        key = _children_key(ref.line)
+        for i, item in enumerate(ref.line.get(key, [])):
+            if item.get("type") != "DataItem":
+                continue
+            value = item.get("value")
+            idx["dataItems"].setdefault(item["name"], []).append(
+                {
+                    "slug": ref.slug,
+                    "pointer": f"{ref.pointer}/{key}/{i}",
+                    "lineCode": ref.code,
+                    "fields": sorted(value) if isinstance(value, dict) else [],
+                }
+            )
+    for slug, bundle in sorted(bundles.items()):
+        for key, rec in bundle.get("evidence", {}).items():
+            rtype = rec["name"] if rec.get("type") == "DataItem" else rec.get("type", "")
+            idx["records"].setdefault(rtype, []).append({"slug": slug, "key": key})
+        for key, con in bundle.get("concepts", {}).items():
+            ctype = con.get("conceptType", "MappableConcept")
+            idx["concepts"].setdefault(ctype, []).append({"slug": slug, "key": key})
+    return idx
+
+
+def title_of(notes_path: Path) -> str:
+    """The first ``# `` heading of a notes file."""
+    for line in notes_path.read_text().splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return notes_path.parent.name
+
+
+_HEADING = re.compile(r"^#{1,3} (.*?)(?: \{#([^}]+)\})?\n(.*?)(?=^#{1,3} |\Z)", re.S | re.M)
+
+
+def notes_sections(path: Path) -> dict[str, str]:
+    """Heading id (``{#id}``) -> markdown body; text under an id-less heading goes to ``_intro``."""
+    out: dict[str, str] = {}
+    for m in _HEADING.finditer(path.read_text()):
+        out[m.group(2) or "_intro"] = m.group(3).strip()
+    return out
