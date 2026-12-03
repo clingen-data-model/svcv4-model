@@ -10,15 +10,20 @@ from svcv4_model.explorer.links import Linker
 from svcv4_model.explorer.pages.code_facts import REL, code_link, md_cell
 from svcv4_model.explorer.pages.variant_page import facts, score_text
 
-#: Hides the table rows whose text does not contain the filter box's text.
-FILTER_SCRIPT = """<script>
-document.getElementById("pvs-filter").addEventListener("input", (e) => {
+
+def filter_script(input_id: str) -> str:
+    """A script that hides the table rows whose text does not contain the filter box's text."""
+    return f"""<script>
+document.getElementById("{input_id}").addEventListener("input", (e) => {{
   const q = e.target.value.trim().toLowerCase();
-  for (const row of document.querySelectorAll(".md-typeset table tbody tr")) {
+  for (const row of document.querySelectorAll(".md-typeset table tbody tr")) {{
     row.hidden = q !== "" && !row.textContent.toLowerCase().includes(q);
-  }
-});
+  }}
+}});
 </script>"""
+
+
+FILTER_SCRIPT = filter_script("pvs-filter")
 
 
 def pfd_families(ctx: Context, slug: str) -> list[str]:

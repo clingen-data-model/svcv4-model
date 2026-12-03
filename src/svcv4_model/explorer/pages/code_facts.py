@@ -100,17 +100,24 @@ def _bundle_parent(ctx: Context, code: str) -> str | None:
     return refs[0].parent_code if refs else None
 
 
-def code_link(ctx: Context, linker: Linker, code: str) -> str:
+def host_of(ctx: Context, code: str) -> str:
+    """The code whose page shows this code; page-minted codes go through their bundle parent."""
+    parent = None if ctx.nodes.in_registry(code) else _bundle_parent(ctx, code)
+    return ctx.nodes.page_host(code, parent)
+
+
+def code_link(ctx: Context, linker: Linker, code: str, rel: str = REL) -> str:
     """A Markdown link to the code's page or row, or plain `` `CODE` `` when no page is written.
 
-    Page-minted codes find their host through their bundle parent.
+    Page-minted codes find their host through their bundle parent. `rel` is the path from the
+    linking page up to docs/.
     """
     parent = None if ctx.nodes.in_registry(code) else _bundle_parent(ctx, code)
     if not ctx.nodes.in_registry(code) and not line_refs(ctx, code):
         return f"`{code}`"  # e.g. a registry path naming a code no bundle or registry node has
     if ctx.nodes.page_host(code, parent) not in generated_pages(ctx):
         return f"`{code}`"
-    return linker.code_md(code, REL, parent)
+    return linker.code_md(code, rel, parent)
 
 
 def trail(ctx: Context, code: str) -> list[str]:
