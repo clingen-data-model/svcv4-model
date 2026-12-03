@@ -573,8 +573,8 @@ Whether rungs 0–2 alone are a valid SVCv4 classification under the profile is 
 
 | Tour | Variant | Why | Codes |
 |---|---|---|---|
-| Main: `docs/explore/tour.md` | HNF4A c.421del | AD; gnomAD absence, DAFT, epidemiology record, `CaseObservation`, summarized VCEP Statements; SM 24's first worked example | 20: POP_FRQ; CLN_AFF with a cell; LOC_PHE and LOC_SEG with a cell; NUL with PRD, FXN, INF and `NUL_INF_PLP` |
-| Second: `docs/explore/tour-pfd.md` | FBN1 (example tab) | how PFD picks one family: MIS scored and contributing, SPL scored and not; CLN_DNV; an NA inside a product; predictor results | 30 |
+| Main: `docs/explore/tour.md` | HNF4A c.421del | AD; gnomAD absence, DAFT, epidemiology record, `CaseObservation`, summarized VCEP Statements | 20: POP_FRQ; CLN_AFF with a cell; LOC_PHE and LOC_SEG with a cell; NUL with PRD, FXN, INF and `NUL_INF_PLP` |
+| Second: `docs/explore/tour-pfd.md` | FBN1 (example tab) | how PFD selects one family among scored candidates; de novo evidence; a not-applicable line; predictor results | 30 |
 
 Each tour walks its variant down the ladder (§7.3), linking each step to its code page or cell
 row. Gaps neither tour covers get short detours to another variant, picked from
