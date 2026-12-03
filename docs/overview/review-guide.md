@@ -16,7 +16,7 @@ If you're reviewing this for the first time, this order builds up the model
 piece by piece rather than dropping you into the middle of it:
 
 1. [Home](../index.md)
-2. [SVCv4 Standards in brief](svcv4-in-brief.md)
+2. [SVCv4 Standards in brief](../start/svcv4-in-brief.md)
 3. [How SVCv4 maps to the model](alignment.md)
 4. [Collecting the evidence: the shape it all rolls into](../collecting/index.md)
 5. [Starting curation activities](../collecting/curation-activities.md)

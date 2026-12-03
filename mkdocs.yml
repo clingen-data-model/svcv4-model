@@ -91,10 +91,16 @@ markdown_extensions:
       permalink: true
 
 nav:
+  - Start here:
+      - start/index.md
+      - Who it's for: start/audience.md
+      - The problem: start/the-problem.md
+      - SVCv4 Standards in brief: start/svcv4-in-brief.md
+      - Classification vs Method model: start/classification-vs-method.md
+      - How to read this site: start/reading-this-site.md
   - Overview:
       - Home: index.md
       - Reviewing this site: overview/review-guide.md
-      - SVCv4 Standards in brief: overview/svcv4-in-brief.md
       - How SVCv4 maps to the model: overview/alignment.md
       - What this project is — and isn't: overview/scope.md
   - Collecting the evidence:
