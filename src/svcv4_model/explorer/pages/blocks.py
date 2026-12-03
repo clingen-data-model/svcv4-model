@@ -188,14 +188,19 @@ def usage(ctx: Context) -> Usage:
     return out
 
 
+def index_entries(ctx: Context, kind: str, name: str) -> list[dict]:
+    """The pvs-index entries for a block: `dataItems`, `records` or `concepts`, by name."""
+    section = "dataItems" if kind == "data-items" else kind
+    return ctx.index.get(section, {}).get(name, [])
+
+
 def _occurrences(ctx: Context, kind: str, name: str) -> list[tuple[str, dict]]:
     """`(slug, object)` for each place the bundles carry the block: the data item, the record or
     the concept."""
-    if kind == "data-items":
-        entries = ctx.index.get("dataItems", {}).get(name, [])
-    else:
-        entries = ctx.index.get(kind, {}).get(name, [])
-    return [(e["slug"], resolve(ctx.bundles[e["slug"]], e["pointer"])) for e in entries]
+    return [
+        (e["slug"], resolve(ctx.bundles[e["slug"]], e["pointer"]))
+        for e in index_entries(ctx, kind, name)
+    ]
 
 
 # --- page parts -----------------------------------------------------------------------------
@@ -286,17 +291,13 @@ def _shape(ctx: Context, kind: str, name: str) -> list[str]:
         "|---|---|---|",
     ]
     for f, p in rows.items():
-        example = "" if hides_example(p.example) else md_cell(p.example)
+        example = "—" if not p.example or hides_example(p.example) else md_cell(p.example)
         out.append(f"| `{f}` | {p.role} | {example} |")
     return [*out, ""]
 
 
-def _order(ctx: Context) -> dict[str, int]:
-    return {c: i for i, c in enumerate(ctx.nodes.all_codes())}
-
-
 def _sorted_codes(ctx: Context, codes: Iterable[str]) -> list[str]:
-    order = _order(ctx)
+    order = ctx.code_order
     return sorted(codes, key=lambda c: (order.get(c, len(order)), c))
 
 
@@ -352,6 +353,9 @@ def _used_by(ctx: Context, use: Usage, kind: str, name: str) -> list[str]:
     if kind == "data-items" and use.cites.get(name):
         body += ["It points to records of these types: " + _block_links("records", use.cites[name])]
         body.append("")
+    slot = next((s for s, c in SLOT_CONCEPTS.items() if c == name), None)
+    if not body and kind == "concepts" and slot:
+        body = [f"It fills the proposition's `{slot}` slot.", ""]
     if not body:
         body = ["No registry path reads it directly.", ""]
         if ctx.published:
@@ -367,10 +371,7 @@ def _in_practice(ctx: Context, kind: str, name: str) -> list[str]:
     out = ["## In practice", ""]
     if not ctx.published:
         return [*out, *NOT_PUBLISHED]
-    if kind == "data-items":
-        entries = ctx.index.get("dataItems", {}).get(name, [])
-    else:
-        entries = ctx.index.get(kind, {}).get(name, [])
+    entries = index_entries(ctx, kind, name)
     if not entries:
         return [*out, "No practice variant carries it yet.", ""]
     linker = Linker(ctx.nodes, REL)
@@ -482,8 +483,8 @@ def render_blocks_index(ctx: Context, use: Usage | None = None) -> str:
         "sits in a bundle's `evidence` section, and data items point to it; a concept sits in a "
         "bundle's `concepts` section, and the proposition and records point to it.",
         "",
-        "*Codes* counts the codes whose lines carry the block in the practice bundles or whose "
-        "registry rules read it"
+        "*Codes* counts the code pages whose lines carry the block in the practice bundles or "
+        "whose registry rules read it; a leaf and its cells count once"
         + ("; *Variants* counts the practice variants that carry it." if ctx.published else "."),
         "",
     ]
@@ -496,8 +497,9 @@ def render_blocks_index(ctx: Context, use: Usage | None = None) -> str:
         ]
         for name in names:
             codes = use.line_codes.get((kind, name), set()) | readers.get((kind, name), set())
+            hosts = {host_of(ctx, c) for c in codes}
             row = f"| [`{name}`]({kind}/{name}.md) | {md_cell(summary(ctx, kind, name))} "
-            row += f"| {len(codes)} |"
+            row += f"| {len(hosts)} |"
             if ctx.published:
                 row += f" {len({slug for slug, _ in _occurrences(ctx, kind, name)})} |"
             out.append(row)

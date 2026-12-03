@@ -82,6 +82,11 @@ class Context:
                 out.setdefault(ref.code, []).append(ref)
         return out
 
+    @cached_property
+    def code_order(self) -> dict[str, int]:
+        """Each registry code's position in the tree's pre-order, for sorting codes."""
+        return {c: i for i, c in enumerate(self.nodes.all_codes())}
+
     def title(self, slug: str) -> str:
         """The variant's title from its `notes.md` heading, else the slug."""
         if slug not in self._titles:
