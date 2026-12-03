@@ -104,6 +104,9 @@ def test_rules_link_only_when_the_page_exists(nodes, tmp_path):
     page = render_code_page("CLN_AFF", ctx)
     assert "](../../reference/rules/cln.md)" in page
     assert "## Rules as documented" not in render_code_page("NUL", ctx)
+    (rules / "pfd.md").write_text("# PFD\n")
+    assert "](../../reference/rules/pfd.md)" in render_code_page("NUL_PRD_EXON_REL", ctx)
+    assert "## Rules as documented" not in render_code_page("HOD", ctx)
 
 
 def test_outcomes_counted(nodes, tmp_path):

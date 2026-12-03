@@ -46,4 +46,4 @@ authored on top of VA-Spec.
 
 ## See also
 
-- [Collecting the evidence](../collecting/index.md) — the nesting shape in narrative form
+- [Evidence lines](../foundations/evidence/evidence-lines.md) — the nesting shape in narrative form

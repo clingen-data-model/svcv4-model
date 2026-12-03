@@ -30,6 +30,8 @@ GENERATED_DIRS = ("explore/codes", "explore/blocks")
 #: Single generated files outside those directories.
 MAP_PAGE = "explore/map.md"
 MAP_DATA = "explore/map-data.json"
+#: Tour sources under the repo root; each `<name>.md` is copied to `explore/<name>.md`.
+TOURS_DIR = "explorer/tours"
 #: Lines searched for `GENERATED_HEADER`; on code pages it follows the front matter.
 HEADER_LINES = 10
 
@@ -73,6 +75,24 @@ def files_for(ctx: Context) -> dict[str, str]:
                 ctx.bundles_root / slug / "bundle.json"
             ).read_text()
     return out
+
+
+def with_header(text: str) -> str:
+    """`text` with `GENERATED_HEADER` after its YAML front matter, or first when it has none."""
+    if text.startswith("---\n"):
+        end = text.find("\n---\n", 3)
+        if end != -1:
+            cut = end + len("\n---\n")
+            return f"{text[:cut]}{GENERATED_HEADER}\n\n{text[cut:]}"
+    return f"{GENERATED_HEADER}\n\n{text}"
+
+
+def tour_pages(repo_root: Path) -> dict[str, str]:
+    """The guided tours: each `explorer/tours/<name>.md` as `explore/<name>.md` (spec §7.4)."""
+    return {
+        f"explore/{p.name}": with_header(p.read_text())
+        for p in sorted((repo_root / TOURS_DIR).glob("*.md"))
+    }
 
 
 class TrackedPageError(RuntimeError):
@@ -124,6 +144,7 @@ def _deletable(rel: str) -> bool:
         return False
     return (
         rel in (PVS_INDEX, MAP_PAGE, MAP_DATA)
+        or (len(parts) == 2 and parts[0] == "explore" and rel.endswith(".md"))  # tours
         or any(rel.startswith(f"{d}/") for d in GENERATED_DIRS)
         or (rel.startswith(f"{PVS_DIR}/") and len(parts) == 3)
     )
@@ -175,12 +196,13 @@ def _write_if_changed(path: Path, text: str) -> bool:
 def build_all(repo_root: Path, docs_dir: Path, tracked: set[Path] | None = None) -> list[Path]:
     """Generate the explorer into `docs_dir` and return the paths written (spec §2.5).
 
-    Reads the bundles under `examples/practice-variant-set/` and the sidecars under `explorer/`
-    in `repo_root`. A file is written only when its content changed, so `mkdocs serve` does not
-    loop. A file the last run produced (by the manifest) and this one did not is deleted, if it
-    still carries the generated header. A git-tracked page under `docs/examples/` without the
-    header is never overwritten or deleted: a published run that would overwrite one raises
-    `TrackedPageError`. `tracked` defaults to `tracked_files(docs_dir)`.
+    Reads the bundles under `examples/practice-variant-set/` and the sidecars and tour sources
+    under `explorer/` in `repo_root`. A file is written only when its content changed, so
+    `mkdocs serve` does not loop. A file the last run produced (by the manifest) and this one
+    did not is deleted, if it still carries the generated header. A git-tracked page under
+    `docs/examples/` without the header is never overwritten or deleted: a published run that
+    would overwrite one raises `TrackedPageError`. `tracked` defaults to
+    `tracked_files(docs_dir)`.
     """
     pvs_root = repo_root / PVS_DIR
     sidecars = {
@@ -195,6 +217,7 @@ def build_all(repo_root: Path, docs_dir: Path, tracked: set[Path] | None = None)
         block_sidecars=load_block_sidecars(repo_root / "explorer"),
     )
     files = files_for(ctx)
+    files.update(tour_pages(repo_root))
     if tracked is None:
         tracked = tracked_files(docs_dir)
     _check_overwrites(docs_dir, files, tracked)

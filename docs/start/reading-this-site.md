@@ -106,9 +106,9 @@ practice; the values are illustrative.
 - **Omitted attributes.** An attribute left out means it was not reported.
   The model does not use placeholders such as "not reported".
 
-## Workflows and Reference
+## Variant-type pathways and Reference
 
-The **Workflows** pages describe what is captured for each Summary Table
-workflow, and the **Reference** pages hold spec coverage, the glossary,
-credits and similar material. Both predate the explorer and will be
-reorganized around it.
+The [variant-type pathways](../explore/pathways/index.md) describe how each
+kind of variant reaches a PFD family. The **Reference** pages hold the
+[rules as documented](../reference/rules/index.md), spec coverage, the
+glossary, credits and similar material.

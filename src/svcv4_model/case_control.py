@@ -6,7 +6,7 @@ attributes SVCv4 (Supplementary Material 4) requires. A study-level datum,
 distinct from the per-proband ``Case`` observations — so it is a standalone
 curation-level payload like ``PopulationEvidence``, not part of ``Case``.
 
-Scoring (see docs/workflows/hod/cln/index.md) is documented, not computed.
+Scoring (see docs/reference/rules/cln.md) is documented, not computed.
 """
 
 from __future__ import annotations

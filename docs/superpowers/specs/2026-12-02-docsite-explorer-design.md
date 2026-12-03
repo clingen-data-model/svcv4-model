@@ -589,7 +589,29 @@ tours exist only on the embargo branch until the embargo lifts.
 
 ---
 
-## 8. Migration table — PROPOSED — awaiting Larry's review
+## 8. Migration table — APPLIED 2026-12-02 (Task 17)
+
+**Applied** (Larry asked to continue with everything, 2026-12-02). Where the result differs from
+the tables below:
+
+- **Rules as documented** has a fourth page, `reference/rules/pfd.md`, beside POP, CLN and LOC. It
+  holds the PFD pipeline caps and the SM 7 / 18 / 19 / 20 rules from `workflows/pfd/index.md` and
+  `scoring-map/pfd.md`, which no other kept page carried. PFD code pages link to it.
+- The rules pages also took the point tables of the retired scoring-map pages, the gates table and
+  gene-disease validity gates (from `collecting/curation-activities.md`, `reference/concepts.md`),
+  and the classification bands with their posteriors.
+- `reference/gks-interop.md` and `reference/cspec-interop.md` stay in Reference (§8.6 "Reference"):
+  they hold the GKS version table and the CSpec deliverables, which no other page carries.
+- `reference/concepts.md` is retired; its "Specification release" section moved verbatim to the
+  end of `reference/specialization.md` (Q17).
+- `scoring-map/structuring-case-evidence.md` moved to
+  `docs/superpowers/context/2026-09-01-structuring-case-evidence.md`.
+- `collecting/curation-activities.md`'s sources table moved to Foundations › Records and the
+  bundle.
+- Three short "moved" stubs stay at `workflows/case-model.md`, `collecting/index.md` and
+  `workflows/hod/cln/cln-aff.md`, because the tracked practice-variant pages (not edited on the
+  public branch) link to them. Task 18 can remove them with those pages.
+- The site home (`index.md`) is the site root and not in nav; Start here is the first tab.
 
 Every current `mkdocs.yml` nav entry. **Keep** = stays, maybe retitled. **Move** = same content,
 new section. **Merge** = content folded into the named page(s), old page removed from nav with a
@@ -687,7 +709,7 @@ set to Explore › Variant-type pathways, as below.
 | `reference/gks-interop.md`, `reference/cspec-interop.md` | Merge into Start here › Classification vs Method model; Reference | Short; overlap with `scope.md`; GKS page still cites the ballot version. |
 | `reference/contributing.md` | Add to Reference | Developer setup, including how to run the generator. |
 
-### 8.7 Proposed nav (not applied)
+### 8.7 Proposed nav (applied; the final nav is in `mkdocs.yml`)
 
 ```yaml
 nav:

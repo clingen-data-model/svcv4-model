@@ -155,5 +155,5 @@ Stored-but-not-built (the expected next phases, one workflow/use-case at a time)
 
 - Design spec: [`../specs/2026-06-11-case-model-design.md`](../specs/2026-06-11-case-model-design.md)
 - Implementation plan: [`../plans/2026-06-11-case-model.md`](../plans/2026-06-11-case-model.md)
-- Rendered docs page: [`../../workflows/case-model.md`](../../workflows/case-model.md)
+- Rendered docs page: [`../../reference/case-applicability.md`](../../reference/case-applicability.md)
 - Source data: SVCv4 case-attributes Google Sheet, tab `138412089`

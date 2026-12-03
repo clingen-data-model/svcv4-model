@@ -43,8 +43,7 @@ population, clinical and locus-specificity evidence) and **Predictive &
 Functional Data** (`PFD`, also called Variant Impact). In this model each level
 of the Summary Table is an evidence line, and each code has a method code of the
 form `svcv4:<CODE>:4.0`. The [code map](../explore/map.md) shows the whole tree;
-the [Workflows overview](../workflows/index.md) gives the full Summary Table
-hierarchy.
+the figure below gives the full Summary Table hierarchy.
 
 ![The SVCv4 Summary Table](../assets/images/summary-table.png){ loading=lazy }
 

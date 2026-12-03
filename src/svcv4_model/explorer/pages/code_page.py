@@ -31,7 +31,9 @@ from svcv4_model.explorer.pages.code_facts import (
 )
 from svcv4_model.explorer.pages.code_shape import data_items_section, line_shape, path_blocks
 
-RULE_FAMILIES = ("POP", "CLN", "LOC")
+#: Codes with a "Rules as documented" page, `reference/rules/<code>.md`; the first one on a
+#: code's trail names its page.
+RULE_FAMILIES = ("POP", "CLN", "LOC", "PFD")
 STATUSES = ("scored", "ND", "NA", "not contributing")
 
 

@@ -48,7 +48,7 @@ cross-cutting docs enhancement (the link-outs) that does not touch the model.
   gating (§3.1). Its precise phrasing is not re-quoted here (it was read via the
   Drive connector during the PR #20 pass, not ingested as a file); the gating
   behavior it describes is captured in the existing
-  [Core concepts](../../reference/concepts.md) Gene-Disease Validity entry and is
+  [Core concepts](../../reference/rules/index.md#gene-disease-validity) Gene-Disease Validity entry and is
   treated here as the authoritative statement of that behavior. If exact
   manuscript wording is needed later, confirm against the manuscript directly.
 - **Existing model + docs surfaces** audited for this spec: `src/svcv4_model/case.py`

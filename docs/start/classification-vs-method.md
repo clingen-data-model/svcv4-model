@@ -75,8 +75,9 @@ methods sit in between.
 - To learn what a classification contains, or to build a tool that produces or
   reads one, use this site.
 - To learn how many points a piece of evidence is worth, use the SVCv4
-  Standards and, once published, the Method Model. Pending that, the workflow
-  pages under Workflows describe the rules as the SVCv4 drafts document them.
+  Standards and, once published, the Method Model. Pending that, the
+  [Rules as documented](../reference/rules/index.md) pages give the rules as the
+  SVCv4 drafts document them.
 - Where this site and the Standards differ, the Standards are the
   authoritative source.
 

@@ -2,7 +2,7 @@
 
 Observations of variants *other than the VBC* that inform the VBC's
 classification. This module captures the structured inputs; the SM 19 scoring
-(see docs/workflows/pfd/index.md) is documented, not computed. A curation-level
+(see docs/reference/rules/pfd.md) is documented, not computed. A curation-level
 payload for a PFD evidence item, like ``MechanismExonRelevanceEvidence``.
 """
 

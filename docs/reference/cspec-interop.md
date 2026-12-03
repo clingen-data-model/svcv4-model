@@ -41,5 +41,5 @@ gene/disease in scope; otherwise the baseline is used.
 
 ## See also
 
-- [What this project is — and isn't](../overview/scope.md)
+- [What this project is — and isn't](../start/classification-vs-method.md)
 - GA4GH GKS interop

@@ -89,6 +89,34 @@ it: see [record types](../../explore/blocks/index.md#record-types). Some record
 types, such as `CaseObservation`, are proposed for VA-Spec and have no upstream
 schema yet.
 
+## Where records come from
+
+The Supplemental Materials reference a recurring set of public knowledge sources.
+Curators don't need all of them up front, but knowing which source feeds which
+assessment helps stage the lookups. This maps each source to the data it provides
+and the assessment (or input) it feeds.
+
+| Source / resource | Kind | Provides | Feeds |
+| --- | --- | --- | --- |
+| **gnomAD** | Population database | Filtering Allele Frequency (population-max, lower-95%-CI-bound) | POP — the FAF lookup |
+| **ClinGen gene-disease validity** (with **GenCC**) | Curated registry | Definitive → Refuted classification for a gene ↔ MDE pair | Gene-disease validity precondition; PFD mechanism gate |
+| **MANE Select** | Transcript standard | The canonical transcript evidence is evaluated against | Gene & transcript anchoring; all workflows |
+| **OMIM / MONDO** | Disease ontologies | Disease/condition identity and curie | MDE definition |
+| **HPO** | Phenotype ontology | Phenotype terms (`HP:…`) for probands and relatives | Case phenotypes; LOC_PHE specificity |
+| **ClinVar** | Variant archive | Existing classifications of comparator alleles (same-codon / same-residue) | MIS same-residue / same-codon evidence |
+| **SpliceAI** | In-silico predictor | Predicted splice-altering effect | SPL (splicing) |
+| **REVEL, BayesDel, AlphaMissense, VEST4, VARITY, ESM1b, MutPred2** | In-silico predictors | Missense pathogenicity prediction scores | MIS_PRD predictor initial points |
+| **Grantham** | Substitution matrix | Amino-acid physicochemical distance | MIS_INF (same-/distant-AA reasoning) |
+| **MaveDB** | Functional-data repository | Multiplexed assay (MAVE) functional readouts | `*_FXN` (functional assays) |
+| **OddsPath** | Calibration statistic | Strength calibration of a functional assay | `*_FXN` (functional assays) |
+| **PubMed** | Literature | Source publications for observations | Case-evidence provenance |
+| **UniProt / Ensembl** | Sequence & annotation | Protein features, domain / exon context | Predictive & splicing context |
+
+In-silico predictor choice and weighting are **specification decisions**, not
+fixed here, which is why the predictor row lists candidates rather than a
+mandated set. The authoritative per-assessment source lists live in the
+Supplemental Materials.
+
 ## The bundle format version
 
 The bundle's shape is a draft. `bundleFormat` gives the version of the shape a

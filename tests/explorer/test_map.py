@@ -165,7 +165,8 @@ def test_site_lists_map(ctx):
     files = files_for(ctx)
     assert files["explore/map-data.json"] == render_map_data(ctx)
     assert _deletable("explore/map.md") and _deletable("explore/map-data.json")
-    assert not _deletable("explore/tour.md")
+    assert _deletable("explore/tour.md")  # tours are copied from explorer/tours/
+    assert not _deletable("explore/pathways/nonsense.md")  # hand-written, tracked
 
 
 def test_code_and_label_are_escaped(nodes, tmp_path):

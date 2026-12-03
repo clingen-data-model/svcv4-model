@@ -5,7 +5,7 @@ parent-code score from the same pipeline: predictive (PRD) → adjust by molecul
 mechanism / exon relevance (SM 18) → functional (SM 20) → informative (SM 19) →
 parent-code total, with a splice-only splice-assay (SPA) step. This module
 captures one parent code's assessment, embedding the three shared submodules;
-the scoring (see docs/workflows/pfd/index.md) is documented, not computed.
+the scoring (see docs/reference/rules/pfd.md) is documented, not computed.
 """
 
 from __future__ import annotations

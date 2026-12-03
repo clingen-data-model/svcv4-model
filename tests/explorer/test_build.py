@@ -251,3 +251,38 @@ def test_keeps_json_it_did_not_write(repo):
     other.write_text("{}\n")
     build_all(repo, docs)
     assert other.read_text() == "{}\n"
+
+
+def _add_tour(repo: Path, name: str, text: str) -> None:
+    tours = repo / "explorer" / "tours"
+    tours.mkdir(parents=True, exist_ok=True)
+    (tours / f"{name}.md").write_text(text)
+
+
+def test_copies_tours_with_header(repo):
+    _add_tour(repo, "tour", "# Tour\n\nBody.\n")
+    _add_tour(repo, "tour-pfd", "---\nsearch:\n  exclude: true\n---\n# PFD tour\n")
+    docs = repo / "docs"
+    written = _rel(build_all(repo, docs), docs)
+    assert {"explore/tour.md", "explore/tour-pfd.md"} <= written
+    tour = (docs / "explore" / "tour.md").read_text().splitlines()
+    assert tour[0] == GENERATED_HEADER
+    assert "# Tour" in tour
+    pfd = (docs / "explore" / "tour-pfd.md").read_text().splitlines()
+    assert pfd[:4] == ["---", "search:", "  exclude: true", "---"]
+    assert pfd[4] == GENERATED_HEADER
+    assert build_all(repo, docs) == []
+
+
+def test_removed_tour_is_deleted_and_pathways_are_never_touched(repo):
+    _add_tour(repo, "tour", "# Tour\n")
+    docs = repo / "docs"
+    pathway = docs / "explore" / "pathways" / "nonsense.md"
+    pathway.parent.mkdir(parents=True)
+    pathway.write_text(f"{GENERATED_HEADER}\n# Nonsense\n")
+    build_all(repo, docs)
+    _list_in_manifest(docs, "explore/pathways/nonsense.md")
+    (repo / "explorer" / "tours" / "tour.md").unlink()
+    build_all(repo, docs)
+    assert not (docs / "explore" / "tour.md").exists()
+    assert pathway.exists()
