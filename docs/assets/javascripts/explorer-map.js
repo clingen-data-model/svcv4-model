@@ -8,15 +8,26 @@
  */
 (function () {
   const OPEN_DEPTH = 2; // items above this depth start open: SVCV4, HOD / PFD, then families
+  const HASH_DELAY = 150; // ms; arrow keys rewrite the hash once movement pauses
 
-  function initMap(root) {
-    if (root.dataset.xmReady) return; // document$ fires again on instant navigation
+  /** The code named by the URL hash; a malformed escape falls back to the raw text. */
+  function hashCode() {
+    const raw = location.hash.slice(1);
+    try {
+      return decodeURIComponent(raw);
+    } catch (e) {
+      return raw;
+    }
+  }
+
+  function initMap(root, signal) {
     const tree = root.querySelector(":scope > ul");
     if (!tree) return;
     root.dataset.xmReady = "1";
 
     const items = []; // pre-order
     const byCode = new Map();
+    const byLi = new Map();
 
     function walk(ul, depth, parent) {
       for (const li of ul.children) {
@@ -24,17 +35,35 @@
         const link = li.querySelector(":scope > a[data-code], :scope > p > a[data-code]");
         const sub = li.querySelector(":scope > ul");
         const code = link ? link.dataset.code : "";
-        const label = li.querySelector(":scope .xm-label");
+        const label = li.querySelector(":scope > .xm-label, :scope > p > .xm-label");
         const item = {
           li, link, sub, code, depth, parent, kids: [],
-          text: [code, "svcv4:" + code + ":4.0", label ? label.textContent : ""]
-            .join("\n").toLowerCase(),
+          text: code
+            ? [code, "svcv4:" + code + ":4.0", label ? label.textContent : ""]
+              .join("\n").toLowerCase()
+            : "",
         };
+        // The row: everything before the nested list, so focus and selection mark this line only.
+        const row = document.createElement("span");
+        row.className = "xm-row";
+        while (li.firstChild && li.firstChild !== sub) row.appendChild(li.firstChild);
+        li.insertBefore(row, sub);
+        item.row = row;
+
         li.dataset.code = code;
         li.setAttribute("role", "treeitem");
         li.setAttribute("aria-level", String(depth + 1));
         li.tabIndex = -1;
-        if (link) link.tabIndex = -1; // the tree item takes focus; Enter follows the link
+        if (link) {
+          link.tabIndex = -1; // the tree item takes focus; Enter follows the link
+          link.id = "xm-" + code;
+          const names = [link.id];
+          if (label) {
+            label.id = "xm-" + code + "-label";
+            names.push(label.id);
+          }
+          li.setAttribute("aria-labelledby", names.join(" ")); // not the whole subtree
+        }
         const toggle = document.createElement(sub ? "button" : "span");
         toggle.className = "xm-toggle";
         if (sub) {
@@ -44,10 +73,11 @@
         } else {
           toggle.setAttribute("aria-hidden", "true");
         }
-        li.insertBefore(toggle, li.firstChild);
+        row.insertBefore(toggle, row.firstChild);
         item.toggle = sub ? toggle : null;
         if (parent) parent.kids.push(item);
         items.push(item);
+        byLi.set(li, item);
         if (code) byCode.set(code, item);
         if (sub) walk(sub, depth + 1, item);
       }
@@ -59,9 +89,12 @@
     tree.setAttribute("role", "tree");
     tree.setAttribute("aria-label", "SVCv4 codes");
 
-    const open = new Set();
+    let open = new Set();
+    let beforeFilter = null; // the expansion state when the filter was started
     let query = "";
     let active = items[0];
+    let hashTimer = 0;
+    signal.addEventListener("abort", () => clearTimeout(hashTimer));
 
     function openToDepth() {
       open.clear();
@@ -72,6 +105,15 @@
 
     function openAncestors(item) {
       for (let p = item.parent; p; p = p.parent) open.add(p);
+    }
+
+    function matches() {
+      return query ? items.filter((it) => it.text.includes(query)) : [];
+    }
+
+    function itemOf(target) {
+      const li = target.closest("li[role=treeitem]");
+      return li ? byLi.get(li) : undefined;
     }
 
     // ── controls ────────────────────────────────────────────────────────────
@@ -90,23 +132,37 @@
       const btn = e.target.closest("button[data-xm]");
       if (!btn) return;
       open.clear();
-      if (btn.dataset.xm === "expand") items.forEach((it) => it.sub && open.add(it));
+      if (btn.dataset.xm === "expand") {
+        items.forEach((it) => it.sub && open.add(it));
+      } else {
+        // While filtering, collapse back to the matches: branches without one close.
+        matches().forEach(openAncestors);
+      }
       render();
     });
 
     // ── filter ──────────────────────────────────────────────────────────────
     const filter = document.getElementById("map-filter");
+
+    function clearFilter() {
+      if (!query) return;
+      if (filter) filter.value = "";
+      query = "";
+      if (beforeFilter) open = beforeFilter;
+      beforeFilter = null;
+    }
+
     if (filter) {
       filter.hidden = false;
       filter.addEventListener("input", () => {
-        query = filter.value.trim().toLowerCase();
-        if (query) {
-          open.clear();
-          items.forEach((it) => {
-            if (it.text.includes(query)) openAncestors(it);
-          });
+        const q = filter.value.trim().toLowerCase();
+        if (q && !query) beforeFilter = new Set(open);
+        if (!q) {
+          clearFilter();
         } else {
-          openToDepth();
+          query = q;
+          open.clear();
+          matches().forEach(openAncestors);
         }
         render();
       });
@@ -124,35 +180,29 @@
     }
 
     function render() {
-      // An item shows when there is no filter, or it matches, or something below or above it does.
-      const match = new Set();
+      // With a filter, an item shows when it matches, or something below or above it does.
+      const match = new Set(matches());
       const keep = new Set();
-      if (query) {
-        items.forEach((it) => {
-          if (!it.text.includes(query)) return;
-          match.add(it);
-          for (let p = it; p; p = p.parent) keep.add(p);
-        });
-      }
-      let count = 0;
+      match.forEach((it) => {
+        for (let p = it; p; p = p.parent) keep.add(p);
+      });
+      const underMatch = (it) => {
+        for (let p = it.parent; p; p = p.parent) if (match.has(p)) return true;
+        return false;
+      };
       items.forEach((it) => {
         const hit = match.has(it);
-        const underHit = query && (function () {
-          for (let p = it.parent; p; p = p.parent) if (match.has(p)) return true;
-          return false;
-        })();
-        it.li.hidden = Boolean(query) && !keep.has(it) && !underHit;
+        it.li.hidden = Boolean(query) && !keep.has(it) && !underMatch(it);
         it.li.classList.toggle("xm-match", hit);
-        let marker = it.li.querySelector(":scope > .xm-hit");
+        let marker = it.row.querySelector(":scope > .xm-hit");
         if (hit && !marker) {
           marker = document.createElement("span");
           marker.className = "xm-hit";
           marker.textContent = "match";
-          it.li.insertBefore(marker, it.sub || null);
+          it.row.appendChild(marker);
         } else if (!hit && marker) {
           marker.remove();
         }
-        if (hit) count++;
         if (it.sub) {
           const isOpen = open.has(it);
           it.sub.hidden = !isOpen;
@@ -161,6 +211,7 @@
           it.toggle.setAttribute("aria-label", (isOpen ? "Close " : "Open ") + it.code);
         }
       });
+      const count = match.size;
       status.textContent = query
         ? count === 1 ? "1 code matches." : count + " codes match."
         : "";
@@ -175,6 +226,18 @@
     }
 
     // ── selection, hash, focus ──────────────────────────────────────────────
+    function writeHash(item, delay) {
+      clearTimeout(hashTimer);
+      const write = () => {
+        if (item.code && hashCode() !== item.code) {
+          history.replaceState(history.state, "", "#" + encodeURIComponent(item.code));
+        }
+      };
+      if (delay) hashTimer = setTimeout(write, delay);
+      else write();
+    }
+
+    /** Make `item` the selected item and the tree's tab stop; `focus` moves focus to it. */
     function select(item, focus) {
       active = item;
       items.forEach((it) => {
@@ -182,32 +245,22 @@
         if (it === item) it.li.setAttribute("aria-selected", "true");
         else it.li.removeAttribute("aria-selected");
       });
-      if (item.code && location.hash !== "#" + item.code) {
-        history.replaceState(history.state, "", "#" + item.code);
-      }
-      if (focus) item.li.focus();
+      if (focus && document.activeElement !== item.li) item.li.focus();
     }
 
-    function fromHash() {
-      if (!root.isConnected) {
-        window.removeEventListener("hashchange", fromHash); // the page was replaced
-        return;
-      }
-      const item = byCode.get(decodeURIComponent(location.hash.slice(1)));
+    /** Show the code the hash names. Focus moves only when `focus` is set (a hashchange). */
+    function showHash(focus) {
+      const item = byCode.get(hashCode());
       if (!item) return;
-      if (query && filter) {
-        filter.value = "";
-        query = "";
-      }
+      clearFilter();
       openAncestors(item);
       render();
-      select(item, true);
+      select(item, focus);
       item.li.scrollIntoView({ block: "center" });
     }
 
     tree.addEventListener("click", (e) => {
-      const li = e.target.closest("li[role=treeitem]");
-      const item = li && items.find((it) => it.li === li);
+      const item = itemOf(e.target);
       if (!item) return;
       if (e.target.closest(".xm-toggle") && item.sub) {
         if (open.has(item)) open.delete(item);
@@ -215,21 +268,23 @@
         render();
         select(item, true);
       } else {
-        select(item, false); // keep the code in the hash, so Back returns to it
+        select(item, false);
       }
+      writeHash(item, 0); // keep the code in the hash, so Back returns to it
     });
 
     tree.addEventListener("focusin", (e) => {
-      const li = e.target.closest("li[role=treeitem]");
-      const item = li && items.find((it) => it.li === li);
-      if (item) select(item, false);
+      const item = itemOf(e.target);
+      if (item && item !== active) {
+        select(item, false);
+        writeHash(item, HASH_DELAY);
+      }
     });
 
     // ── keyboard ────────────────────────────────────────────────────────────
     tree.addEventListener("keydown", (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
-      const li = e.target.closest("li[role=treeitem]");
-      const item = li && items.find((it) => it.li === li);
+      const item = itemOf(e.target);
       if (!item) return;
       const shown = visible();
       const i = shown.indexOf(item);
@@ -264,25 +319,38 @@
           }
           break;
         case "Enter":
+          writeHash(item, 0);
           if (item.link) item.link.click();
           break;
         default:
           return;
       }
       e.preventDefault();
-      if (next) select(next, true);
+      if (next) {
+        select(next, true);
+        writeHash(next, HASH_DELAY);
+      }
     });
 
-    window.addEventListener("hashchange", fromHash);
+    window.addEventListener("hashchange", () => showHash(true), { signal });
 
     openToDepth();
     render();
-    if (byCode.has(decodeURIComponent(location.hash.slice(1)))) fromHash();
+    if (byCode.has(hashCode())) showHash(false); // on load: open, select, scroll; keep focus
   }
+
+  let current = null; // {root, controller} for the map on the page now
 
   function init() {
     const root = document.getElementById("explorer-map");
-    if (root) initMap(root);
+    if (current && current.root !== root) {
+      current.controller.abort(); // a new page: drop the old map's window listeners and timers
+      current = null;
+    }
+    if (!root || root.dataset.xmReady) return; // document$ can fire again for the same page
+    const controller = new AbortController();
+    current = { root, controller };
+    initMap(root, controller.signal);
   }
 
   // Material for MkDocs exposes document$ (an RxJS subject) that fires on every page load,

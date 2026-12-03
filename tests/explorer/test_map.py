@@ -1,3 +1,4 @@
+import copy
 import json
 import re
 from pathlib import Path
@@ -9,7 +10,7 @@ from svcv4_model.explorer.bundles import load_bundles
 from svcv4_model.explorer.pages.map_page import render_map, render_map_data
 from svcv4_model.explorer.site import _deletable, files_for, pages_for
 from svcv4_model.explorer.tree import load_nodes
-from tests.explorer.test_code_page import _with_minted_chains
+from tests.explorer.test_code_page import _add_line, _with_minted_chains
 
 ROOT = Path(__file__).resolve().parents[1] / "fixtures" / "explorer"
 
@@ -165,3 +166,17 @@ def test_site_lists_map(ctx):
     assert files["explore/map-data.json"] == render_map_data(ctx)
     assert _deletable("explore/map.md") and _deletable("explore/map-data.json")
     assert not _deletable("explore/tour.md")
+
+
+def test_code_and_label_are_escaped(nodes, tmp_path):
+    bundles = copy.deepcopy(load_bundles(ROOT))
+    _add_line(bundles, "CLN", 'CLN_"Q"', "A <b>bold</b> & [odd] `label`", [])
+    page = render_map(_ctx(nodes, tmp_path, bundles))
+    line = next(x for x in page.splitlines() if "CLN_" in x and "Q" in x)
+    assert 'data-code="CLN_&quot;Q&quot;"' in line
+    assert (
+        '<span class="xm-label">A &lt;b&gt;bold&lt;/b&gt; &amp; \\[odd\\] \\`label\\`</span>'
+        in line
+    )
+    items = {code: x for _, code, _, x in _items(render_map(_ctx(nodes, tmp_path)))}
+    assert '<span class="xm-label">Predictive &amp; Functional Data</span>' in items["PFD"]

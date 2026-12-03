@@ -8,7 +8,9 @@ collapsible tree; without JavaScript the list still reads. Master codes only (sp
 
 from __future__ import annotations
 
+import html
 import json
+import re
 
 from svcv4_model.explorer.build import GENERATED_HEADER, Context
 from svcv4_model.explorer.pages.code_facts import (
@@ -17,13 +19,13 @@ from svcv4_model.explorer.pages.code_facts import (
     index_entries,
     line_refs,
     master_id,
-    md_cell,
     minted_lines,
     plural,
 )
 from svcv4_model.explorer.tree import HIDDEN
 
 INDENT = "    "  # Python-Markdown nests a list four spaces in
+_MD_SPECIAL = re.compile(r"([\\`*_{}\[\]])")
 
 
 def _shown(ctx: Context, code: str | None) -> str | None:
@@ -76,11 +78,17 @@ def _badges(ctx: Context, code: str) -> list[str]:
     return out
 
 
+def _text(s: str) -> str:
+    """Plain text for inside a raw HTML element that Markdown still reads: HTML-escaped, with
+    Markdown's inline markers backslash-escaped so they show as typed."""
+    return _MD_SPECIAL.sub(r"\\\1", html.escape(s))
+
+
 def _item(ctx: Context, code: str, depth: int) -> str:
-    badges = " ".join(f'<span class="xm-badge">{b}</span>' for b in _badges(ctx, code))
-    label = md_cell(code_info(ctx, code).label)
+    badges = " ".join(f'<span class="xm-badge">{html.escape(b)}</span>' for b in _badges(ctx, code))
+    label = _text(code_info(ctx, code).label)
     return (
-        f'{INDENT * depth}- [`{code}`]({_url(ctx, code)}){{ data-code="{code}" }} '
+        f'{INDENT * depth}- [`{code}`]({_url(ctx, code)}){{ data-code="{html.escape(code)}" }} '
         f'<span class="xm-label">{label}</span> {badges}'
     )
 

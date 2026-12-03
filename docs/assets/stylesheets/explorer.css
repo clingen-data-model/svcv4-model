@@ -106,12 +106,20 @@
   margin: 0.1rem 0 0.1rem 0.3rem;
   border-radius: 0.2rem;
 }
+/* Focus: the tree item outlines its own row, not the nested list beneath it. */
 .md-typeset ul.xm-tree li:focus {
   outline: none;
 }
-.md-typeset ul.xm-tree li:focus-visible {
+.md-typeset ul.xm-tree li:focus-visible > .xm-row,
+.md-typeset ul.xm-tree .xm-row a:focus-visible,
+.md-typeset ul.xm-tree button.xm-toggle:focus-visible,
+.md-typeset #explorer-map .xm-controls button:focus-visible,
+.md-typeset #map-filter:focus-visible {
   outline: 2px solid var(--md-accent-fg-color);
   outline-offset: 1px;
+}
+.md-typeset ul.xm-tree .xm-row {
+  border-radius: 0.2rem;
 }
 .md-typeset ul.xm-tree .xm-toggle {
   display: inline-block;
@@ -135,14 +143,14 @@
   color: var(--md-default-fg-color);
 }
 /* The selected code (in the URL hash) and filter matches: weight and a text marker, not colour alone. */
-.md-typeset ul.xm-tree li[aria-selected="true"] > a {
+.md-typeset ul.xm-tree li[aria-selected="true"] > .xm-row > a {
   font-weight: 700;
   text-decoration: underline;
 }
-.md-typeset ul.xm-tree li.xm-match > .xm-label {
+.md-typeset ul.xm-tree li.xm-match > .xm-row > .xm-label {
   font-weight: 700;
 }
-.md-typeset ul.xm-tree li.xm-match > .xm-hit {
+.md-typeset ul.xm-tree li.xm-match > .xm-row > .xm-hit {
   border-color: var(--md-accent-fg-color);
   color: var(--md-default-fg-color);
 }
