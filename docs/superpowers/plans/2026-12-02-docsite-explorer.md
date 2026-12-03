@@ -394,7 +394,7 @@ the changelog are deferred until the first format change.
 - [ ] **Step 4: Run them; they pass.** Then run the line index over the 32 real bundles from the
   local worktree, without committing anything:
   `uv run --quiet python -c "from pathlib import Path; from svcv4_model.explorer.bundles import *; b=load_bundles(Path('/Users/lbabb/Development/svcv4-model.worktrees/explorer-bundles/examples/practice-variant-set')); print(len(index_lines(b)))"`
-  Expected: an integer above 900, and no exception.
+  Expected: the number of `EvidenceLine` plus `Statement` objects in the bundles (above 700), and no exception.
 - [ ] **Step 5: Commit** — `feat(explorer): bundle loader, line index and pvs-index`.
 
 ### Task 4: Links and the Compact | JSON window
