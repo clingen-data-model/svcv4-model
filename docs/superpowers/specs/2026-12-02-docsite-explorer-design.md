@@ -139,7 +139,7 @@ Skeleton (structure only; `…` marks values):
     "svcv4.classification:<PVS id>": {
       "type": "Statement",
       "specifiedBy": { "id": "svcv4:SVCV4:4.0", "name": "SVCV4", "…": "…" },
-      "proposition": { "subjectVariant": "#/variants/<VRS id>", "objectCondition": "#/concepts/<MDE id>", "…": "…" },
+      "proposition": { "subject": "#/variants/<VRS id>", "object": "#/concepts/<MDE id>", "…": "…" },
       "hasEvidenceLines": [
         { "type": "EvidenceLine", "specifiedBy": { "id": "svcv4:HOD:4.0", "name": "HOD", "…": "…" },
           "hasEvidenceItems": [ "…child EvidenceLines…" ] },
@@ -540,8 +540,8 @@ teaches; the building-block page shows the structure and examples. Neither repea
 | Page | Proposition slot | Bundle entry | Outline |
 |---|---|---|---|
 | The Proposition | — | `classification` → `proposition` | SPOQ in one picture: which slot each page below fills; why the same variant can have different classifications for different diseases or MOIs |
-| Variant (VBC) | `subjectVariant` | `variants` (VRS Allele; ClinVar / CAID ids) | the variant being classified; other variants the evidence names also live in `variants` |
-| Disease (MDE) | `objectCondition` | `concepts` (MONDO; a VCEP's own condition is its own concept) | Mendelian Disease Entity; why "don't assume the same condition" |
+| Variant (VBC) | `subject` | `variants` (VRS Allele; ClinVar / CAID ids) | the variant being classified; other variants the evidence names also live in `variants` |
+| Disease (MDE) | `object` | `concepts` (MONDO; a VCEP's own condition is its own concept) | Mendelian Disease Entity; why "don't assume the same condition" |
 | Gene | `geneContextQualifier` | `concepts` (HGNC) | gene context; gene-level records (dosage, transcripts) point to it |
 | MOI | `modeOfInheritanceQualifier` | `concepts` (HPO inheritance terms) | how MOI changes which codes apply (e.g. monoallelic vs biallelic CLN_AFF cells) |
 | Transcript | `transcriptQualifier` (proposed for the next VariantPathogenicityProposition version) | `concepts` (RefSeq NM_) | the transcript the PFD evidence is read against |

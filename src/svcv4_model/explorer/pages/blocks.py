@@ -40,7 +40,7 @@ FIXED_CONCEPTS = ("Gene", "Disease", "MOI", "Transcript", "MappableConcept")
 #: The proposition slot that points to each concept type, for registry `proposition.<slot>` paths.
 SLOT_CONCEPTS = {
     "geneContextQualifier": "Gene",
-    "objectCondition": "Disease",
+    "object": "Disease",
     "modeOfInheritanceQualifier": "MOI",
     "transcriptQualifier": "Transcript",
 }
