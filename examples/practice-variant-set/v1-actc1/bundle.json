@@ -113,7 +113,9 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V1-ACTC1.proband-2": {
       "type": "CaseObservation",
@@ -148,7 +150,9 @@
           "code": "GENO:0000135"
         }
       },
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V1-ACTC1.proband-3": {
       "type": "CaseObservation",
@@ -190,7 +194,9 @@
           "molecularConsequence": "loss of function"
         }
       ],
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V1-ACTC1.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

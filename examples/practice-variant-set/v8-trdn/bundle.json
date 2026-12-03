@@ -126,7 +126,9 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V8-TRDN.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

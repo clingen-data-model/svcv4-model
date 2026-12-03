@@ -98,7 +98,9 @@
       "familyId": "PVS-PKP2-FAM-1",
       "suspectedDiagnosis": "#/concepts/MONDO:0016587",
       "vbcExists": "TRUE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-PKP2.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

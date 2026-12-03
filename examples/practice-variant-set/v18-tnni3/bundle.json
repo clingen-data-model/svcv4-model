@@ -91,7 +91,9 @@
         "name": "Framingham Heart Study and Jackson Heart Study"
       },
       "vbcExists": "TRUE",
-      "reportedIn": "[cohort study report]"
+      "reportedIn": [
+        "[cohort study report]"
+      ]
     },
     "svcv4.record:PVS-V18-TNNI3.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

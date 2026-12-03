@@ -121,7 +121,60 @@ def normalize(bundle: dict) -> list[str]:
                 walk(v, code, f"{path}/{i}")
 
     walk(bundle)
+    merge_homozygotes(bundle, log)
+    fix_schema_placeholders(bundle, log)
     return log
+
+
+def fix_schema_placeholders(bundle: dict, log: list[str]) -> None:
+    """A bare ``reportedIn`` string is wrapped in a list, as on every other record.
+
+    Bracketed placeholders for values still to be looked up (e.g. gnomAD
+    ``locusCount``, which VA-Spec requires) are kept; the validator reports
+    them as pending data.
+    """
+    for sec in ("evidence",):
+        for key, rec in bundle[sec].items():
+            if isinstance(rec.get("reportedIn"), str):
+                rec["reportedIn"] = [rec["reportedIn"]]
+                log.append(f"#/{sec}/{key}: reportedIn wrapped in a list")
+
+
+PER_INDIVIDUAL = ("zygosity", "group", "karyotypicSex")
+
+
+def merge_homozygotes(bundle: dict, log: list[str]) -> None:
+    """Agreed with Larry 2026-12-02: one ``homozygoteTally`` per POP_HMZ line.
+
+    Per-individual ``homozygousObservation`` items become ``observations`` in
+    the tally; ``count`` is their number. Shared fields must agree.
+    """
+
+    def walk(o, path="#"):
+        if isinstance(o, dict):
+            items = o.get("hasEvidenceItems", [])
+            obs = [i for i in items if isinstance(i, dict) and i.get("name") == "homozygousObservation"]
+            if obs:
+                shared = [{k: v for k, v in i["value"].items() if k not in PER_INDIVIDUAL} for i in obs]
+                if any(s != shared[0] for s in shared):
+                    raise ValueError(f"{path}: homozygousObservation items differ beyond {PER_INDIVIDUAL}")
+                tally = {"count": len(obs)}
+                tally.update({k: v for k, v in shared[0].items() if k != "sourceRecords"})
+                tally["observations"] = [
+                    {k: i["value"][k] for k in PER_INDIVIDUAL if k in i["value"]} for i in obs
+                ]
+                tally["sourceRecords"] = shared[0]["sourceRecords"]
+                first = items.index(obs[0])
+                o["hasEvidenceItems"] = [i for i in items if i not in obs]
+                o["hasEvidenceItems"].insert(first, {"type": "DataItem", "name": "homozygoteTally", "value": tally})
+                log.append(f"{path}: {len(obs)} homozygousObservation -> homozygoteTally (count {len(obs)})")
+            for k, v in o.items():
+                walk(v, f"{path}/{k}")
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                walk(v, f"{path}/{i}")
+
+    walk(bundle)
 
 
 HEADING = re.compile(r"<(h[1-3])([^>]*)>(.*?)</\1>", re.S)

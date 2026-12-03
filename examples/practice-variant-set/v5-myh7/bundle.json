@@ -105,7 +105,9 @@
           "code": "GENO:0000135"
         }
       },
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V5-MYH7.proband-2": {
       "type": "CaseObservation",
@@ -130,7 +132,9 @@
           "code": "GENO:0000135"
         }
       },
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V5-MYH7.proband-3": {
       "type": "CaseObservation",
@@ -155,7 +159,9 @@
           "code": "GENO:0000135"
         }
       },
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V5-MYH7.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

@@ -668,46 +668,39 @@
                   "hasEvidenceItems": [
                     {
                       "type": "DataItem",
-                      "name": "homozygousObservation",
+                      "name": "homozygoteTally",
                       "value": {
-                        "zygosity": {
-                          "type": "MappableConcept",
-                          "name": "homozygous",
-                          "primaryCoding": {
-                            "system": "GENO",
-                            "code": "GENO:0000136"
-                          }
-                        },
-                        "group": "sas",
-                        "karyotypicSex": "XX",
+                        "count": 2,
                         "dataset": "gnomAD",
                         "version": "4.1",
                         "ageMatchedPenetranceNearComplete": true,
                         "affectedExpectedInDatabase": false,
-                        "sourceRecords": [
-                          "#/evidence/svcv4.record:PVS-V13-AIPL1.gnomad",
-                          "#/evidence/svcv4.record:AIPL1-aipl1-related-retinopathy.epidemiology"
-                        ]
-                      }
-                    },
-                    {
-                      "type": "DataItem",
-                      "name": "homozygousObservation",
-                      "value": {
-                        "zygosity": {
-                          "type": "MappableConcept",
-                          "name": "homozygous",
-                          "primaryCoding": {
-                            "system": "GENO",
-                            "code": "GENO:0000136"
+                        "observations": [
+                          {
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "homozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000136"
+                              }
+                            },
+                            "group": "sas",
+                            "karyotypicSex": "XX"
+                          },
+                          {
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "homozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000136"
+                              }
+                            },
+                            "group": "sas",
+                            "karyotypicSex": "XY"
                           }
-                        },
-                        "group": "sas",
-                        "karyotypicSex": "XY",
-                        "dataset": "gnomAD",
-                        "version": "4.1",
-                        "ageMatchedPenetranceNearComplete": true,
-                        "affectedExpectedInDatabase": false,
+                        ],
                         "sourceRecords": [
                           "#/evidence/svcv4.record:PVS-V13-AIPL1.gnomad",
                           "#/evidence/svcv4.record:AIPL1-aipl1-related-retinopathy.epidemiology"

@@ -1604,7 +1604,9 @@ CaseObservation &nbsp;·&nbsp; used at: [SVCV4](#line-SVCV4), [SVCV4](#line-SVCV
       }
     }
   ],
-  "reportedIn": "[case report]"
+  "reportedIn": [
+    "[case report]"
+  ]
 }</code></pre></div></div></div></div>
 
 ### `svcv4.record:PVS-v4-HNF4A.gnomad` {#r-svcv4.record-PVS-v4-HNF4A.gnomad}

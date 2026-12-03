@@ -589,7 +589,9 @@
           }
         }
       ],
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-v4-HNF4A.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

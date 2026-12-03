@@ -489,7 +489,9 @@
           "phaseConfidence": "HIGH"
         }
       ],
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V26-MSH6.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

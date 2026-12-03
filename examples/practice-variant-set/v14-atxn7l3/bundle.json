@@ -150,7 +150,9 @@
           "vbcExists": "FALSE"
         }
       ],
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V14-ATXN7L3.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

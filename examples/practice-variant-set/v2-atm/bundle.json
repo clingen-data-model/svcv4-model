@@ -245,7 +245,9 @@
         "phase": "in trans",
         "phaseConfidence": "HIGH"
       },
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V2-ATM.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

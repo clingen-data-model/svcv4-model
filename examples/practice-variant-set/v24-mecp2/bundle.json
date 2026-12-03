@@ -367,7 +367,9 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V24-MECP2.proband-2": {
       "type": "CaseObservation",
@@ -403,7 +405,9 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V24-MECP2.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

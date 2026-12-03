@@ -254,7 +254,9 @@
           "code": "GENO:0000135"
         }
       },
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V19-TP53.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

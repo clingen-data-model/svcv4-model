@@ -329,7 +329,9 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V21-ANO5.proband-2": {
       "type": "CaseObservation",
@@ -353,7 +355,9 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V21-ANO5.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

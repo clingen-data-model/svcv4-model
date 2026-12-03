@@ -423,7 +423,9 @@
           }
         }
       ],
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V9-RUNX1.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

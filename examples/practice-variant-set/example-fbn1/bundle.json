@@ -119,7 +119,9 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-EXAMPLE-FBN1.proband-2": {
       "type": "CaseObservation",
@@ -163,7 +165,9 @@
           "vbcExists": "FALSE"
         }
       ],
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-EXAMPLE-FBN1.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

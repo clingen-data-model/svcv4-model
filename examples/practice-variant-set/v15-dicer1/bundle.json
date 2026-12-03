@@ -328,7 +328,9 @@
           "code": "GENO:0000135"
         }
       },
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V15-DICER1.proband-2": {
       "type": "CaseObservation",
@@ -382,7 +384,9 @@
           "classification": "Pathogenic"
         }
       ],
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V15-DICER1.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",

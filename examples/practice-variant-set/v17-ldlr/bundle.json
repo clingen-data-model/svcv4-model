@@ -274,7 +274,9 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-v17-LDLR.proband-2": {
       "type": "CaseObservation",
@@ -305,7 +307,9 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-v17-LDLR.proband-3": {
       "type": "CaseObservation",

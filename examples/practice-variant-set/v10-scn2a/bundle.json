@@ -131,7 +131,9 @@
           "vbcExists": "FALSE"
         }
       ],
-      "reportedIn": "[case report]"
+      "reportedIn": [
+        "[case report]"
+      ]
     },
     "svcv4.record:PVS-V10-SCN2A.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",
