@@ -688,7 +688,7 @@ nav:
       - What is being classified: [The Proposition, Variant (VBC), Disease (MDE),
                                    Gene, MOI, Transcript, Penetrance]
       - How the evidence is structured: [Statement, Evidence lines, Data items,
-                                         Records & the bundle, Specs & namespaces]
+                                         Records & the bundle]
   - Explore:
       - Map: explore/index.md
       - Guided tour: explore/tour.md
@@ -696,7 +696,8 @@ nav:
       - Building blocks: explore/blocks/…
       - Variant-type pathways: …        # the ten PFD pages
   - Practice variants: [catalog, 32 bundle pages]
-  - Reference: [registry & configuration, rules as documented (POP, CLN, LOC),
+  - Reference: [registry & configuration, specialization & the registry (unchanged, Q17),
+                rules as documented (POP, CLN, LOC),
                 VA-Spec profile, schemas, Python API, case applicability matrix,
                 spec coverage, glossary, known gaps, presentations, credits, contributing]
 ```
