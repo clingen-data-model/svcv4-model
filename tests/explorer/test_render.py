@@ -48,11 +48,9 @@ def test_counter_per_page_and_deterministic():
 
 def test_id_url():
     linker, _ = _setup()
-    assert linker.id_url("vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0").endswith(
-        "explore/codes/MIS_PRD_INIT_INSILICO/#vcep-cm-svcv4-1.0"
-    )
     assert linker.id_url("svcv4:CLN_AFF:4.0") == "../../../explore/codes/CLN_AFF/"
     assert linker.id_url("other:CLN_AFF:4.0") is None
+    assert linker.id_url("group-svcv4:CLN_AFF:1.0") is None  # out of scope for now (Q17)
     assert linker.id_url("garbage") is None
 
 

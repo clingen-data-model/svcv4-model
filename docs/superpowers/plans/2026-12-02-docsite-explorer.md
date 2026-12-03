@@ -35,6 +35,10 @@ pytest, ruff, jsonschema + referencing, vanilla JS for the map.
 - **Embargo.** Never copy a `bundle.json`, `notes.md`, a score, a class or a SM-derived call into
   the public worktree. Never read `source-material/`. Tests use the synthetic fixture from Task 2,
   never PVS data.
+- **No rules customization (spec §12, Q17).** Leave out derived (`<group>-svcv4`) specifications,
+  overrides, specialization and namespaces content everywhere: pages, links, tests, examples,
+  prose. Code pages show only the first sentence of a registry description (two registry
+  descriptions go on to mention specialisation).
 - **Commands** run from the public worktree root unless a step says otherwise. Use
   `uv run --quiet …`. If `uv` warns that `VIRTUAL_ENV` does not match, that is harmless.
 - **Commits** end with the line
@@ -410,8 +414,8 @@ the site root, e.g. `"../../../"` for `explore/codes/CLN_AFF/`.
 - `code_md(code, from_docs_rel, bundle_parent=None)` → a Markdown link to
   `explore/codes/<HOST>.md#<CODE>`.
 - `id_url(specified_by_id, bundle_parent=None)` parses `<namespace>:<CODE>:<version>`. A master
-  id (`svcv4`) gives `code_url(CODE)`. A derived id (`<group>-svcv4`) gives the host page plus
-  `#<namespace>-<version>` (§3.4). The code page writes that section with that anchor (Task 5).
+  id (`svcv4`) gives `code_url(CODE)`. Any other namespace gives `None` and stays plain text:
+  customizing the rules is out of scope for now (spec §12, Q17).
 - `record_anchor(key)` = `"r-" + re.sub(r"[^A-Za-z0-9._-]", "-", key)`.
 
 `render.window(obj, linker, label) -> str`: port `window`, `json_html` and `compact_html` from the
@@ -427,8 +431,8 @@ page.
   - it contains `href="#r-svcv4.record-TINY.proband-1"`;
   - the JSON pane text, with the tags stripped and unescaped, parses back to the original object;
   - two windows on one page get distinct `__xw_N` ids, and re-rendering gives identical output;
-  - `id_url("vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0")` ends with
-    `explore/codes/MIS_PRD_INIT_INSILICO/#vcep-cm-svcv4-1.0`.
+  - `id_url("svcv4:CLN_AFF:4.0")` gives the CLN_AFF page; an id in any other namespace gives
+    `None`.
 - [ ] **Step 2: Run; fail.** **Step 3: Implement.** **Step 4: Run; pass.**
 - [ ] **Step 5: Commit** — `feat(explorer): linker and Compact | JSON windows`.
 
@@ -463,14 +467,13 @@ The page has these sections, in order:
    published.
 10. **Cells**: one anchored row per cell beneath this leaf, plus page-minted rows.
 11. **Records it draws on.**
-12. **Specification:** ruleset id, both `methodType` names, and derived overrides.
+12. **Specification:** ruleset id and both `methodType` names. No derived specifications (Q17).
 13. **Outcomes without a score.**
 14. **In practice**: one row per line (§3.4), or *Practice examples not yet published*.
 15. **Rules as documented:** a link to `reference/rules/<family>.md` for POP / CLN / LOC.
 
 Use `nodes.display_kind()` for leaf vs combining. Until Tasks 12–13 land, data-item rows show the
-registry `key` and descriptions fall back to the label. For a derived specification that overrides
-the code, section 12 writes a sub-heading with id `<namespace>-<version>`. Page-minted codes that
+registry `key` and descriptions fall back to the label. Page-minted codes that
 are not rows (their bundle parent is not a leaf or cell) get their own page with the *Not in
 registry* marker, and `build_all` writes them.
 
@@ -757,7 +760,8 @@ never "rubric". No November 2026 SM content.
 **Files:** Create `docs/foundations/index.md`, and under `docs/foundations/classified/`:
 `proposition.md`, `variant.md`, `disease.md`, `gene.md`, `moi.md`, `transcript.md`,
 `penetrance.md`. Under `docs/foundations/evidence/`: `statement.md`, `evidence-lines.md`,
-`data-items.md`, `records-and-bundle.md`, `specs-and-namespaces.md`.
+`data-items.md`, `records-and-bundle.md`. (No page on namespaces or derived specifications:
+spec §12, Q17.)
 
 - [ ] **Step 1:** Group 1 pages follow the §7.2 table: meaning, Proposition slot, bundle entry and
   a link to the concept-type building-block page (`../../explore/blocks/concepts/<Type>.md`). Take
@@ -765,8 +769,9 @@ never "rubric". No November 2026 SM content.
   `docs/collecting/curation-activities.md`. Examples use the synthetic fixture's shapes, written
   inline, not PVS data.
 - [ ] **Step 2:** Group 2 pages take their text from `docs/overview/alignment.md`,
-  `docs/collecting/index.md` and `docs/reference/specialization.md` (narrative half). The evidence
-  lines page explains `specifiedBy` and links to the code index.
+  `docs/collecting/index.md`. Do not draw on `docs/reference/specialization.md` or mention
+  derived (`<group>-svcv4`) specifications (Q17). The evidence lines page explains `specifiedBy`
+  (master id `svcv4:<CODE>:4.0` only) and links to the code index.
 - [ ] **Step 3:** Build passes; commit — `docs: Foundations section`.
 
 ### Task 16: Code sidecars ("what it means")

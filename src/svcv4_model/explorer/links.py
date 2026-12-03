@@ -1,4 +1,4 @@
-"""Links between explorer pages: code pages, derived-spec sections, record anchors (spec §3.4)."""
+"""Links between explorer pages: code pages, cell rows, record anchors (spec §3.4)."""
 
 from __future__ import annotations
 
@@ -49,16 +49,12 @@ class Linker:
         return f"[`{code}`]({from_docs_rel}explore/codes/{host}.md{frag})"
 
     def id_url(self, specified_by_id: str, bundle_parent: str | None = None) -> str | None:
-        """URL for a `<namespace>:<CODE>:<version>` id, or None if it is not an SVCv4 id."""
+        """URL for a master `svcv4:<CODE>:<version>` id; None for any other id.
+
+        Ids in other namespaces stay plain text: customizing the rules is out of scope for now
+        (spec §12, Q17).
+        """
         m = ID_RE.match(specified_by_id)
-        if not m:
+        if not m or m["ns"] != MASTER_NAMESPACE:
             return None
-        ns, code, ver = m["ns"], m["code"], m["ver"]
-        if ns == MASTER_NAMESPACE:
-            return self.code_url(code, bundle_parent)
-        if ns.endswith("-" + MASTER_NAMESPACE):
-            # a code with no registry node and no bundle parent is its own host (a minted page)
-            bundle_parent = bundle_parent or self.bundle_parents.get(code)
-            host = self.nodes.page_host(code, bundle_parent)
-            return f"{self.site_rel}explore/codes/{host}/#{ns}-{ver}"
-        return None
+        return self.code_url(m["code"], bundle_parent)

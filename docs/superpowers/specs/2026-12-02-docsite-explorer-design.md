@@ -120,7 +120,7 @@ Rules:
 - Keys equal the entry's `id`. Keys avoid `/` and `~` (use `.`), so pointers need no escaping.
 - **The `Statement` is the `SVCV4` root.** Its `specifiedBy.id` is `svcv4:SVCV4:4.0`; `HOD` and
   `PFD` sit directly in `Statement.hasEvidenceLines`. There is no separate `SVCV4` evidence line.
-- **Every line's `specifiedBy`**: `id` = `svcv4:<CODE>:4.0` (or a derived namespace), `name` = the
+- **Every line's `specifiedBy`**: `id` = `svcv4:<CODE>:4.0`, `name` = the
   bare code, `description` = its readable name, `methodType` = the pattern.
 - **Scored lines carry no `evidenceOutcome`.** The score and direction carry the result.
 - **ND / NA are coded outcomes** (system `SVCv4`) on lines that have no score.
@@ -247,7 +247,7 @@ beneath the leaf, so they do **not** get pages of their own. That leaves **54 co
 | 7 | Data items | — | table of the rule's inputs as paths into the bundle (§4.3), with role (input / gate / router / provenance) and example, grouped by `DataItem` structure and linked to its data-item-type page; plus "fields seen in practice" from `pvs-index.json` | registry paths + index |
 | 7a | Cells | — | only for a leaf with bands, subtotals or cells beneath it: one anchored row per node, giving full id, one-line meaning, parent cell, and its back references (§3.4) | registry + index |
 | 8 | Records it draws on | — | record types reached through `sourceRecords`, linked to record-type pages | index |
-| 9 | Specification | ruleset id, `methodType`, pattern title, output kind; derived specifications that override this code (e.g. `vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0`) | same | registry |
+| 9 | Specification | ruleset id, `methodType`, pattern title, output kind | same | registry |
 | 10 | Outcomes without a score | when the line can be ND or NA, and what each means for this code | same | profile |
 | 11 | In practice | one row per evidence line, across all bundles, whose `specifiedBy.id` is this code's id (§3.4); one JSON excerpt from the guided-tour variant if it has one | same, plus the data items from that excerpt | `pvs-index.json` |
 | 12 | Rules as documented | link to the family's Reference page of scoring tables from the SVCv4 drafts (§8.3, Q9) | same | nav |
@@ -274,9 +274,6 @@ The requirement is **APPROVED** (Larry, 2026-12-02; decision 6 in §1.4). The me
 
 **Identity.** The key that joins a line to its code page is the line's full `specifiedBy.id`.
 - A master id, `svcv4:<CODE>:4.0`, maps to `explore/codes/<CODE>.md`.
-- A derived id, such as `vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0`, maps to its own section on the
-  master code's page, anchor `#<namespace>-<version>`. The section says which master node it
-  overrides and has its own back-reference rows.
 - A band, subtotal or cell id beneath a leaf, such as `svcv4:CLN_AFF_MONO_SPEC_THOR:4.0`, maps
   to its anchored row on the leaf's page, `explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR`
   (§3.1).
@@ -286,15 +283,14 @@ The requirement is **APPROVED** (Larry, 2026-12-02; decision 6 in §1.4). The me
 
 | Piece | Proposal |
 |---|---|
-| Code page header | Under the title, a fixed line `Method id: svcv4:CLN_AFF:4.0`, in plain text so search indexes it, plus each derived id that overrides the code. |
+| Code page header | Under the title, a fixed line `Method id: svcv4:CLN_AFF:4.0`, in plain text so search indexes it. |
 | Ranking | Code pages set `search: {boost: 2}` in front matter (Material for MkDocs supports this). A search for a code lists its page above the bundle pages whose JSON mentions it. |
 | Tokens | The theme's default search separator already splits on `:`. `svcv4:CLN_AFF:4.0` therefore indexes as `svcv4`, `CLN_AFF` and `4.0`, and `_` is not split, so `CLN_AFF` stays whole. No separator change is needed, but CI checks it (§9). |
 | Code index | `explore/codes/index.md`, generated: one row per code, giving code, full id, label, combining or leaf, number of lines in the PVS and number of variants. Rows link to the code pages. The table has a text filter. This is the A–Z lookup when search is not enough. |
 | Map | The map's filter box (§5.2) matches a code or a full id and opens the tree to that node. |
 
 **Forward links (line → code page).** On each bundle page:
-- In the Compact view and the JSON view, every `specifiedBy.id` value is a link to its code page,
-  or to the derived section. The JSON view is pre-rendered HTML, so the link wraps only the string
+- In the Compact view and the JSON view, every `specifiedBy.id` value is a link to its code page. The JSON view is pre-rendered HTML, so the link wraps only the string
   value. The text stays valid JSON when copied, and the Download link (§6.2) gives the plain file.
 - Each line's block header shows its code as a link badge.
 - Each node in the "At a glance" tree links to both the code page and the line's own block.
@@ -550,7 +546,6 @@ teaches; the building-block page shows the structure and examples. Neither repea
 | Evidence lines | combining vs leaf; `specifiedBy` (`id` / `name` / `description` / `methodType`); scored lines vs ND / NA coded outcomes; direction; links to code pages (§3.4) |
 | Data items | the curated structure on a leaf line; `sourceRecords`; data items vs records |
 | Records & the bundle | the four sections; keyed by id; JSON Pointers; key rules; what may point to what; `bundleFormat` |
-| Specs & namespaces | master `svcv4:4.0`; derived `<group>-svcv4` with its own version; lazy full copy; overrides by id; copy-on-change |
 
 ### 7.3 The evidence-depth ladder
 
@@ -665,8 +660,8 @@ set to Explore › Variant-type pathways, as below.
 | Summary Table — `reference/summary-table.md` | Merge | Start here › SVCv4 in brief; map page (figure) | Short; restates the hierarchy found elsewhere. |
 | Variant-impact pathways — `reference/variant-impact-pathways.md` | Move | Explore › Variant-type pathways (index) | It is already the index for the ten variant-type pages. |
 | VA-Spec community profile — `reference/va-spec-profile.md` | Keep | Reference | Needs updating to VA-Spec 1.1.0 final (it still describes the ballot shape). |
-| Specialization & the registry — `reference/specialization.md` | Merge + keep | Foundations › Specs & namespaces (narrative); Reference › Registry & configuration (configuration model) | The narrative half is a concept; the configuration half is reference. |
-| Core concepts — `reference/concepts.md` | Merge | Foundations › What is being classified (VBC, MDE, Gene, MOI); building blocks (the rest) | VBC, MDE, Gene and MOI become Foundations pages. Zygosity & phase and Case go to the Case record-type page; Cohort Allele Frequency to the gnomAD record type; DAFT to its data-item type; Gene-Disease Validity to its record type; Specification release to Foundations › Specs & namespaces. |
+| Specialization & the registry — `reference/specialization.md` | Out of scope (§12, Q17) | — | Customizing the SVCv4 rules is held back for now. The explorer work does not touch this page or draw on it. |
+| Core concepts — `reference/concepts.md` | Merge | Foundations › What is being classified (VBC, MDE, Gene, MOI); building blocks (the rest) | VBC, MDE, Gene and MOI become Foundations pages. Zygosity & phase and Case go to the Case record-type page; Cohort Allele Frequency to the gnomAD record type; DAFT to its data-item type; Gene-Disease Validity to its record type; Specification release stays out of scope (§12, Q17). |
 | Glossary — `reference/glossary.md` | Keep | Reference | Still needed; entries link to building-block pages. |
 | Presentations — `reference/presentations.md` | Keep | Reference | Unchanged. |
 | Credits & acknowledgements — `reference/credits.md` | Keep | Reference | Unchanged. |
@@ -721,7 +716,7 @@ index and breadcrumbs (MkDocs reports them as "not in nav", which is not a stric
 | Tree drift | `ci.yml`: `uv run python scripts/export_explorer.py --check` (**added on this branch**) and `tests/test_export_explorer.py` | `docs/_generated/explorer-tree.json` differs from the registry |
 | Page drift | the same `--check`, extended to every generated page and `pvs-index.json` | a committed generated file differs from a fresh run |
 | Bundle validation | `scripts/validate_bundles.py`, run in CI on the embargo branch only | unknown `bundleFormat`; envelope schema fails; a key ≠ `id`; a key contains `/` or `~`; a pointer does not resolve; a `Statement` fails upstream VA-Spec 1.1.0; a `specifiedBy.id` neither resolves in the registry nor is on the page-minted list; a scored line has an `evidenceOutcome`; an ND / NA line has a score; sums, caps or class disagree with the reference scorer |
-| Code links, forward | `validate_bundles.py` and the generator | a `specifiedBy.id` in a bundle has no code page or derived section to link to |
+| Code links, forward | `validate_bundles.py` and the generator | a `specifiedBy.id` in a bundle has no code page to link to |
 | Code links, back | generator unit test, plus `--check` on the embargo branch | a code page's "In practice" rows are not exactly the `pvs-index.json` lines with that id; one is missing, one extra, or one duplicated |
 | Line anchors | strict build with `validation: {anchors: warn}` | a back reference points at a line anchor that is not on the bundle page |
 | Code search | `tests/test_search_tokens.py`, which runs the built `search_index.json` | a search for `CLN_AFF`, or for `svcv4:CLN_AFF:4.0`, does not return `explore/codes/CLN_AFF/` (sampled over every code page) |
@@ -817,6 +812,7 @@ defaults below so the build can proceed. Each can be changed later; the plan not
 | 14 Ballot-era wording | A separate task after the explorer lands. | Keeps this change reviewable. |
 | 15 Code page paths | Flat, `explore/codes/<CODE>.md`. | URLs survive tree moves. |
 | 16 `methodType` names | Code pages show both (registry pattern; bundle `methodType`). | Needs a profile decision. |
+| 17 Customizing the rules | Out of scope for now (Larry, 2026-12-02). No derived-specification (`<group>-svcv4`) content: no override sections on code pages, no derived-id links, no Foundations page on namespaces, no examples. Only master `svcv4:<CODE>:4.0` ids are linked; any other id is left as plain text. The registry's existing derived-specification model is untouched. | Held back until the rules-customization work is ready to publish. |
 
 Also decided 2026-12-02 (Larry): POP_HMZ carries one `homozygoteTally` per line: `count`, plus
 optional `observations` (zygosity, group, karyotypicSex) when individuals are recorded. Recovery
