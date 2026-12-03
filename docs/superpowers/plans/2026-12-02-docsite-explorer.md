@@ -229,7 +229,7 @@ class Nodes:
         if code not in self._node:
             # page-minted: a row beneath a registry leaf or a cell, else its own page
             if bundle_parent in self._node and (
-                self._node[bundle_parent]["kind"] == "leaf" or self.is_cell(bundle_parent)
+                self.display_kind(bundle_parent) == "leaf" or self.is_cell(bundle_parent)
             ):
                 return self.page_host(bundle_parent)
             return code
@@ -300,7 +300,7 @@ copying a recovered bundle. Do not open any `bundle.json` in the local worktree.
   - `HOD` (sum_with_cap, 1.0)
     - `POP` (sum_with_cap, 0.0) → `POP_FRQ` (range_lookup, 0.0): DataItems `alleleFrequency`
       `{faf: 0.0, sourceRecords: ["#/evidence/svcv4.record:TINY.gnomad"]}` and `daft`
-      `{value: 0.0001, sourceRecords: [".../epidemiology"]}`
+      `{value: 0.0001, sourceRecords: ["#/evidence/svcv4.record:TESTG-test.epidemiology"]}`
     - `CLN` (sum_with_cap, 1.0) → `CLN_AFF` (sum_with_cap, 1.0) → `CLN_AFF_MONO_SPEC_THOR`
       (count_times_points, 1.0): DataItem `affectedCaseObservation`
       `{case: "#/evidence/svcv4.record:TINY.proband-1", phenotypeSpecificity: "SPECIFIC",
@@ -415,7 +415,7 @@ the site root, e.g. `"../../../"` for `explore/codes/CLN_AFF/`.
 - `record_anchor(key)` = `"r-" + re.sub(r"[^A-Za-z0-9._-]", "-", key)`.
 
 `render.window(obj, linker, label) -> str`: port `window`, `json_html` and `compact_html` from the
-prototype. Each `specifiedBy.id` string links via `linker.code_url`. Each `#/variants|concepts|
+prototype. Each `specifiedBy.id` string links via `linker.id_url`. Each `#/variants|concepts|
 evidence/<key>…` pointer links to `#` + `record_anchor(key)`. The tab-set counter must be
 **per page**: pass a `Counter` object, not a module global, so output is deterministic. Prefix the
 input ids `__xw_` (not `__tabbed_`), so they cannot collide with pymdownx's own tabs on the same
@@ -524,14 +524,15 @@ Port the formatting from the prototype's `code_page`. Remove the prototype's har
 
 **Files:** Create `pages/blocks.py`, `pages/codes_index.py`; Test `tests/explorer/test_blocks.py`.
 
-- `render_block(kind, name, ctx)`, where kind is `data-item`, `record` or `concept` (§4.2). It
-  gives:
+- `render_block(kind, name, ctx)`, where kind is `data-items`, `records` or `concepts` (plural,
+  the same string as the directory) (§4.2). It gives:
   - title and kind;
   - **Shape**: the fields seen, each with a count and an example value;
   - **Used by**: the codes whose lines carry it (data items), or the data items that cite it
     (records);
   - **In practice**: links to the block on each bundle page.
-  - The page path is `explore/blocks/<kind>/<name>.md`.
+  - The page path is `explore/blocks/<kind>/<name>.md`, e.g.
+    `explore/blocks/data-items/affectedCaseObservation.md`.
 - Without bundles, the block list comes from the registry. Data items come from Task 12's paths
   (the first path segment is the DataItem name); records and concepts come from a fixed list in
   `blocks.py`: `CaseObservation`, `CohortAlleleFrequencyStudyResult`,
@@ -561,7 +562,8 @@ Port the formatting from the prototype's `code_page`. Remove the prototype's har
 **Files:**
 - Modify: `src/svcv4_model/explorer/build.py`, `src/svcv4_model/explorer/__init__.py`, `.gitignore`, `mkdocs.yml`
 - Create: `hooks/explorer.py`
-- Test: `tests/explorer/test_build.py`
+- Test: `tests/explorer/test_build.py`, `tests/explorer/test_backrefs.py`,
+  `tests/explorer/test_search_tokens.py`
 
 `build_all(repo_root: Path, docs_dir: Path) -> list[Path]` loads the nodes, bundles and sidecars
 (`explorer/codes/*.md`) and the registry descriptions (Task 13). It renders every page, plus
@@ -595,7 +597,13 @@ pages or `scripts/export_example_pages.py` on the public branch (ground rules).
   - a second run returns `[]` (nothing changed);
   - with no bundles it writes 53 code pages (plus `explore/codes/index.md`) and no files under
     `examples/practice-variant-set/`;
-  - an untracked file without the generated header under `docs/explore/codes/` is not deleted.
+  - an untracked file without the generated header under `docs/explore/codes/` is not deleted;
+  - `test_backrefs.py`: skip if no `examples/practice-variant-set/*/bundle.json`; else each code
+    page's "In practice" rows equal the `pvs-index.json` lines for that id. Also run it once on
+    the fixture copied into a tmp repo;
+  - `test_search_tokens.py`: skip if `site/search/search_index.json` is absent; else for every
+    code page an entry under `explore/codes/<CODE>/` has `svcv4:<CODE>:4.0` in its text and
+    `boost` 2.
 - [ ] **Step 2–4.**
 - [ ] **Step 5: Build the site.** `uv run --quiet mkdocs build --strict` must pass. With no
   bundles on the public branch, nav keeps the existing Examples entries unchanged.
@@ -637,8 +645,8 @@ Colour is never the only signal. No external libraries.
 
 ### Task 10: Vendor the GKS schemas
 
-**Files:** Create `schemas/vendor/gks/README.md` plus the copied JSON. Modify
-`scripts/validate_bundles.py` in the **local** worktree (default `SCHEMA_DIR` → vendored path).
+**Files:** Create `schemas/vendor/gks/README.md` plus the copied JSON (use `cp -RL`: the source
+folders are symlinks into submodules). **Done** (commit `39fcaa2`).
 
 - [ ] **Step 1:** Copy the schemas from the va-spec checkout at tag `1.1.0`:
   `for n in gkm-core va-spec vrs cat-vrs; do mkdir -p schemas/vendor/gks/$n && cp -R ~/Development/gks/va-spec/schema/$n/json schemas/vendor/gks/$n/; done`
@@ -652,6 +660,8 @@ Colour is never the only signal. No external libraries.
 ### Task 11: Move the bundle validator to the public branch
 
 `validate_bundles.py` contains no PVS data, so it belongs with the code.
+Status: Steps 1–2 **done** (commit `4abba94`); the fixture test waits for Task 2.
+
 - [ ] **Step 1:** Copy it from the local worktree to the public worktree's `scripts/`. Then add a
   `--root <dir>` option (default `examples/practice-variant-set`), set the default
   `SCHEMA_DIR = ROOT / "schemas" / "vendor" / "gks"` (keeping the `GKS_SCHEMA_DIR` override), and
@@ -750,7 +760,7 @@ never "rubric". No November 2026 SM content.
 `data-items.md`, `records-and-bundle.md`, `specs-and-namespaces.md`.
 
 - [ ] **Step 1:** Group 1 pages follow the §7.2 table: meaning, Proposition slot, bundle entry and
-  a link to the concept-type building-block page (`../../explore/blocks/concept/<Type>.md`). Take
+  a link to the concept-type building-block page (`../../explore/blocks/concepts/<Type>.md`). Take
   the text from `docs/reference/concepts.md` (VBC, MDE, Gene, MOI) and
   `docs/collecting/curation-activities.md`. Examples use the synthetic fixture's shapes, written
   inline, not PVS data.
@@ -810,8 +820,9 @@ paths.
   Remove the "Explore (sample)" entries if present.
 - [ ] **Step 3: Retire.** Larry asked to "continue with everything" (2026-12-02), so apply spec §8
   as written, and mark §8 "applied" in the spec. Delete only pages whose content Task 14, 15, 16
-  or 16b has carried over. `git grep -n export_example_pages -- '*.md' '*.py' '*.yml'` and fix
-  the mentions (e.g. `docs/reference/contributing.md`). Delete the merged pages. Find dangling links with
+  or 16b has carried over. Leave mentions of `export_example_pages` alone on the public branch
+  (the script still writes the public variant pages; Task 18 removes it locally). Delete the
+  merged pages. Find dangling links with
   `uv run --quiet mkdocs build --strict` and fix each one to point at the new page.
 - [ ] **Step 4:** `uv run --quiet pytest -q` (the case-views drift test uses the moved path) and
   the strict build both pass.
@@ -825,15 +836,20 @@ paths.
 
 Run in the **local** worktree.
 
-- [ ] **Step 1:** `git fetch` is not needed (same repo). Run `git rebase docs/explorer-design`.
-  Then, **on the local branch only**, run `git rm` on the 32 old variant pages and
-  `scripts/export_example_pages.py`, and gitignore `docs/examples/practice-variant-set/*.md`
-  there, because the generator now writes them.
-  Resolve conflicts by keeping the public branch's version of code files. Then delete the
-  prototype: `git rm scripts/_sample_explorer_pages.py docs/assets/stylesheets/explorer-sample.css`,
-  remove the `explorer-sample.css` line and "Explore (sample)" from `mkdocs.yml`, and
-  `git rm -r --cached docs/explore/codes docs/examples/practice-variant-set/v4-hnf4a.md docs/examples/practice-variant-set/v4-hnf4a.bundle.json`
-  if they are still tracked.
+- [ ] **Step 1:** `git fetch` is not needed (same repo). Run `git rebase docs/explorer-design`
+  and resolve any conflicts during the rebase by keeping the public branch's version of code
+  files. After the rebase completes, **on the local branch only**:
+  - delete the prototype: `git rm scripts/_sample_explorer_pages.py
+    docs/assets/stylesheets/explorer-sample.css`, remove the `explorer-sample.css` line and
+    "Explore (sample)" from `mkdocs.yml`, and `git rm -r --cached docs/explore/codes` if still
+    tracked;
+  - `git rm` the 32 old variant pages and `docs/examples/practice-variant-set/v4-hnf4a.bundle.json`
+    if tracked, `git rm --cached docs/examples/practice-variant-set/index.md` (the generator writes
+    the catalog there), `git rm scripts/export_example_pages.py`, and gitignore
+    `docs/examples/practice-variant-set/*.md` and `*.bundle.json`;
+  - fix the mentions of `export_example_pages`
+    (`git grep -n export_example_pages -- '*.md' '*.py' '*.yml'`, e.g.
+    `docs/reference/contributing.md`).
 - [ ] **Step 2:** `uv run --quiet python scripts/validate_bundles.py` → `32/32 bundles pass`.
 - [ ] **Step 3:** `uv run --quiet mkdocs build --strict` passes, with anchor validation on.
   Then:
