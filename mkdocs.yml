@@ -6,6 +6,16 @@ repo_name: clingen-data-model/svcv4-model
 edit_uri: edit/main/docs/
 strict: true
 
+hooks:
+  - hooks/explorer.py
+
+watch:
+  - explorer
+  - examples
+
+validation:
+  anchors: warn
+
 theme:
   name: material
   custom_dir: overrides
@@ -37,12 +47,16 @@ theme:
 
 extra_css:
   - assets/stylesheets/applicability.css
+  - assets/stylesheets/explorer.css
 
 extra_javascript:
   - assets/javascripts/applicability.js
+  - assets/javascripts/explorer-map.js
 
 plugins:
-  - search
+  - search:
+      # also split on ':' so svcv4:CLN_AFF:4.0 indexes as svcv4, CLN_AFF, 4.0 (spec §3.4)
+      separator: '[\s\-:]+'
   - mkdocstrings:
       default_handler: python
       handlers:
@@ -77,47 +91,48 @@ markdown_extensions:
       permalink: true
 
 nav:
-  - Overview:
-      - Home: index.md
-      - Reviewing this site: overview/review-guide.md
-      - SVCv4 Standards in brief: overview/svcv4-in-brief.md
-      - How SVCv4 maps to the model: overview/alignment.md
-      - What this project is — and isn't: overview/scope.md
-  - Collecting the evidence:
-      - "Collecting the evidence: the shape it all rolls into": collecting/index.md
-      - 1 · Starting curation activities: collecting/curation-activities.md
-      - 2 · Population observations (POP): collecting/population.md
-      - 3 · Case & segregation data collection: collecting/case/index.md
-      - 4 · Variant Impact data collection: collecting/variant-impact.md
-  - Workflows:
-      - Workflows overview: workflows/index.md
-      - Human Observational Data (HOD):
-          - workflows/hod/index.md
-          - Population (POP): workflows/hod/pop.md
-          - Clinical Observations (CLN):
-              - workflows/hod/cln/index.md
-              - Affected (CLN_AFF): workflows/hod/cln/cln-aff.md
-              - De novo (CLN_DNV): workflows/hod/cln/cln-dnv.md
-              - Alternative Cause (CLN_ALT): workflows/hod/cln/cln-alt.md
-              - Unaffected (CLN_UAF): workflows/hod/cln/cln-uaf.md
-          - Locus Specificity (LOC):
-              - workflows/hod/loc/index.md
-              - Phenotype (LOC_PHE): workflows/hod/loc/loc-phe.md
-              - Segregation (LOC_SEG): workflows/hod/loc/loc-seg.md
-      - Predictive & Functional Data (PFD):
-          - workflows/pfd/index.md
-          - Missense (MIS_/SPL_): workflows/pfd/missense.md
-          - Nonsense (NUL_/CDS_): workflows/pfd/nonsense.md
-          - Frameshift (NUL_/CDS_): workflows/pfd/frameshift.md
-          - In-Frame InDel (CDS_): workflows/pfd/inframe-indel.md
-          - Canonical Splice (SPL_): workflows/pfd/canonical-splice.md
-          - Intronic & Synonymous (SPL_): workflows/pfd/intronic-synonymous.md
-          - Exon Deletion (NUL_/CDS_): workflows/pfd/exon-deletion.md
-          - Exon Duplication (NUL_/CDS_): workflows/pfd/exon-duplication.md
-          - Start Lost (NUL_/CDS_): workflows/pfd/start-lost.md
-          - Stop Lost (NUL_/CDS_): workflows/pfd/stop-lost.md
-      - Case model & applicability: workflows/case-model.md
-  - Examples:
+  - Start here:
+      - start/index.md
+      - Who it's for: start/audience.md
+      - The problem: start/the-problem.md
+      - SVCv4 Standards in brief: start/svcv4-in-brief.md
+      - Classification vs Method model: start/classification-vs-method.md
+      - How to read this site: start/reading-this-site.md
+  - Foundations:
+      - foundations/index.md
+      - What is being classified:
+          - The Proposition: foundations/classified/proposition.md
+          - Variant (VBC): foundations/classified/variant.md
+          - Disease (MDE): foundations/classified/disease.md
+          - Gene: foundations/classified/gene.md
+          - Mode of inheritance: foundations/classified/moi.md
+          - Transcript: foundations/classified/transcript.md
+          - Penetrance: foundations/classified/penetrance.md
+      - How the evidence is structured:
+          - Statement: foundations/evidence/statement.md
+          - Evidence lines: foundations/evidence/evidence-lines.md
+          - Data items: foundations/evidence/data-items.md
+          - Records and the bundle: foundations/evidence/records-and-bundle.md
+  - Explore:
+      - Map: explore/map.md
+      - Guided tours:
+          - Main tour: explore/tour.md
+          - "Predictive & functional data": explore/tour-pfd.md
+      - Codes: explore/codes/index.md
+      - Building blocks: explore/blocks/index.md
+      - Variant-type pathways:
+          - explore/pathways/index.md
+          - Missense (MIS_/SPL_): explore/pathways/missense.md
+          - Nonsense (NUL_/CDS_): explore/pathways/nonsense.md
+          - Frameshift (NUL_/CDS_): explore/pathways/frameshift.md
+          - In-Frame InDel (CDS_): explore/pathways/inframe-indel.md
+          - Canonical Splice (SPL_): explore/pathways/canonical-splice.md
+          - Intronic & Synonymous (SPL_): explore/pathways/intronic-synonymous.md
+          - Exon Deletion (NUL_/CDS_): explore/pathways/exon-deletion.md
+          - Exon Duplication (NUL_/CDS_): explore/pathways/exon-duplication.md
+          - Start Lost (NUL_/CDS_): explore/pathways/start-lost.md
+          - Stop Lost (NUL_/CDS_): explore/pathways/stop-lost.md
+  - Practice variants:
       - examples/practice-variant-set/index.md
       - ACTC1 · Hypertrophic Cardiomyopathy: examples/practice-variant-set/v1-actc1.md
       - ATM · ataxia telangiectasia: examples/practice-variant-set/v2-atm.md
@@ -152,19 +167,23 @@ nav:
       - RYR1 · malignant hyperthermia: examples/practice-variant-set/v30-ryr1.md
       - FBN1 · Marfan syndrome: examples/practice-variant-set/example-fbn1.md
   - Reference:
-      - Spec coverage: reference/spec-alignment.md
-      - Workflow scoring map:
-          - reference/scoring-map/index.md
-          - "Structuring case evidence": reference/scoring-map/structuring-case-evidence.md
-          - "Population (POP)": reference/scoring-map/population.md
-          - "Clinical (CLN)": reference/scoring-map/clinical.md
-          - "Locus (LOC)": reference/scoring-map/locus.md
-          - "Predictive & Functional (PFD)": reference/scoring-map/pfd.md
-      - Summary Table: reference/summary-table.md
-      - Variant-impact pathways: reference/variant-impact-pathways.md
-      - VA-Spec community profile: reference/va-spec-profile.md
       - Specialization & the registry: reference/specialization.md
-      - Core concepts: reference/concepts.md
+      - Rules as documented:
+          - reference/rules/index.md
+          - "Population (POP)": reference/rules/pop.md
+          - "Clinical (CLN)": reference/rules/cln.md
+          - "Locus (LOC)": reference/rules/loc.md
+          - "Predictive & Functional (PFD)": reference/rules/pfd.md
+      - Reference scorer (non-authoritative): reference/scoring.md
+      - VA-Spec community profile: reference/va-spec-profile.md
+      - Schemas: reference/schemas.md
+      - Python API: reference/model.md
+      - Case applicability matrix: reference/case-applicability.md
+      - Spec coverage: reference/spec-alignment.md
+      - GKS interop: reference/gks-interop.md
+      - CSpec interop: reference/cspec-interop.md
       - Glossary: reference/glossary.md
+      - Known gaps: reference/known-gaps.md
       - Presentations: reference/presentations.md
       - Credits & acknowledgements: reference/credits.md
+      - Contributing: reference/contributing.md

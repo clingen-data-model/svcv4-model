@@ -70,7 +70,16 @@ def _check_version(version: str) -> str:
 
 
 class DataItemSpec(BaseModel):
-    """One evidence data item a pattern consumes."""
+    """One evidence data item a pattern consumes.
+
+    ``key`` is the data item's stable id. ``path`` says where the input lives in the
+    bundle structure (spec §4.3), in one of four forms: ``<dataItemName>.<field>`` for a
+    DataItem on the line, ``proposition.<qualifier>``, ``line:<CODE>.score`` for another
+    line's score, or ``evidence:<recordType>.<field>`` for a record field read directly.
+    The DataItem and evidence forms may name one nested key as a third part. ``path`` is
+    the pattern's default; a code can override it (``Ruleset.paths``, see
+    :func:`data_item_path`).
+    """
 
     model_config = ConfigDict(extra="forbid")
 
@@ -78,6 +87,7 @@ class DataItemSpec(BaseModel):
     role: DATA_ROLE
     description: str | None = None
     example: str | None = None
+    path: str | None = None
 
 
 class AssessmentType(BaseModel):
@@ -174,6 +184,11 @@ class Ruleset(BaseModel):
         "(a combination-cap roll-up, or a deeper method-level subcode).",
     )
     description: str | None = None
+    paths: dict[str, str] = Field(
+        default_factory=dict,
+        description="Per-code data-item paths, keyed by DataItemSpec.key; they replace the "
+        "pattern's default path for this node.",
+    )
 
     @field_validator("id")
     @classmethod
@@ -272,8 +287,15 @@ def _pat(
     )
 
 
-def _di(key: str, role: DATA_ROLE, example: str | None = None) -> DataItemSpec:
-    return DataItemSpec(key=key, role=role, example=example)
+def data_item_path(node: Ruleset, di: DataItemSpec) -> str | None:
+    """Where ``node`` reads data item ``di``: its own override, else the pattern default."""
+    return node.paths.get(di.key, di.path)
+
+
+def _di(
+    key: str, role: DATA_ROLE, example: str | None = None, path: str | None = None
+) -> DataItemSpec:
+    return DataItemSpec(key=key, role=role, example=example, path=path)
 
 
 def ruleset(
@@ -287,6 +309,7 @@ def ruleset(
     params: dict[str, Any] | None = None,
     provisional: bool = False,
     description: str | None = None,
+    paths: dict[str, str] | None = None,
 ) -> Ruleset:
     """Register one ruleset node in a registered specification release.
 
@@ -297,6 +320,10 @@ def ruleset(
 
     ``version`` defaults to the master release only for the master namespace; a derived
     release's version is its own, so it must be given explicitly.
+
+    ``paths`` overrides the pattern's default data-item path for this code, keyed by
+    the data item's ``key`` (see :func:`data_item_path`). A derived override keeps the
+    master's ``paths`` unless it gives its own.
     """
     if version is None:
         if namespace != MASTER_NAMESPACE:
@@ -308,6 +335,10 @@ def ruleset(
     if spec is None:
         raise ValueError(f"specification {namespace}:{version} is not registered")
     rid = make_ruleset_id(namespace, code, version)
+    keys = {di.key for di in ASSESSMENT_TYPES[method_type].data_items}
+    unknown = sorted(set(paths or {}) - keys)
+    if unknown:
+        raise ValueError(f"{code}: paths for keys its pattern does not have: {unknown}")
     if rid in RULESETS:
         raise ValueError(f"ruleset id already registered (no reuse): {rid}")
     if spec.base is not None:
@@ -321,6 +352,8 @@ def ruleset(
                 )
             if parent is None and master.parent is not None:
                 parent = parse_ruleset_id(master.parent)[1]
+            if paths is None:
+                paths = master.paths
     parent_id = make_ruleset_id(namespace, parent, version) if parent else None
     if parent_id is not None:
         try:
@@ -338,6 +371,7 @@ def ruleset(
         params=params or {},
         provisional=provisional,
         description=description,
+        paths=dict(paths or {}),
     )
     RULESETS[rid] = r
     return r
@@ -458,7 +492,10 @@ _pat(
     -6.0,
     0.0,
     ("fold_thresholds",),
-    (_di("faf", "input", "gnomAD FAF 0.000072"), _di("daft", "input", "0.0000118")),
+    (
+        _di("faf", "input", "gnomAD FAF 0.000072", path="alleleFrequency.faf"),
+        _di("daft", "input", "0.0000118", path="daft.value"),
+    ),
 )
 _pat(
     "population-observation-homo-hemizygote-assessment",
@@ -469,10 +506,10 @@ _pat(
     0.0,
     ("per_obs_weight",),
     (
-        _di("homozygote_count", "input"),
-        _di("hemizygote_count", "input"),
-        _di("moi", "input"),
-        _di("hmz_eligible", "gate"),
+        _di("homozygote_count", "input", path="homozygoteTally.count"),
+        _di("hemizygote_count", "input", path="homozygoteTally.observations"),
+        _di("moi", "input", path="proposition.modeOfInheritanceQualifier"),
+        _di("hmz_eligible", "gate", path="homozygoteTally.affectedExpectedInDatabase"),
     ),
 )
 _pat("clinical-observation-assessment", "Clinical observations (CLN)", "rollup", "points")
@@ -485,9 +522,19 @@ _pat(
     8.0,
     ("mono_table", "biallelic_table"),
     (
-        _di("pheno_specificity_for_mde", "input", "SPECIFIC/CONSISTENT/INCONSISTENT"),
-        _di("moi", "gate", "selects mono vs biallelic table"),
-        _di("pop_frq_points", "gate", "NA unless in {0.0,-1.0}"),
+        _di(
+            "pheno_specificity_for_mde",
+            "input",
+            "SPECIFIC/CONSISTENT/INCONSISTENT",
+            path="affectedCaseObservation.phenotypeSpecificity",
+        ),
+        _di(
+            "moi",
+            "gate",
+            "selects mono vs biallelic table",
+            path="proposition.modeOfInheritanceQualifier",
+        ),
+        _di("pop_frq_points", "gate", "NA unless in {0.0,-1.0}", path="line:POP_FRQ.score"),
     ),
 )
 _pat(
@@ -498,7 +545,14 @@ _pat(
     -8.0,
     0.0,
     ("point_table",),
-    (_di("age_matched_penetrance", "input"), _di("vbc_zygosity", "input")),
+    (
+        _di(
+            "age_matched_penetrance",
+            "input",
+            path="unaffectedIndividualObservation.ageMatchedPenetrance",
+        ),
+        _di("vbc_zygosity", "input", path="unaffectedIndividualObservation.zygosity"),
+    ),
 )
 _pat(
     "affected-alternative-observation-assessment",
@@ -508,7 +562,10 @@ _pat(
     -8.0,
     0.0,
     ("point_table",),
-    (_di("pheno_severity", "input"), _di("additional_variants", "input")),
+    (
+        _di("pheno_severity", "input", path="alternativeCauseObservation.phenotypeSeverity"),
+        _di("additional_variants", "input", path="alternativeCauseObservation.alternativeVariant"),
+    ),
 )
 _pat(
     "affected-denovo-observation-assessment",
@@ -518,7 +575,16 @@ _pat(
     -8.0,
     8.0,
     ("point_table",),
-    (_di("confirmed_parental_relationship", "input"), _di("pheno_specificity_for_mde", "input")),
+    (
+        _di(
+            "confirmed_parental_relationship",
+            "input",
+            path="deNovoCaseObservation.parentageConfirmed",
+        ),
+        _di(
+            "pheno_specificity_for_mde", "input", path="deNovoCaseObservation.phenotypeSpecificity"
+        ),
+    ),
 )
 _pat(
     "case-control-observation-assessment",
@@ -528,7 +594,11 @@ _pat(
     -8.0,
     8.0,
     ("or_thresholds",),
-    (_di("odds_ratio", "input"), _di("case_count", "input"), _di("control_count", "input")),
+    (
+        _di("odds_ratio", "input", path="caseControlStudyResult.oddsRatio"),
+        _di("case_count", "input", path="caseControlStudyResult.caseCount"),
+        _di("control_count", "input", path="caseControlStudyResult.controlCount"),
+    ),
 )
 _pat("locus-specificity-assessment", "Locus specificity (LOC)", "rollup", "points")
 _pat(
@@ -540,8 +610,16 @@ _pat(
     8.0,
     ("specificity_table",),
     (
-        _di("gene_specificity_for_phenotypes", "input"),
-        _di("testing.diagnostic_yield_for_phenotypes", "input"),
+        _di(
+            "gene_specificity_for_phenotypes",
+            "input",
+            path="locusPhenotypeSpecificity.geneSpecificity",
+        ),
+        _di(
+            "testing.diagnostic_yield_for_phenotypes",
+            "input",
+            path="locusPhenotypeSpecificity.diagnosticYield",
+        ),
     ),
 )
 _pat(
@@ -553,10 +631,10 @@ _pat(
     4.0,
     ("seg_point_tiers", "nonseg_flip"),
     (
-        _di("relatives", "input"),
-        _di("cosegregation_count", "input"),
-        _di("moi", "gate"),
-        _di("non_segregation", "gate"),
+        _di("relatives", "input", path="segregationObservation.relative"),
+        _di("cosegregation_count", "input", path="segregationObservation.case"),
+        _di("moi", "gate", path="proposition.modeOfInheritanceQualifier"),
+        _di("non_segregation", "gate", path="segregationObservation.affectedStatus"),
     ),
 )
 
@@ -568,7 +646,14 @@ _pat(
     "router",
     "route",
     params=("route_map",),
-    data_items=(_di("variant_type", "router", "VBC molecular_consequence, e.g. MISSENSE"),),
+    data_items=(
+        _di(
+            "variant_type",
+            "router",
+            "VBC molecular_consequence, e.g. MISSENSE",
+            path="variantConsequence.molecularConsequence",
+        ),
+    ),
 )
 _pat("missense-variant-assessment", "Missense variant (MIS)", "rollup", "points")
 _pat("null-variant-assessment", "Null / nonsense variant (NUL)", "rollup", "points")
@@ -596,7 +681,15 @@ _pat(
     # the TOOL is not in the code; the ruleset params configure the selectable set
     # of tools and each tool's band→points ranges.
     ("selectable_tools", "per_tool_bands", "selected_tool"),
-    (_di("predictor", "input", "selected from configured set"), _di("raw_score", "input")),
+    (
+        _di(
+            "predictor",
+            "input",
+            "selected from configured set",
+            path="inSilicoPrediction.predictor",
+        ),
+        _di("raw_score", "input", path="inSilicoPrediction.score"),
+    ),
 )
 _pat(
     "protein-impact-spectrum-assessment",
@@ -616,11 +709,36 @@ _pat(
     # differing only by the configured per-pathway award.
     ("pathway_awards", "fraction_table", "extension_table"),
     (
-        _di("decay_pathway", "input", "nmd | non_stop_decay | no_nmd | extension"),
-        _di("protein_fraction_lost", "input", "1.0 ⇒ 100% removed (truncation axis)"),
-        _di("extension_length_aa", "input", "non-native C-terminal extension"),
-        _di("alt_met_rescue", "input", "routes NMD → with/without rescue"),
-        _di("critical_domain_loss", "input", "SM7 alternative axis (deferred)"),
+        _di(
+            "decay_pathway",
+            "input",
+            "nmd | non_stop_decay | no_nmd | extension",
+            path="proteinConsequencePrediction.workflowPath",
+        ),
+        _di(
+            "protein_fraction_lost",
+            "input",
+            "1.0 ⇒ 100% removed (truncation axis)",
+            path="proteinConsequencePrediction.proteinFractionLost",
+        ),
+        _di(
+            "extension_length_aa",
+            "input",
+            "non-native C-terminal extension",
+            path="proteinConsequencePrediction.extensionBeyondNativeStop",
+        ),
+        _di(
+            "alt_met_rescue",
+            "input",
+            "routes NMD → with/without rescue",
+            path="proteinConsequencePrediction.alternativeStart.rescuePredicted",
+        ),
+        _di(
+            "critical_domain_loss",
+            "input",
+            "SM7 alternative axis (deferred)",
+            path="proteinConsequencePrediction.criticalDomainAffected",
+        ),
     ),
 )
 _pat(
@@ -632,9 +750,22 @@ _pat(
     6.0,
     ("tier_points",),
     (
-        _di("alt_start_present", "input"),
-        _di("alt_start_proven", "input", "proven | unproven"),
-        _di("position_downstream_of_vbc", "input"),
+        _di(
+            "alt_start_present",
+            "input",
+            path="proteinConsequencePrediction.alternativeStart.present",
+        ),
+        _di(
+            "alt_start_proven",
+            "input",
+            "proven | unproven",
+            path="proteinConsequencePrediction.alternativeStart.experimentalData",
+        ),
+        _di(
+            "position_downstream_of_vbc",
+            "input",
+            path="proteinConsequencePrediction.alternativeStart.candidates",
+        ),
     ),
 )
 _pat(
@@ -648,8 +779,17 @@ _pat(
     # start retains function vs full-length → benign-leaning.
     ("award",),
     (
-        _di("alt_met_functional_rescue", "input", "retains function vs full length"),
-        _di("no_plp_between_starts", "input"),
+        _di(
+            "alt_met_functional_rescue",
+            "input",
+            "retains function vs full length",
+            path="proteinConsequencePrediction.alternativeStart.functional",
+        ),
+        _di(
+            "no_plp_between_starts",
+            "input",
+            path="proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
+        ),
     ),
 )
 _pat(
@@ -661,9 +801,18 @@ _pat(
     6.0,
     ("tier_points",),
     (
-        _di("gencc_mechanism", "input", "Established/Likely/Suspected/Uncertain"),
-        _di("region_alteration", "input"),
-        _di("mechanism_match", "input"),
+        _di(
+            "gencc_mechanism",
+            "input",
+            "Established/Likely/Suspected/Uncertain",
+            path="evidence:molecularMechanismRecord.confidence",
+        ),
+        _di(
+            "region_alteration",
+            "input",
+            path="proteinConsequencePrediction.regionWithSomeEvidenceAffected",
+        ),
+        _di("mechanism_match", "input", path="criticalRegion.mechanismEvidence"),
     ),
 )
 _pat(
@@ -677,11 +826,28 @@ _pat(
     # or more mechanism-classification types (e.g. LOF) each with weighted values.
     ("tier_multipliers", "only_positive", "mechanism_bands"),
     (
-        _di("initial_points", "input", "the points being scaled"),
-        _di("exon_relevance", "input", "All/Most/Few"),
-        _di("mane_status", "gate"),
-        _di("mechanism_type", "input", "optional — required when a mechanism type is configured"),
-        _di("mechanism_class", "input", "optional — the classification value for that type"),
+        _di(
+            "initial_points",
+            "input",
+            "the points being scaled",
+            path="line:MIS_PRD_INIT_INSILICO.score",
+        ),
+        _di(
+            "exon_relevance", "input", "All/Most/Few", path="transcriptRelevance.exonRelevanceTier"
+        ),
+        _di("mane_status", "gate", path="transcriptRelevance.maneStatus"),
+        _di(
+            "mechanism_type",
+            "input",
+            "optional — required when a mechanism type is configured",
+            path="evidence:molecularMechanismRecord.mechanism",
+        ),
+        _di(
+            "mechanism_class",
+            "input",
+            "optional — the classification value for that type",
+            path="transcriptRelevance.mechanismClass",
+        ),
     ),
 )
 _pat(
@@ -692,7 +858,7 @@ _pat(
     0.0,
     3.0,
     ("predictor", "calibration_thresholds"),
-    (_di("splice_prediction", "input", "SpliceAI Δ 0.82"),),
+    (_di("splice_prediction", "input", "SpliceAI Δ 0.82", path="splicePrediction.scores"),),
 )
 _pat(
     "splice-assay-assessment",
@@ -702,7 +868,7 @@ _pat(
     0.0,
     6.0,
     ("calibration",),
-    (_di("aberrant_product_level", "input"),),
+    (_di("aberrant_product_level", "input", path="spliceAssayResult.aberrantProductLevel"),),
 )
 _pat(
     "functional-assay-assessment",
@@ -712,7 +878,15 @@ _pat(
     -8.0,
     8.0,
     ("calibration",),
-    (_di("assay_result", "input"), _di("calibrated_weight", "input", "OddsPath/MaveDB")),
+    (
+        _di("assay_result", "input", path="functionalAssayResult.result"),
+        _di(
+            "calibrated_weight",
+            "input",
+            "OddsPath/MaveDB",
+            path="functionalAssayResult.calibratedStrength",
+        ),
+    ),
 )
 _pat(
     "informative-variants-assessment",
@@ -728,19 +902,41 @@ _pat(
         "cap_max",
     ),
     (
-        _di("informative_variant", "input", "same codon, distinct nucleotide (SM 19)"),
-        _di("classification", "input", "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain"),
-        _di("aa", "router", "same | distinct amino-acid change vs the VBC"),
+        _di(
+            "informative_variant",
+            "input",
+            "same codon, distinct nucleotide (SM 19)",
+            path="informativeVariant.variant",
+        ),
+        _di(
+            "classification",
+            "input",
+            "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
+            path="informativeVariant.classification",
+        ),
+        _di(
+            "aa",
+            "router",
+            "same | distinct amino-acid change vs the VBC",
+            path="informativeVariant.aminoAcid",
+        ),
         _di(
             "grantham",
             "input",
             "informative variant's Grantham; VBC−INF selects distinct-AA groups",
+            path="informativeVariant.grantham",
         ),
-        _di("motif_qualifying", "input", "VBC-level: in a robust deleterious motif (SM 7)"),
+        _di(
+            "motif_qualifying",
+            "input",
+            "VBC-level: in a robust deleterious motif (SM 7)",
+            path="criticalRegion.kind",
+        ),
         _di(
             "star_rating",
             "gate",
             "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
+            path="informativeVariant.reviewStatus",
         ),
     ),
 )
@@ -785,19 +981,21 @@ _pat(
     "points",
     params=("per_case_points", "cap"),
     data_items=(
-        _di("case_group", "input", "the grouping cell (specificity x testing x ...)"),
-        _di("count", "input", "n unrelated cases/observations in this group"),
+        _di(
+            "case_group",
+            "input",
+            "the grouping cell (specificity x testing x ...)",
+            path="affectedCaseObservation.phenotypeSpecificity",
+        ),
+        _di(
+            "count",
+            "input",
+            "n unrelated cases/observations in this group",
+            path="affectedCaseObservation.case",
+        ),
     ),
 )
 _pat("moi-table-subtotal-assessment", "MOI/config subtotal roll-up", "rollup", "points")
-_pat(
-    "band-selection-assessment",
-    "Single-value band selection",
-    "initial",
-    "points",
-    params=("band_thresholds",),
-    data_items=(_di("value", "input", "the banded value"),),
-)
 
 
 # --------------------------------------------------------------------------- #
@@ -812,98 +1010,317 @@ register_specification(
 )
 
 # SVCV4 — the whole method: the top-level classification Statement's specifiedBy.
-ruleset("SVCV4", "SVCv4 classification method", "svcv4-method-assessment")
-ruleset("HOD", "Human Observational Data", "human-observational-data-assessment", parent="SVCV4")
 ruleset(
-    "PFD", "Predictive & Functional Data", "predictive-functional-data-assessment", parent="SVCV4"
+    "SVCV4",
+    "SVCv4 classification method",
+    "svcv4-method-assessment",
+    description="The top-level SVCv4 classification of the VBC",
+)
+ruleset(
+    "HOD",
+    "Human Observational Data",
+    "human-observational-data-assessment",
+    parent="SVCV4",
+    description="Human observational data",
+)
+ruleset(
+    "PFD",
+    "Predictive & Functional Data",
+    "predictive-functional-data-assessment",
+    parent="SVCV4",
+    description="Predictive and functional data",
 )
 # POP
-ruleset("POP", "Population observations", "population-observation-assessment", parent="HOD")
-ruleset("POP_FRQ", "Population allele frequency", "population-frequency-assessment", parent="POP")
+ruleset(
+    "POP",
+    "Population observations",
+    "population-observation-assessment",
+    parent="HOD",
+    description="Population data",
+)
+ruleset(
+    "POP_FRQ",
+    "Population allele frequency",
+    "population-frequency-assessment",
+    parent="POP",
+    description="Population allele frequency: the VBC's FAF vs the DAFT",
+)
 ruleset(
     "POP_HMZ",
     "Homozygote/hemizygote burden",
     "population-observation-homo-hemizygote-assessment",
     parent="POP",
+    description="Homozygous or hemizygous occurrences in a population database",
 )
 # CLN
-ruleset("CLN", "Clinical observations", "clinical-observation-assessment", parent="HOD")
-ruleset("CLN_AFF", "Affected proband", "affected-observation-assessment", parent="CLN")
-ruleset("CLN_UAF", "Unaffected carrier", "unaffected-observation-assessment", parent="CLN")
-ruleset("CLN_ALT", "Alternative cause", "affected-alternative-observation-assessment", parent="CLN")
-ruleset("CLN_DNV", "De-novo occurrence", "affected-denovo-observation-assessment", parent="CLN")
-ruleset("CLN_CCS", "Case-control study", "case-control-observation-assessment", parent="CLN")
+ruleset(
+    "CLN",
+    "Clinical observations",
+    "clinical-observation-assessment",
+    parent="HOD",
+    description="Clinical observations",
+)
+ruleset(
+    "CLN_AFF",
+    "Affected proband",
+    "affected-observation-assessment",
+    parent="CLN",
+    description="Affected individuals carrying the VBC",
+)
+ruleset(
+    "CLN_UAF",
+    "Unaffected carrier",
+    "unaffected-observation-assessment",
+    parent="CLN",
+    description=(
+        "Unaffected individuals carrying the VBC, within the age range of the penetrance estimate"
+    ),
+)
+ruleset(
+    "CLN_ALT",
+    "Alternative cause",
+    "affected-alternative-observation-assessment",
+    parent="CLN",
+    description="An alternate explanation for the proband's disease: another P/LP variant",
+)
+ruleset(
+    "CLN_DNV",
+    "De-novo occurrence",
+    "affected-denovo-observation-assessment",
+    parent="CLN",
+    description="Affected individuals in whom the VBC occurred de novo",
+)
+ruleset(
+    "CLN_CCS",
+    "Case-control study",
+    "case-control-observation-assessment",
+    parent="CLN",
+    description="Case-control studies comparing the variant in affected cases and in controls",
+)
 # LOC
-ruleset("LOC", "Locus specificity", "locus-specificity-assessment", parent="HOD")
-ruleset("LOC_PHE", "Phenotype specificity", "specific-phenotype-assessment", parent="LOC")
-ruleset("LOC_SEG", "Co-segregation", "segregation-with-disease-assessment", parent="LOC")
+ruleset(
+    "LOC",
+    "Locus specificity",
+    "locus-specificity-assessment",
+    parent="HOD",
+    description="Locus specificity",
+)
+ruleset(
+    "LOC_PHE",
+    "Phenotype specificity",
+    "specific-phenotype-assessment",
+    parent="LOC",
+    description="Phenotype specificity, by diagnostic yield",
+)
+ruleset(
+    "LOC_SEG",
+    "Co-segregation",
+    "segregation-with-disease-assessment",
+    parent="LOC",
+    description="Whether the VBC co-segregates with the MDE across a family",
+)
 
 # --- HOD sub-assessments: group similar cases -> n x per-case multiplier (SM 3/4/5) ---
-# band-selection leaves (single value -> band)
-for _c, _p in [
-    ("POP_FRQ_NONE", "POP_FRQ"),
-    ("POP_FRQ_SUPP", "POP_FRQ"),
-    ("POP_FRQ_MOD", "POP_FRQ"),
-    ("POP_FRQ_STRG", "POP_FRQ"),
-    ("LOC_PHE_NONE", "LOC_PHE"),
-    ("LOC_PHE_LOW", "LOC_PHE"),
-    ("LOC_PHE_MOD", "LOC_PHE"),
-    ("LOC_PHE_HIGH", "LOC_PHE"),
-    ("LOC_PHE_FULL", "LOC_PHE"),
-]:
-    ruleset(
-        _c, _c.replace("_", " ").title(), "band-selection-assessment", parent=_p, provisional=True
-    )
+# Per-code data-item paths for the shared cell patterns: the DataItem a cell reads
+# depends on its family. Families not listed use the pattern default.
+_CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
+    "CLN_DNV": {
+        "case_group": "deNovoCaseObservation.phenotypeSpecificity",
+        "count": "deNovoCaseObservation.case",
+    },
+    "CLN_UAF": {
+        "case_group": "unaffectedIndividualObservation.ageMatchedPenetrance",
+        "count": "unaffectedIndividualObservation.case",
+    },
+    "CLN_ALTV": {
+        "case_group": "alternativeCauseObservation.expectedIfBothContribute",
+        "count": "alternativeCauseObservation.case",
+    },
+    "CLN_ALTG": {
+        "case_group": "alternativeCauseObservation.expectedIfBothContribute",
+        "count": "alternativeCauseObservation.case",
+    },
+    "LOC_SEG": {
+        "case_group": "segregationObservation.affectedStatus",
+        "count": "segregationObservation.case",
+    },
+}
 # subtotals (roll up their cells)
-for _c, _lab, _p in [
-    ("CLN_AFF_MONO", "Monoallelic subtotal (Table 1)", "CLN_AFF"),
-    ("CLN_AFF_BIAL", "Biallelic subtotal (Table 2)", "CLN_AFF"),
-    ("CLN_ALTV", "Alternative variant cause", "CLN_ALT"),
-    ("CLN_ALTG", "Alternative gene cause", "CLN_ALT"),
+for _c, _lab, _p, _d in [
+    (
+        "CLN_AFF_MONO",
+        "Monoallelic subtotal (Table 1)",
+        "CLN_AFF",
+        "Affected probands under monoallelic inheritance, summed across their cells",
+    ),
+    (
+        "CLN_AFF_BIAL",
+        "Biallelic subtotal (Table 2)",
+        "CLN_AFF",
+        "Affected probands under biallelic inheritance, summed across their cells",
+    ),
+    (
+        "CLN_ALTV",
+        "Alternative variant cause",
+        "CLN_ALT",
+        "A different P/LP variant in the same gene explains the phenotype",
+    ),
+    (
+        "CLN_ALTG",
+        "Alternative gene cause",
+        "CLN_ALT",
+        "A P/LP variant in a different gene explains the phenotype",
+    ),
 ]:
-    ruleset(_c, _lab, "moi-table-subtotal-assessment", parent=_p, provisional=True)
+    ruleset(_c, _lab, "moi-table-subtotal-assessment", parent=_p, provisional=True, description=_d)
 # case-count grouping cells (n x per-case)
-for _c, _p in [
-    ("POP_HMZ_DOM", "POP_HMZ"),
-    ("POP_HMZ_OTH", "POP_HMZ"),
-    ("CLN_AFF_MONO_SPEC_THOR", "CLN_AFF_MONO"),
-    ("CLN_AFF_MONO_SPEC_LIM", "CLN_AFF_MONO"),
-    ("CLN_AFF_MONO_CONS_THOR", "CLN_AFF_MONO"),
-    ("CLN_AFF_MONO_CONS_LIM", "CLN_AFF_MONO"),
-    ("CLN_AFF_MONO_ALT", "CLN_AFF_MONO"),
-    ("CLN_AFF_MONO_UAF", "CLN_AFF_MONO"),
-    ("CLN_AFF_BIAL_RARE_CTP", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_RARE_CTV", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_RARE_ATP", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_INCP_CTP", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_INCP_CTV", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_INCP_ATP", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_INCP_HOM", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_UNCM_CTP", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_UNCM_CTV", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_UNCM_ATP", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_THOR_HOM", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_ALT", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_UAF", "CLN_AFF_BIAL"),
-    ("CLN_AFF_BIAL_NON", "CLN_AFF_BIAL"),
-    ("CLN_DNV_SPEC_CONF", "CLN_DNV"),
-    ("CLN_DNV_SPEC_UNCONF", "CLN_DNV"),
-    ("CLN_DNV_CONS_CONF", "CLN_DNV"),
-    ("CLN_DNV_CONS_UNCONF", "CLN_DNV"),
-    ("CLN_DNV_INCON", "CLN_DNV"),
-    ("CLN_UAF_FULL_HIGH", "CLN_UAF"),
-    ("CLN_UAF_FULL_NEAR", "CLN_UAF"),
-    ("CLN_UAF_LOW", "CLN_UAF"),
-    ("CLN_UAF_NON", "CLN_UAF"),
-    ("CLN_ALTV_ONE", "CLN_ALTV"),
-    ("CLN_ALTV_BOTH", "CLN_ALTV"),
-    ("CLN_ALTV_REC", "CLN_ALTV"),
-    ("CLN_ALTG_ONE", "CLN_ALTG"),
-    ("CLN_ALTG_BOTH", "CLN_ALTG"),
-    ("LOC_SEG_AFF", "LOC_SEG"),
-    ("LOC_SEG_UAF", "LOC_SEG"),
-    ("LOC_SEG_UAF_AR", "LOC_SEG"),
-    ("LOC_SEG_NONSEG", "LOC_SEG"),
+for _c, _p, _d in [
+    ("CLN_AFF_MONO_SPEC_THOR", "CLN_AFF_MONO", "Monoallelic: specific phenotype, thorough testing"),
+    ("CLN_AFF_MONO_SPEC_LIM", "CLN_AFF_MONO", "Monoallelic: specific phenotype, limited testing"),
+    (
+        "CLN_AFF_MONO_CONS_THOR",
+        "CLN_AFF_MONO",
+        "Monoallelic: consistent phenotype, thorough testing",
+    ),
+    ("CLN_AFF_MONO_CONS_LIM", "CLN_AFF_MONO", "Monoallelic: consistent phenotype, limited testing"),
+    (
+        "CLN_AFF_MONO_ALT",
+        "CLN_AFF_MONO",
+        "Monoallelic: an additional P/LP variant explains the phenotype",
+    ),
+    ("CLN_AFF_MONO_UAF", "CLN_AFF_MONO", "Monoallelic: phenotype not consistent with the MDE"),
+    (
+        "CLN_AFF_BIAL_RARE_CTP",
+        "CLN_AFF_BIAL",
+        "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with P/LP",
+    ),
+    (
+        "CLN_AFF_BIAL_RARE_CTV",
+        "CLN_AFF_BIAL",
+        "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with a VUS",
+    ),
+    (
+        "CLN_AFF_BIAL_RARE_ATP",
+        "CLN_AFF_BIAL",
+        "Biallelic: thorough testing, rare co-occurrence likelihood, assumed in trans with P/LP",
+    ),
+    (
+        "CLN_AFF_BIAL_INCP_CTP",
+        "CLN_AFF_BIAL",
+        "Biallelic: incomplete testing, confirmed in trans with P/LP",
+    ),
+    (
+        "CLN_AFF_BIAL_INCP_CTV",
+        "CLN_AFF_BIAL",
+        "Biallelic: incomplete testing, confirmed in trans with a VUS",
+    ),
+    (
+        "CLN_AFF_BIAL_INCP_ATP",
+        "CLN_AFF_BIAL",
+        "Biallelic: incomplete testing, assumed in trans with P/LP",
+    ),
+    (
+        "CLN_AFF_BIAL_INCP_HOM",
+        "CLN_AFF_BIAL",
+        "Biallelic: homozygous VBC, incomplete testing",
+    ),
+    (
+        "CLN_AFF_BIAL_UNCM_CTP",
+        "CLN_AFF_BIAL",
+        "Biallelic: thorough testing, uncommon co-occurrence likelihood, "
+        "confirmed in trans with P/LP",
+    ),
+    (
+        "CLN_AFF_BIAL_UNCM_CTV",
+        "CLN_AFF_BIAL",
+        "Biallelic: thorough testing, uncommon co-occurrence likelihood, "
+        "confirmed in trans with a VUS",
+    ),
+    (
+        "CLN_AFF_BIAL_UNCM_ATP",
+        "CLN_AFF_BIAL",
+        "Biallelic: thorough testing, uncommon co-occurrence likelihood, "
+        "assumed in trans with P/LP",
+    ),
+    ("CLN_AFF_BIAL_THOR_HOM", "CLN_AFF_BIAL", "Biallelic: homozygous VBC, thorough testing"),
+    (
+        "CLN_AFF_BIAL_ALT",
+        "CLN_AFF_BIAL",
+        "Biallelic: a P/LP variant in a different gene explains the phenotype",
+    ),
+    ("CLN_AFF_BIAL_UAF", "CLN_AFF_BIAL", "Biallelic: phenotype not consistent with the MDE"),
+    (
+        "CLN_AFF_BIAL_NON",
+        "CLN_AFF_BIAL",
+        "Biallelic: heterozygous VBC with no valid in-trans second variant",
+    ),
+    ("CLN_DNV_SPEC_CONF", "CLN_DNV", "De novo: specific phenotype, confirmed parentage"),
+    ("CLN_DNV_SPEC_UNCONF", "CLN_DNV", "De novo: specific phenotype, unconfirmed parentage"),
+    ("CLN_DNV_CONS_CONF", "CLN_DNV", "De novo: consistent phenotype, confirmed parentage"),
+    ("CLN_DNV_CONS_UNCONF", "CLN_DNV", "De novo: consistent phenotype, unconfirmed parentage"),
+    ("CLN_DNV_INCON", "CLN_DNV", "De novo: phenotype not consistent with the MDE"),
+    (
+        "CLN_UAF_FULL_HIGH",
+        "CLN_UAF",
+        "Unaffected: high age-matched penetrance; dominant, homozygous or hemizygous, "
+        "or in trans with P",
+    ),
+    (
+        "CLN_UAF_FULL_NEAR",
+        "CLN_UAF",
+        "Unaffected: near-complete age-matched penetrance; dominant, homozygous or hemizygous, "
+        "or in trans with P",
+    ),
+    ("CLN_UAF_LOW", "CLN_UAF", "Unaffected: low or unknown age-matched penetrance"),
+    (
+        "CLN_UAF_NON",
+        "CLN_UAF",
+        "Unaffected: recessive or X-linked, heterozygous, no confirmed-trans P/LP variant",
+    ),
+    (
+        "CLN_ALTV_ONE",
+        "CLN_ALTV",
+        "Alternative cause in the same gene; phenotype not more severe than expected",
+    ),
+    (
+        "CLN_ALTV_BOTH",
+        "CLN_ALTV",
+        "Alternative cause in the same gene; "
+        "phenotype more severe than expected (both alleles contribute)",
+    ),
+    (
+        "CLN_ALTV_REC",
+        "CLN_ALTV",
+        "Alternative cause in the same gene; "
+        "recessive phenotype not observed despite the VBC and the alternate variant in trans",
+    ),
+    (
+        "CLN_ALTG_ONE",
+        "CLN_ALTG",
+        "Alternative cause in a different gene; phenotype not more severe than expected",
+    ),
+    (
+        "CLN_ALTG_BOTH",
+        "CLN_ALTG",
+        "Alternative cause in a different gene; "
+        "phenotype more severe than expected (both alleles contribute)",
+    ),
+    ("LOC_SEG_AFF", "LOC_SEG", "Co-segregation: affected relatives who carry the VBC"),
+    (
+        "LOC_SEG_UAF",
+        "LOC_SEG",
+        "Co-segregation: unaffected relatives without the VBC, where penetrance is near complete",
+    ),
+    (
+        "LOC_SEG_UAF_AR",
+        "LOC_SEG",
+        "Co-segregation: unaffected relatives who carry the VBC, recessive MDE",
+    ),
+    (
+        "LOC_SEG_NONSEG",
+        "LOC_SEG",
+        "Non-segregation: a relative whose genotype and status do not fit the VBC causing the MDE",
+    ),
 ]:
     ruleset(
         _c,
@@ -911,6 +1328,8 @@ for _c, _p in [
         "case-count-grouping-assessment",
         parent=_p,
         provisional=True,
+        description=_d,
+        paths=_CASE_COUNT_PATHS.get(_p),
     )
 # PFD variant-impact router — reads the VBC molecular consequence and selects ONE
 # family lane. Missense → MIS (unambiguous); the LoF-ish consequences name a
@@ -946,19 +1365,27 @@ ruleset(
     ),
 )
 # MIS: MIS = (MIS_PRD + MIS_FXN -> MIS_PRD_FXN) + MIS_INF
-ruleset("MIS", "Missense variant", "missense-variant-assessment", parent="PFD_ROUTER")
+ruleset(
+    "MIS",
+    "Missense variant",
+    "missense-variant-assessment",
+    parent="PFD_ROUTER",
+    description="A missense VBC",
+)
 ruleset(
     "MIS_PRD_FXN",
     "Missense predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="MIS",
     provisional=True,
+    description="Missense predictive + functional evidence, under a combination cap",
 )
 ruleset(
     "MIS_PRD",
     "Single-AA-change prediction",
     "single-aa-change-prediction-assessment",
     parent="MIS_PRD_FXN",
+    description="Single-AA-change prediction, scaled by exon relevance",
 )
 # MIS init spectrum: in-silico predictor only (tool selected in params, not the code).
 # Missense predictors already capture mechanism, so no _MECH_IMP here and EXON_REL is
@@ -985,6 +1412,7 @@ ruleset(
     "exon-relevance-assessment",
     parent="MIS_PRD",
     params=MIS_PRD_EXON_REL_V4.model_dump(),
+    paths={"initial_points": "line:MIS_PRD_INIT_INSILICO.score"},
     provisional=True,
     description=(
         "Exon relevance (missense) — a multiplier (SM 6, Fig 2 matrix) scaling the initial "
@@ -995,7 +1423,13 @@ ruleset(
         "re-weight the tiers."
     ),
 )
-ruleset("MIS_FXN", "Missense functional assay", "functional-assay-assessment", parent="MIS_PRD_FXN")
+ruleset(
+    "MIS_FXN",
+    "Missense functional assay",
+    "functional-assay-assessment",
+    parent="MIS_PRD_FXN",
+    description="Functional assays of the missense VBC",
+)
 ruleset(
     "MIS_INF",
     "Missense informative variants",
@@ -1016,15 +1450,28 @@ ruleset(
     ),
 )
 # NUL: NUL = (NUL_PRD + NUL_FXN -> NUL_PRD_FXN) + NUL_INF
-ruleset("NUL", "Null / nonsense variant", "null-variant-assessment", parent="PFD_ROUTER")
+ruleset(
+    "NUL",
+    "Null / nonsense variant",
+    "null-variant-assessment",
+    parent="PFD_ROUTER",
+    description="A null or nonsense VBC",
+)
 ruleset(
     "NUL_PRD_FXN",
     "Null predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="NUL",
     provisional=True,
+    description="Null predictive + functional evidence, under a combination cap",
 )
-ruleset("NUL_PRD", "Null predictive", "null-predictive-assessment", parent="NUL_PRD_FXN")
+ruleset(
+    "NUL_PRD",
+    "Null predictive",
+    "null-predictive-assessment",
+    parent="NUL_PRD_FXN",
+    description="Null predictive evidence, scaled by exon relevance",
+)
 # NUL init spectra (OR-selected): protein-impact, alt-start, alt-start functional
 # rescue, molecular-mechanism. PROT_IMP's decay_pathway spans the equivalent
 # 100%-loss cases (NMD-predicted and non-stop-decay-predicted).
@@ -1034,6 +1481,7 @@ ruleset(
     "protein-impact-spectrum-assessment",
     parent="NUL_PRD",
     provisional=True,
+    description="Predicted effect of the null VBC on the protein, by decay pathway",
 )
 ruleset(
     "NUL_PRD_INIT_ALT_START_IMP",
@@ -1041,6 +1489,7 @@ ruleset(
     "alt-start-impact-spectrum-assessment",
     parent="NUL_PRD",
     provisional=True,
+    description="Whether a downstream alternate start codon could rescue the null VBC",
 )
 ruleset(
     "NUL_PRD_INIT_ALT_START_FXN",
@@ -1048,6 +1497,7 @@ ruleset(
     "alt-start-rescue-assessment",
     parent="NUL_PRD",
     provisional=True,
+    description="Functional data that protein from a downstream in-frame start still works (null)",
 )
 ruleset(
     "NUL_PRD_INIT_MECH_IMP",
@@ -1055,6 +1505,7 @@ ruleset(
     "molecular-mechanism-spectrum-assessment",
     parent="NUL_PRD",
     provisional=True,
+    description="How the region the null VBC alters relates to the disease mechanism",
 )
 ruleset(
     "NUL_PRD_EXON_REL",
@@ -1062,9 +1513,17 @@ ruleset(
     "exon-relevance-assessment",
     parent="NUL_PRD",
     params=EXON_REL_LOF_V4.model_dump(),
+    paths={"initial_points": "line:NUL_PRD_INIT.score"},
     provisional=True,
+    description="Disease-relevant transcripts with the VBC's exon, by mechanism",
 )
-ruleset("NUL_FXN", "Null functional assay", "functional-assay-assessment", parent="NUL_PRD_FXN")
+ruleset(
+    "NUL_FXN",
+    "Null functional assay",
+    "functional-assay-assessment",
+    parent="NUL_PRD_FXN",
+    description="Functional assays of the null VBC",
+)
 ruleset(
     "NUL_INF",
     "Null informative variants",
@@ -1078,19 +1537,27 @@ ruleset(
     ),
 )
 # CDS: CDS = (CDS_PRD + CDS_FXN -> CDS_PRD_FXN) + CDS_INF
-ruleset("CDS", "Coding-sequence variant", "coding-sequence-variant-assessment", parent="PFD_ROUTER")
+ruleset(
+    "CDS",
+    "Coding-sequence variant",
+    "coding-sequence-variant-assessment",
+    parent="PFD_ROUTER",
+    description="A coding-sequence VBC",
+)
 ruleset(
     "CDS_PRD_FXN",
     "CDS predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="CDS",
     provisional=True,
+    description="CDS predictive + functional evidence, under a combination cap",
 )
 ruleset(
     "CDS_PRD",
     "Coding-sequence prediction",
     "coding-sequence-prediction-assessment",
     parent="CDS_PRD_FXN",
+    description="Coding-sequence prediction, scaled by exon relevance",
 )
 # CDS init spectra (OR-selected): in-frame indels carry an indel in-silico predictor;
 # start/stop-lost use protein-impact / alt-start / functional-rescue; plus mechanism.
@@ -1101,6 +1568,7 @@ ruleset(
     parent="CDS_PRD",
     params={"selectable_tools": ["indel_predictor", "OTHER_CALIBRATED"]},
     provisional=True,
+    description="Initial points from one calibrated in-frame indel predictor, chosen in advance",
 )
 ruleset(
     "CDS_PRD_INIT_PROT_IMP",
@@ -1108,6 +1576,7 @@ ruleset(
     "protein-impact-spectrum-assessment",
     parent="CDS_PRD",
     provisional=True,
+    description="Predicted effect of the CDS VBC on the protein, by decay pathway or extension",
 )
 ruleset(
     "CDS_PRD_INIT_ALT_START_IMP",
@@ -1115,6 +1584,7 @@ ruleset(
     "alt-start-impact-spectrum-assessment",
     parent="CDS_PRD",
     provisional=True,
+    description="Whether a downstream alternate start codon could rescue the CDS VBC",
 )
 ruleset(
     "CDS_PRD_INIT_ALT_START_FXN",
@@ -1122,6 +1592,7 @@ ruleset(
     "alt-start-rescue-assessment",
     parent="CDS_PRD",
     provisional=True,
+    description="Functional data that protein from a downstream in-frame start still works (CDS)",
 )
 ruleset(
     "CDS_PRD_INIT_MECH_IMP",
@@ -1129,6 +1600,7 @@ ruleset(
     "molecular-mechanism-spectrum-assessment",
     parent="CDS_PRD",
     provisional=True,
+    description="How the region the CDS VBC alters relates to the disease mechanism",
 )
 ruleset(
     "CDS_PRD_EXON_REL",
@@ -1136,9 +1608,17 @@ ruleset(
     "exon-relevance-assessment",
     parent="CDS_PRD",
     params=EXON_REL_LOF_V4.model_dump(),
+    paths={"initial_points": "line:CDS_PRD_INIT.score"},
     provisional=True,
+    description="Disease-relevant transcripts with the VBC's exon, by mechanism",
 )
-ruleset("CDS_FXN", "CDS functional assay", "functional-assay-assessment", parent="CDS_PRD_FXN")
+ruleset(
+    "CDS_FXN",
+    "CDS functional assay",
+    "functional-assay-assessment",
+    parent="CDS_PRD_FXN",
+    description="Functional assays of the CDS VBC",
+)
 ruleset(
     "CDS_INF",
     "CDS informative variants",
@@ -1152,13 +1632,20 @@ ruleset(
     ),
 )
 # SPL: SPL = (SPL_PRD + SPL_SPA -> SPL_PRD_SPA) + SPL_FXN -> SPL_PRD_SPA_FXN
-ruleset("SPL", "Splice variant", "splice-variant-assessment", parent="PFD_ROUTER")
+ruleset(
+    "SPL",
+    "Splice variant",
+    "splice-variant-assessment",
+    parent="PFD_ROUTER",
+    description="A splice VBC",
+)
 ruleset(
     "SPL_PRD_SPA_FXN",
     "Splice (pred+assay) + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="SPL",
     provisional=True,
+    description="Splice prediction + splice assay + functional evidence, under a combination cap",
 )
 ruleset(
     "SPL_PRD_SPA",
@@ -1166,8 +1653,15 @@ ruleset(
     "predictive-spliceassay-combination-assessment",
     parent="SPL_PRD_SPA_FXN",
     provisional=True,
+    description="Splice prediction + splice assay, under a combination cap",
 )
-ruleset("SPL_PRD", "Splice predictive", "splice-predictive-assessment", parent="SPL_PRD_SPA")
+ruleset(
+    "SPL_PRD",
+    "Splice predictive",
+    "splice-predictive-assessment",
+    parent="SPL_PRD_SPA",
+    description="Splice predictive evidence, scaled by exon relevance",
+)
 # SPL init spectra (OR-selected): splice predictor + molecular-mechanism.
 ruleset(
     "SPL_PRD_INIT_SPLICE",
@@ -1175,6 +1669,7 @@ ruleset(
     "splice-prediction-assessment",
     parent="SPL_PRD",
     provisional=True,
+    description="A calibrated splice predictor's estimate of the VBC's effect on splicing",
 )
 ruleset(
     "SPL_PRD_INIT_MECH_IMP",
@@ -1182,6 +1677,7 @@ ruleset(
     "molecular-mechanism-spectrum-assessment",
     parent="SPL_PRD",
     provisional=True,
+    description="How the region the splice VBC alters relates to the disease mechanism",
 )
 ruleset(
     "SPL_PRD_EXON_REL",
@@ -1189,11 +1685,23 @@ ruleset(
     "exon-relevance-assessment",
     parent="SPL_PRD",
     params=EXON_REL_LOF_V4.model_dump(),
+    paths={"initial_points": "line:SPL_PRD_INIT.score"},
     provisional=True,
+    description="Disease-relevant transcripts with the VBC's exon, by mechanism",
 )
-ruleset("SPL_SPA", "Splice assay", "splice-assay-assessment", parent="SPL_PRD_SPA")
 ruleset(
-    "SPL_FXN", "Splice functional assay", "functional-assay-assessment", parent="SPL_PRD_SPA_FXN"
+    "SPL_SPA",
+    "Splice assay",
+    "splice-assay-assessment",
+    parent="SPL_PRD_SPA",
+    description="RNA or minigene assays of the VBC's effect on splicing",
+)
+ruleset(
+    "SPL_FXN",
+    "Splice functional assay",
+    "functional-assay-assessment",
+    parent="SPL_PRD_SPA_FXN",
+    description="Functional assays of the splice VBC's protein",
 )
 ruleset(
     "SPL_INF",

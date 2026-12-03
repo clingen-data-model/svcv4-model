@@ -151,7 +151,11 @@ def test_derived_roots_mirror_the_master(hl_spec) -> None:
 def test_an_override_keeps_the_master_method_type(hl_spec) -> None:
     with pytest.raises(ValueError, match="must keep the master method_type"):
         ruleset(
-            "CLN_AFF", "x", "band-selection-assessment", namespace="test-hl-svcv4", version="1.0"
+            "CLN_AFF",
+            "x",
+            "case-count-grouping-assessment",
+            namespace="test-hl-svcv4",
+            version="1.0",
         )
 
 
@@ -288,7 +292,9 @@ def test_hod_count_grouping_cells() -> None:
     assert resolve("svcv4:CLN_AFF_MONO_CONS_THOR:4.0").method_type == (
         "case-count-grouping-assessment"
     )
-    assert {c.code for c in children("svcv4:POP_HMZ:4.0")} == {"POP_HMZ_DOM", "POP_HMZ_OTH"}
+    # POP_FRQ, POP_HMZ and LOC_PHE are plain leaves: their bands are rules, not codes
+    for leaf in ("POP_FRQ", "POP_HMZ", "LOC_PHE"):
+        assert children(f"svcv4:{leaf}:4.0") == []
 
 
 def test_pfd_router_selects_family_from_consequence() -> None:

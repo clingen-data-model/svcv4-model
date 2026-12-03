@@ -10,7 +10,7 @@ Covers the two POP evidence codes, both benignity-only:
 
 Curation-level counterpart to the formal VA-Spec Cohort Allele Frequency Study
 Result; the two reconcile in a later phase. Like ``Case``, every field is
-optional; scoring (see ``docs/workflows/hod/pop.md``) is documented, not
+optional; scoring (see ``docs/reference/rules/pop.md``) is documented, not
 computed here.
 """
 

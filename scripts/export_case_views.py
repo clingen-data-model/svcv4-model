@@ -10,7 +10,7 @@ For each CLN workflow this prunes the superset ``Case`` JSON Schema:
 
 Outputs:
   * schemas/json/case/CLN_*.schema.json
-  * the applicability tables inside docs/concepts/case-model.md (between the
+  * the applicability tables inside docs/reference/case-applicability.md (between the
     GENERATED markers)
 
 Run from the repo root:  uv run python scripts/export_case_views.py
@@ -30,7 +30,7 @@ from svcv4_model.case_applicability import load_matrix
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CASE_SCHEMA_DIR = REPO_ROOT / "schemas" / "json" / "case"
 PVS_DIR = REPO_ROOT / "examples" / "practice-variant-set"
-DOCS_PAGE = REPO_ROOT / "docs" / "workflows" / "case-model.md"
+DOCS_PAGE = REPO_ROOT / "docs" / "reference" / "case-applicability.md"
 GEN_BEGIN = "<!-- BEGIN GENERATED: applicability tables -->"
 GEN_END = "<!-- END GENERATED: applicability tables -->"
 

@@ -2,7 +2,7 @@
 
 The ``*_FXN`` contribution: protein/cellular functional assays (OddsPath-
 calibrated) and whole-animal-model evidence. This module captures the structured
-inputs; the SM 20 scoring (see docs/workflows/pfd/index.md) is documented, not
+inputs; the SM 20 scoring (see docs/reference/rules/pfd.md) is documented, not
 computed. A curation-level payload for a PFD evidence item, like
 ``InformativeVariantsEvidence``.
 

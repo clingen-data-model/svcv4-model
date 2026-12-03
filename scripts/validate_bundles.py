@@ -1,0 +1,249 @@
+"""Validate the practice-variant bundles (spec §2.3, §9).
+
+Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
+
+1. Envelope: a supported ``bundleFormat``; the four sections; every key equals
+   its record's ``id`` (where the record has one) and has no ``/`` or ``~``.
+2. Every ``#/...`` JSON Pointer resolves.
+3. Records validate against upstream GKS schemas, chosen by ``type``. The
+   classification ``Statement`` is checked with ``transcriptQualifier`` set
+   aside (proposed for the next VariantPathogenicityProposition). Types with no
+   upstream schema (``CaseObservation``, proposed) are reported, not failed.
+4. Scores: the Statement is the sum of its lines and its class matches the
+   band; ``sum_with_cap`` lines equal the sum of their scored children or a cap
+   of it (same sign, smaller magnitude); ``product`` lines equal the product;
+   ``select_one`` lines equal the contributing child. ND / NA lines carry no
+   score; scored lines carry no ``evidenceOutcome``.
+
+Upstream schemas are read from ``$GKS_SCHEMA_DIR`` (default: the vendored copy in
+``schemas/vendor/gks``, va-spec tag 1.1.0).
+
+A schema failure on a bracketed placeholder value (``"[AN at the site]"``) is a
+value still to be looked up; it is reported as PENDING, not as an error.
+
+Usage: uv run python scripts/validate_bundles.py [--root DIR] [slug ...]
+``--root`` is the folder holding ``<slug>/bundle.json`` (default
+``examples/practice-variant-set``). With no bundles it prints ``0 bundles`` and
+exits 0. Exits non-zero on any error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import math
+import os
+import re
+import sys
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+
+from svcv4_model.scoring.classification import reference_classify
+
+ROOT = Path(__file__).resolve().parents[1]
+PVS = ROOT / "examples" / "practice-variant-set"
+SUPPORTED_BUNDLE_FORMATS = {"0.1.0"}
+SECTIONS = ("variants", "concepts", "evidence", "classification")
+SCHEMA_DIR = Path(os.environ.get("GKS_SCHEMA_DIR", ROOT / "schemas" / "vendor" / "gks"))
+NO_UPSTREAM = {"CaseObservation"}  # proposed VA-Spec classes, validated later
+TOLERANCE = 1e-9
+PLACEHOLDER = re.compile(r"\[[^\]]+\]")  # a value still to be looked up
+
+
+def class_code(score: float) -> str:
+    """Reference band -> the bundle's classification code (``vus_low`` etc.)."""
+    band = reference_classify(score)
+    if band.vus_subclass is not None:
+        return f"vus_{band.vus_subclass.name.lower()}"
+    return band.category.name.lower()
+
+
+def load_registry() -> tuple[Registry, dict[str, str]]:
+    """All upstream schemas, keyed by ``$id``; plus a type name -> ``$id`` map."""
+    resources, by_name = [], {}
+    for path in sorted(SCHEMA_DIR.glob("*/json/*")):
+        if path.is_dir():
+            continue
+        schema = json.loads(path.read_text())
+        resources.append((schema["$id"], Resource.from_contents(schema)))
+        by_name.setdefault(path.name, schema["$id"])
+    if not resources:
+        raise SystemExit(f"no schemas under {SCHEMA_DIR}; set GKS_SCHEMA_DIR")
+    return Registry().with_resources(resources), by_name
+
+
+def resolve(doc: dict, pointer: str) -> object:
+    obj: object = doc
+    for part in pointer[2:].split("/"):
+        part = part.replace("~1", "/").replace("~0", "~")
+        obj = obj[int(part)] if isinstance(obj, list) else obj[part]
+    return obj
+
+
+def walk(obj: object, path: str = "#"):
+    yield path, obj
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from walk(v, f"{path}/{k}")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from walk(v, f"{path}/{i}")
+
+
+def score_of(line: dict) -> float | None:
+    return line.get("scoreOfEvidenceProvided", line.get("score"))
+
+
+def outcome(line: dict) -> str | None:
+    oc = line.get("evidenceOutcome")
+    return oc["primaryCoding"]["code"] if oc else None
+
+
+def contributing(line: dict) -> bool:
+    for ext in line.get("extensions", []):
+        if ext["name"] == "svcv4Contributing":
+            return bool(ext["value"])
+    return True
+
+
+def child_lines(line: dict) -> list[dict]:
+    items = line.get("hasEvidenceLines", line.get("hasEvidenceItems", []))
+    return [i for i in items if isinstance(i, dict) and i.get("type") == "EvidenceLine"]
+
+
+def check_scores(line: dict, path: str, errors: list[str], notes: list[str]) -> None:
+    code = line["specifiedBy"]["name"]
+    method = line["specifiedBy"].get("methodType")
+    s, oc = score_of(line), outcome(line)
+    if oc and s is not None:
+        errors.append(f"{path} ({code}): {oc} line carries a score")
+    if not oc and s is None:
+        errors.append(f"{path} ({code}): no score and no evidenceOutcome")
+    kids = child_lines(line)
+    scored = [k for k in kids if score_of(k) is not None and not outcome(k)]
+    if s is not None and scored:
+        vals = [score_of(k) for k in scored if contributing(k)]
+        if method in ("sum_then_classify",):
+            exp = sum(vals)
+            if not math.isclose(s, exp, abs_tol=TOLERANCE):
+                errors.append(f"{path} ({code}): score {s} != sum {exp}")
+        elif method == "sum_with_cap":
+            exp = sum(vals)
+            if not math.isclose(s, exp, abs_tol=TOLERANCE):
+                if exp == 0 or s * exp < 0 or abs(s) > abs(exp) + TOLERANCE:
+                    errors.append(f"{path} ({code}): score {s} is not the sum {exp} or a cap of it")
+                else:
+                    notes.append(f"{code}: {exp:+g} capped to {s:+g}")
+        elif method == "product":
+            exp = math.prod(vals)
+            if not math.isclose(s, exp, abs_tol=TOLERANCE):
+                errors.append(f"{path} ({code}): score {s} != product {exp}")
+        elif method == "select_one":
+            chosen = [score_of(k) for k in scored if contributing(k)]
+            if len(chosen) != 1 or not math.isclose(s, chosen[0], abs_tol=TOLERANCE):
+                errors.append(
+                    f"{path} ({code}): score {s} is not the one contributing child {chosen}"
+                )
+    for k in kids:
+        key = "hasEvidenceLines" if "hasEvidenceLines" in line else "hasEvidenceItems"
+        idx = line[key].index(k)
+        check_scores(k, f"{path}/{key}/{idx}", errors, notes)
+
+
+def validate(
+    slug: str, registry: Registry, by_name: dict[str, str], root: Path = PVS
+) -> tuple[list[str], list[str], list[str]]:
+    errors: list[str] = []
+    notes: list[str] = []
+    pending: list[str] = []
+    bundle = json.loads((root / slug / "bundle.json").read_text())
+
+    fmt = bundle.get("bundleFormat")
+    if fmt not in SUPPORTED_BUNDLE_FORMATS:
+        errors.append(f"bundleFormat {fmt!r} not in {sorted(SUPPORTED_BUNDLE_FORMATS)}")
+    for sec in SECTIONS:
+        if not isinstance(bundle.get(sec), dict):
+            errors.append(f"missing section {sec}")
+            continue
+        for key, rec in bundle[sec].items():
+            if "/" in key or "~" in key:
+                errors.append(f"{sec}: key {key!r} contains / or ~")
+            if isinstance(rec, dict) and "id" in rec and rec["id"] != key:
+                errors.append(f"{sec}: key {key!r} != id {rec['id']!r}")
+
+    for path, value in walk(bundle):
+        if isinstance(value, str) and value.startswith("#/"):
+            try:
+                resolve(bundle, value)
+            except (KeyError, IndexError, ValueError):
+                errors.append(f"{path}: pointer {value} does not resolve")
+
+    def schema_check(obj: dict, where: str, type_name: str | None = None) -> None:
+        t = type_name or obj.get("type")
+        if t in NO_UPSTREAM:
+            notes.append(f"{where}: {t} has no upstream schema yet (proposed)")
+            return
+        sid = by_name.get(t)
+        if not sid:
+            notes.append(f"{where}: no upstream schema named {t!r}")
+            return
+        schema = registry.contents(sid)
+        v = Draft202012Validator(schema, registry=registry)
+        for err in sorted(v.iter_errors(obj), key=lambda e: list(e.absolute_path)):
+            loc = "/".join(str(p) for p in err.absolute_path)
+            if isinstance(err.instance, str) and PLACEHOLDER.fullmatch(err.instance):
+                pending.append(f"{where}/{loc}: placeholder {err.instance}")
+            else:
+                errors.append(f"{where}/{loc}: {err.message[:160]}")
+
+    for sec in ("variants", "concepts", "evidence"):
+        for key, rec in bundle[sec].items():
+            schema_check(rec, f"#/{sec}/{key}")
+    for sid, st in bundle["classification"].items():
+        st2 = copy.deepcopy(st)
+        st2["proposition"].pop("transcriptQualifier", None)
+        schema_check(st2, f"#/classification/{sid}", "Statement")
+        check_scores(st, f"#/classification/{sid}", errors, notes)
+        want = class_code(st["score"])
+        got = st["classification"]["primaryCoding"]["code"]
+        if got != want:
+            errors.append(
+                f"#/classification/{sid}: class {got!r} but score {st['score']} is {want!r}"
+            )
+    return errors, notes, pending
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", type=Path, default=PVS)
+    ap.add_argument("slugs", nargs="*")
+    args = ap.parse_args(argv)
+    slugs = args.slugs or sorted(p.parent.name for p in args.root.glob("*/bundle.json"))
+    if not slugs:
+        print("0 bundles")
+        return 0
+    registry, by_name = load_registry()
+    failed = n_pending = 0
+    for slug in slugs:
+        errors, notes, pending = validate(slug, registry, by_name, args.root)
+        status = "ok" if not errors else f"{len(errors)} error(s)"
+        caps = sum(1 for n in notes if "capped" in n)
+        extra = f"; {caps} capped" if caps else ""
+        extra += f"; {len(pending)} pending" if pending else ""
+        print(f"{slug}: {status}{extra}")
+        for e in errors:
+            print(f"    ERROR {e}")
+        for p in pending:
+            print(f"    PENDING {p}")
+        failed += bool(errors)
+        n_pending += len(pending)
+    passed = len(slugs) - failed
+    print(f"\n{passed}/{len(slugs)} bundles pass; {n_pending} schema value(s) pending lookup")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

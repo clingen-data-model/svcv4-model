@@ -1,0 +1,5 @@
+A `NUL_FXN` line holds the functional evidence for a null VBC: experimental assays such as protein or cellular assays and animal models. It follows the functional-assay pattern shared by the other families. On the null branches the assay must confirm loss of the transcript or protein, validating the predicted decay or failed translation, not an effect of a truncated or altered protein.
+
+It holds one data item, `functionalAssayResult`, with the assay `result` and its `calibratedStrength` (for example an OddsPath or a MaveDB calibration).
+
+A protein or cellular assay is calibrated using both pathogenic and benign variant controls. An assay that does not reflect the disease's molecular mechanism earns no points, and several assays combine by rule. The line is ND when no functional data were found, and NA on the exon-duplication branch where an unproven copy-number gain predicts NMD, since functional data are not considered there. Its score is combined with `NUL_PRD` in `NUL_PRD_FXN`; the rule sets the points and the cap; see Rules as documented.

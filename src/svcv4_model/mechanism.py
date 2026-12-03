@@ -2,7 +2,7 @@
 
 Every PFD variant-type workflow scales its predictive (PRD) points by a
 mechanism × exon-relevance multiplier. This module captures that submodule's
-inputs; the multiplier itself is documented (see docs/workflows/pfd/index.md),
+inputs; the multiplier itself is documented (see docs/reference/rules/pfd.md),
 not computed here. A curation-level payload for a PFD evidence item, like
 ``PopulationEvidence``.
 """

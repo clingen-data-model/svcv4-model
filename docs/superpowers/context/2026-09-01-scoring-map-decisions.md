@@ -101,7 +101,7 @@ All produce the same total; differ in where the per-case score and per-cell subt
 2. **per-case leaves under a cell-code aggregate** — every case is its own scored `EvidenceLine`;
    per-cell subtotal preserved; deepest tree; cell code appears at two levels.
 3. **per-case leaves flat under `CLN_AFF_MONO`** — every case its own scored line; no per-cell
-   subtotal node. **DECISION STILL OPEN — pick a canonical approach before replicating.**
+   subtotal node. **DECISION STILL OPEN — pick a canonical approach before replicating.** *(Settled: Approach 1, adopted by the bundle format; see [the decision record](2026-09-01-structuring-case-evidence.md).)*
 
 ## Practice-set examples caveat
 

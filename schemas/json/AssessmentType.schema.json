@@ -2,7 +2,7 @@
   "$defs": {
     "DataItemSpec": {
       "additionalProperties": false,
-      "description": "One evidence data item a pattern consumes.",
+      "description": "One evidence data item a pattern consumes.\n\n``key`` is the data item's stable id. ``path`` says where the input lives in the\nbundle structure (spec \u00a74.3), in one of four forms: ``<dataItemName>.<field>`` for a\nDataItem on the line, ``proposition.<qualifier>``, ``line:<CODE>.score`` for another\nline's score, or ``evidence:<recordType>.<field>`` for a record field read directly.\nThe DataItem and evidence forms may name one nested key as a third part. ``path`` is\nthe pattern's default; a code can override it (``Ruleset.paths``, see\n:func:`data_item_path`).",
       "properties": {
         "description": {
           "anyOf": [
@@ -31,6 +31,18 @@
         "key": {
           "title": "Key",
           "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
         },
         "role": {
           "enum": [

@@ -312,7 +312,7 @@ informative variant at the codon.
 
 `NUL_INF` / `CDS_INF` / `SPL_INF` carry **provisional** clinically-significant /
 not-significant groups (no motif) pending each pathway's own rules (see
-[variant-impact pathways](variant-impact-pathways.md)). A specialization re-weights
+[variant-impact pathways](../explore/pathways/index.md)). A specialization re-weights
 a group, sets `motif_points`, or swaps in its own groups.
 
 ## In the model
@@ -328,3 +328,26 @@ release, so a derived namespace reads as a full copy.
 ## Top-level wiring
 
 The whole method is a single root ruleset — `svcv4:SVCV4:4.0` — that composes two evidence categories — **HOD** (`svcv4:HOD:4.0`, rolling up POP + CLN + LOC) and **PFD** (`svcv4:PFD:4.0`, the selected variant-impact outcome across MIS/NUL/CDS/SPL). HOD + PRD roll up to the final `score`/`outcome`. The **top-level classification `Statement`** carries `specifiedBy.id = svcv4:SVCV4:4.0` (the applied SVCv4 method); each **evidence-line `Statement`** carries `specifiedBy.id` = its own ruleset node (e.g. `svcv4:MIS_PRD_EXON_REL:4.0`). A derived specification swaps the namespace (`vcep-hl-svcv4:SVCV4:1.0`) without changing any `methodType`.
+
+## Specification release (SVC, SVCv4)
+
+**What it is.** A namespace plus a version, such as `svcv4:4.0`, that fixes
+every code's rule and points.
+
+- **SVC** is ACMG/AMP/CAP/ClinGen Sequence Variant Classification.
+- The master namespace `svcv4` has releases `4.0`, `4.1`, …; the major
+  number (4) is what the label **SVCv4** names. "SVCv4" means the current 4.x
+  release, not 4.0 in particular.
+- A derived specification has its own namespace (`<group>-svcv4`, e.g.
+  `vcep-hl-svcv4`) and its own version, starting at `1.0`.
+
+**Why it matters.** The same code can be scored by different rules in different
+releases. Only the release tells a reader which rule ran, so records always cite
+the exact release; prose may say "SVCv4".
+
+**Which workflows use it.** All of them. Every ruleset id is
+`<namespace>:<CODE>:<version>`, e.g. `svcv4:POP_FRQ:4.0`.
+
+**Current representation.** `Specification` and `Ruleset` in
+`svcv4_model.assessment` (`MASTER_NAMESPACE`, `MASTER_VERSION`). See
+[Namespaces and versions](#namespaces-and-versions).
