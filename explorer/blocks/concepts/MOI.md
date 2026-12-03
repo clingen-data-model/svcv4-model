@@ -3,7 +3,7 @@ The mode of inheritance: how the variant's relationship to the disease is inheri
 The mode of inheritance is not descriptive metadata. It decides which path some evidence takes, so a wrong value can send a classification down the wrong path without any other sign of error:
 
 - under `CLN_AFF` it decides whether an affected proband is counted in the monoallelic cells or the biallelic cells, which also look at a second variant in trans;
-- under `POP_HMZ` it decides which cell homozygous or hemizygous occurrences fall in, for a dominant disease or for a semidominant, recessive or X-linked one;
+- under `POP_HMZ` it decides which part of the rule homozygous or hemizygous occurrences are scored under, for a dominant disease or for a semidominant, recessive or X-linked one;
 - under `LOC_SEG` it decides how co-segregation in a family is read.
 
 `LOC_PHE` does not depend on it.

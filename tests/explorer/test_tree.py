@@ -5,8 +5,8 @@ from svcv4_model.explorer.tree import Nodes, load_nodes
 
 def test_counts():
     n = load_nodes()
-    assert len(n.all_codes()) == 107
-    assert len([c for c in n.all_codes() if n.is_cell(c)]) == 53
+    assert len(n.all_codes()) == 96
+    assert len([c for c in n.all_codes() if n.is_cell(c)]) == 42
     assert len(n.page_codes()) == 53
     assert "PFD_ROUTER" not in n.page_codes()
 
@@ -31,17 +31,13 @@ def test_unknown_code_hosted_by_bundle_parent():
 
 def test_display_kind():
     n = load_nodes()
-    # these 8 are `combining` in the tree but have only cells beneath them
-    for c in [
-        "POP_FRQ",
-        "POP_HMZ",
-        "CLN_AFF",
-        "CLN_UAF",
-        "CLN_ALT",
-        "CLN_DNV",
-        "LOC_PHE",
-        "LOC_SEG",
-    ]:
+    # these 5 are `combining` in the tree but have only cells beneath them
+    for c in ["CLN_AFF", "CLN_UAF", "CLN_ALT", "CLN_DNV", "LOC_SEG"]:
+        assert n.display_kind(c) == "leaf", c
+    # these 3 are plain leaves: their bands are rules, not codes
+    for c in ["POP_FRQ", "POP_HMZ", "LOC_PHE"]:
+        assert n.node(c)["kind"] == "leaf", c
+        assert n.children(c) == [], c
         assert n.display_kind(c) == "leaf", c
     assert n.display_kind("CLN") == "combining"
     assert n.display_kind("NUL_INF") == "leaf"

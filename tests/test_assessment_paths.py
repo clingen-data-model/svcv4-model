@@ -78,12 +78,20 @@ def _effective(code: str) -> dict[str, str | None]:
 def test_override_replaces_the_pattern_default():
     assert _effective("NUL_PRD_EXON_REL")["initial_points"] == "line:NUL_PRD_INIT.score"
     assert _effective("CLN_DNV_SPEC_CONF")["count"] == "deNovoCaseObservation.case"
-    assert _effective("POP_FRQ_MOD")["value"] == "alleleFrequency.faf"
 
 
 def test_no_override_keeps_the_pattern_default():
     assert _effective("CLN_AFF_MONO_SPEC_THOR")["count"] == "affectedCaseObservation.case"
-    assert _effective("LOC_PHE_MOD")["value"] == "locusPhenotypeSpecificity.diagnosticYield"
+
+
+def test_leaves_without_subcodes_read_their_own_paths():
+    # POP_FRQ, POP_HMZ and LOC_PHE are plain leaves; their bands are rules, not codes
+    assert _effective("POP_FRQ")["faf"] == "alleleFrequency.faf"
+    assert _effective("POP_HMZ")["homozygote_count"] == "homozygoteTally.count"
+    assert _effective("POP_HMZ")["moi"] == "proposition.modeOfInheritanceQualifier"
+    assert _effective("LOC_PHE")["testing.diagnostic_yield_for_phenotypes"] == (
+        "locusPhenotypeSpecificity.diagnosticYield"
+    )
 
 
 def test_paths_must_name_a_data_item_of_the_pattern():
@@ -91,8 +99,8 @@ def test_paths_must_name_a_data_item_of_the_pattern():
         ruleset(
             "TEST_BAD_PATHS",
             "bad",
-            "band-selection-assessment",
-            parent="POP_FRQ",
+            "population-frequency-assessment",
+            parent="POP",
             paths={"no_such_key": "alleleFrequency.faf"},
         )
     assert "svcv4:TEST_BAD_PATHS:4.0" not in RULESETS

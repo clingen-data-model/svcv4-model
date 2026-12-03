@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 107,
+  "nodeCount": 96,
   "specification": "svcv4:4.0",
   "tree": {
     "children": [
@@ -9,100 +9,7 @@
           {
             "children": [
               {
-                "children": [
-                  {
-                    "children": [],
-                    "code": "POP_FRQ_NONE",
-                    "dataItems": [
-                      {
-                        "example": "the banded value",
-                        "key": "value",
-                        "path": "alleleFrequency.faf",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Allele frequency too low to count as benign evidence",
-                    "group": "initial",
-                    "id": "svcv4:POP_FRQ_NONE:4.0",
-                    "kind": "leaf",
-                    "label": "Pop Frq None",
-                    "methodType": "band-selection-assessment",
-                    "outputKind": "points",
-                    "parent": "POP_FRQ",
-                    "patternTitle": "Single-value band selection",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "POP_FRQ_SUPP",
-                    "dataItems": [
-                      {
-                        "example": "the banded value",
-                        "key": "value",
-                        "path": "alleleFrequency.faf",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Allele frequency band for supporting benign evidence",
-                    "group": "initial",
-                    "id": "svcv4:POP_FRQ_SUPP:4.0",
-                    "kind": "leaf",
-                    "label": "Pop Frq Supp",
-                    "methodType": "band-selection-assessment",
-                    "outputKind": "points",
-                    "parent": "POP_FRQ",
-                    "patternTitle": "Single-value band selection",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "POP_FRQ_MOD",
-                    "dataItems": [
-                      {
-                        "example": "the banded value",
-                        "key": "value",
-                        "path": "alleleFrequency.faf",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Allele frequency band for moderate benign evidence",
-                    "group": "initial",
-                    "id": "svcv4:POP_FRQ_MOD:4.0",
-                    "kind": "leaf",
-                    "label": "Pop Frq Mod",
-                    "methodType": "band-selection-assessment",
-                    "outputKind": "points",
-                    "parent": "POP_FRQ",
-                    "patternTitle": "Single-value band selection",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "POP_FRQ_STRG",
-                    "dataItems": [
-                      {
-                        "example": "the banded value",
-                        "key": "value",
-                        "path": "alleleFrequency.faf",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Allele frequency band for strong benign evidence",
-                    "group": "initial",
-                    "id": "svcv4:POP_FRQ_STRG:4.0",
-                    "kind": "leaf",
-                    "label": "Pop Frq Strg",
-                    "methodType": "band-selection-assessment",
-                    "outputKind": "points",
-                    "parent": "POP_FRQ",
-                    "patternTitle": "Single-value band selection",
-                    "provisional": true
-                  }
-                ],
+                "children": [],
                 "code": "POP_FRQ",
                 "dataItems": [
                   {
@@ -122,7 +29,7 @@
                 "description": "Population allele frequency: the VBC's FAF vs the DAFT",
                 "group": "initial",
                 "id": "svcv4:POP_FRQ:4.0",
-                "kind": "combining",
+                "kind": "leaf",
                 "label": "Population allele frequency",
                 "methodType": "population-frequency-assessment",
                 "outputKind": "points",
@@ -131,66 +38,7 @@
                 "provisional": false
               },
               {
-                "children": [
-                  {
-                    "children": [],
-                    "code": "POP_HMZ_DOM",
-                    "dataItems": [
-                      {
-                        "example": "the grouping cell (specificity x testing x ...)",
-                        "key": "case_group",
-                        "path": "proposition.modeOfInheritanceQualifier",
-                        "role": "input"
-                      },
-                      {
-                        "example": "n unrelated cases/observations in this group",
-                        "key": "count",
-                        "path": "homozygoteTally.count",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Homozygous occurrences in a population database; dominant MDE",
-                    "group": "initial",
-                    "id": "svcv4:POP_HMZ_DOM:4.0",
-                    "kind": "leaf",
-                    "label": "Pop Hmz Dom",
-                    "methodType": "case-count-grouping-assessment",
-                    "outputKind": "points",
-                    "parent": "POP_HMZ",
-                    "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "POP_HMZ_OTH",
-                    "dataItems": [
-                      {
-                        "example": "the grouping cell (specificity x testing x ...)",
-                        "key": "case_group",
-                        "path": "proposition.modeOfInheritanceQualifier",
-                        "role": "input"
-                      },
-                      {
-                        "example": "n unrelated cases/observations in this group",
-                        "key": "count",
-                        "path": "homozygoteTally.count",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Homozygous or hemizygous occurrences in a population database; semidominant, recessive or X-linked MDE",
-                    "group": "initial",
-                    "id": "svcv4:POP_HMZ_OTH:4.0",
-                    "kind": "leaf",
-                    "label": "Pop Hmz Oth",
-                    "methodType": "case-count-grouping-assessment",
-                    "outputKind": "points",
-                    "parent": "POP_HMZ",
-                    "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
-                  }
-                ],
+                "children": [],
                 "code": "POP_HMZ",
                 "dataItems": [
                   {
@@ -222,7 +70,7 @@
                 "description": "Homozygous or hemizygous occurrences in a population database",
                 "group": "initial",
                 "id": "svcv4:POP_HMZ:4.0",
-                "kind": "combining",
+                "kind": "leaf",
                 "label": "Homozygote/hemizygote burden",
                 "methodType": "population-observation-homo-hemizygote-assessment",
                 "outputKind": "points",
@@ -1480,123 +1328,7 @@
           {
             "children": [
               {
-                "children": [
-                  {
-                    "children": [],
-                    "code": "LOC_PHE_NONE",
-                    "dataItems": [
-                      {
-                        "example": "the banded value",
-                        "key": "value",
-                        "path": "locusPhenotypeSpecificity.diagnosticYield",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Phenotype specificity: diagnostic yield too low to count",
-                    "group": "initial",
-                    "id": "svcv4:LOC_PHE_NONE:4.0",
-                    "kind": "leaf",
-                    "label": "Loc Phe None",
-                    "methodType": "band-selection-assessment",
-                    "outputKind": "points",
-                    "parent": "LOC_PHE",
-                    "patternTitle": "Single-value band selection",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "LOC_PHE_LOW",
-                    "dataItems": [
-                      {
-                        "example": "the banded value",
-                        "key": "value",
-                        "path": "locusPhenotypeSpecificity.diagnosticYield",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Phenotype specificity: low diagnostic yield",
-                    "group": "initial",
-                    "id": "svcv4:LOC_PHE_LOW:4.0",
-                    "kind": "leaf",
-                    "label": "Loc Phe Low",
-                    "methodType": "band-selection-assessment",
-                    "outputKind": "points",
-                    "parent": "LOC_PHE",
-                    "patternTitle": "Single-value band selection",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "LOC_PHE_MOD",
-                    "dataItems": [
-                      {
-                        "example": "the banded value",
-                        "key": "value",
-                        "path": "locusPhenotypeSpecificity.diagnosticYield",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Phenotype specificity: moderate diagnostic yield",
-                    "group": "initial",
-                    "id": "svcv4:LOC_PHE_MOD:4.0",
-                    "kind": "leaf",
-                    "label": "Loc Phe Mod",
-                    "methodType": "band-selection-assessment",
-                    "outputKind": "points",
-                    "parent": "LOC_PHE",
-                    "patternTitle": "Single-value band selection",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "LOC_PHE_HIGH",
-                    "dataItems": [
-                      {
-                        "example": "the banded value",
-                        "key": "value",
-                        "path": "locusPhenotypeSpecificity.diagnosticYield",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Phenotype specificity: high diagnostic yield",
-                    "group": "initial",
-                    "id": "svcv4:LOC_PHE_HIGH:4.0",
-                    "kind": "leaf",
-                    "label": "Loc Phe High",
-                    "methodType": "band-selection-assessment",
-                    "outputKind": "points",
-                    "parent": "LOC_PHE",
-                    "patternTitle": "Single-value band selection",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "LOC_PHE_FULL",
-                    "dataItems": [
-                      {
-                        "example": "the banded value",
-                        "key": "value",
-                        "path": "locusPhenotypeSpecificity.diagnosticYield",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Phenotype specificity: the highest diagnostic yield",
-                    "group": "initial",
-                    "id": "svcv4:LOC_PHE_FULL:4.0",
-                    "kind": "leaf",
-                    "label": "Loc Phe Full",
-                    "methodType": "band-selection-assessment",
-                    "outputKind": "points",
-                    "parent": "LOC_PHE",
-                    "patternTitle": "Single-value band selection",
-                    "provisional": true
-                  }
-                ],
+                "children": [],
                 "code": "LOC_PHE",
                 "dataItems": [
                   {
@@ -1616,7 +1348,7 @@
                 "description": "Phenotype specificity, by diagnostic yield",
                 "group": "initial",
                 "id": "svcv4:LOC_PHE:4.0",
-                "kind": "combining",
+                "kind": "leaf",
                 "label": "Phenotype specificity",
                 "methodType": "specific-phenotype-assessment",
                 "outputKind": "points",

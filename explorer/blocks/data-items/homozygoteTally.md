@@ -24,9 +24,8 @@ A `POP_HMZ` line carries one tally:
   and the `epidemiologyRecord` behind the judgments about the disease.
 
 The mode of inheritance in the Proposition's `modeOfInheritanceQualifier`
-chooses between the `POP_HMZ` cells: `POP_HMZ_DOM` for a dominant MDE, where
-only homozygotes count, and `POP_HMZ_OTH` for semidominant, recessive or
-X-linked MDEs.
+chooses which part of the `POP_HMZ` rule applies: one for a dominant MDE, where
+only homozygotes count, and one for semidominant, recessive or X-linked MDEs.
 
 The tally is read from the database, but the two flags are the curator's
 judgment about the disease: its penetrance and severity, and so whether the

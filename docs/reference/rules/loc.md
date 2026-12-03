@@ -11,7 +11,8 @@ The code pages say what each line records and which data items it holds; this pa
 drafts score it. When the rules are published in CSpec, this page will link there instead.
 
 In the tables, ✅ marks an SVCv4 code and ⬦ a cell id proposed by this model. Each cell is a row
-under *Cells* on its code page.
+under *Cells* on its code page. `LOC_PHE` is a leaf code: its diagnostic-yield bands are part of
+its rule, not cells.
 
 ## `LOC` — category roll-up
 
@@ -37,17 +38,17 @@ based on the **most-specific proband** (not a per-proband multiplier). The score
 **diagnostic yield**: the % of individuals with a precisely defined phenotype who are found to have
 a causative genotype.
 
-1. **Band** — the diagnostic yield selects one of five bands (each a proposed code).
+1. **Band** — the diagnostic yield selects one of five bands (part of the rule, not codes).
 2. **No aggregation** — one assessment per locus (the single most-specific proband).
 3. **Roll-up** — `LOC_PHE` = the band, unless a **non-segregation** zeroes it; feeds `LOC`.
 
-| Proposed code | diagnostic yield | Points |
+| Band | diagnostic yield | Points |
 |---|---|---|
-| `LOC_PHE_NONE` | < 33%   | **0.0** |
-| `LOC_PHE_LOW`  | 33–50%  | **+1.0** |
-| `LOC_PHE_MOD`  | 51–67%  | **+2.0** ‡ |
-| `LOC_PHE_HIGH` | 68–81%  | **+3.0** |
-| `LOC_PHE_FULL` | ≥ 82%   | **+4.0** |
+| none           | < 33%   | **0.0** |
+| low            | 33–50%  | **+1.0** |
+| moderate       | 51–67%  | **+2.0** ‡ |
+| high           | 68–81%  | **+3.0** |
+| highest        | ≥ 82%   | **+4.0** |
 | `LOC_PHE`      | roll-up | **0.0 … +4.0** |
 
 ‡ the `+2.0` band and the `(81, 82)` sliver are inferred — SM 5 gives no explicit anchor (see

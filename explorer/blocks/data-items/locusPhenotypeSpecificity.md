@@ -17,8 +17,8 @@ cause the same phenotype, it is much weaker evidence.
   the `CaseObservation` record of the patient whose phenotype is being
   matched.
 
-The band chooses the cell: `LOC_PHE_NONE` when the yield is too low to count,
-then `LOC_PHE_LOW`, `LOC_PHE_MOD`, `LOC_PHE_HIGH` and `LOC_PHE_FULL`.
+The bands are part of the `LOC_PHE` rule, not codes of their own: from a yield
+too low to count, through low, moderate and high, to the highest.
 
 The diagnostic yield belongs to the gene and the phenotype, not to the
 variant, so one `locusPhenotypeRecord` can serve every variant in the gene

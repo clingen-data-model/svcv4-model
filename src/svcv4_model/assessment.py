@@ -996,16 +996,6 @@ _pat(
     ),
 )
 _pat("moi-table-subtotal-assessment", "MOI/config subtotal roll-up", "rollup", "points")
-_pat(
-    "band-selection-assessment",
-    "Single-value band selection",
-    "initial",
-    "points",
-    params=("band_thresholds",),
-    data_items=(
-        _di("value", "input", "the banded value", path="locusPhenotypeSpecificity.diagnosticYield"),
-    ),
-)
 
 
 # --------------------------------------------------------------------------- #
@@ -1133,14 +1123,7 @@ ruleset(
 # --- HOD sub-assessments: group similar cases -> n x per-case multiplier (SM 3/4/5) ---
 # Per-code data-item paths for the shared cell patterns: the DataItem a cell reads
 # depends on its family. Families not listed use the pattern default.
-_BAND_PATHS: dict[str, dict[str, str]] = {
-    "POP_FRQ": {"value": "alleleFrequency.faf"},
-}
 _CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
-    "POP_HMZ": {
-        "case_group": "proposition.modeOfInheritanceQualifier",
-        "count": "homozygoteTally.count",
-    },
     "CLN_DNV": {
         "case_group": "deNovoCaseObservation.phenotypeSpecificity",
         "count": "deNovoCaseObservation.case",
@@ -1162,27 +1145,6 @@ _CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
         "count": "segregationObservation.case",
     },
 }
-# band-selection leaves (single value -> band)
-for _c, _p, _d in [
-    ("POP_FRQ_NONE", "POP_FRQ", "Allele frequency too low to count as benign evidence"),
-    ("POP_FRQ_SUPP", "POP_FRQ", "Allele frequency band for supporting benign evidence"),
-    ("POP_FRQ_MOD", "POP_FRQ", "Allele frequency band for moderate benign evidence"),
-    ("POP_FRQ_STRG", "POP_FRQ", "Allele frequency band for strong benign evidence"),
-    ("LOC_PHE_NONE", "LOC_PHE", "Phenotype specificity: diagnostic yield too low to count"),
-    ("LOC_PHE_LOW", "LOC_PHE", "Phenotype specificity: low diagnostic yield"),
-    ("LOC_PHE_MOD", "LOC_PHE", "Phenotype specificity: moderate diagnostic yield"),
-    ("LOC_PHE_HIGH", "LOC_PHE", "Phenotype specificity: high diagnostic yield"),
-    ("LOC_PHE_FULL", "LOC_PHE", "Phenotype specificity: the highest diagnostic yield"),
-]:
-    ruleset(
-        _c,
-        _c.replace("_", " ").title(),
-        "band-selection-assessment",
-        parent=_p,
-        provisional=True,
-        description=_d,
-        paths=_BAND_PATHS.get(_p),
-    )
 # subtotals (roll up their cells)
 for _c, _lab, _p, _d in [
     (
@@ -1213,13 +1175,6 @@ for _c, _lab, _p, _d in [
     ruleset(_c, _lab, "moi-table-subtotal-assessment", parent=_p, provisional=True, description=_d)
 # case-count grouping cells (n x per-case)
 for _c, _p, _d in [
-    ("POP_HMZ_DOM", "POP_HMZ", "Homozygous occurrences in a population database; dominant MDE"),
-    (
-        "POP_HMZ_OTH",
-        "POP_HMZ",
-        "Homozygous or hemizygous occurrences in a population database; semidominant, "
-        "recessive or X-linked MDE",
-    ),
     ("CLN_AFF_MONO_SPEC_THOR", "CLN_AFF_MONO", "Monoallelic: specific phenotype, thorough testing"),
     ("CLN_AFF_MONO_SPEC_LIM", "CLN_AFF_MONO", "Monoallelic: specific phenotype, limited testing"),
     (

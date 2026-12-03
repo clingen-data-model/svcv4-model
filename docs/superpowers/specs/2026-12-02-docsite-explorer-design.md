@@ -206,28 +206,32 @@ medium changes, so it must be versioned and updatable). The mechanism below is
 
 ### 3.1 One page per code, down to the leaf codes — APPROVED
 
-**Decided (Larry, 2026-12-02; was Q3).** The registry has **107 nodes** in `svcv4:4.0` (depth
-0–7; 32 combining, 75 leaf). 53 of them are provisional HOD nodes beneath a leaf code: 9 bands,
-4 subtotals and 40 case-count cells (e.g. `POP_FRQ_NONE`, `CLN_AFF_MONO`,
-`CLN_AFF_MONO_SPEC_THOR`). Under the leaf-code policy these are the specification's rules
-beneath the leaf, so they do **not** get pages of their own. That leaves **53 code pages**.
+**Decided (Larry, 2026-12-02; was Q3).** The registry has **96 nodes** in `svcv4:4.0` (depth
+0–7; 29 combining, 67 leaf). 42 of them are provisional HOD nodes beneath a leaf code:
+4 subtotals and 38 case-count cells (e.g. `CLN_AFF_MONO`, `CLN_AFF_MONO_SPEC_THOR`). Under the
+leaf-code policy these are the specification's rules beneath the leaf, so they do **not** get
+pages of their own. That leaves **53 code pages**.
+
+2026-12-03: band subcodes under POP_FRQ, POP_HMZ and LOC_PHE removed per the leaf-code decision;
+the bands are rules (Reference › Rules as documented). The registry had 107 nodes, 53 of them
+cells (9 bands, 4 subtotals, 40 case-count cells); the code-page count did not change.
 
 - Each code page is generated at a flat path, `docs/explore/codes/<CODE>.md` (e.g.
   `codes/CLN_AFF.md`), so a URL does not change if a code moves in the tree. Breadcrumbs carry
   the tree position.
-- A leaf code with nodes beneath it has a **Cells** section (§3.2 row 7a). Each band, subtotal
-  or cell is an anchored row there, e.g. `codes/CLN_AFF/#CLN_AFF_MONO_SPEC_THOR`, with its full
+- A leaf code with nodes beneath it has a **Cells** section (§3.2 row 7a). Each subtotal or
+  cell is an anchored row there, e.g. `codes/CLN_AFF/#CLN_AFF_MONO_SPEC_THOR`, with its full
   id, its one-line meaning and its own back references (§3.4). The bundles use these ids as line
-  ids (18 distinct cell or band codes, in 24 of the 32 variants), so a line's link lands on the
+  ids (18 distinct cell codes, in 24 of the 32 variants), so a line's link lands on the
   row, and site search indexes it.
 - Page-minted codes found in bundles get a page, or a row if they sit beneath a leaf, with the
   *not in registry* marker.
 
 **"What it means" text — decided (Larry, 2026-12-02; was Q8): split by length.**
-- **One-line description: in the registry**, for all 107 nodes, cells included. It is seeded
+- **One-line description: in the registry**, for all 96 nodes, cells included. It is seeded
   from the `specifiedBy.description` values the bundles already carry (e.g. "Affected probands
-  whose phenotype fits the MDE"), which replaces generated labels such as "Pop Frq None". The
-  registry is the single source; bundle lines copy it, and a check flags a bundle whose
+  whose phenotype fits the MDE"), which replaces generated labels such as "Cln Aff Mono Spec
+  Thor". The registry is the single source; bundle lines copy it, and a check flags a bundle whose
   description differs (§9). The registry change is part of the registry task in §4.3.
 - **Teaching prose: in a sidecar**, `explorer/codes/<CODE>.md` at the repo root (outside
   `docs/`, so it is never built on its own): a few paragraphs, links, an optional diagram. The
@@ -245,7 +249,7 @@ beneath the leaf, so they do **not** get pages of their own. That leaves **53 co
 | 5 | Line shape | an `EvidenceLine` whose `hasEvidenceItems` holds child **lines** | an `EvidenceLine` whose `hasEvidenceItems` holds **`DataItem`s** | profile, shown as a skeleton with Compact \| JSON |
 | 6 | Children | table: code, label, group, output kind; one line per child. How the children combine is named by the pattern (`methodType`) and defined in the specification; the page links out and does not restate it. | — | registry |
 | 7 | Data items | — | table of the rule's inputs as paths into the bundle (§4.3), with role (input / gate / router / provenance) and example, grouped by `DataItem` structure and linked to its data-item-type page; plus "fields seen in practice" from `pvs-index.json` | registry paths + index |
-| 7a | Cells | — | only for a leaf with bands, subtotals or cells beneath it: one anchored row per node, giving full id, one-line meaning, parent cell, and its back references (§3.4) | registry + index |
+| 7a | Cells | — | only for a leaf with subtotals or cells beneath it: one anchored row per node, giving full id, one-line meaning, parent cell, and its back references (§3.4) | registry + index |
 | 8 | Records it draws on | — | record types reached through `sourceRecords`, linked to record-type pages | index |
 | 9 | Specification | ruleset id, `methodType`, pattern title, output kind | same | registry |
 | 10 | Outcomes without a score | when the line can be ND or NA, and what each means for this code | same | profile |
@@ -257,7 +261,7 @@ Markers, shown as admonitions under the title:
 - *No practice example yet* — the code is in the registry; no bundle has a line for it.
 - *Not in registry* — a bundle uses the code; the registry has no node for it.
 - *Provisional* — the registry flags the node `provisional` (a combination-cap roll-up, a
-  deeper method-level subcode, or a modeling node; 75 of 107 nodes today).
+  deeper method-level subcode, or a modeling node; 64 of 96 nodes today).
 - *Routing node* — `PFD_ROUTER` only: it selects a family and has no evidence line of its own
   (see open question Q1).
 
@@ -274,7 +278,7 @@ The requirement is **APPROVED** (Larry, 2026-12-02; decision 6 in §1.4). The me
 
 **Identity.** The key that joins a line to its code page is the line's full `specifiedBy.id`.
 - A master id, `svcv4:<CODE>:4.0`, maps to `explore/codes/<CODE>.md`.
-- A band, subtotal or cell id beneath a leaf, such as `svcv4:CLN_AFF_MONO_SPEC_THOR:4.0`, maps
+- A subtotal or cell id beneath a leaf, such as `svcv4:CLN_AFF_MONO_SPEC_THOR:4.0`, maps
   to its anchored row on the leaf's page, `explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR`
   (§3.1).
 - A page-minted id maps to a page, or a row, with the *not in registry* marker (§3.2).
@@ -380,7 +384,7 @@ What follows from the decision:
 
   `key` stays as the data item's stable id; existing tests and scorer code keep using it.
 - **A code can override its pattern's path.** One pattern can serve codes in several families
-  (exon relevance under MIS, NUL, CDS and SPL; the case-count cells under CLN, LOC and POP), and
+  (exon relevance under MIS, NUL, CDS and SPL; the case-count cells under CLN and LOC), and
   each family records the input in its own structure. A ruleset's `paths`, keyed by `key`,
   replaces the pattern default for that code. The code pages show the path each code reads.
 - **The code page's "Data items" table (§3.2 row 7) shows the paths.** It groups them by `DataItem`
@@ -412,7 +416,7 @@ The map reads `docs/_generated/explorer-tree.json`, written by `scripts/export_e
   "treeFormat": "0.1.0",
   "specification": "svcv4:4.0",
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 107,
+  "nodeCount": 96,
   "tree": { "…node…" }
 }
 ```
@@ -426,7 +430,7 @@ Each node:
 | `parent` | string \| null | parent code |
 | `depth` | int | 0 at `SVCV4` |
 | `label` | string | registry label |
-| `description` | string \| null | registry description (set on 7 of 107 nodes today) |
+| `description` | string \| null | registry description (one line on every node) |
 | `provisional` | bool | registry `provisional` flag |
 | `kind` | `combining` \| `leaf` | has children or not |
 | `group` | `rollup` \| `router` \| `initial` \| `adjuster` \| `module` | the pattern's group |
@@ -797,8 +801,9 @@ Rules:
    "registry only" on the map?
 3. ~~**Cells beneath leaf codes.**~~ **Decided 2026-12-02:** rows on the leaf's page, 53 code
    pages (§3.1).
-4. **Group vs position.** `POP_FRQ`, `POP_HMZ`, `CLN_AFF`, `CLN_UAF`, `CLN_ALT`, `CLN_DNV`,
-   `LOC_PHE` and `LOC_SEG` use an `initial` pattern but have children in the tree. Show the
+4. **Group vs position.** `CLN_AFF`, `CLN_UAF`, `CLN_ALT`, `CLN_DNV` and `LOC_SEG` use an
+   `initial` pattern but have children in the tree (`POP_FRQ`, `POP_HMZ` and `LOC_PHE` did too,
+   until their band subcodes were removed on 2026-12-03). Show the
    pattern's group, or derive "combining / leaf" only from position (as the tree JSON does now)?
 5. **Page-minted codes.** Register `NUL_INF_PLP`, `SPL_INF_PLP`, `MIS_INF_PLP_SAME_AA` and the
    like, or keep them as *not in registry* pages?
@@ -807,7 +812,7 @@ Rules:
 7. ~~**Two data-item vocabularies.**~~ **Decided 2026-12-02: the bundle names win**; registry
    inputs become paths into the bundle structure (§4.3).
 8. ~~**"What it means" prose.**~~ **Decided 2026-12-02:** one-line description in the registry
-   for all 107 nodes; teaching prose in sidecars (§3.1).
+   for all 96 nodes; teaching prose in sidecars (§3.1).
 9. ~~**Workflow pages.**~~ **Decided 2026-12-02:** split; capture content into code pages,
    scoring tables to Reference › Rules as documented (§8.3).
 10. **Bundle format start.** Is the 2026-11-26 shape `0.1.0`? Does `transcriptQualifier` (not in

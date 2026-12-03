@@ -209,14 +209,12 @@ These patterns sit beneath leaf codes in several families. The pattern default s
 the other families' cells override it.
 
 **`case-count-grouping-assessment`** (cells under `CLN_AFF`, `CLN_ALTV`, `CLN_ALTG`, `CLN_DNV`,
-`CLN_UAF`, `LOC_SEG`, `POP_HMZ`)
+`CLN_UAF`, `LOC_SEG`)
 
 | key | path | seen in bundles | notes |
 |---|---|---|---|
 | `case_group` | `affectedCaseObservation.phenotypeSpecificity` | yes | default, used by the `CLN_AFF_MONO_*` and `CLN_AFF_BIAL_*` cells; the line's code names the cell, chosen from the observation's fields (`phenotypeSpecificity`, `testingExtent`, `zygosity`, `secondAllele`) |
 | `count` | `affectedCaseObservation.case` | yes | default, as above; one observation per case, the count is the number on the line |
-| `case_group` | `proposition.modeOfInheritanceQualifier` | unverified | override on `POP_HMZ_DOM`, `POP_HMZ_OTH`; bundles have no line of these codes (seen in bundles with `POP_HMZ`) |
-| `count` | `homozygoteTally.count` | unverified | override on `POP_HMZ_DOM`, `POP_HMZ_OTH`; seen on the `POP_HMZ` line |
 | `case_group` | `deNovoCaseObservation.phenotypeSpecificity` | yes | override on the `CLN_DNV_*` cells; also `parentageConfirmed` |
 | `count` | `deNovoCaseObservation.case` | yes | override on the `CLN_DNV_*` cells |
 | `case_group` | `unaffectedIndividualObservation.ageMatchedPenetrance` | yes | override on the `CLN_UAF_*` cells; also `zygosity`, `secondAlleleFound` |
@@ -226,17 +224,15 @@ the other families' cells override it.
 | `case_group` | `segregationObservation.affectedStatus` | unverified | override on the `LOC_SEG_*` cells; bundles use other cell codes (`LOC_SEG_AD_AFF_HET`, `LOC_SEG_AR_AFF_BIAL`, unverified-in-registry), where it is seen; also `genotype` |
 | `count` | `segregationObservation.case` | unverified | override on the `LOC_SEG_*` cells; seen on the same unverified-in-registry cells |
 
-**`band-selection-assessment`** (cells under `LOC_PHE`, `POP_FRQ`)
-
-| key | path | seen in bundles | notes |
-|---|---|---|---|
-| `value` | `locusPhenotypeSpecificity.diagnosticYield` | unverified | default, used by the `LOC_PHE_*` cells; bundles have no line of these codes; seen on the `LOC_PHE` line |
-| `value` | `alleleFrequency.faf` | unverified | override on the `POP_FRQ_*` cells, banded against `daft.value`; bundles have no line of these codes; seen on the `POP_FRQ` line |
+2026-12-03: the band subcodes under `POP_FRQ`, `POP_HMZ` and `LOC_PHE` were removed per the
+leaf-code decision, with the `band-selection-assessment` pattern and the `POP_HMZ` overrides that
+only they used. Those three codes read their inputs on their own lines, through the paths in the
+Population and Locus tables above; the bands are rules (Reference › Rules as documented).
 
 ## Totals
 
-22 patterns with data items: 58 pattern defaults and 15 per-code override rows, 73 rows in all.
-47 `yes`, 0 `no`, 26 `unverified`.
+21 patterns with data items: 57 pattern defaults and 12 per-code override rows, 69 rows in all.
+47 `yes`, 0 `no`, 22 `unverified`.
 
 ## Follow-up: bundle line codes not in the registry
 

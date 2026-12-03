@@ -10,8 +10,9 @@ and [`POP_HMZ`](../../explore/codes/POP_HMZ.md), as written in SVCv4 Supplementa
 The code pages say what each line records and which data items it holds; this page says how the
 drafts score it. When the rules are published in CSpec, this page will link there instead.
 
-In the tables, ✅ marks an SVCv4 code and ⬦ a cell id proposed by this model. Each cell is a row
-under *Cells* on its code page.
+In the tables, ✅ marks an SVCv4 code and ⬦ a label proposed by this model. `POP_FRQ` and
+`POP_HMZ` are leaf codes: their frequency bands and inheritance weights are part of each code's
+rule, not codes of their own.
 
 ## `POP` — category roll-up
 
@@ -66,39 +67,39 @@ These inequalities are reproduced from SM 3, which does not crisply assign the e
 values; its worked example (FBN1-related Marfan, DAFT 0.0000118) treats the top band as inclusive
 (FAF ≥ 0.000177 → −6.0).
 
-### The bands, by cell
+### The bands
 
-1. **Band** — the FAF/DAFT fold selects exactly **one** of four bands; each band is a distinct
-   scoring opportunity → its own proposed code.
+1. **Band** — the FAF/DAFT fold selects exactly **one** of four bands; the bands are part of the
+   `POP_FRQ` rule, not codes of their own.
 2. **No aggregation** — a single per-variant assessment: no `n × per-case` multiplier, no summation
    across probands.
 3. **Roll-up** — `POP_FRQ` = the selected band (0.0 … –6.0); it feeds the **POP** category subtotal
    alongside `POP_HMZ` (SM 3 sets no combined POP cap).
 
-Only `POP_FRQ` is an official SVCv4 code; SVCv4 writes the band as a point value
+Only `POP_FRQ` is an official SVCv4 code (the bands are its rule); SVCv4 writes the band as a point value
 (`POP_FRQ_-3.0`), which this model avoids (no code ends in a number). The strength labels are
 proposed descriptors. Bands are **lower-edge-inclusive** here (SM 3 prose uses strict `>`/`<` at
 the exact multiples — a documented boundary assumption).
 
-| Proposed code | FAF vs DAFT (fold) | Points | Official? | SM 3 (Figure 1) |
+| Band | FAF vs DAFT (fold) | Points | Official? | SM 3 (Figure 1) |
 |---|---|---|---|---|
-| `POP_FRQ_NONE` | FAF < 1.5× DAFT       | **0.0**  | ⬦ | below threshold — no benign evidence |
-| `POP_FRQ_SUPP` | 1.5× ≤ FAF < 5× DAFT  | **–1.0** | ⬦ | supporting benign |
-| `POP_FRQ_MOD`  | 5× ≤ FAF < 15× DAFT   | **–3.0** | ⬦ | moderate benign |
-| `POP_FRQ_STRG` | FAF ≥ 15× DAFT        | **–6.0** | ⬦ | strong benign |
+| none           | FAF < 1.5× DAFT       | **0.0**  | ⬦ | below threshold — no benign evidence |
+| supporting     | 1.5× ≤ FAF < 5× DAFT  | **–1.0** | ⬦ | supporting benign |
+| moderate       | 5× ≤ FAF < 15× DAFT   | **–3.0** | ⬦ | moderate benign |
+| strong         | FAF ≥ 15× DAFT        | **–6.0** | ⬦ | strong benign |
 | `POP_FRQ`      | the selected band     | **0.0 … –6.0** | ✅ | Figure 1 |
 
-Every variant is assessable — **absent-in-database is `faf = 0.0` → `POP_FRQ_NONE` (+0.0)**, not
+Every variant is assessable — **absent-in-database is `faf = 0.0` → the none band (+0.0)**, not
 "no data". `_ND` (no code) is reserved for when FAF or DAFT cannot be computed: a non-robust AF
 from a low allele number, or FAF undefined at allele count 1 (SM 3 caveats), or `daft ≤ 0`.
 
-| Code | fold = `faf / daft` |
+| Band | fold = `faf / daft` |
 |---|---|
-| `POP_FRQ_NONE` | < 1.5 |
-| `POP_FRQ_SUPP` | 1.5 – < 5 |
-| `POP_FRQ_MOD`  | 5 – < 15 |
-| `POP_FRQ_STRG` | ≥ 15 |
-| *(no code → `_ND`)* | `faf` or `daft` missing, or `daft ≤ 0` |
+| none       | < 1.5 |
+| supporting | 1.5 – < 5 |
+| moderate   | 5 – < 15 |
+| strong     | ≥ 15 |
+| *(no band → `_ND`)* | `faf` or `daft` missing, or `daft ≤ 0` |
 
 ## `POP_HMZ` — homozygous / hemizygous occurrences
 
@@ -123,26 +124,26 @@ AR / semidominant / X-linked** (SM 3 Table 7). Example: three homozygous occurre
 MDE → `POP_HMZ_-1.0` (1st free; 2nd and 3rd −0.5 each); for an **AD** MDE → `POP_HMZ_-2.0` (−1.0
 each). This is distinct from `CLN_UAF`, which requires explicit clinical details.
 
-1. **Cell** — the MDE's inheritance selects one per-occurrence **weight**.
+1. **Weight** — the MDE's inheritance selects one per-occurrence **weight**.
 2. **Aggregation** — the **`n − 1` multiplier**: `weight × (count − 1)`; the first occurrence
    scores 0.
-3. **Roll-up** — `POP_HMZ` = the cell (≤ 0); feeds the **POP** category alongside `POP_FRQ`.
+3. **Roll-up** — `POP_HMZ` = that result (≤ 0); feeds the **POP** category alongside `POP_FRQ`.
 
-| Proposed code | inheritance · genotype | per-occurrence (from the 2nd) |
+| Weight | inheritance · genotype | per-occurrence (from the 2nd) |
 |---|---|---|
-| `POP_HMZ_DOM` | Autosomal Dominant · homozygous          | **−1.0** |
-| `POP_HMZ_OTH` | Semidominant / AR / X-linked · homo/hemi | **−0.5** |
+| dominant      | Autosomal Dominant · homozygous          | **−1.0** |
+| other         | Semidominant / AR / X-linked · homo/hemi | **−0.5** |
 | `POP_HMZ`     | roll-up = `weight × (count − 1)`         | **≤ 0** |
 
-Only one cell applies per MDE (set by its MOI). SD, AR, and X-linked share the `−0.5` weight → one
-collapsed `OTH` cell (point-identical); only Autosomal Dominant homozygous is `−1.0`.
+Only one weight applies per MDE (set by its MOI). SD, AR, and X-linked share the `−0.5` weight → one
+"other" weight (point-identical); only Autosomal Dominant homozygous is `−1.0`.
 
-| Code | `moi` | count = |
+| Weight | `moi` | count = |
 |---|---|---|
-| `POP_HMZ_DOM` | AD        | `homozygote_count` |
-| `POP_HMZ_OTH` | SD / AR   | `homozygote_count` |
-| `POP_HMZ_OTH` | XLD / XLR | `homozygote_count + hemizygote_count` |
-| *(no code → `_ND`)* | any | `hmz_eligible` not TRUE, or no count |
+| dominant | AD        | `homozygote_count` |
+| other    | SD / AR   | `homozygote_count` |
+| other    | XLD / XLR | `homozygote_count + hemizygote_count` |
+| *(none → `_ND`)* | any | `hmz_eligible` not TRUE, or no count |
 
 !!! note "SM 3 prose vs Table 7"
 

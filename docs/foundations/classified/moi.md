@@ -20,7 +20,7 @@ sign of error. For example:
 | Code | What MOI decides |
 |---|---|
 | [`CLN_AFF`](../../explore/codes/CLN_AFF.md) | which group of cells an affected proband is scored in: the monoallelic cells (`CLN_AFF_MONO_…`) or the biallelic cells (`CLN_AFF_BIAL_…`), which also look at the second variant in trans |
-| [`POP_HMZ`](../../explore/codes/POP_HMZ.md) | which cell homozygous or hemizygous occurrences fall in: dominant MDE (`POP_HMZ_DOM`) or semidominant, recessive or X-linked MDE (`POP_HMZ_OTH`) |
+| [`POP_HMZ`](../../explore/codes/POP_HMZ.md) | which part of the rule homozygous or hemizygous occurrences are scored under: a dominant MDE, or a semidominant, recessive or X-linked MDE |
 | [`LOC_SEG`](../../explore/codes/LOC_SEG.md) | how co-segregation in a family is read; segregation cannot be assessed without an MOI |
 | [`LOC_PHE`](../../explore/codes/LOC_PHE.md) | nothing: locus phenotype specificity does not depend on MOI |
 
