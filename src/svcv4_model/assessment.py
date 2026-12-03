@@ -72,11 +72,13 @@ def _check_version(version: str) -> str:
 class DataItemSpec(BaseModel):
     """One evidence data item a pattern consumes.
 
-    ``path`` says where the input lives in the bundle structure (spec §4.3), in one of
-    four forms: ``<dataItemName>.<field>`` for a DataItem on the line,
-    ``proposition.<qualifier>``, ``line:<CODE>.score`` for another line's score, or
-    ``evidence:<recordType>.<field>`` for a record field read directly. ``key`` is the
-    legacy name, kept for one release.
+    ``key`` is the data item's stable id. ``path`` says where the input lives in the
+    bundle structure (spec §4.3), in one of four forms: ``<dataItemName>.<field>`` for a
+    DataItem on the line, ``proposition.<qualifier>``, ``line:<CODE>.score`` for another
+    line's score, or ``evidence:<recordType>.<field>`` for a record field read directly.
+    The DataItem and evidence forms may name one nested key as a third part. ``path`` is
+    the pattern's default; a code can override it (``Ruleset.paths``, see
+    :func:`data_item_path`).
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -182,6 +184,11 @@ class Ruleset(BaseModel):
         "(a combination-cap roll-up, or a deeper method-level subcode).",
     )
     description: str | None = None
+    paths: dict[str, str] = Field(
+        default_factory=dict,
+        description="Per-code data-item paths, keyed by DataItemSpec.key; they replace the "
+        "pattern's default path for this node.",
+    )
 
     @field_validator("id")
     @classmethod
@@ -280,6 +287,11 @@ def _pat(
     )
 
 
+def data_item_path(node: Ruleset, di: DataItemSpec) -> str | None:
+    """Where ``node`` reads data item ``di``: its own override, else the pattern default."""
+    return node.paths.get(di.key, di.path)
+
+
 def _di(
     key: str, role: DATA_ROLE, example: str | None = None, path: str | None = None
 ) -> DataItemSpec:
@@ -297,6 +309,7 @@ def ruleset(
     params: dict[str, Any] | None = None,
     provisional: bool = False,
     description: str | None = None,
+    paths: dict[str, str] | None = None,
 ) -> Ruleset:
     """Register one ruleset node in a registered specification release.
 
@@ -307,6 +320,10 @@ def ruleset(
 
     ``version`` defaults to the master release only for the master namespace; a derived
     release's version is its own, so it must be given explicitly.
+
+    ``paths`` overrides the pattern's default data-item path for this code, keyed by
+    the data item's ``key`` (see :func:`data_item_path`). A derived override keeps the
+    master's ``paths`` unless it gives its own.
     """
     if version is None:
         if namespace != MASTER_NAMESPACE:
@@ -318,6 +335,10 @@ def ruleset(
     if spec is None:
         raise ValueError(f"specification {namespace}:{version} is not registered")
     rid = make_ruleset_id(namespace, code, version)
+    keys = {di.key for di in ASSESSMENT_TYPES[method_type].data_items}
+    unknown = sorted(set(paths or {}) - keys)
+    if unknown:
+        raise ValueError(f"{code}: paths for keys its pattern does not have: {unknown}")
     if rid in RULESETS:
         raise ValueError(f"ruleset id already registered (no reuse): {rid}")
     if spec.base is not None:
@@ -331,6 +352,8 @@ def ruleset(
                 )
             if parent is None and master.parent is not None:
                 parent = parse_ruleset_id(master.parent)[1]
+            if paths is None:
+                paths = master.paths
     parent_id = make_ruleset_id(namespace, parent, version) if parent else None
     if parent_id is not None:
         try:
@@ -348,6 +371,7 @@ def ruleset(
         params=params or {},
         provisional=provisional,
         description=description,
+        paths=dict(paths or {}),
     )
     RULESETS[rid] = r
     return r
@@ -608,7 +632,7 @@ _pat(
     ("seg_point_tiers", "nonseg_flip"),
     (
         _di("relatives", "input", path="segregationObservation.relative"),
-        _di("cosegregation_count", "input", path="segregationObservation.genotype"),
+        _di("cosegregation_count", "input", path="segregationObservation.case"),
         _di("moi", "gate", path="proposition.modeOfInheritanceQualifier"),
         _di("non_segregation", "gate", path="segregationObservation.affectedStatus"),
     ),
@@ -689,7 +713,7 @@ _pat(
             "decay_pathway",
             "input",
             "nmd | non_stop_decay | no_nmd | extension",
-            path="proteinConsequencePrediction.nmdPredicted",
+            path="proteinConsequencePrediction.workflowPath",
         ),
         _di(
             "protein_fraction_lost",
@@ -707,7 +731,7 @@ _pat(
             "alt_met_rescue",
             "input",
             "routes NMD → with/without rescue",
-            path="proteinConsequencePrediction.alternativeStart",
+            path="proteinConsequencePrediction.alternativeStart.rescuePredicted",
         ),
         _di(
             "critical_domain_loss",
@@ -726,17 +750,21 @@ _pat(
     6.0,
     ("tier_points",),
     (
-        _di("alt_start_present", "input", path="proteinConsequencePrediction.alternativeStart"),
+        _di(
+            "alt_start_present",
+            "input",
+            path="proteinConsequencePrediction.alternativeStart.present",
+        ),
         _di(
             "alt_start_proven",
             "input",
             "proven | unproven",
-            path="proteinConsequencePrediction.alternativeStart",
+            path="proteinConsequencePrediction.alternativeStart.experimentalData",
         ),
         _di(
             "position_downstream_of_vbc",
             "input",
-            path="proteinConsequencePrediction.alternativeStart",
+            path="proteinConsequencePrediction.alternativeStart.candidates",
         ),
     ),
 )
@@ -755,9 +783,13 @@ _pat(
             "alt_met_functional_rescue",
             "input",
             "retains function vs full length",
-            path="proteinConsequencePrediction.alternativeStart",
+            path="proteinConsequencePrediction.alternativeStart.functional",
         ),
-        _di("no_plp_between_starts", "input", path="proteinConsequencePrediction.alternativeStart"),
+        _di(
+            "no_plp_between_starts",
+            "input",
+            path="proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
+        ),
     ),
 )
 _pat(
@@ -794,7 +826,12 @@ _pat(
     # or more mechanism-classification types (e.g. LOF) each with weighted values.
     ("tier_multipliers", "only_positive", "mechanism_bands"),
     (
-        _di("initial_points", "input", "the points being scaled", path="line:_PRD_INIT.score"),
+        _di(
+            "initial_points",
+            "input",
+            "the points being scaled",
+            path="line:MIS_PRD_INIT_INSILICO.score",
+        ),
         _di(
             "exon_relevance", "input", "All/Most/Few", path="transcriptRelevance.exonRelevanceTier"
         ),
@@ -1010,6 +1047,37 @@ ruleset("LOC_PHE", "Phenotype specificity", "specific-phenotype-assessment", par
 ruleset("LOC_SEG", "Co-segregation", "segregation-with-disease-assessment", parent="LOC")
 
 # --- HOD sub-assessments: group similar cases -> n x per-case multiplier (SM 3/4/5) ---
+# Per-code data-item paths for the shared cell patterns: the DataItem a cell reads
+# depends on its family. Families not listed use the pattern default.
+_BAND_PATHS: dict[str, dict[str, str]] = {
+    "POP_FRQ": {"value": "alleleFrequency.faf"},
+}
+_CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
+    "POP_HMZ": {
+        "case_group": "proposition.modeOfInheritanceQualifier",
+        "count": "homozygoteTally.count",
+    },
+    "CLN_DNV": {
+        "case_group": "deNovoCaseObservation.phenotypeSpecificity",
+        "count": "deNovoCaseObservation.case",
+    },
+    "CLN_UAF": {
+        "case_group": "unaffectedIndividualObservation.ageMatchedPenetrance",
+        "count": "unaffectedIndividualObservation.case",
+    },
+    "CLN_ALTV": {
+        "case_group": "alternativeCauseObservation.expectedIfBothContribute",
+        "count": "alternativeCauseObservation.case",
+    },
+    "CLN_ALTG": {
+        "case_group": "alternativeCauseObservation.expectedIfBothContribute",
+        "count": "alternativeCauseObservation.case",
+    },
+    "LOC_SEG": {
+        "case_group": "segregationObservation.affectedStatus",
+        "count": "segregationObservation.case",
+    },
+}
 # band-selection leaves (single value -> band)
 for _c, _p in [
     ("POP_FRQ_NONE", "POP_FRQ"),
@@ -1023,7 +1091,12 @@ for _c, _p in [
     ("LOC_PHE_FULL", "LOC_PHE"),
 ]:
     ruleset(
-        _c, _c.replace("_", " ").title(), "band-selection-assessment", parent=_p, provisional=True
+        _c,
+        _c.replace("_", " ").title(),
+        "band-selection-assessment",
+        parent=_p,
+        provisional=True,
+        paths=_BAND_PATHS.get(_p),
     )
 # subtotals (roll up their cells)
 for _c, _lab, _p in [
@@ -1082,6 +1155,7 @@ for _c, _p in [
         "case-count-grouping-assessment",
         parent=_p,
         provisional=True,
+        paths=_CASE_COUNT_PATHS.get(_p),
     )
 # PFD variant-impact router — reads the VBC molecular consequence and selects ONE
 # family lane. Missense → MIS (unambiguous); the LoF-ish consequences name a
@@ -1156,6 +1230,7 @@ ruleset(
     "exon-relevance-assessment",
     parent="MIS_PRD",
     params=MIS_PRD_EXON_REL_V4.model_dump(),
+    paths={"initial_points": "line:MIS_PRD_INIT_INSILICO.score"},
     provisional=True,
     description=(
         "Exon relevance (missense) — a multiplier (SM 6, Fig 2 matrix) scaling the initial "
@@ -1233,6 +1308,7 @@ ruleset(
     "exon-relevance-assessment",
     parent="NUL_PRD",
     params=EXON_REL_LOF_V4.model_dump(),
+    paths={"initial_points": "line:NUL_PRD_INIT.score"},
     provisional=True,
 )
 ruleset("NUL_FXN", "Null functional assay", "functional-assay-assessment", parent="NUL_PRD_FXN")
@@ -1307,6 +1383,7 @@ ruleset(
     "exon-relevance-assessment",
     parent="CDS_PRD",
     params=EXON_REL_LOF_V4.model_dump(),
+    paths={"initial_points": "line:CDS_PRD_INIT.score"},
     provisional=True,
 )
 ruleset("CDS_FXN", "CDS functional assay", "functional-assay-assessment", parent="CDS_PRD_FXN")
@@ -1360,6 +1437,7 @@ ruleset(
     "exon-relevance-assessment",
     parent="SPL_PRD",
     params=EXON_REL_LOF_V4.model_dump(),
+    paths={"initial_points": "line:SPL_PRD_INIT.score"},
     provisional=True,
 )
 ruleset("SPL_SPA", "Splice assay", "splice-assay-assessment", parent="SPL_PRD_SPA")

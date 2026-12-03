@@ -369,14 +369,20 @@ What follows from the decision:
 - **The catalog, code pages and Foundations use only the bundle names.** A data-item-type page is
   keyed on the bundle `DataItem.name` and lists its fields as seen across bundles.
 - **The registry's data items become paths into the published structure.** Each `DataItemSpec`
-  gains a `path`, which says where the rule's input lives, in place of a free-standing key, e.g.
-  for CLN_AFF:
+  gains a `path`, which says where the rule's input lives, e.g. for CLN_AFF:
   - `affectedCaseObservation.phenotypeSpecificity` (input)
-  - `classification.proposition.modeOfInheritanceQualifier` (gate)
-  - the score on the `POP_FRQ` line (gate)
+  - `proposition.modeOfInheritanceQualifier` (gate)
+  - `line:POP_FRQ.score`, the score on the `POP_FRQ` line (gate)
 
-  The old key is kept as a `legacyKey` for one release so existing tests and scorer code keep
-  working, then removed.
+  Path forms: `<dataItemName>.<field>`, `proposition.<qualifier>`, `line:<CODE>.score` and
+  `evidence:<recordType>.<field>`; the DataItem and evidence forms may name one nested key as a
+  third part (`proteinConsequencePrediction.alternativeStart.present`).
+
+  `key` stays as the data item's stable id; existing tests and scorer code keep using it.
+- **A code can override its pattern's path.** One pattern can serve codes in several families
+  (exon relevance under MIS, NUL, CDS and SPL; the case-count cells under CLN, LOC and POP), and
+  each family records the input in its own structure. A ruleset's `paths`, keyed by `key`,
+  replaces the pattern default for that code. The code pages show the path each code reads.
 - **The code page's "Data items" table (§3.2 row 7) shows the paths.** It groups them by `DataItem`
   structure and links each structure to its building-block page. This shows where the Method
   Model reads from the Classification Model.

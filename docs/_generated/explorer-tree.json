@@ -17,7 +17,7 @@
                       {
                         "example": "the banded value",
                         "key": "value",
-                        "path": "locusPhenotypeSpecificity.diagnosticYield",
+                        "path": "alleleFrequency.faf",
                         "role": "input"
                       }
                     ],
@@ -40,7 +40,7 @@
                       {
                         "example": "the banded value",
                         "key": "value",
-                        "path": "locusPhenotypeSpecificity.diagnosticYield",
+                        "path": "alleleFrequency.faf",
                         "role": "input"
                       }
                     ],
@@ -63,7 +63,7 @@
                       {
                         "example": "the banded value",
                         "key": "value",
-                        "path": "locusPhenotypeSpecificity.diagnosticYield",
+                        "path": "alleleFrequency.faf",
                         "role": "input"
                       }
                     ],
@@ -86,7 +86,7 @@
                       {
                         "example": "the banded value",
                         "key": "value",
-                        "path": "locusPhenotypeSpecificity.diagnosticYield",
+                        "path": "alleleFrequency.faf",
                         "role": "input"
                       }
                     ],
@@ -139,13 +139,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "proposition.modeOfInheritanceQualifier",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "homozygoteTally.count",
                         "role": "input"
                       }
                     ],
@@ -168,13 +168,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "proposition.modeOfInheritanceQualifier",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "homozygoteTally.count",
                         "role": "input"
                       }
                     ],
@@ -906,13 +906,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "unaffectedIndividualObservation.case",
                         "role": "input"
                       }
                     ],
@@ -935,13 +935,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "unaffectedIndividualObservation.case",
                         "role": "input"
                       }
                     ],
@@ -964,13 +964,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "unaffectedIndividualObservation.case",
                         "role": "input"
                       }
                     ],
@@ -993,13 +993,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "unaffectedIndividualObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1054,13 +1054,13 @@
                           {
                             "example": "the grouping cell (specificity x testing x ...)",
                             "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
+                            "path": "alternativeCauseObservation.expectedIfBothContribute",
                             "role": "input"
                           },
                           {
                             "example": "n unrelated cases/observations in this group",
                             "key": "count",
-                            "path": "affectedCaseObservation.case",
+                            "path": "alternativeCauseObservation.case",
                             "role": "input"
                           }
                         ],
@@ -1083,13 +1083,13 @@
                           {
                             "example": "the grouping cell (specificity x testing x ...)",
                             "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
+                            "path": "alternativeCauseObservation.expectedIfBothContribute",
                             "role": "input"
                           },
                           {
                             "example": "n unrelated cases/observations in this group",
                             "key": "count",
-                            "path": "affectedCaseObservation.case",
+                            "path": "alternativeCauseObservation.case",
                             "role": "input"
                           }
                         ],
@@ -1112,13 +1112,13 @@
                           {
                             "example": "the grouping cell (specificity x testing x ...)",
                             "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
+                            "path": "alternativeCauseObservation.expectedIfBothContribute",
                             "role": "input"
                           },
                           {
                             "example": "n unrelated cases/observations in this group",
                             "key": "count",
-                            "path": "affectedCaseObservation.case",
+                            "path": "alternativeCauseObservation.case",
                             "role": "input"
                           }
                         ],
@@ -1158,13 +1158,13 @@
                           {
                             "example": "the grouping cell (specificity x testing x ...)",
                             "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
+                            "path": "alternativeCauseObservation.expectedIfBothContribute",
                             "role": "input"
                           },
                           {
                             "example": "n unrelated cases/observations in this group",
                             "key": "count",
-                            "path": "affectedCaseObservation.case",
+                            "path": "alternativeCauseObservation.case",
                             "role": "input"
                           }
                         ],
@@ -1187,13 +1187,13 @@
                           {
                             "example": "the grouping cell (specificity x testing x ...)",
                             "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
+                            "path": "alternativeCauseObservation.expectedIfBothContribute",
                             "role": "input"
                           },
                           {
                             "example": "n unrelated cases/observations in this group",
                             "key": "count",
-                            "path": "affectedCaseObservation.case",
+                            "path": "alternativeCauseObservation.case",
                             "role": "input"
                           }
                         ],
@@ -1261,13 +1261,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "deNovoCaseObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1290,13 +1290,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "deNovoCaseObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1319,13 +1319,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "deNovoCaseObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1348,13 +1348,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "deNovoCaseObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1377,13 +1377,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "deNovoCaseObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1633,13 +1633,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "segregationObservation.affectedStatus",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "segregationObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1662,13 +1662,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "segregationObservation.affectedStatus",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "segregationObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1691,13 +1691,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "segregationObservation.affectedStatus",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "segregationObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1720,13 +1720,13 @@
                       {
                         "example": "the grouping cell (specificity x testing x ...)",
                         "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "path": "segregationObservation.affectedStatus",
                         "role": "input"
                       },
                       {
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
-                        "path": "affectedCaseObservation.case",
+                        "path": "segregationObservation.case",
                         "role": "input"
                       }
                     ],
@@ -1754,7 +1754,7 @@
                   {
                     "example": null,
                     "key": "cosegregation_count",
-                    "path": "segregationObservation.genotype",
+                    "path": "segregationObservation.case",
                     "role": "input"
                   },
                   {
@@ -1858,7 +1858,7 @@
                               {
                                 "example": "the points being scaled",
                                 "key": "initial_points",
-                                "path": "line:_PRD_INIT.score",
+                                "path": "line:MIS_PRD_INIT_INSILICO.score",
                                 "role": "input"
                               },
                               {
@@ -2038,7 +2038,7 @@
                               {
                                 "example": "nmd | non_stop_decay | no_nmd | extension",
                                 "key": "decay_pathway",
-                                "path": "proteinConsequencePrediction.nmdPredicted",
+                                "path": "proteinConsequencePrediction.workflowPath",
                                 "role": "input"
                               },
                               {
@@ -2056,7 +2056,7 @@
                               {
                                 "example": "routes NMD → with/without rescue",
                                 "key": "alt_met_rescue",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.rescuePredicted",
                                 "role": "input"
                               },
                               {
@@ -2085,19 +2085,19 @@
                               {
                                 "example": null,
                                 "key": "alt_start_present",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.present",
                                 "role": "input"
                               },
                               {
                                 "example": "proven | unproven",
                                 "key": "alt_start_proven",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.experimentalData",
                                 "role": "input"
                               },
                               {
                                 "example": null,
                                 "key": "position_downstream_of_vbc",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.candidates",
                                 "role": "input"
                               }
                             ],
@@ -2120,13 +2120,13 @@
                               {
                                 "example": "retains function vs full length",
                                 "key": "alt_met_functional_rescue",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.functional",
                                 "role": "input"
                               },
                               {
                                 "example": null,
                                 "key": "no_plp_between_starts",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
                                 "role": "input"
                               }
                             ],
@@ -2184,7 +2184,7 @@
                               {
                                 "example": "the points being scaled",
                                 "key": "initial_points",
-                                "path": "line:_PRD_INIT.score",
+                                "path": "line:NUL_PRD_INIT.score",
                                 "role": "input"
                               },
                               {
@@ -2393,7 +2393,7 @@
                               {
                                 "example": "nmd | non_stop_decay | no_nmd | extension",
                                 "key": "decay_pathway",
-                                "path": "proteinConsequencePrediction.nmdPredicted",
+                                "path": "proteinConsequencePrediction.workflowPath",
                                 "role": "input"
                               },
                               {
@@ -2411,7 +2411,7 @@
                               {
                                 "example": "routes NMD → with/without rescue",
                                 "key": "alt_met_rescue",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.rescuePredicted",
                                 "role": "input"
                               },
                               {
@@ -2440,19 +2440,19 @@
                               {
                                 "example": null,
                                 "key": "alt_start_present",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.present",
                                 "role": "input"
                               },
                               {
                                 "example": "proven | unproven",
                                 "key": "alt_start_proven",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.experimentalData",
                                 "role": "input"
                               },
                               {
                                 "example": null,
                                 "key": "position_downstream_of_vbc",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.candidates",
                                 "role": "input"
                               }
                             ],
@@ -2475,13 +2475,13 @@
                               {
                                 "example": "retains function vs full length",
                                 "key": "alt_met_functional_rescue",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.functional",
                                 "role": "input"
                               },
                               {
                                 "example": null,
                                 "key": "no_plp_between_starts",
-                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "path": "proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
                                 "role": "input"
                               }
                             ],
@@ -2539,7 +2539,7 @@
                               {
                                 "example": "the points being scaled",
                                 "key": "initial_points",
-                                "path": "line:_PRD_INIT.score",
+                                "path": "line:CDS_PRD_INIT.score",
                                 "role": "input"
                               },
                               {
@@ -2779,7 +2779,7 @@
                                   {
                                     "example": "the points being scaled",
                                     "key": "initial_points",
-                                    "path": "line:_PRD_INIT.score",
+                                    "path": "line:SPL_PRD_INIT.score",
                                     "role": "input"
                                   },
                                   {

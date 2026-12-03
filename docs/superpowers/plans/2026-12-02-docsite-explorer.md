@@ -685,7 +685,10 @@ Status: Steps 1–2 **done** (commit `4abba94`); the fixture test waits for Task
 Test `tests/test_assessment_paths.py`.
 
 `DataItemSpec` gains `path: str | None = None`, the location in the bundle structure. `key` stays
-as the legacy key for one release (§4.3). `_di(key, role, example=None, path=None)`.
+as the data item's stable id (§4.3). `_di(key, role, example=None, path=None)`. A code can
+override a pattern's default path with `ruleset(..., paths={key: path})`; `data_item_path(node,
+di)` gives the path a node reads. Review fix: the DataItem and evidence forms take an optional
+third part, and the test checks every node's effective path.
 
 Path forms:
 - `<dataItemName>.<field>` for a DataItem on the line, e.g.

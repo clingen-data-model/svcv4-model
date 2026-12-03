@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 import scripts.export_explorer as explorer
-from svcv4_model import ASSESSMENT_TYPES, RULESETS, children, resolve
+from svcv4_model import ASSESSMENT_TYPES, RULESETS, children, data_item_path, resolve
 
 
 @pytest.fixture(scope="module")
@@ -60,7 +60,10 @@ def test_node_fields_come_from_the_pattern(tree: dict) -> None:
         assert node["group"] == pattern.group
         assert node["outputKind"] == pattern.output_kind
         assert [d["key"] for d in node["dataItems"]] == [d.key for d in pattern.data_items]
-        assert [d["path"] for d in node["dataItems"]] == [d.path for d in pattern.data_items]
+        rs = RULESETS[node["id"]]
+        assert [d["path"] for d in node["dataItems"]] == [
+            data_item_path(rs, d) for d in pattern.data_items
+        ]
         assert node["kind"] == ("combining" if node["children"] else "leaf")
 
 
