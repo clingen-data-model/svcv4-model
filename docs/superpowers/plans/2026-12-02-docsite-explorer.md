@@ -800,8 +800,8 @@ spec §12, Q17.)
   under `docs/workflows/**` (capture content), `docs/reference/variant-impact-pathways.md`, and the
   registry. Split the work by family (POP / CLN / LOC / NUL / MIS / SPL / CDS / roll-ups) so it
   can be done in parallel.
-- [ ] **Step 2:** Run `uv run --quiet python -c "from svcv4_model.explorer.build import missing_prose; print(missing_prose())"`
-  (add `missing_prose()` to `build.py`: page codes with no sidecar). Expected: `[]`.
+- [ ] **Step 2:** Run `uv run --quiet python -c "from svcv4_model.explorer.site import missing_prose; print(missing_prose())"`
+  (`missing_prose()` in `site.py`: page codes with no sidecar). Expected: `[]`.
 - [ ] **Step 3:** Build passes; commit — `docs(explorer): what-it-means prose for every code page`.
 
 ### Task 16b: Building-block prose
@@ -816,7 +816,7 @@ paths.
   Gene-Disease Validity), `docs/reference/evidence-structures.md`, `docs/collecting/*.md` and
   `docs/collecting/case/*.md`. Before Task 17 deletes a source page, check that each of its
   sections has landed in a sidecar, a Foundations page or a rules page.
-- [ ] **Step 2:** Add `missing_block_prose()` to `build.py`; expected `[]`.
+- [ ] **Step 2:** `missing_block_prose()` (in `site.py`) returns `[]`.
 - [ ] **Step 3:** Build passes; commit — `docs(explorer): building-block prose`.
 
 ### Task 17: Rules as documented, pathways, nav, retirements

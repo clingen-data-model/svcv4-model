@@ -20,6 +20,7 @@ from svcv4_model.explorer.pages.map_page import render_map, render_map_data
 from svcv4_model.explorer.pages.variant_page import render_variant_page
 from svcv4_model.explorer.tree import load_nodes
 
+REPO = Path(__file__).resolve().parents[3]
 PVS_DIR = "examples/practice-variant-set"
 PVS_INDEX = "_generated/pvs-index.json"
 #: Every path `build_all` produced on its last run; only these can be deleted on the next.
@@ -211,3 +212,24 @@ def build_all(repo_root: Path, docs_dir: Path, tracked: set[Path] | None = None)
     if _write_if_changed(docs_dir / MANIFEST, manifest):
         written.append(docs_dir / MANIFEST)
     return written
+
+
+def missing_prose(repo_root: Path = REPO) -> list[str]:
+    """Page codes with no "what it means" sidecar, `explorer/codes/<CODE>.md` (Task 16)."""
+    have = {p.stem for p in (repo_root / "explorer" / "codes").glob("*.md")}
+    return [code for code in load_nodes().page_codes() if code not in have]
+
+
+def missing_block_prose(repo_root: Path = REPO) -> list[str]:
+    """Building blocks with no sidecar, as `<kind>/<name>` (Task 16b).
+
+    Covers every block that gets a page: with the bundles under `repo_root`, if any.
+    """
+    ctx = Context.create(load_nodes(), load_bundles(repo_root / PVS_DIR), repo_root / "docs")
+    have = load_block_sidecars(repo_root / "explorer")
+    return [
+        f"{kind}/{name}"
+        for kind, names in block_names(ctx).items()
+        for name in names
+        if (kind, name) not in have
+    ]
