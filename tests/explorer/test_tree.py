@@ -1,4 +1,6 @@
-from svcv4_model.explorer.tree import load_nodes
+import re
+
+from svcv4_model.explorer.tree import Nodes, load_nodes
 
 
 def test_counts():
@@ -43,3 +45,47 @@ def test_display_kind():
         assert n.display_kind(c) == "leaf", c
     assert n.display_kind("CLN") == "combining"
     assert n.display_kind("NUL_INF") == "leaf"
+
+
+def _nodes(**fields) -> Nodes:
+    node = {"code": "X", "label": "The label", "kind": "leaf", "children": []}
+    node.update(fields)
+    return Nodes({"tree": node})
+
+
+def test_short_description_is_the_first_sentence():
+    n = load_nodes()
+    s = n.short_description("MIS_PRD_INIT_INSILICO")
+    assert s.startswith("Missense in-silico predictor")
+    assert not re.search(r"speciali", s, re.I)
+    assert not s.endswith("…")
+    # the later sentences do mention specialisation
+    assert re.search(r"speciali", n.node("MIS_PRD_INIT_INSILICO")["description"], re.I)
+
+
+def test_short_description_for_every_code():
+    n = load_nodes()
+    for c in n.all_codes():
+        s = n.short_description(c)
+        assert s and len(s) <= 160, c
+        assert not re.search(r"speciali", s, re.I), c
+
+
+def test_short_description_keeps_abbreviations_together():
+    n = _nodes(description="Reads the score, e.g. REVEL, i.e. One tool. Then more.")
+    assert n.short_description("X") == "Reads the score, e.g. REVEL, i.e. One tool."
+
+
+def test_short_description_one_sentence_kept_whole():
+    assert _nodes(description="Affected probands").short_description("X") == "Affected probands"
+
+
+def test_short_description_falls_back_to_the_label():
+    assert _nodes(description=None).short_description("X") == "The label"
+    assert _nodes(description="  ").short_description("X") == "The label"
+
+
+def test_short_description_is_capped():
+    s = _nodes(description="word " * 60).short_description("X")
+    assert len(s) == 160
+    assert s.endswith("…")

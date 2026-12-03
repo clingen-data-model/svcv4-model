@@ -119,3 +119,37 @@ def test_derived_copies_keep_the_master_paths(derived) -> None:
         version="1.0",
     )
     assert override.paths == master.paths
+
+
+#: Master nodes whose long descriptions predate the one-line descriptions (Q8).
+LONG_DESCRIPTIONS = frozenset(
+    {
+        "PFD_ROUTER",
+        "MIS_PRD_INIT_INSILICO",
+        "MIS_PRD_EXON_REL",
+        "MIS_INF",
+        "NUL_INF",
+        "CDS_INF",
+        "SPL_INF",
+    }
+)
+MASTER = [rs for rs in RULESETS.values() if rs.namespace == "svcv4"]
+
+
+@pytest.mark.parametrize("rs", MASTER, ids=[rs.code for rs in MASTER])
+def test_every_master_ruleset_has_a_description(rs) -> None:
+    assert rs.description and rs.description.strip(), f"{rs.code} has no description"
+
+
+@pytest.mark.parametrize(
+    "rs",
+    [rs for rs in MASTER if rs.code not in LONG_DESCRIPTIONS],
+    ids=[rs.code for rs in MASTER if rs.code not in LONG_DESCRIPTIONS],
+)
+def test_one_line_descriptions_state_no_numbers(rs) -> None:
+    # names what a code is; no points, thresholds, caps or multipliers (Q8)
+    assert rs.description is not None
+    text = rs.description.replace("SVCv4", "")  # the standard's name is the one allowed digit
+    assert not re.search(r"\d", text), f"{rs.code}: {rs.description!r}"
+    assert "\n" not in rs.description
+    assert not re.search(r"speciali|namespace|override", rs.description, re.I)

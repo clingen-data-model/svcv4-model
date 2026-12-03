@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 TREE_PATH = Path(__file__).resolve().parents[3] / "docs" / "_generated" / "explorer-tree.json"
 HIDDEN = frozenset({"PFD_ROUTER"})
+SHORT_DESCRIPTION_MAX = 160
+#: A sentence ends at ". " before an uppercase letter, but not after "e.g." or "i.e.".
+_SENTENCE_END = re.compile(r"(?<!\be\.g\.)(?<!\bi\.e\.)(?<=\.)\s+(?=[A-Z])")
 
 
 class Nodes:
@@ -38,6 +42,15 @@ class Nodes:
     def node(self, code: str) -> dict:
         """The raw tree node for a registry code."""
         return self._node[code]
+
+    def short_description(self, code: str) -> str:
+        """The first sentence of the code's description (else its label), capped."""
+        node = self._node[code]
+        text = (node.get("description") or "").strip()
+        text = _SENTENCE_END.split(text, maxsplit=1)[0] if text else node["label"]
+        if len(text) > SHORT_DESCRIPTION_MAX:
+            text = text[: SHORT_DESCRIPTION_MAX - 1].rstrip() + "…"
+        return text
 
     def in_registry(self, code: str) -> bool:
         """Whether the code is in the registry tree."""
