@@ -1,0 +1,418 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.TESTTESTTESTTESTTESTTESTTESTTEST": {
+      "id": "ga4gh:VA.TESTTESTTESTTESTTESTTESTTESTTEST",
+      "type": "Allele",
+      "name": "NC_000001.11:g.1000A>G",
+      "location": {
+        "type": "SequenceLocation",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.TESTTESTTESTTESTTESTTESTTESTTEST"
+        },
+        "start": 999,
+        "end": 1000
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "G"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:0001": {
+      "id": "HGNC:0001",
+      "type": "MappableConcept",
+      "conceptType": "Gene",
+      "name": "TESTG",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:0001"
+      }
+    },
+    "MONDO:0000001": {
+      "id": "MONDO:0000001",
+      "type": "MappableConcept",
+      "conceptType": "Disease",
+      "name": "test disease",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0000001"
+      }
+    },
+    "HP:0000006": {
+      "id": "HP:0000006",
+      "type": "MappableConcept",
+      "conceptType": "MOI",
+      "name": "Autosomal dominant inheritance",
+      "primaryCoding": {
+        "system": "HP",
+        "code": "HP:0000006"
+      }
+    },
+    "NM_000001.1": {
+      "id": "NM_000001.1",
+      "type": "MappableConcept",
+      "conceptType": "Transcript",
+      "primaryCoding": {
+        "system": "NM_000001.1",
+        "code": "NM_000001.1"
+      }
+    }
+  },
+  "evidence": {
+    "svcv4.record:TINY.proband-1": {
+      "id": "svcv4.record:TINY.proband-1",
+      "type": "CaseObservation",
+      "subject": "#/variants/ga4gh:VA.TESTTESTTESTTESTTESTTESTTESTTEST"
+    },
+    "svcv4.record:TINY.gnomad": {
+      "id": "svcv4.record:TINY.gnomad",
+      "type": "CohortAlleleFrequencyStudyResult",
+      "focus": "#/variants/ga4gh:VA.TESTTESTTESTTESTTESTTESTTESTTEST",
+      "focusCount": 0,
+      "locusCount": 152000,
+      "alleleFrequency": 0.0,
+      "cohort": {
+        "type": "StudyGroup",
+        "name": "Test cohort"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "Test dataset"
+      }
+    },
+    "svcv4.record:TESTG-test.epidemiology": {
+      "id": "svcv4.record:TESTG-test.epidemiology",
+      "type": "DataItem",
+      "name": "epidemiologyRecord",
+      "value": {
+        "prevalence": 0.0001
+      }
+    }
+  },
+  "classification": {
+    "svcv4.classification:TINY": {
+      "id": "svcv4.classification:TINY",
+      "type": "Statement",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.TESTTESTTESTTESTTESTTESTTESTTEST",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0000001",
+        "geneContextQualifier": "#/concepts/HGNC:0001",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006",
+        "transcriptQualifier": "#/concepts/NM_000001.1"
+      },
+      "direction": "supports",
+      "score": 7.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely Pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "likely_pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "methodType": "sum_then_classify"
+      },
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 1.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Population frequency",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "faf": 0.0,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:TINY.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.0001,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:TESTG-test.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 1.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected individuals",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0",
+                        "name": "CLN_AFF_MONO_SPEC_THOR",
+                        "description": "Monoallelic, specific phenotype, thorough testing",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:TINY.proband-1",
+                            "phenotypeSpecificity": "SPECIFIC",
+                            "testingExtent": "THOROUGH",
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:TINY.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "Locus phenotype",
+                    "methodType": "band_selection"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "hasEvidenceItems": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predicted functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 6.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:NUL:4.0",
+                "name": "NUL",
+                "description": "Null variant",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 6.0,
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_PRD_FXN:4.0",
+                    "name": "NUL_PRD_FXN",
+                    "description": "Predicted functional effect",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 6.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_PRD:4.0",
+                        "name": "NUL_PRD",
+                        "description": "Null predicted effect",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 6.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_INIT_PROT_IMP:4.0",
+                            "name": "NUL_PRD_INIT_PROT_IMP",
+                            "description": "Initial protein impact",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 6.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "predictedConsequence": "NMD"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_EXON_REL:4.0",
+                            "name": "NUL_PRD_EXON_REL",
+                            "description": "Exon relevance",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevance": "All"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_INF:4.0",
+                    "name": "NUL_INF",
+                    "description": "Null informative variants",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_INF_PLP:4.0",
+                        "name": "NUL_INF_PLP",
+                        "description": "Informative P/LP variant",
+                        "methodType": "classify_and_combine"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "classification": "P",
+                            "sourceRecords": []
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
