@@ -215,7 +215,7 @@ The generator merges it in. With no sidecar, the page uses the registry `label` 
 | 4 | Where it sits | parent, siblings, children (links) | parent, siblings | tree |
 | 5 | Line shape | an `EvidenceLine` whose `hasEvidenceItems` holds child **lines** | an `EvidenceLine` whose `hasEvidenceItems` holds **`DataItem`s** | profile, shown as a skeleton with Compact \| JSON |
 | 6 | Children | table: code, label, group, output kind; one line per child. How the children combine is named by the pattern (`methodType`) and defined in the specification; the page links out and does not restate it. | — | registry |
-| 7 | Data items | — | table: registry data-item key, role (input / gate / router / provenance), example; each linked to its data-item-type page; plus "fields seen in practice" from `pvs-index.json` | registry + index |
+| 7 | Data items | — | table of the rule's inputs as paths into the bundle (§4.3), with role (input / gate / router / provenance) and example, grouped by `DataItem` structure and linked to its data-item-type page; plus "fields seen in practice" from `pvs-index.json` | registry paths + index |
 | 8 | Records it draws on | — | record types reached through `sourceRecords`, linked to record-type pages | index |
 | 9 | Specification | ruleset id, `methodType`, pattern title, output kind; derived specifications that override this code (e.g. `vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0`) | same | registry |
 | 10 | Outcomes without a score | when the line can be ND or NA, and what each means for this code | same | profile |
@@ -322,12 +322,43 @@ codes / types that use it, number of PVS variants that carry it.
 6. **In practice** — variants that carry it, each linked to the block on its bundle page, and one
    full JSON example.
 
-### 4.3 Two vocabularies to reconcile
+### 4.3 One data-item vocabulary: the bundle's — APPROVED
 
-The registry names data items by input key (`faf`, `daft`, `homozygote_count`,
-`pheno_specificity_for_mde`, …). The bundles name curated `DataItem` structures (`alleleFrequency`,
-`daft`, `homozygoteTally`, …). The catalog keys on the bundle names, and each data-item-type page
-lists the registry keys it covers. See Q7.
+**Decided (Larry, 2026-12-02; was Q7): the bundle names win.**
+
+The registry (`src/svcv4_model/assessment.py`) and the bundles name data items differently:
+
+| | Registry (Sept 2026) | Bundle (Nov 2026) |
+|---|---|---|
+| Asks | what does this rule need to compute a score? (method side) | what was recorded, and where did it come from? (classification side, the published profile) |
+| Names | snake_case input keys: `faf`, `daft`, `pheno_specificity_for_mde`, `homozygote_count` | camelCase `DataItem` structures: `alleleFrequency`, `daft`, `affectedCaseObservation`, `homozygoteTally` |
+| Shape | flat list of single values | named structures that group a value with its count, dataset, context and `sourceRecords` |
+| Inputs that live elsewhere | `moi` and `pop_frq_points` are listed as data items (gates on CLN_AFF) | MOI is the Proposition's `modeOfInheritanceQualifier`; the POP_FRQ points are the score on the POP_FRQ line |
+
+What follows from the decision:
+
+- **The catalog, code pages and Foundations use only the bundle names.** A data-item-type page is
+  keyed on the bundle `DataItem.name` and lists its fields as seen across bundles.
+- **The registry's data items become paths into the published structure.** Each `DataItemSpec`
+  gains a `path`, which says where the rule's input lives, in place of a free-standing key, e.g.
+  for CLN_AFF:
+  - `affectedCaseObservation.phenotypeSpecificity` (input)
+  - `classification.proposition.modeOfInheritanceQualifier` (gate)
+  - the score on the `POP_FRQ` line (gate)
+
+  The old key is kept as a `legacyKey` for one release so existing tests and scorer code keep
+  working, then removed.
+- **The code page's "Data items" table (§3.2 row 7) shows the paths.** It groups them by `DataItem`
+  structure and links each structure to its building-block page. This shows where the Method
+  Model reads from the Classification Model.
+- **A check fails when a registry path names a structure or field no bundle carries,** once the
+  bundles are present (§9).
+- **This is a registry change, planned as its own task** before the code pages are generated. It
+  touches `assessment.py`, its tests and the scoring package's input lookups. It does not change
+  any score.
+- **The `methodType` names drift the same way.** The registry uses pattern names
+  (`affected-observation-assessment`); the bundles use `count_times_points`, `range_lookup`. See
+  Q16.
 
 ---
 
@@ -702,8 +733,8 @@ Rules:
    like, or keep them as *not in registry* pages?
 6. **Type keys.** Which bundle field names a data item's type (its profile name), and which names
    a record's type when the record is a plain `DataItem` (epidemiology, `locusPhenotypeRecord`)?
-7. **Two data-item vocabularies.** Registry keys (`faf`, `homozygote_count`) vs bundle structures
-   (`alleleFrequency`, `homozygoteTally`). Should the registry adopt the bundle names?
+7. ~~**Two data-item vocabularies.**~~ **Decided 2026-12-02: the bundle names win**; registry
+   inputs become paths into the bundle structure (§4.3).
 8. **"What it means" prose.** Only 7 of 107 registry nodes have a description; band and cell
    labels are generated (`Pop Frq None`). Put the prose in the registry, or in sidecars under
    `explorer/` as proposed?
@@ -721,3 +752,7 @@ Rules:
     `glossary.md`, `collecting/index.md`) still describe the 1.1.0 ballot shape. Fix them in this
     refactor or separately?
 15. **Code page paths.** Flat `explore/codes/<CODE>.md` (proposed) or nested by tree position?
+16. **`methodType` names.** The registry's patterns are named like
+    `affected-observation-assessment`; the bundles' `specifiedBy.methodType` values are
+    `count_times_points`, `range_lookup`, `sum_with_cap`. Which set does the profile publish, and
+    does the other become a mapping? (Same kind of drift as Q7.)
