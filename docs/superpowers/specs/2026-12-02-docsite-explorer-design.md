@@ -28,13 +28,13 @@ first or only focus: the site teaches the structure first and uses the PVS to sh
 |---|---|
 | **Implementers** (tool builders: curation interfaces, scorers, exporters) | The full code tree, the line shape at each code, the data items and records a leaf line carries, the bundle format and its JSON Schema. |
 | **Producers** (labs, VCEPs, curation groups emitting SVCv4 classifications) | What a valid classification must contain at each level of detail; which data items each leaf code expects; how to point to collected records. |
-| **Consumers** (anyone reading or ingesting a classification) | How to read a `Statement` and walk down its lines; what ND/NA mean; how specifications and namespaces change a line's id. |
+| **Consumers** (anyone reading or ingesting a classification) | How to read a `Statement` and walk down its lines; what ND/NA mean. |
 
 ### 1.3 Scope
 
 | In scope | Out of scope |
 |---|---|
-| The structure and meaning of the Classification Model: `Statement`, `Proposition`, evidence lines, data items, collected records, concepts, specifications and namespaces. | The methods and rules (the Method Model, ClinGen CSpec): point tables, ranges, caps, the arithmetic. Pages name the rule pattern and link out; they do not restate rules. |
+| The structure and meaning of the Classification Model: `Statement`, `Proposition`, evidence lines, data items, collected records, concepts. | Customizing the rules (derived `<group>-svcv4` specifications), for now (§12, Q17). The methods and rules (the Method Model, ClinGen CSpec): point tables, ranges, caps, the arithmetic. Pages name the rule pattern and link out; they do not restate rules. |
 | Every code in the master registry (`svcv4:4.0`), whether or not a PVS variant exercises it. | Authoring SVCv4 itself. The Standards belong to the SVCv4 Working Group. |
 | The 32 PVS bundles as worked instances. | Text from the Supplementary Materials. Pages paraphrase structure; they do not copy SM text. |
 
@@ -74,7 +74,7 @@ Start here         What this is · who it's for · the problem (summary → full
 Foundations        What is being classified: the Proposition · variant (VBC) · disease (MDE) ·
                      gene · MOI · transcript · penetrance
                    How the evidence is structured: Statement · Evidence lines (combining vs
-                     leaf) · Data items · Records & the bundle · Specs & namespaces
+                     leaf) · Data items · Records & the bundle
 Explore            Map (interactive tree) · Guided tour (one anchor variant, likely HNF4A,
                    walked top to bottom, with detours for branches it lacks)
   code pages       SVCV4 → HOD/PFD → … → leaf: what it means · line shape · data items ·
