@@ -6,6 +6,16 @@ repo_name: clingen-data-model/svcv4-model
 edit_uri: edit/main/docs/
 strict: true
 
+hooks:
+  - hooks/explorer.py
+
+watch:
+  - explorer
+  - examples
+
+validation:
+  anchors: warn
+
 theme:
   name: material
   custom_dir: overrides
@@ -37,9 +47,11 @@ theme:
 
 extra_css:
   - assets/stylesheets/applicability.css
+  - assets/stylesheets/explorer.css
 
 extra_javascript:
   - assets/javascripts/applicability.js
+  - assets/javascripts/explorer-map.js
 
 plugins:
   - search

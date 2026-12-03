@@ -1,0 +1,41 @@
+/* Explorer pages: the Compact | JSON windows and the code pages' cell rows (spec §3, §6). */
+
+/* ─── Compact | JSON window ──────────────────────────────────────────────── */
+.md-typeset .win {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  padding: 0 0.6rem;
+}
+.md-typeset .win .tabbed-labels .where {
+  margin-left: auto;
+  align-self: center;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .win pre {
+  max-height: 32rem;
+  overflow: auto;
+}
+
+/* ─── Compact pane ───────────────────────────────────────────────────────── */
+.md-typeset .compact {
+  max-height: 32rem;
+  overflow: auto;
+  font-size: 0.75rem;
+}
+.md-typeset .compact ul {
+  margin: 0 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .compact li {
+  margin: 0.1rem 0;
+}
+.md-typeset .compact .k {
+  color: var(--md-default-fg-color--light);
+}
+
+/* ─── Cell rows: highlight the row a #CELL link lands on ─────────────────── */
+.md-typeset table:not([class]) tr:has(span[id]:target) {
+  background-color: var(--md-accent-fg-color--transparent);
+}
