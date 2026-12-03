@@ -537,7 +537,7 @@ Port the formatting from the prototype's `code_page`. Remove the prototype's har
   - The page path is `explore/blocks/<kind>/<name>.md`, e.g.
     `explore/blocks/data-items/affectedCaseObservation.md`.
 - **The block list, in both modes,** is the union of the blocks the code pages link to
-  (`pages.code_facts.linked_blocks(ctx)`, from Task 5), the fixed list below and, when published,
+  (`pages.code_page.linked_blocks(ctx)`, from Task 5), the fixed list below and, when published,
   every block the bundles carry. A code page must never link a block page that is not written.
 - Without bundles, the block list comes from the registry. Data items come from Task 12's paths
   (the first path segment is the DataItem name); records and concepts come from a fixed list in
