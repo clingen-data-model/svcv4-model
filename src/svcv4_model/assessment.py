@@ -70,7 +70,14 @@ def _check_version(version: str) -> str:
 
 
 class DataItemSpec(BaseModel):
-    """One evidence data item a pattern consumes."""
+    """One evidence data item a pattern consumes.
+
+    ``path`` says where the input lives in the bundle structure (spec §4.3), in one of
+    four forms: ``<dataItemName>.<field>`` for a DataItem on the line,
+    ``proposition.<qualifier>``, ``line:<CODE>.score`` for another line's score, or
+    ``evidence:<recordType>.<field>`` for a record field read directly. ``key`` is the
+    legacy name, kept for one release.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
@@ -78,6 +85,7 @@ class DataItemSpec(BaseModel):
     role: DATA_ROLE
     description: str | None = None
     example: str | None = None
+    path: str | None = None
 
 
 class AssessmentType(BaseModel):
@@ -272,8 +280,10 @@ def _pat(
     )
 
 
-def _di(key: str, role: DATA_ROLE, example: str | None = None) -> DataItemSpec:
-    return DataItemSpec(key=key, role=role, example=example)
+def _di(
+    key: str, role: DATA_ROLE, example: str | None = None, path: str | None = None
+) -> DataItemSpec:
+    return DataItemSpec(key=key, role=role, example=example, path=path)
 
 
 def ruleset(
@@ -458,7 +468,10 @@ _pat(
     -6.0,
     0.0,
     ("fold_thresholds",),
-    (_di("faf", "input", "gnomAD FAF 0.000072"), _di("daft", "input", "0.0000118")),
+    (
+        _di("faf", "input", "gnomAD FAF 0.000072", path="alleleFrequency.faf"),
+        _di("daft", "input", "0.0000118", path="daft.value"),
+    ),
 )
 _pat(
     "population-observation-homo-hemizygote-assessment",
@@ -469,10 +482,10 @@ _pat(
     0.0,
     ("per_obs_weight",),
     (
-        _di("homozygote_count", "input"),
-        _di("hemizygote_count", "input"),
-        _di("moi", "input"),
-        _di("hmz_eligible", "gate"),
+        _di("homozygote_count", "input", path="homozygoteTally.count"),
+        _di("hemizygote_count", "input", path="homozygoteTally.observations"),
+        _di("moi", "input", path="proposition.modeOfInheritanceQualifier"),
+        _di("hmz_eligible", "gate", path="homozygoteTally.affectedExpectedInDatabase"),
     ),
 )
 _pat("clinical-observation-assessment", "Clinical observations (CLN)", "rollup", "points")
@@ -485,9 +498,19 @@ _pat(
     8.0,
     ("mono_table", "biallelic_table"),
     (
-        _di("pheno_specificity_for_mde", "input", "SPECIFIC/CONSISTENT/INCONSISTENT"),
-        _di("moi", "gate", "selects mono vs biallelic table"),
-        _di("pop_frq_points", "gate", "NA unless in {0.0,-1.0}"),
+        _di(
+            "pheno_specificity_for_mde",
+            "input",
+            "SPECIFIC/CONSISTENT/INCONSISTENT",
+            path="affectedCaseObservation.phenotypeSpecificity",
+        ),
+        _di(
+            "moi",
+            "gate",
+            "selects mono vs biallelic table",
+            path="proposition.modeOfInheritanceQualifier",
+        ),
+        _di("pop_frq_points", "gate", "NA unless in {0.0,-1.0}", path="line:POP_FRQ.score"),
     ),
 )
 _pat(
@@ -498,7 +521,14 @@ _pat(
     -8.0,
     0.0,
     ("point_table",),
-    (_di("age_matched_penetrance", "input"), _di("vbc_zygosity", "input")),
+    (
+        _di(
+            "age_matched_penetrance",
+            "input",
+            path="unaffectedIndividualObservation.ageMatchedPenetrance",
+        ),
+        _di("vbc_zygosity", "input", path="unaffectedIndividualObservation.zygosity"),
+    ),
 )
 _pat(
     "affected-alternative-observation-assessment",
@@ -508,7 +538,10 @@ _pat(
     -8.0,
     0.0,
     ("point_table",),
-    (_di("pheno_severity", "input"), _di("additional_variants", "input")),
+    (
+        _di("pheno_severity", "input", path="alternativeCauseObservation.phenotypeSeverity"),
+        _di("additional_variants", "input", path="alternativeCauseObservation.alternativeVariant"),
+    ),
 )
 _pat(
     "affected-denovo-observation-assessment",
@@ -518,7 +551,16 @@ _pat(
     -8.0,
     8.0,
     ("point_table",),
-    (_di("confirmed_parental_relationship", "input"), _di("pheno_specificity_for_mde", "input")),
+    (
+        _di(
+            "confirmed_parental_relationship",
+            "input",
+            path="deNovoCaseObservation.parentageConfirmed",
+        ),
+        _di(
+            "pheno_specificity_for_mde", "input", path="deNovoCaseObservation.phenotypeSpecificity"
+        ),
+    ),
 )
 _pat(
     "case-control-observation-assessment",
@@ -528,7 +570,11 @@ _pat(
     -8.0,
     8.0,
     ("or_thresholds",),
-    (_di("odds_ratio", "input"), _di("case_count", "input"), _di("control_count", "input")),
+    (
+        _di("odds_ratio", "input", path="caseControlStudyResult.oddsRatio"),
+        _di("case_count", "input", path="caseControlStudyResult.caseCount"),
+        _di("control_count", "input", path="caseControlStudyResult.controlCount"),
+    ),
 )
 _pat("locus-specificity-assessment", "Locus specificity (LOC)", "rollup", "points")
 _pat(
@@ -540,8 +586,16 @@ _pat(
     8.0,
     ("specificity_table",),
     (
-        _di("gene_specificity_for_phenotypes", "input"),
-        _di("testing.diagnostic_yield_for_phenotypes", "input"),
+        _di(
+            "gene_specificity_for_phenotypes",
+            "input",
+            path="locusPhenotypeSpecificity.geneSpecificity",
+        ),
+        _di(
+            "testing.diagnostic_yield_for_phenotypes",
+            "input",
+            path="locusPhenotypeSpecificity.diagnosticYield",
+        ),
     ),
 )
 _pat(
@@ -553,10 +607,10 @@ _pat(
     4.0,
     ("seg_point_tiers", "nonseg_flip"),
     (
-        _di("relatives", "input"),
-        _di("cosegregation_count", "input"),
-        _di("moi", "gate"),
-        _di("non_segregation", "gate"),
+        _di("relatives", "input", path="segregationObservation.relative"),
+        _di("cosegregation_count", "input", path="segregationObservation.genotype"),
+        _di("moi", "gate", path="proposition.modeOfInheritanceQualifier"),
+        _di("non_segregation", "gate", path="segregationObservation.affectedStatus"),
     ),
 )
 
@@ -568,7 +622,14 @@ _pat(
     "router",
     "route",
     params=("route_map",),
-    data_items=(_di("variant_type", "router", "VBC molecular_consequence, e.g. MISSENSE"),),
+    data_items=(
+        _di(
+            "variant_type",
+            "router",
+            "VBC molecular_consequence, e.g. MISSENSE",
+            path="variantConsequence.molecularConsequence",
+        ),
+    ),
 )
 _pat("missense-variant-assessment", "Missense variant (MIS)", "rollup", "points")
 _pat("null-variant-assessment", "Null / nonsense variant (NUL)", "rollup", "points")
@@ -596,7 +657,15 @@ _pat(
     # the TOOL is not in the code; the ruleset params configure the selectable set
     # of tools and each tool's band→points ranges.
     ("selectable_tools", "per_tool_bands", "selected_tool"),
-    (_di("predictor", "input", "selected from configured set"), _di("raw_score", "input")),
+    (
+        _di(
+            "predictor",
+            "input",
+            "selected from configured set",
+            path="inSilicoPrediction.predictor",
+        ),
+        _di("raw_score", "input", path="inSilicoPrediction.score"),
+    ),
 )
 _pat(
     "protein-impact-spectrum-assessment",
@@ -616,11 +685,36 @@ _pat(
     # differing only by the configured per-pathway award.
     ("pathway_awards", "fraction_table", "extension_table"),
     (
-        _di("decay_pathway", "input", "nmd | non_stop_decay | no_nmd | extension"),
-        _di("protein_fraction_lost", "input", "1.0 ⇒ 100% removed (truncation axis)"),
-        _di("extension_length_aa", "input", "non-native C-terminal extension"),
-        _di("alt_met_rescue", "input", "routes NMD → with/without rescue"),
-        _di("critical_domain_loss", "input", "SM7 alternative axis (deferred)"),
+        _di(
+            "decay_pathway",
+            "input",
+            "nmd | non_stop_decay | no_nmd | extension",
+            path="proteinConsequencePrediction.nmdPredicted",
+        ),
+        _di(
+            "protein_fraction_lost",
+            "input",
+            "1.0 ⇒ 100% removed (truncation axis)",
+            path="proteinConsequencePrediction.proteinFractionLost",
+        ),
+        _di(
+            "extension_length_aa",
+            "input",
+            "non-native C-terminal extension",
+            path="proteinConsequencePrediction.extensionBeyondNativeStop",
+        ),
+        _di(
+            "alt_met_rescue",
+            "input",
+            "routes NMD → with/without rescue",
+            path="proteinConsequencePrediction.alternativeStart",
+        ),
+        _di(
+            "critical_domain_loss",
+            "input",
+            "SM7 alternative axis (deferred)",
+            path="proteinConsequencePrediction.criticalDomainAffected",
+        ),
     ),
 )
 _pat(
@@ -632,9 +726,18 @@ _pat(
     6.0,
     ("tier_points",),
     (
-        _di("alt_start_present", "input"),
-        _di("alt_start_proven", "input", "proven | unproven"),
-        _di("position_downstream_of_vbc", "input"),
+        _di("alt_start_present", "input", path="proteinConsequencePrediction.alternativeStart"),
+        _di(
+            "alt_start_proven",
+            "input",
+            "proven | unproven",
+            path="proteinConsequencePrediction.alternativeStart",
+        ),
+        _di(
+            "position_downstream_of_vbc",
+            "input",
+            path="proteinConsequencePrediction.alternativeStart",
+        ),
     ),
 )
 _pat(
@@ -648,8 +751,13 @@ _pat(
     # start retains function vs full-length → benign-leaning.
     ("award",),
     (
-        _di("alt_met_functional_rescue", "input", "retains function vs full length"),
-        _di("no_plp_between_starts", "input"),
+        _di(
+            "alt_met_functional_rescue",
+            "input",
+            "retains function vs full length",
+            path="proteinConsequencePrediction.alternativeStart",
+        ),
+        _di("no_plp_between_starts", "input", path="proteinConsequencePrediction.alternativeStart"),
     ),
 )
 _pat(
@@ -661,9 +769,18 @@ _pat(
     6.0,
     ("tier_points",),
     (
-        _di("gencc_mechanism", "input", "Established/Likely/Suspected/Uncertain"),
-        _di("region_alteration", "input"),
-        _di("mechanism_match", "input"),
+        _di(
+            "gencc_mechanism",
+            "input",
+            "Established/Likely/Suspected/Uncertain",
+            path="evidence:molecularMechanismRecord.confidence",
+        ),
+        _di(
+            "region_alteration",
+            "input",
+            path="proteinConsequencePrediction.regionWithSomeEvidenceAffected",
+        ),
+        _di("mechanism_match", "input", path="criticalRegion.mechanismEvidence"),
     ),
 )
 _pat(
@@ -677,11 +794,23 @@ _pat(
     # or more mechanism-classification types (e.g. LOF) each with weighted values.
     ("tier_multipliers", "only_positive", "mechanism_bands"),
     (
-        _di("initial_points", "input", "the points being scaled"),
-        _di("exon_relevance", "input", "All/Most/Few"),
-        _di("mane_status", "gate"),
-        _di("mechanism_type", "input", "optional — required when a mechanism type is configured"),
-        _di("mechanism_class", "input", "optional — the classification value for that type"),
+        _di("initial_points", "input", "the points being scaled", path="line:_PRD_INIT.score"),
+        _di(
+            "exon_relevance", "input", "All/Most/Few", path="transcriptRelevance.exonRelevanceTier"
+        ),
+        _di("mane_status", "gate", path="transcriptRelevance.maneStatus"),
+        _di(
+            "mechanism_type",
+            "input",
+            "optional — required when a mechanism type is configured",
+            path="evidence:molecularMechanismRecord.mechanism",
+        ),
+        _di(
+            "mechanism_class",
+            "input",
+            "optional — the classification value for that type",
+            path="transcriptRelevance.mechanismClass",
+        ),
     ),
 )
 _pat(
@@ -692,7 +821,7 @@ _pat(
     0.0,
     3.0,
     ("predictor", "calibration_thresholds"),
-    (_di("splice_prediction", "input", "SpliceAI Δ 0.82"),),
+    (_di("splice_prediction", "input", "SpliceAI Δ 0.82", path="splicePrediction.scores"),),
 )
 _pat(
     "splice-assay-assessment",
@@ -702,7 +831,7 @@ _pat(
     0.0,
     6.0,
     ("calibration",),
-    (_di("aberrant_product_level", "input"),),
+    (_di("aberrant_product_level", "input", path="spliceAssayResult.aberrantProductLevel"),),
 )
 _pat(
     "functional-assay-assessment",
@@ -712,7 +841,15 @@ _pat(
     -8.0,
     8.0,
     ("calibration",),
-    (_di("assay_result", "input"), _di("calibrated_weight", "input", "OddsPath/MaveDB")),
+    (
+        _di("assay_result", "input", path="functionalAssayResult.result"),
+        _di(
+            "calibrated_weight",
+            "input",
+            "OddsPath/MaveDB",
+            path="functionalAssayResult.calibratedStrength",
+        ),
+    ),
 )
 _pat(
     "informative-variants-assessment",
@@ -728,19 +865,41 @@ _pat(
         "cap_max",
     ),
     (
-        _di("informative_variant", "input", "same codon, distinct nucleotide (SM 19)"),
-        _di("classification", "input", "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain"),
-        _di("aa", "router", "same | distinct amino-acid change vs the VBC"),
+        _di(
+            "informative_variant",
+            "input",
+            "same codon, distinct nucleotide (SM 19)",
+            path="informativeVariant.variant",
+        ),
+        _di(
+            "classification",
+            "input",
+            "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
+            path="informativeVariant.classification",
+        ),
+        _di(
+            "aa",
+            "router",
+            "same | distinct amino-acid change vs the VBC",
+            path="informativeVariant.aminoAcid",
+        ),
         _di(
             "grantham",
             "input",
             "informative variant's Grantham; VBC−INF selects distinct-AA groups",
+            path="informativeVariant.grantham",
         ),
-        _di("motif_qualifying", "input", "VBC-level: in a robust deleterious motif (SM 7)"),
+        _di(
+            "motif_qualifying",
+            "input",
+            "VBC-level: in a robust deleterious motif (SM 7)",
+            path="criticalRegion.kind",
+        ),
         _di(
             "star_rating",
             "gate",
             "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
+            path="informativeVariant.reviewStatus",
         ),
     ),
 )
@@ -785,8 +944,18 @@ _pat(
     "points",
     params=("per_case_points", "cap"),
     data_items=(
-        _di("case_group", "input", "the grouping cell (specificity x testing x ...)"),
-        _di("count", "input", "n unrelated cases/observations in this group"),
+        _di(
+            "case_group",
+            "input",
+            "the grouping cell (specificity x testing x ...)",
+            path="affectedCaseObservation.phenotypeSpecificity",
+        ),
+        _di(
+            "count",
+            "input",
+            "n unrelated cases/observations in this group",
+            path="affectedCaseObservation.case",
+        ),
     ),
 )
 _pat("moi-table-subtotal-assessment", "MOI/config subtotal roll-up", "rollup", "points")
@@ -796,7 +965,9 @@ _pat(
     "initial",
     "points",
     params=("band_thresholds",),
-    data_items=(_di("value", "input", "the banded value"),),
+    data_items=(
+        _di("value", "input", "the banded value", path="locusPhenotypeSpecificity.diagnosticYield"),
+    ),
 )
 
 

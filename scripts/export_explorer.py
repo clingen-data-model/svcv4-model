@@ -4,7 +4,7 @@ This is the spine of the explorer: it walks the master assessment registry
 (``svcv4_model.assessment``, specification ``svcv4:4.0``) from its root through
 every child and writes one nested tree. Each node carries its code, ruleset id,
 parent code, label and description, the group and ``methodType`` of the pattern
-it instantiates, that pattern's data items (key, role, example) and its output
+it instantiates, that pattern's data items (key, path, role, example) and its output
 kind.
 
 Only structure is exported. Practice-variant bundles, per-code pages and nav are
@@ -43,7 +43,7 @@ TREE_PATH = REPO_ROOT / "docs" / "_generated" / "explorer-tree.json"
 
 #: Version of the tree JSON contract that the map widget reads. Bump the minor
 #: version for added fields, the major version for renamed or removed ones.
-TREE_FORMAT = "0.1.0"
+TREE_FORMAT = "0.2.0"
 
 
 def _node(rs: Ruleset, depth: int, seen: set[str]) -> dict[str, Any]:
@@ -66,7 +66,8 @@ def _node(rs: Ruleset, depth: int, seen: set[str]) -> dict[str, Any]:
         "patternTitle": pattern.title,
         "outputKind": pattern.output_kind,
         "dataItems": [
-            {"key": di.key, "role": di.role, "example": di.example} for di in pattern.data_items
+            {"key": di.key, "path": di.path, "role": di.role, "example": di.example}
+            for di in pattern.data_items
         ],
         "children": kids,
     }

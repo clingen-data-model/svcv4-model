@@ -60,6 +60,7 @@ def test_node_fields_come_from_the_pattern(tree: dict) -> None:
         assert node["group"] == pattern.group
         assert node["outputKind"] == pattern.output_kind
         assert [d["key"] for d in node["dataItems"]] == [d.key for d in pattern.data_items]
+        assert [d["path"] for d in node["dataItems"]] == [d.path for d in pattern.data_items]
         assert node["kind"] == ("combining" if node["children"] else "leaf")
 
 
