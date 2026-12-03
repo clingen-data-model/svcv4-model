@@ -660,7 +660,7 @@ set to Explore › Variant-type pathways, as below.
 | Summary Table — `reference/summary-table.md` | Merge | Start here › SVCv4 in brief; map page (figure) | Short; restates the hierarchy found elsewhere. |
 | Variant-impact pathways — `reference/variant-impact-pathways.md` | Move | Explore › Variant-type pathways (index) | It is already the index for the ten variant-type pages. |
 | VA-Spec community profile — `reference/va-spec-profile.md` | Keep | Reference | Needs updating to VA-Spec 1.1.0 final (it still describes the ballot shape). |
-| Specialization & the registry — `reference/specialization.md` | Out of scope (§12, Q17) | — | Customizing the SVCv4 rules is held back for now. The explorer work does not touch this page or draw on it. |
+| Specialization & the registry — `reference/specialization.md` | Keep, unchanged | Reference | Customizing the SVCv4 rules is held back for now (§12, Q17). The page stays where it is; the explorer work does not touch it, draw on it or link to it. |
 | Core concepts — `reference/concepts.md` | Merge | Foundations › What is being classified (VBC, MDE, Gene, MOI); building blocks (the rest) | VBC, MDE, Gene and MOI become Foundations pages. Zygosity & phase and Case go to the Case record-type page; Cohort Allele Frequency to the gnomAD record type; DAFT to its data-item type; Gene-Disease Validity to its record type; Specification release stays out of scope (§12, Q17). |
 | Glossary — `reference/glossary.md` | Keep | Reference | Still needed; entries link to building-block pages. |
 | Presentations — `reference/presentations.md` | Keep | Reference | Unchanged. |
