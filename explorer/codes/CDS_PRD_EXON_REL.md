@@ -8,4 +8,4 @@ It reads:
 
 The rule sets the factors for each tier and mechanism; see Rules as documented.
 
-The adjustment applies to positive initial points only. Where the initial value is zero or negative, this line does not change it. The workflow pages note branches where the adjustment is not applied: in-frame indels in a simple sequence repeat, a proven functional alternative start, and duplications that include a terminal exon. In practice, check which transcript was assessed (its MANE status) and the exon-relevance tier, since a low tier can remove most or all of the initial points.
+The adjustment applies to positive initial points only. The mechanism part depends on the gene-disease validity of the MDE; the rule sets the level it requires. Where the initial value is zero or negative, this line does not change it. The workflow pages note branches where the adjustment is not applied: in-frame indels in a simple sequence repeat, a proven functional alternative start, and duplications that include a terminal exon. In practice, check which transcript was assessed (its MANE status) and the exon-relevance tier, since a low tier can remove most or all of the initial points.

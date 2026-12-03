@@ -2,4 +2,4 @@ A `NUL_PRD_INIT_PROT_IMP` line stands for the predicted effect of a null VBC on 
 
 It holds the `proteinConsequencePrediction` data item: `workflowPath` (the decay pathway, that is the branch taken), `proteinFractionLost`, `extensionBeyondNativeStop`, `alternativeStart.rescuePredicted` (whether an alternative start is predicted to rescue NMD), and `criticalDomainAffected`. The workflow pages treat the criticality of the lost amino acids as an alternative axis that is not yet modeled.
 
-In the practice bundles this evidence appears on one NUL_PRD_INIT line. Read `workflowPath` first, since it decides which of the other fields matter. These are initial points: `NUL_PRD_EXON_REL` scales them, and `NUL_PRD` carries the result.
+In the practice bundles the inputs for this spectrum are recorded on one `NUL_PRD_INIT` line, not on a line of this code. Read `workflowPath` first, since it decides which of the other fields matter. These are initial points: `NUL_PRD_EXON_REL` scales them, and `NUL_PRD` carries the result.

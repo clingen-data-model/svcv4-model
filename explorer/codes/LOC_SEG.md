@@ -7,4 +7,4 @@ It reads the data item `segregationObservation`: the relatives, their affected s
 - unaffected relatives who carry the VBC, for a recessive MDE;
 - non-segregation: a relative whose genotype and affected status do not fit the VBC causing the MDE.
 
-The rule sets how relatives are counted and the points. A co-segregating family supports pathogenicity; a non-segregating relative counts against it. Check the mode of inheritance and each relative's affected status, since these select the cell. The line is ND when no family data were found.
+The rule sets how relatives are counted and the points. A co-segregating family supports pathogenicity; a non-segregating relative counts against it. Check the mode of inheritance and each relative's affected status, since these select the cell. The line is ND when no family data were found. The practice bundles also carry lines coded `LOC_SEG_AD_AFF_HET` and `LOC_SEG_AR_AFF_BIAL`, which the registry does not define.

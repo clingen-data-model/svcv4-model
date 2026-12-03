@@ -6,4 +6,4 @@ It reads the data item `unaffectedIndividualObservation`: the age-matched penetr
 - low or unknown age-matched penetrance;
 - a recessive or X-linked MDE where the individual is heterozygous with no confirmed in-trans P/LP variant.
 
-The rule sets the points per cell. `CLN_UAF` can only count against pathogenicity, and it is not gated by `POP_FRQ`. Age-matched penetrance is what to check first: an unaffected carrier too young to show the MDE, or of a low-penetrance MDE, weighs less. The line is ND when no unaffected carriers with clinical details were found.
+The rule sets the points per cell. `CLN_UAF` can only count against pathogenicity, and it is not gated by `POP_FRQ`. Age-matched penetrance is what to check first: an unaffected carrier too young to show the MDE, or of an MDE with low or unknown penetrance, earns nothing. The line is ND when no unaffected carriers with clinical details were found.

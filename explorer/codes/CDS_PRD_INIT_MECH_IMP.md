@@ -8,4 +8,4 @@ It reads three inputs:
 
 The rule sets the points; see Rules as documented.
 
-In the practice bundles these inputs are recorded on one `CDS_PRD_INIT` line rather than on a separate `CDS_PRD_INIT_MECH_IMP` line. The `molecularMechanismRecord` record is also read by `CDS_PRD_EXON_REL`, so read the two lines together when the mechanism is in question. Like the other spectra, its points are initial points that `CDS_PRD_EXON_REL` scales.
+In the practice bundles the inputs for this spectrum are recorded on one `CDS_PRD_INIT` line, not on a line of this code. The `molecularMechanismRecord` record is also read by `CDS_PRD_EXON_REL`, so read the two lines together when the mechanism is in question. Like the other spectra, its points are initial points that `CDS_PRD_EXON_REL` scales.

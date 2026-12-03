@@ -6,4 +6,4 @@ It reads:
 - the `transcriptRelevance` DataItem: `exonRelevanceTier` (All, Most or Few), `maneStatus` (a gate), and `mechanismClass`;
 - the `molecularMechanismRecord` evidence record: `mechanism`, when a mechanism class is used.
 
-The factor applies to positive initial points only, and the uncertain and unlikely splice paths skip it. The rule sets the factor for each tier. When the line is scored, compare it with the initial points to see how much the exon's relevance reduced the predictive evidence.
+The factor applies to positive initial points only, and the uncertain and unlikely splice paths skip it. The mechanism part depends on the gene-disease validity of the MDE; the rule sets the level it requires. The rule sets the factor for each tier. When the line is scored, compare it with the initial points to see how much the exon's relevance reduced the predictive evidence.

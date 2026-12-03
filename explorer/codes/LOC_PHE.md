@@ -2,4 +2,4 @@ A `LOC_PHE` line records how specific the proband's phenotype is to the VBC's ge
 
 It reads the data item `locusPhenotypeSpecificity`: the gene specificity for the phenotypes (roughly the inverse of the number of genes known to cause them) and the diagnostic yield. Its cells are diagnostic-yield bands, from a yield too low to count, through low, moderate and high, to the highest. The rule sets the band boundaries and their points.
 
-Unlike every other clinical and locus code, `LOC_PHE` does not depend on the mode of inheritance. It is ND when no phenotype-specificity evidence was found. In practice, check the diagnostic yield first, since it selects the band.
+Unlike the other case workflows, `LOC_PHE` does not depend on the mode of inheritance. It is ND when no phenotype-specificity evidence was found. In practice, check the diagnostic yield first, since it selects the band.
