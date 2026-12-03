@@ -1,0 +1,1672 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "clinvar:177859": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:177859",
+      "name": "NM_206933.3(USH2A):c.12295-?_14133+?del",
+      "constraints": [
+        {
+          "type": "DefiningLocationConstraint",
+          "location": "#/variants/ga4gh:CX.tM09M3mPwQpD4pK1oERDoB5cLDUqVG9W/location",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            }
+          ],
+          "matchCharacteristic": {
+            "type": "MappableConcept",
+            "primaryCoding": {
+              "system": "ga4gh-gks-term:location-match",
+              "code": "is_within"
+            }
+          }
+        },
+        {
+          "type": "CopyChangeConstraint",
+          "copyChange": "loss"
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:CX.tM09M3mPwQpD4pK1oERDoB5cLDUqVG9W"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "177859"
+          },
+          "relation": "exactMatch"
+        }
+      ]
+    },
+    "ga4gh:CX.tM09M3mPwQpD4pK1oERDoB5cLDUqVG9W": {
+      "type": "CopyNumberChange",
+      "id": "ga4gh:CX.tM09M3mPwQpD4pK1oERDoB5cLDUqVG9W",
+      "digest": "tM09M3mPwQpD4pK1oERDoB5cLDUqVG9W",
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.qgaovNUiMC_EoYCp_dzy6vJv3yKahjfW",
+        "digest": "qgaovNUiMC_EoYCp_dzy6vJv3yKahjfW",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000001.11",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": [
+          null,
+          215670971
+        ],
+        "end": [
+          215675616,
+          null
+        ]
+      },
+      "copyChange": "loss"
+    },
+    "ga4gh:CX.qJQ_2Dih7sv9Bc8P02fxA331F0svhj2M": {
+      "type": "CopyNumberChange",
+      "id": "ga4gh:CX.qJQ_2Dih7sv9Bc8P02fxA331F0svhj2M",
+      "name": "gnomAD SV DEL_CHR1_311284BE",
+      "digest": "qJQ_2Dih7sv9Bc8P02fxA331F0svhj2M",
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.6zc2Nc_w9r18K-J-NcKgJbjC14j9hC4f",
+        "digest": "6zc2Nc_w9r18K-J-NcKgJbjC14j9hC4f",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000001.11",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 215669293,
+        "end": 215676587
+      },
+      "copyChange": "loss"
+    },
+    "clinvar:48342": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:48342",
+      "name": "NM_206933.4(USH2A):c.1000C>G (p.Arg334Gly)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.ettSah27e2w9mnR0tFGrmuVFCzb1mesn",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.ettSah27e2w9mnR0tFGrmuVFCzb1mesn"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "48342"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA143213"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "397517963"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.ettSah27e2w9mnR0tFGrmuVFCzb1mesn": {
+      "type": "Allele",
+      "id": "ga4gh:VA.ettSah27e2w9mnR0tFGrmuVFCzb1mesn",
+      "name": "NC_000001.11:g.216325448G>C",
+      "digest": "ettSah27e2w9mnR0tFGrmuVFCzb1mesn",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000001.11:216325447:G:C"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000001.11:g.216325448G>C"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "1-216325448-G-C"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.gj0Gt0-c30lAvnGAnHKPsHS8uZSvG5O3",
+        "digest": "gj0Gt0-c30lAvnGAnHKPsHS8uZSvG5O3",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000001.11",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 216325447,
+        "end": 216325448
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "C"
+      }
+    },
+    "clinvar:506273": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:506273",
+      "name": "NM_206933.4(USH2A):c.11241C>A (p.Tyr3747Ter)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.C_6DAH_LNe-mgpXEeBIp76KitcrqoikI",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.C_6DAH_LNe-mgpXEeBIp76KitcrqoikI"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "506273"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA1393780"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "777465132"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.C_6DAH_LNe-mgpXEeBIp76KitcrqoikI": {
+      "type": "Allele",
+      "id": "ga4gh:VA.C_6DAH_LNe-mgpXEeBIp76KitcrqoikI",
+      "name": "NC_000001.11:g.215758743G>T",
+      "digest": "C_6DAH_LNe-mgpXEeBIp76KitcrqoikI",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000001.11:215758742:G:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000001.11:g.215758743G>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "1-215758743-G-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.PHoxDbuY936YhYK4rUNscrm8fF_esMzx",
+        "digest": "PHoxDbuY936YhYK4rUNscrm8fF_esMzx",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000001.11",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 215758742,
+        "end": 215758743
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:12601": {
+      "type": "MappableConcept",
+      "id": "HGNC:12601",
+      "conceptType": "Gene",
+      "name": "USH2A",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:12601"
+      }
+    },
+    "MONDO:0019501": {
+      "type": "MappableConcept",
+      "id": "MONDO:0019501",
+      "conceptType": "Disease",
+      "name": "Usher syndrome",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0019501"
+      }
+    },
+    "HP:0000007": {
+      "type": "MappableConcept",
+      "id": "HP:0000007",
+      "name": "Autosomal recessive inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000007"
+      }
+    },
+    "NM_206933.3": {
+      "type": "MappableConcept",
+      "id": "NM_206933.3",
+      "conceptType": "Transcript",
+      "name": "NM_206933.3",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_206933.3"
+      }
+    },
+    "clinvar.trait:38085": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:38085",
+      "name": "Usher syndrome",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "Usher syndrome",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "CN469326"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://id.nlm.nih.gov/mesh/",
+            "code": "D052245"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0019501"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/gtr/",
+            "code": "GTR000569741"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/gtr/",
+            "code": "GTR000591289"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/gtr/",
+            "code": "GTR000592488"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/gtr/",
+            "code": "GTR000593050"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.omim.org/phenotypicSeries/",
+            "code": "PS276900"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "886"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "clinvar.trait:16789": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:16789",
+      "name": "not specified",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "not specified",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "CN169374"
+      }
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V20-USH2A.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V20-USH2A.proband-1",
+      "familyId": "PVS-V20-USH2A-FAM-1",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Congenital sensorineural hearing impairment",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0008527"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Bilateral sensorineural hearing impairment",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0008619"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Rod-cone dystrophy",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0000510"
+          }
+        }
+      ],
+      "testing": {
+        "method": "large hearing loss gene panel",
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "homozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000136"
+        }
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "title": "Laboratory for Molecular Medicine internal data, as summarized in ClinVar SCV000204167",
+          "urls": [
+            "https://www.ncbi.nlm.nih.gov/clinvar/variation/177859/"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:PVS-V20-USH2A.proband-2": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V20-USH2A.proband-2",
+      "familyId": "PVS-V20-USH2A-FAM-2",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Congenital sensorineural hearing impairment",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0008527"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Bilateral sensorineural hearing impairment",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0008619"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Rod-cone dystrophy",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0000510"
+          }
+        }
+      ],
+      "testing": {
+        "method": "large hearing loss gene panel",
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "compound heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000402"
+        }
+      },
+      "compoundHetVariant": {
+        "variant": "#/variants/clinvar:48342",
+        "phase": "in trans",
+        "phaseConfidence": "HIGH"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "title": "Laboratory for Molecular Medicine internal data, as summarized in ClinVar SCV000204167",
+          "urls": [
+            "https://www.ncbi.nlm.nih.gov/clinvar/variation/177859/"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:PVS-V20-USH2A.proband-3": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V20-USH2A.proband-3",
+      "familyId": "PVS-V20-USH2A-FAM-3",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Congenital sensorineural hearing impairment",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0008527"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Bilateral sensorineural hearing impairment",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0008619"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Rod-cone dystrophy",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0000510"
+          }
+        }
+      ],
+      "testing": {
+        "method": "large hearing loss gene panel",
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "compound heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000402"
+        }
+      },
+      "compoundHetVariant": {
+        "variant": "#/variants/clinvar:506273",
+        "phase": "in trans",
+        "phaseConfidence": "HIGH"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "title": "Laboratory for Molecular Medicine internal data, as summarized in ClinVar SCV000204167",
+          "urls": [
+            "https://www.ncbi.nlm.nih.gov/clinvar/variation/177859/"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:PVS-V20-USH2A.gnomad-sv": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V20-USH2A.gnomad-sv",
+      "name": "gnomAD SVs v4, DEL_CHR1_311284BE: 10 alleles",
+      "description": "gnomAD structural variant DEL_CHR1_311284BE (dataset gnomad_sv_r4), from the gnomAD browser API, 2026-11-27: a 7,294 bp deletion of chr1:215,669,294-215,676,587 (GRCh38), called by read depth alone, with no filters. It removes MANE exons 63 and 64, and its ends lie in introns 62 and 64. gnomAD gives no filtering allele frequency for SVs; the FAF on POP_FRQ is the PVS tab's.",
+      "focus": "#/variants/ga4gh:CX.qJQ_2Dih7sv9Bc8P02fxA331F0svhj2M",
+      "focusCount": 10,
+      "locusCount": 126058,
+      "alleleFrequency": 7.93e-05,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4sv:all",
+        "name": "gnomAD v4 SV genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD SVs",
+        "version": "4.1"
+      },
+      "subCohortFrequency": [
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:CX.qJQ_2Dih7sv9Bc8P02fxA331F0svhj2M",
+          "focusCount": 9,
+          "locusCount": 33808,
+          "alleleFrequency": 0.000266,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4sv:afr",
+            "name": "African/African American"
+          }
+        },
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:CX.qJQ_2Dih7sv9Bc8P02fxA331F0svhj2M",
+          "focusCount": 1,
+          "locusCount": 12584,
+          "alleleFrequency": 7.95e-05,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4sv:amr",
+            "name": "Admixed American"
+          }
+        }
+      ],
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/variant/DEL_CHR1_311284BE?dataset=gnomad_sv_r4"
+      ],
+      "ancillaryResults": {
+        "homozygotes": 0,
+        "svType": "DEL",
+        "svLength": 7294,
+        "gnomadConsequence": "lof"
+      },
+      "qualityMeasures": {
+        "filters": [],
+        "algorithms": [
+          "depth"
+        ],
+        "evidence": [
+          "RD"
+        ],
+        "qual": 570
+      }
+    },
+    "svcv4.record:USH2A-usher-syndrome.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:USH2A-usher-syndrome.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for USH2A and Usher syndrome, autosomal recessive, as given in the PVS v20 tab, entered with the calculator's biallelic setting. The PVS tab names no source for each value.",
+      "value": {
+        "gene": "#/concepts/HGNC:12601",
+        "condition": "#/concepts/MONDO:0019501",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "prevalence": {
+          "estimate": "1 in 30,000",
+          "value": 3.33e-05
+        },
+        "penetrance": 0.8,
+        "locusHeterogeneity": 0.3,
+        "allelicHeterogeneity": 0.2
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      }
+    },
+    "svcv4.record:USH2A.gnomad-cooccurrence": {
+      "type": "DataItem",
+      "id": "svcv4.record:USH2A.gnomad-cooccurrence",
+      "name": "variantCooccurrenceRecord",
+      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for USH2A, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%). gnomAD has no category for an exon deletion. The VBC is read as moderate missense or worse, the category whose predictive weight matches the VBC's +2.0 on CDS_PRD. c.11241C>A is a pLoF; c.1000C>G is a missense with REVEL 0.316 (Ensembl VEP 116), below gnomAD's REVEL tiers, so plain missense or worse. One row per proband's pair. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
+      "value": {
+        "gene": "#/concepts/HGNC:12601",
+        "dataset": "gnomAD",
+        "version": "2.1",
+        "individuals": 125748,
+        "alleleFrequencyCutoff": 0.005,
+        "combinations": [
+          {
+            "consequenceCombination": "pLoF + moderate missense or worse",
+            "inCis": 9,
+            "inTrans": 0,
+            "unphased": 4,
+            "likelihood": 3.18e-05
+          },
+          {
+            "consequenceCombination": "moderate missense or worse + missense or worse",
+            "inCis": 360,
+            "inTrans": 0,
+            "unphased": 19,
+            "likelihood": 0.000151
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "gnomAD variant co-occurrence"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://gnomad.broadinstitute.org/gene/ENSG00000042781?dataset=gnomad_r2_1"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:USH2A-usher-syndrome.diagnostic-yield": {
+      "type": "DataItem",
+      "id": "svcv4.record:USH2A-usher-syndrome.diagnostic-yield",
+      "name": "locusPhenotypeRecord",
+      "description": "Diagnostic yield of USH2A testing for the Usher syndrome phenotype (congenital bilateral sensorineural hearing loss and retinitis pigmentosa) once other genes are ruled out, as the PVS v20 tab gives it. The PVS tab gives no study, cohort size or confidence interval.",
+      "value": {
+        "gene": "#/concepts/HGNC:12601",
+        "condition": "#/concepts/MONDO:0019501",
+        "phenotypes": [
+          {
+            "type": "MappableConcept",
+            "name": "Congenital sensorineural hearing impairment",
+            "primaryCoding": {
+              "system": "HPO",
+              "code": "HP:0008527"
+            }
+          },
+          {
+            "type": "MappableConcept",
+            "name": "Bilateral sensorineural hearing impairment",
+            "primaryCoding": {
+              "system": "HPO",
+              "code": "HP:0008619"
+            }
+          },
+          {
+            "type": "MappableConcept",
+            "name": "Rod-cone dystrophy",
+            "primaryCoding": {
+              "system": "HPO",
+              "code": "HP:0000510"
+            }
+          }
+        ],
+        "phenotypeDefinition": "Congenital bilateral sensorineural hearing loss with retinitis pigmentosa, other genes ruled out",
+        "diagnosticYield": {
+          "estimate": "~60%",
+          "value": 0.6
+        }
+      }
+    },
+    "svcv4.record:PVS-V20-USH2A.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V20-USH2A.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP 116 annotation, in structural variant mode, of the smallest deletion that fits the PVS tab: from the last base of intron 64 to the first base of intron 62 (chr1:215,670,971-215,675,617, GRCh38). The breakpoints are unknown, so this span stands in for the VBC. The consequence is on the MANE Select transcript; the two other full-length models give the same. The coding and protein ranges are those of the two exons, from VEP's run on the exon span.",
+      "value": {
+        "variant": "#/variants/clinvar:177859",
+        "assembly": "GRCh38",
+        "input": "1 215670971 215675617 DEL",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "deletion",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0000159"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "ENST00000307340.8",
+            "refseq": "NM_206933.4",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:12601",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "feature_truncation",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001906"
+                }
+              },
+              {
+                "type": "MappableConcept",
+                "name": "coding_sequence_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001580"
+                }
+              },
+              {
+                "type": "MappableConcept",
+                "name": "intron_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001627"
+                }
+              }
+            ],
+            "impact": "HIGH",
+            "exons": "63-64/72",
+            "introns": "62-64/71",
+            "cdsRange": "12295-14133",
+            "proteinRange": "4099-4711"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:USH2A.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:USH2A.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "USH2A protein-coding transcripts in Ensembl release 116 (GRCh38), and whether each holds MANE exons 63 and 64 (chr1:215,674,100-215,675,616 and 215,670,972-215,671,293). Ensembl transcript ENST00000307340 matches the MANE Select RefSeq transcript NM_206933.4; the PVS tab names NM_206933.3, with the same coding coordinates for these exons. USH2A is on the minus strand, so exons are numbered from the high coordinate. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:12601",
+        "variant": "#/variants/clinvar:177859",
+        "transcripts": [
+          {
+            "id": "ENST00000674083.2",
+            "start": 215621576,
+            "end": 216423448,
+            "exonCount": 73,
+            "proteinLength": 5226,
+            "containsVbc": true,
+            "vbcExons": "63-64"
+          },
+          {
+            "id": "ENST00001141832.1",
+            "start": 215621576,
+            "end": 216423448,
+            "exonCount": 72,
+            "proteinLength": 5202,
+            "containsVbc": true,
+            "vbcExons": "63-64"
+          },
+          {
+            "id": "ENST00000307340.8",
+            "refseq": "NM_206933.4",
+            "maneSelect": true,
+            "start": 215622891,
+            "end": 216423448,
+            "exonCount": 72,
+            "proteinLength": 5202,
+            "containsVbc": true,
+            "vbcExons": "63-64"
+          },
+          {
+            "id": "ENST00000366942.4",
+            "start": 216173946,
+            "end": 216423448,
+            "exonCount": 21,
+            "proteinLength": 1546,
+            "containsVbc": false
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/USH2A?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:USH2A.clingen-dosage": {
+      "type": "DataItem",
+      "id": "svcv4.record:USH2A.clingen-dosage",
+      "name": "dosageSensitivityRecord",
+      "description": "ClinGen Dosage Sensitivity curation of USH2A, as in ClinGen's gene curation list (GRCh38) of 2026-11-27. Only haploinsufficiency is used here. ClinGen names MONDO:0010169, Usher syndrome type 2A, a narrower term than the MDE.",
+      "value": {
+        "gene": "#/concepts/HGNC:12601",
+        "condition": {
+          "type": "MappableConcept",
+          "name": "Usher syndrome type 2A",
+          "primaryCoding": {
+            "system": "MONDO",
+            "code": "MONDO:0010169"
+          }
+        },
+        "haploinsufficiency": {
+          "score": 30,
+          "description": "Gene associated with autosomal recessive phenotype"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Dosage Sensitivity curation"
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2016-08-22",
+          "contributor": {
+            "type": "Agent",
+            "name": "ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:12601"
+          ]
+        }
+      ]
+    },
+    "clinvar.submission:SCV000840528.4": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV000840528.4",
+      "description": "The p.Tyr3747X variant in USH2A is predicted to cause a premature stop codon in biologically-relevant-exon 58/72 that leads to a truncated or absent protein in a gene in which loss-of-function is an established mechanism (PVS1). The allele frequency of the p.Tyr3747X variant in the Ush2A gene is 0.017% (4/24020) of African chromosomes by the Genome Aggregation Database (http://gnomad.broadinstitute.org), which is a low enough frequency to award PM2_Supporting based on the thresholds defined by the ClinGen Hearing Loss Expert Panel for autosomal recessive hearing loss ( PM2_Supporting). This variant has been detected in 1 patient with hearing loss in trans with a suspected pathogenic variant (PM3_Supporting, Partners LMM internal data SCV000713838.1). In summary, this variant meets criteria to be classified as pathogenic for autosomal recessive Usher syndrome based on the ACMG/AMP criteria applied: PVS1, PM2_Supporting, PM3_Supporting.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV000840528-PATH",
+        "subject": "#/variants/clinvar:506273",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:38085",
+        "geneContextQualifier": "#/concepts/HGNC:12601",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000007"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen HL ACMG Specifications v1",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/ft/byid/vroiax8b/hearing_loss_acmg_specifications_v1_2018.pdf"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2022-12-11",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:506744",
+            "name": "ClinGen Hearing Loss Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2018-10-21",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:506744",
+            "name": "ClinGen Hearing Loss Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2018-09-17",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:506744",
+            "name": "ClinGen Hearing Loss Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/b7a55bd1-1f82-499f-acdf-a7a6884c636c"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "CN469326",
+            "xrefs": [
+              {
+                "system": "Orphanet",
+                "code": "ORPHA886"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV000065359.6": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV000065359.6",
+      "description": "Variant classified as Uncertain Significance - Favor Pathogenic. The p.Arg334Gly variant in USH2A has been identified by our laboratory in 1 Hispanic individual with hearing loss who did not carry a second variant in the USH2A gene. This va riant was absent from large population studies. Two different disease-causing am ino acid changes at codon 334 (p.Arg334Gln and p.Arg334Trp) have previously been reported in individuals with Usher syndrome (Adato 2000, Ouyang 2004, Baux 2007 , Yan 2016) suggesting that changes at this position may not be tolerated. Addit ionally, computational prediction tools and conservation analysis suggest that t he p.Arg334Gly variant may impact the protein; however this information is not p redictive enough to determine pathogenicity. In summary, while there is some sus picion for a pathogenic role, the clinical significance of the p.Arg334Gly varia nt is uncertain.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV000065359-PATH",
+        "subject": "#/variants/clinvar:48342",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:16789",
+        "geneContextQualifier": "#/concepts/HGNC:12601"
+      },
+      "direction": "neutral",
+      "quality": {
+        "type": "MappableConcept",
+        "name": "criteria provided"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Uncertain significance",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "uncertain significance"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "LMM Criteria",
+        "methodType": "clinical testing",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/24033266"
+          ],
+          "pmid": "24033266"
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2018-04-09",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:21766",
+            "name": "Laboratory for Molecular Medicine, Mass General Brigham Personalized Medicine"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2013-05-03",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:21766",
+            "name": "Laboratory for Molecular Medicine, Mass General Brigham Personalized Medicine"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2017-03-11",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:21766",
+            "name": "Laboratory for Molecular Medicine, Mass General Brigham Personalized Medicine"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/10738000"
+          ],
+          "pmid": "10738000"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/15025721"
+          ],
+          "pmid": "15025721"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/17405132"
+          ],
+          "pmid": "17405132"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/27344577"
+          ],
+          "pmid": "27344577"
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "criteria provided, single submitter"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "CN169374"
+          }
+        }
+      ]
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V20-USH2A": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V20-USH2A",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/clinvar:177859",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0019501",
+        "geneContextQualifier": "#/concepts/HGNC:12601",
+        "transcriptQualifier": "#/concepts/NM_206933.3",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000007",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by high penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000158"
+          }
+        }
+      },
+      "direction": "supports",
+      "score": 9.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "likely_pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V20-USH2A.proband-1",
+        "#/evidence/svcv4.record:PVS-V20-USH2A.proband-2",
+        "#/evidence/svcv4.record:PVS-V20-USH2A.proband-3",
+        "#/evidence/svcv4.record:PVS-V20-USH2A.gnomad-sv",
+        "#/evidence/svcv4.record:USH2A-usher-syndrome.epidemiology",
+        "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence",
+        "#/evidence/svcv4.record:USH2A-usher-syndrome.diagnostic-yield",
+        "#/evidence/svcv4.record:PVS-V20-USH2A.vep",
+        "#/evidence/svcv4.record:USH2A.transcripts",
+        "#/evidence/svcv4.record:USH2A.clingen-dosage",
+        "#/evidence/clinvar.submission:SCV000840528.4",
+        "#/evidence/clinvar.submission:SCV000065359.6",
+        "[USH2A gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 7.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "faf": 0.0001388,
+                        "confidenceLevel": 0.95,
+                        "group": "afr",
+                        "alleleCount": 9,
+                        "alleleNumber": 33808,
+                        "fafMethod": "inverse allele frequency (cardiodb.org), 9 in 33,808",
+                        "svMatchBasis": "deletes the same exons, 63 and 64; breakpoints in introns 62 and 64, by read depth",
+                        "dataset": "gnomAD SVs",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V20-USH2A.gnomad-sv"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.000707,
+                        "method": "calculator",
+                        "inheritance": "biallelic",
+                        "prevalence": "1 in 30,000",
+                        "penetrance": 0.8,
+                        "locusHeterogeneity": 0.3,
+                        "allelicHeterogeneity": 0.2,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:USH2A-usher-syndrome.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 5.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 5.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_BIAL_THOR_HOM:4.0",
+                        "name": "CLN_AFF_BIAL_THOR_HOM",
+                        "description": "Biallelic: homozygous VBC, thorough testing",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V20-USH2A.proband-1",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "homozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000136"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V20-USH2A.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_BIAL_UNCM_CTV:4.0",
+                        "name": "CLN_AFF_BIAL_UNCM_CTV",
+                        "description": "Biallelic: thorough testing, genotype likelihood above 0.0001 to 0.01, confirmed in trans with a VUS",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V20-USH2A.proband-2",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "compound heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000402"
+                              }
+                            },
+                            "secondAllele": {
+                              "variant": "#/variants/clinvar:48342",
+                              "classification": "VUS",
+                              "phase": "in trans",
+                              "phaseConfidence": "HIGH",
+                              "genotypeLikelihood": 0.000151
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V20-USH2A.proband-2",
+                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence/value/combinations/1",
+                              "#/evidence/clinvar.submission:SCV000065359.6"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_BIAL_RARE_CTP:4.0",
+                        "name": "CLN_AFF_BIAL_RARE_CTP",
+                        "description": "Biallelic: thorough testing, genotype likelihood 0.0001 or less, confirmed in trans with P/LP",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 3.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V20-USH2A.proband-3",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "compound heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000402"
+                              }
+                            },
+                            "secondAllele": {
+                              "variant": "#/variants/clinvar:506273",
+                              "classification": "LP",
+                              "phase": "in trans",
+                              "phaseConfidence": "HIGH",
+                              "genotypeLikelihood": 3.18e-05,
+                              "circularityChecked": true
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V20-USH2A.proband-3",
+                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence/value/combinations/0",
+                              "#/evidence/clinvar.submission:SCV000840528.4"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 2.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 2.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "locusPhenotypeSpecificity",
+                      "value": {
+                        "diagnosticYieldBand": "51-67%",
+                        "nonSegregationObserved": false,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:USH2A-usher-syndrome.diagnostic-yield"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 2.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_206933.3",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001906",
+                "changeType": "deletion",
+                "location": "exons and flanking introns",
+                "wholeGene": false,
+                "met1Affected": false,
+                "extent": "two whole exons (63 and 64)",
+                "framePreserved": true,
+                "nmdPredicted": false,
+                "entryWorkflows": [
+                  "single- or multi-exon deletion"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V20-USH2A.vep",
+                  "#/evidence/svcv4.record:USH2A.transcripts"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CDS:4.0",
+                "name": "CDS",
+                "description": "A VBC that alters the coding sequence without loss of the transcript",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 2.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_PRD_FXN:4.0",
+                    "name": "CDS_PRD_FXN",
+                    "description": "Held total of the coding-sequence prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 2.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_PRD:4.0",
+                        "name": "CDS_PRD",
+                        "description": "Coding-sequence predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 2.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:CDS_PRD_INIT:4.0",
+                            "name": "CDS_PRD_INIT",
+                            "description": "Initial points for a subgenic deletion not predicted to cause NMD",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 2.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "workflowPath": "single- or multi-exon deletion, first coding exon kept, NMD not predicted (violet path)",
+                                "assumedExtent": "from intron 62 to intron 64 (the PVS tab)",
+                                "breakpointsKnown": false,
+                                "framePreserved": true,
+                                "nmdPredicted": false,
+                                "alteredResidues": "4099-4711",
+                                "proteinFractionAltered": 0.118,
+                                "criticalDomainAffected": false,
+                                "initialPointsRow": "removes more than 10% of the protein",
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V20-USH2A.vep",
+                                  "#/evidence/svcv4.record:USH2A.transcripts"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:CDS_PRD_EXON_REL:4.0",
+                            "name": "CDS_PRD_EXON_REL",
+                            "description": "Disease-relevant transcripts with the VBC's exons, by mechanism",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": false,
+                                "mechanismClass": "Established",
+                                "notRelevant": [
+                                  {
+                                    "transcript": "ENST00000366942.4",
+                                    "reason": "isoform a: 21 exons, ends before MANE exon 22; not functionally equivalent"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:USH2A.transcripts",
+                                  "#/evidence/svcv4.record:USH2A.clingen-dosage",
+                                  "[USH2A gene-disease validity record]"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_FXN:4.0",
+                        "name": "CDS_FXN",
+                        "description": "Functional assays of the shortened protein",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_INF:4.0",
+                    "name": "CDS_INF",
+                    "description": "Other classified variants that remove a similar region",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1900 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI": {
+      "type": "Allele",
+      "id": "ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+      "name": "NC_000002.12:g.71669191G>A",
+      "digest": "su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000002.12:71669190:G:A"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000002.12:g.71669191G>A"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "2-71669191-G-A"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.DXwk1eF0Z55vIeiRaPiO7aZQ_9K-Tchb",
+        "digest": "DXwk1eF0Z55vIeiRaPiO7aZQ_9K-Tchb",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000002.12",
+          "refgetAccession": "SQ.pnAqCRBrTsUoBghSD1yp_jXWSmlbdh4g",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 71669190,
+        "end": 71669191
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "A"
+      }
+    },
+    "clinvar:2885593": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:2885593",
+      "name": "NM_001130987.2(DYSF):c.5626G>C (p.Asp1876His)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.Sf4KjgukYtrt5LlG5OEze7M-_-_3OT-8",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.Sf4KjgukYtrt5LlG5OEze7M-_-_3OT-8"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "2885593"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA347223076"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "398123794"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.Sf4KjgukYtrt5LlG5OEze7M-_-_3OT-8": {
+      "type": "Allele",
+      "id": "ga4gh:VA.Sf4KjgukYtrt5LlG5OEze7M-_-_3OT-8",
+      "name": "NC_000002.12:g.71669191G>C",
+      "digest": "Sf4KjgukYtrt5LlG5OEze7M-_-_3OT-8",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000002.12:71669190:G:C"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000002.12:g.71669191G>C"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "2-71669191-G-C"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.DXwk1eF0Z55vIeiRaPiO7aZQ_9K-Tchb",
+        "digest": "DXwk1eF0Z55vIeiRaPiO7aZQ_9K-Tchb",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000002.12",
+          "refgetAccession": "SQ.pnAqCRBrTsUoBghSD1yp_jXWSmlbdh4g",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 71669190,
+        "end": 71669191
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "C"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:3097": {
+      "type": "MappableConcept",
+      "id": "HGNC:3097",
+      "conceptType": "Gene",
+      "name": "DYSF",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:3097"
+      }
+    },
+    "MONDO:0015152": {
+      "type": "MappableConcept",
+      "id": "MONDO:0015152",
+      "conceptType": "Disease",
+      "name": "autosomal recessive limb-girdle muscular dystrophy",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0015152"
+      }
+    },
+    "HP:0000007": {
+      "type": "MappableConcept",
+      "id": "HP:0000007",
+      "name": "Autosomal recessive inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000007"
+      }
+    },
+    "NM_001130987.2": {
+      "type": "MappableConcept",
+      "id": "NM_001130987.2",
+      "conceptType": "Transcript",
+      "name": "NM_001130987.2",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_001130987.2"
+      }
+    },
+    "clinvar.trait:9484": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:9484",
+      "name": "Neuromuscular disease caused by qualitative or quantitative defects of dysferlin",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "Neuromuscular disease caused by qualitative or quantitative defects of dysferlin",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "C2931687"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0016145"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/books/",
+            "code": "NBK1303"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "207073"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V16-DYSF.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V16-DYSF.proband-1",
+      "familyId": "PVS-V16-DYSF-FAM-1",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Limb-girdle muscle weakness",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0003325"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Progressive",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0003676"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Absent muscle fiber dysferlin",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0030114"
+          }
+        }
+      ],
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "compoundHetVariant": {
+        "variant": "[DYSF LoF variant, proband 1]",
+        "phase": "in trans",
+        "phaseConfidence": "HIGH"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "pmid": "18853459",
+          "doi": "10.1002/humu.20910"
+        }
+      ]
+    },
+    "svcv4.record:PVS-V16-DYSF.proband-2": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V16-DYSF.proband-2",
+      "familyId": "PVS-V16-DYSF-FAM-2",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Limb-girdle muscle weakness",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0003325"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Progressive",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0003676"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Absent muscle fiber dysferlin",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0030114"
+          }
+        }
+      ],
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "compoundHetVariant": {
+        "variant": "[DYSF LoF variant, proband 2]",
+        "phase": "in trans",
+        "phaseConfidence": "LOW",
+        "phaseEvidence": "assumed"
+      }
+    },
+    "svcv4.record:PVS-V16-DYSF.proband-3": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V16-DYSF.proband-3",
+      "familyId": "PVS-V16-DYSF-FAM-3",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Limb-girdle muscle weakness",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0003325"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Progressive",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0003676"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Absent muscle fiber dysferlin",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0030114"
+          }
+        }
+      ],
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "homozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000136"
+        }
+      },
+      "consanguinityReported": "FALSE",
+      "members": [
+        {
+          "id": "PVS-V16-DYSF-FAM-3-sibling-1",
+          "relationship": "sibling",
+          "clinicalDiagnosis": "#/concepts/MONDO:0015152",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "homozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000136"
+            }
+          }
+        },
+        {
+          "id": "PVS-V16-DYSF-FAM-3-sibling-2",
+          "relationship": "sibling",
+          "clinicalDiagnosis": "#/concepts/MONDO:0015152",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "homozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000136"
+            }
+          }
+        },
+        {
+          "id": "PVS-V16-DYSF-FAM-3-sibling-3",
+          "relationship": "sibling",
+          "clinicalDiagnosis": "#/concepts/MONDO:0015152",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "homozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000136"
+            }
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "pmid": "11257469",
+          "doi": "10.1016/s0960-8966(00)00168-1"
+        }
+      ]
+    },
+    "svcv4.record:PVS-V16-DYSF.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V16-DYSF.gnomad",
+      "name": "gnomAD v4.1, DYSF c.5626G>A: 17 alleles",
+      "focus": "#/variants/ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+      "focusCount": 17,
+      "locusCount": 1608280,
+      "alleleFrequency": 1.057e-05,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "subCohortFrequency": [
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+          "focusCount": 4,
+          "locusCount": 44814,
+          "alleleFrequency": 8.926e-05,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4:joint:eas",
+            "name": "East Asian"
+          }
+        }
+      ],
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/variant/chr2-71669191-G-A?dataset=gnomad_r4"
+      ],
+      "ancillaryResults": {
+        "grpMaxFAF95": 2.981e-05,
+        "homozygotes": 0
+      }
+    },
+    "svcv4.record:DYSF-ar-lgmd.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:DYSF-ar-lgmd.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for DYSF and autosomal recessive limb-girdle muscular dystrophy, as given in the PVS v16 tab, entered with the calculator's biallelic setting as the PVS tab directs. The PVS tab names no source for each value.",
+      "value": {
+        "gene": "#/concepts/HGNC:3097",
+        "condition": "#/concepts/MONDO:0015152",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "prevalence": {
+          "estimate": "1 in 50,000",
+          "value": 2e-05
+        },
+        "penetrance": 0.85,
+        "locusHeterogeneity": 0.5,
+        "allelicHeterogeneity": 0.08
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      }
+    },
+    "svcv4.record:DYSF.gnomad-cooccurrence": {
+      "type": "DataItem",
+      "id": "svcv4.record:DYSF.gnomad-cooccurrence",
+      "name": "variantCooccurrenceRecord",
+      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for DYSF, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%). The VBC is a moderate missense (REVEL 0.819, between gnomAD's 0.773 and 0.932 cut-offs) and the PVS tab calls both second alleles pLoF, so both probands read the same row. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
+      "value": {
+        "gene": "#/concepts/HGNC:3097",
+        "dataset": "gnomAD",
+        "version": "2.1",
+        "individuals": 125748,
+        "alleleFrequencyCutoff": 0.005,
+        "combinations": [
+          {
+            "consequenceCombination": "pLoF + moderate missense or worse",
+            "inCis": 6,
+            "inTrans": 0,
+            "unphased": 1,
+            "likelihood": 7.95e-06
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "gnomAD variant co-occurrence"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://gnomad.broadinstitute.org/gene/ENSG00000135636?dataset=gnomad_r2_1"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:DYSF-ar-lgmd.diagnostic-yield": {
+      "type": "DataItem",
+      "id": "svcv4.record:DYSF-ar-lgmd.diagnostic-yield",
+      "name": "locusPhenotypeRecord",
+      "description": "Diagnostic yield of DYSF testing in individuals with progressive limb-girdle weakness and reduced or mislocalized full-length dysferlin. The PVS v16 tab puts this phenotype in the >82% band; it gives no study, cohort size or confidence interval.",
+      "value": {
+        "gene": "#/concepts/HGNC:3097",
+        "condition": "#/concepts/MONDO:0015152",
+        "phenotypes": [
+          {
+            "type": "MappableConcept",
+            "name": "Limb-girdle muscle weakness",
+            "primaryCoding": {
+              "system": "HPO",
+              "code": "HP:0003325"
+            }
+          },
+          {
+            "type": "MappableConcept",
+            "name": "Absent muscle fiber dysferlin",
+            "primaryCoding": {
+              "system": "HPO",
+              "code": "HP:0030114"
+            }
+          }
+        ],
+        "phenotypeDefinition": "Progressive limb-girdle weakness over at least 6 months, and reduced expression or membrane localization of full-length dysferlin in skeletal muscle (western blot or immunohistochemistry) or blood monocytes",
+        "diagnosticYield": {
+          "range": ">82%",
+          "low": 0.82
+        }
+      }
+    },
+    "svcv4.record:PVS-V16-DYSF.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V16-DYSF.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of DYSF c.5626G>A on GRCh38, with the consequence on the MANE Select transcript and on the MANE Plus Clinical transcript, whose numbering the literature uses; other transcripts are left out.",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000002.12:g.71669191G>A",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "SNV",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0001483"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_001130987.2",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:3097",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "missense_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001583"
+                }
+              }
+            ],
+            "impact": "MODERATE",
+            "exon": "50/56",
+            "cdsPosition": 5626,
+            "proteinPosition": 1876,
+            "aminoAcids": "D/N",
+            "codons": "Gac/Aac",
+            "hgvsc": "NM_001130987.2:c.5626G>A",
+            "hgvsp": "NP_001124459.1:p.Asp1876Asn"
+          },
+          {
+            "transcript": "NM_003494.4",
+            "manePlusClinical": true,
+            "gene": "#/concepts/HGNC:3097",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "missense_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001583"
+                }
+              }
+            ],
+            "impact": "MODERATE",
+            "exon": "49/55",
+            "cdsPosition": 5509,
+            "proteinPosition": 1837,
+            "aminoAcids": "D/N",
+            "codons": "Gac/Aac",
+            "hgvsc": "NM_003494.4:c.5509G>A",
+            "hgvsp": "NP_003485.1:p.Asp1837Asn"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V16-DYSF.revel": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V16-DYSF.revel",
+      "name": "REVEL, DYSF c.5626G>A",
+      "description": "REVEL score for DYSF c.5626G>A, as given in the PVS v16 tab; Ensembl VEP 116 gives the same. It falls in REVEL's 0.773 to 0.879 band, +2.0 points.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "REVEL",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.ajhg.2016.08.016"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+      "transcriptVariationContext": "#/concepts/NM_001130987.2",
+      "impactScore": 0.819
+    },
+    "svcv4.record:DYSF.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:DYSF.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "DYSF protein-coding transcripts in Ensembl release 116 (GRCh38), and whether each contains the VBC's position. Ensembl transcript ENST00000410020 matches the MANE Select RefSeq transcript NM_001130987.2, and ENST00000258104 the MANE Plus Clinical transcript NM_003494.4. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:3097",
+        "variant": "#/variants/ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+        "transcripts": [
+          {
+            "id": "ENST00000409582.8",
+            "start": 71453495,
+            "end": 71686763,
+            "exonCount": 56,
+            "containsVbc": true,
+            "vbcExon": 50
+          },
+          {
+            "id": "ENST00000409762.6",
+            "start": 71453495,
+            "end": 71686763,
+            "exonCount": 55,
+            "containsVbc": true,
+            "vbcExon": 49
+          },
+          {
+            "id": "ENST00000413539.7",
+            "start": 71453495,
+            "end": 71686763,
+            "exonCount": 56,
+            "containsVbc": true,
+            "vbcExon": 50
+          },
+          {
+            "id": "ENST00000429174.7",
+            "start": 71453495,
+            "end": 71686763,
+            "exonCount": 56,
+            "containsVbc": true,
+            "vbcExon": 50
+          },
+          {
+            "id": "ENST00001137207.1",
+            "start": 71453495,
+            "end": 71686763,
+            "exonCount": 55,
+            "containsVbc": true,
+            "vbcExon": 49
+          },
+          {
+            "id": "ENST00000258104.8",
+            "refseq": "NM_003494.4",
+            "manePlusClinical": true,
+            "start": 71453561,
+            "end": 71686763,
+            "exonCount": 55,
+            "containsVbc": true,
+            "vbcExon": 49
+          },
+          {
+            "id": "ENST00000410020.8",
+            "refseq": "#/concepts/NM_001130987.2",
+            "maneSelect": true,
+            "start": 71466699,
+            "end": 71686763,
+            "exonCount": 56,
+            "containsVbc": true,
+            "vbcExon": 50
+          },
+          {
+            "id": "ENST00000873664.1",
+            "start": 71466699,
+            "end": 71686763,
+            "exonCount": 55,
+            "containsVbc": true,
+            "vbcExon": 49
+          },
+          {
+            "id": "ENST00000394120.7",
+            "start": 71466702,
+            "end": 71686763,
+            "exonCount": 55,
+            "containsVbc": true,
+            "vbcExon": 49
+          },
+          {
+            "id": "ENST00000409366.6",
+            "start": 71466702,
+            "end": 71686763,
+            "exonCount": 56,
+            "containsVbc": true,
+            "vbcExon": 50
+          },
+          {
+            "id": "ENST00000409651.6",
+            "start": 71466702,
+            "end": 71686763,
+            "exonCount": 56,
+            "containsVbc": true,
+            "vbcExon": 50
+          },
+          {
+            "id": "ENST00000409744.6",
+            "start": 71466702,
+            "end": 71686763,
+            "exonCount": 55,
+            "containsVbc": true,
+            "vbcExon": 49
+          },
+          {
+            "id": "ENST00000410041.2",
+            "start": 71466702,
+            "end": 71686763,
+            "exonCount": 55,
+            "containsVbc": true,
+            "vbcExon": 49
+          },
+          {
+            "id": "ENST00000873665.1",
+            "start": 71466729,
+            "end": 71686763,
+            "exonCount": 56,
+            "containsVbc": true,
+            "vbcExon": 50
+          },
+          {
+            "id": "ENST00001130607.1",
+            "start": 71466729,
+            "end": 71472948,
+            "exonCount": 2,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000698057.1",
+            "start": 71568014,
+            "end": 71686750,
+            "exonCount": 33,
+            "containsVbc": true,
+            "vbcExon": 27
+          },
+          {
+            "id": "ENST00000698058.2",
+            "start": 71576262,
+            "end": 71686763,
+            "exonCount": 28,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000698059.2",
+            "start": 71576262,
+            "end": 71686763,
+            "exonCount": 29,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000475076.5",
+            "start": 71576268,
+            "end": 71600840,
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000479049.6",
+            "start": 71576899,
+            "end": 71686763,
+            "exonCount": 26,
+            "containsVbc": true,
+            "vbcExon": 20
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/DYSF?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:PVS-V16-DYSF.membrane-localization": {
+      "type": "ExperimentalVariantFunctionalImpactStudyResult",
+      "id": "svcv4.record:PVS-V16-DYSF.membrane-localization",
+      "name": "Dysferlin membrane localization, DYSF p.Asp1876Asn (p.Asp1837Asn)",
+      "description": "Membrane localization of dysferlin carrying the VBC's amino acid change, expressed in HEK293T cells and assayed by immunofluorescence and 2A assays (Tominaga et al., PMID 35028538). The paper names the change p.Asp1837Asn, on NM_003494.4; it is the same nucleotide change as NM_001130987.2:c.5626G>A. The variant protein did not reach the cell membrane. The PVS tab reports the LGMD VCEP's review of the assay: 3 validated pathogenic and 9 validated benign controls. The paper gives a qualitative result for this variant here, so the record has no functionalImpactScore.",
+      "focus": "#/variants/ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "dysferlin membrane localization assay",
+        "description": "Dysferlin variants expressed in HEK293T cells and assayed for membrane localization by immunofluorescence and 2A assays",
+        "reportedIn": {
+          "type": "Document",
+          "pmid": "35028538",
+          "doi": "10.1016/j.isci.2021.103667",
+          "title": "4-Phenylbutyrate restores localization and membrane repair to human dysferlin mutations"
+        }
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "pmid": "35028538",
+          "doi": "10.1016/j.isci.2021.103667"
+        }
+      ],
+      "ancillaryResults": {
+        "membraneLocalization": "did not reach the cell membrane"
+      },
+      "qualityMeasures": {
+        "pathogenicControls": 3,
+        "benignControls": 9,
+        "controlsReviewedBy": "ClinGen LGMD VCEP"
+      }
+    },
+    "svcv4.record:PVS-V16-DYSF.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V16-DYSF.spliceai",
+      "name": "SpliceAI, DYSF c.5626G>A",
+      "description": "SpliceAI delta scores for DYSF c.5626G>A on NM_001130987.2 (ENST00000410020.8), from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27. impactScore is the largest delta. All four are below SM 6's 0.1 threshold for an unlikely splice change; the lookup gives the same deltas on every DYSF transcript it scores.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+      "transcriptVariationContext": "#/concepts/NM_001130987.2",
+      "impactScore": 0.083,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "unlikely to affect splicing"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.0,
+        "acceptorLoss": 0.083,
+        "donorGain": 0.003,
+        "donorLoss": 0.082
+      }
+    },
+    "svcv4.record:PVS-V16-DYSF.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V16-DYSF.pangolin",
+      "name": "Pangolin, DYSF c.5626G>A",
+      "description": "Pangolin scores for DYSF c.5626G>A on NM_001130987.2, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27. impactScore is the largest absolute score (splice loss −0.040).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+      "transcriptVariationContext": "#/concepts/NM_001130987.2",
+      "impactScore": 0.04,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "unlikely to affect splicing"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.001,
+        "spliceLoss": -0.04
+      }
+    },
+    "clinvar.submission:SCV004511316.3": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV004511316.3",
+      "description": "This variant has not been reported in the literature in individuals affected with DYSF-related conditions. Advanced modeling of protein sequence and biophysical properties (such as structural, functional, and spatial information, amino acid conservation, physicochemical variation, residue mobility, and thermodynamic stability) performed at Invitae indicates that this missense variant is expected to disrupt DYSF protein function. This variant disrupts the p.Asp1837 amino acid residue in DYSF. Other variant(s) that disrupt this residue have been determined to be pathogenic (PMID: 11257469, 22194990). This suggests that this residue is clinically significant, and that variants that disrupt this residue are likely to be disease-causing. In summary, the currently available evidence indicates that the variant is pathogenic, but additional data are needed to prove that conclusively. Therefore, this variant has been classified as Likely Pathogenic. This sequence change replaces aspartic acid, which is acidic and polar, with histidine, which is basic and polar, at codon 1837 of the DYSF protein (p.Asp1837His). This variant is not present in population databases (gnomAD no frequency).",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV004511316-PATH",
+        "subject": "#/variants/clinvar:2885593",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:9484",
+        "geneContextQualifier": "#/concepts/HGNC:3097"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Likely",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "criteria provided"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Invitae Variant Classification Sherloc (09022015)",
+        "methodType": "clinical testing",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/28492532"
+          ],
+          "pmid": "28492532"
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2026-02-23",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2024-02-20",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2022-11-29",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/11257469"
+          ],
+          "pmid": "11257469"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/22194990"
+          ],
+          "pmid": "22194990"
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "criteria provided, single submitter"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C2931687",
+            "xrefs": [
+              {
+                "system": "MedGen",
+                "code": "C2931687"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "svcv4.record:PVS-V16-DYSF.spliceai-c5626GC": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V16-DYSF.spliceai-c5626GC",
+      "name": "SpliceAI, DYSF c.5626G>C",
+      "description": "SpliceAI delta scores for DYSF c.5626G>C on NM_001130987.2, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27. impactScore is the largest delta. The acceptor loss, 0.174, is in SM 6's uncertain range (0.1 to 0.2), so it is not settled that the variant acts through its amino acid change.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.Sf4KjgukYtrt5LlG5OEze7M-_-_3OT-8",
+      "transcriptVariationContext": "#/concepts/NM_001130987.2",
+      "impactScore": 0.174,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "uncertain effect on splicing"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.0,
+        "acceptorLoss": 0.174,
+        "donorGain": 0.004,
+        "donorLoss": 0.148
+      }
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V16-DYSF": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V16-DYSF",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.su3jmHQcxvvhVO4Nv5Mq94FHInePinUI",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0015152",
+        "geneContextQualifier": "#/concepts/HGNC:3097",
+        "transcriptQualifier": "#/concepts/NM_001130987.2",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000007",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by high penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000158"
+          }
+        }
+      },
+      "direction": "supports",
+      "score": 10.25,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V16-DYSF.proband-1",
+        "#/evidence/svcv4.record:PVS-V16-DYSF.proband-2",
+        "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3",
+        "#/evidence/svcv4.record:PVS-V16-DYSF.gnomad",
+        "#/evidence/svcv4.record:DYSF-ar-lgmd.epidemiology",
+        "#/evidence/svcv4.record:DYSF.gnomad-cooccurrence",
+        "#/evidence/svcv4.record:DYSF-ar-lgmd.diagnostic-yield",
+        "#/evidence/svcv4.record:PVS-V16-DYSF.vep",
+        "#/evidence/svcv4.record:PVS-V16-DYSF.revel",
+        "#/evidence/svcv4.record:DYSF.transcripts",
+        "#/evidence/svcv4.record:PVS-V16-DYSF.membrane-localization",
+        "#/evidence/svcv4.record:PVS-V16-DYSF.spliceai",
+        "#/evidence/svcv4.record:PVS-V16-DYSF.pangolin",
+        "#/evidence/clinvar.submission:SCV004511316.3",
+        "#/evidence/svcv4.record:PVS-V16-DYSF.spliceai-c5626GC",
+        "[DYSF gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 6.25,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "faf": 2.981e-05,
+                        "confidenceLevel": 0.95,
+                        "group": "eas",
+                        "alleleCount": 17,
+                        "alleleNumber": 1608280,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V16-DYSF.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.000274,
+                        "method": "calculator",
+                        "inheritance": "biallelic",
+                        "prevalence": "1 in 50,000",
+                        "penetrance": 0.85,
+                        "locusHeterogeneity": 0.5,
+                        "allelicHeterogeneity": 0.08,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:DYSF-ar-lgmd.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_HMZ:4.0",
+                    "name": "POP_HMZ",
+                    "description": "Homozygotes in a population database",
+                    "methodType": "count_times_points"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "not applicable",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "NA"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 2.25,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 2.25,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_BIAL_INCP_CTP:4.0",
+                        "name": "CLN_AFF_BIAL_INCP_CTP",
+                        "description": "Biallelic: not all relevant genes tested, or other causes not excluded; confirmed in trans with P/LP",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-1",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "LIMITED",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "compound heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000402"
+                              }
+                            },
+                            "secondAllele": {
+                              "variant": "[DYSF LoF variant, proband 1]",
+                              "classification": "P",
+                              "phase": "in trans",
+                              "phaseConfidence": "HIGH",
+                              "genotypeLikelihood": 7.95e-06,
+                              "circularityChecked": false
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V16-DYSF.proband-1",
+                              "#/evidence/svcv4.record:DYSF.gnomad-cooccurrence/value/combinations/0"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_BIAL_INCP_ATP:4.0",
+                        "name": "CLN_AFF_BIAL_INCP_ATP",
+                        "description": "Biallelic: not all relevant genes tested, or other causes not excluded; assumed in trans with P/LP",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 0.75,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-2",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "LIMITED",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "compound heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000402"
+                              }
+                            },
+                            "secondAllele": {
+                              "variant": "[DYSF LoF variant, proband 2]",
+                              "classification": "P",
+                              "phase": "in trans",
+                              "phaseConfidence": "LOW",
+                              "genotypeLikelihood": 7.95e-06,
+                              "circularityChecked": false
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V16-DYSF.proband-2",
+                              "#/evidence/svcv4.record:DYSF.gnomad-cooccurrence/value/combinations/0"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_BIAL_INCP_HOM:4.0",
+                        "name": "CLN_AFF_BIAL_INCP_HOM",
+                        "description": "Biallelic: not all relevant genes tested, or other causes not excluded; homozygous",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 0.5,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "LIMITED",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "homozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000136"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 4.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "locusPhenotypeSpecificity",
+                      "value": {
+                        "diagnosticYieldBand": ">82%",
+                        "nonSegregationObserved": false,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:DYSF-ar-lgmd.diagnostic-yield"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:LOC_SEG_AR_AFF_BIAL:4.0",
+                        "name": "LOC_SEG_AR_AFF_BIAL",
+                        "description": "Autosomal recessive: affected relative, homozygous or compound heterozygous",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 6.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3",
+                            "relative": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3/members/0",
+                            "relationship": "sibling",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "homozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000136"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3",
+                            "relative": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3/members/1",
+                            "relationship": "sibling",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "homozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000136"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3",
+                            "relative": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3/members/2",
+                            "relationship": "sibling",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "homozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000136"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 4.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_001130987.2",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001583",
+                "changeType": "substitution",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": true,
+                "entryWorkflows": [
+                  "missense"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V16-DYSF.vep"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:MIS:4.0",
+                "name": "MIS",
+                "description": "A missense VBC",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 4.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:MIS_PRD_FXN:4.0",
+                    "name": "MIS_PRD_FXN",
+                    "description": "Held total of the missense prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_PRD:4.0",
+                        "name": "MIS_PRD",
+                        "description": "Missense predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 2.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
+                            "name": "MIS_PRD_INIT_INSILICO",
+                            "description": "Initial points from one calibrated missense predictor, chosen in advance",
+                            "methodType": "table_range_lookup"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 2.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "inSilicoPrediction",
+                              "value": {
+                                "predictor": "REVEL",
+                                "score": 0.819,
+                                "chosenInAdvance": true,
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V16-DYSF.revel"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:MIS_PRD_EXON_REL:4.0",
+                            "name": "MIS_PRD_EXON_REL",
+                            "description": "How many disease-relevant transcripts contain the VBC's exon",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": false,
+                                "notRelevant": [
+                                  {
+                                    "transcript": "ENST00001130607.1",
+                                    "reason": "ends before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000475076.5",
+                                    "reason": "ends before the VBC's exon"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:DYSF.transcripts"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_FXN:4.0",
+                        "name": "MIS_FXN",
+                        "description": "Functional assays of the missense VBC",
+                        "methodType": "classify_and_combine"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 2.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "functionalAssayResult",
+                          "value": {
+                            "assayType": "dysferlin membrane localization in HEK293T cells (immunofluorescence and 2A assays)",
+                            "result": "did not reach the cell membrane",
+                            "controls": {
+                              "pathogenic": 3,
+                              "benign": 9
+                            },
+                            "calibratedStrength": "+2.0, lookup table for small experiments",
+                            "calibrationSource": "[LGMD VCEP review of the assay's controls]",
+                            "fidelityToMechanism": "measures loss of membrane localization; loss of function is the MDE's established mechanism",
+                            "measuresVbcConsequence": true,
+                            "contributing": true,
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V16-DYSF.membrane-localization"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:MIS_INF:4.0",
+                    "name": "MIS_INF",
+                    "description": "Other classified variants at the VBC's codon",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_INF_OTHER:4.0",
+                        "name": "MIS_INF_OTHER",
+                        "description": "Informative variant meeting none of the four rows",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:2885593",
+                            "classification": "LP",
+                            "reviewStatus": "1 star",
+                            "circularityChecked": true,
+                            "circularityAvoided": false,
+                            "distinctFromVbc": true,
+                            "aminoAcid": "p.Asp1876His",
+                            "grantham": 81,
+                            "granthamVbc": 23,
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV004511316.3",
+                              "#/evidence/svcv4.record:PVS-V16-DYSF.spliceai-c5626GC"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": false
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:SPL:4.0",
+                "name": "SPL",
+                "description": "A VBC that acts by altering splicing",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "disputes",
+              "scoreOfEvidenceProvided": -1.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:SPL_PRD_SPA_FXN:4.0",
+                    "name": "SPL_PRD_SPA_FXN",
+                    "description": "Held total of splice prediction, splice assay and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "disputes",
+                  "scoreOfEvidenceProvided": -1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:SPL_PRD_SPA:4.0",
+                        "name": "SPL_PRD_SPA",
+                        "description": "Held total of splice prediction and splice assay",
+                        "methodType": "sum_with_cap"
+                      },
+                      "directionOfEvidenceProvided": "disputes",
+                      "scoreOfEvidenceProvided": -1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:SPL_PRD:4.0",
+                            "name": "SPL_PRD",
+                            "description": "Splice predictive evidence after exon relevance",
+                            "methodType": "product"
+                          },
+                          "directionOfEvidenceProvided": "disputes",
+                          "scoreOfEvidenceProvided": -1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "EvidenceLine",
+                              "specifiedBy": {
+                                "type": "Method",
+                                "id": "svcv4:SPL_PRD_INIT:4.0",
+                                "name": "SPL_PRD_INIT",
+                                "description": "Initial points from the predicted splice outcome",
+                                "methodType": "value_by_path"
+                              },
+                              "directionOfEvidenceProvided": "disputes",
+                              "scoreOfEvidenceProvided": -1.0,
+                              "hasEvidenceItems": [
+                                {
+                                  "type": "DataItem",
+                                  "name": "proteinConsequencePrediction",
+                                  "value": {
+                                    "workflowPath": "missense, splice impact unlikely (lower violet path)",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V16-DYSF.spliceai",
+                                      "#/evidence/svcv4.record:PVS-V16-DYSF.pangolin"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "DataItem",
+                                  "name": "splicePrediction",
+                                  "value": {
+                                    "predictor": "SpliceAI",
+                                    "scores": {
+                                      "acceptorGain": 0.0,
+                                      "acceptorLoss": 0.083,
+                                      "donorGain": 0.003,
+                                      "donorLoss": 0.082
+                                    },
+                                    "predictedOutcome": "unlikely",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V16-DYSF.spliceai"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "DataItem",
+                                  "name": "splicePrediction",
+                                  "value": {
+                                    "predictor": "Pangolin",
+                                    "scores": {
+                                      "spliceGain": 0.001,
+                                      "spliceLoss": -0.04
+                                    },
+                                    "predictedOutcome": "unlikely",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V16-DYSF.pangolin"
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "EvidenceLine",
+                              "specifiedBy": {
+                                "type": "Method",
+                                "id": "svcv4:SPL_PRD_EXON_REL:4.0",
+                                "name": "SPL_PRD_EXON_REL",
+                                "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                                "methodType": "category_multiplier"
+                              },
+                              "evidenceOutcome": {
+                                "type": "MappableConcept",
+                                "name": "not applicable",
+                                "primaryCoding": {
+                                  "system": "SVCv4",
+                                  "code": "NA"
+                                }
+                              },
+                              "directionOfEvidenceProvided": "neutral"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:SPL_SPA:4.0",
+                            "name": "SPL_SPA",
+                            "description": "RNA or minigene assays of the VBC's effect on splicing",
+                            "methodType": "value_by_path"
+                          },
+                          "evidenceOutcome": {
+                            "type": "MappableConcept",
+                            "name": "no data",
+                            "primaryCoding": {
+                              "system": "SVCv4",
+                              "code": "ND"
+                            }
+                          },
+                          "directionOfEvidenceProvided": "neutral"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:SPL_FXN:4.0",
+                        "name": "SPL_FXN",
+                        "description": "Functional assays of the splice VBC's protein",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "not applicable",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "NA"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:SPL_INF:4.0",
+                    "name": "SPL_INF",
+                    "description": "Other classified variants that inform the splice VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1221 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.KiIggkcIW2JGziPlBexLh8tdXm9_whdt": {
+      "type": "Allele",
+      "id": "ga4gh:VA.KiIggkcIW2JGziPlBexLh8tdXm9_whdt",
+      "name": "NC_000015.10:g.34792536dup",
+      "digest": "KiIggkcIW2JGziPlBexLh8tdXm9_whdt",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000015.10:34792535:T:TT"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000015.10:g.34792536dup"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "15-34792535-G-GT"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.XIzoRpmbv6JMjL3wj2D_nQ9RRZZl-ENx",
+        "digest": "XIzoRpmbv6JMjL3wj2D_nQ9RRZZl-ENx",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000015.10",
+          "refgetAccession": "SQ.AsXvWL1-2i5U_buw6_niVIxD6zTbAuS6",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 34792535,
+        "end": 34792536
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 2,
+        "sequence": "TT",
+        "repeatSubunitLength": 1
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:143": {
+      "type": "MappableConcept",
+      "id": "HGNC:143",
+      "conceptType": "Gene",
+      "name": "ACTC1",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:143"
+      }
+    },
+    "MONDO:0005045": {
+      "type": "MappableConcept",
+      "id": "MONDO:0005045",
+      "conceptType": "Disease",
+      "name": "hypertrophic cardiomyopathy",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0005045"
+      }
+    },
+    "HP:0000006": {
+      "type": "MappableConcept",
+      "id": "HP:0000006",
+      "name": "Autosomal dominant inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000006"
+      }
+    },
+    "NM_005159.5": {
+      "type": "MappableConcept",
+      "id": "NM_005159.5",
+      "conceptType": "Transcript",
+      "name": "NM_005159.5",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_005159.5"
+      }
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V1-ACTC1.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V1-ACTC1.proband-1",
+      "familyId": "PVS-V1-ACTC1-FAM-1",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Hypertrophic cardiomyopathy",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001639"
+          }
+        }
+      ],
+      "clinicalDiagnosis": "#/concepts/MONDO:0005045",
+      "testing": {
+        "coversAllGenesRelevantToMde": "TRUE",
+        "nonGeneticEtiologyExcluded": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "FALSE",
+      "reportedIn": "[case report]"
+    },
+    "svcv4.record:PVS-V1-ACTC1.proband-2": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V1-ACTC1.proband-2",
+      "familyId": "PVS-V1-ACTC1-FAM-2",
+      "excludedPhenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Hypertrophic cardiomyopathy",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001639"
+          }
+        }
+      ],
+      "familyHistory": [
+        {
+          "type": "MappableConcept",
+          "name": "Dilated cardiomyopathy",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001644"
+          }
+        }
+      ],
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "reportedIn": "[case report]"
+    },
+    "svcv4.record:PVS-V1-ACTC1.proband-3": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V1-ACTC1.proband-3",
+      "familyId": "PVS-V1-ACTC1-FAM-3",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Hypertrophic cardiomyopathy",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001639"
+          }
+        }
+      ],
+      "clinicalDiagnosis": "#/concepts/MONDO:0005045",
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "TRUE",
+      "additionalVariants": [
+        {
+          "variant": "[MYBPC3 LoF variant]",
+          "gene": {
+            "type": "MappableConcept",
+            "conceptType": "Gene",
+            "name": "MYBPC3",
+            "primaryCoding": {
+              "system": "HGNC",
+              "code": "HGNC:7551"
+            }
+          },
+          "molecularConsequence": "loss of function"
+        }
+      ],
+      "reportedIn": "[case report]"
+    },
+    "svcv4.record:PVS-V1-ACTC1.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V1-ACTC1.gnomad",
+      "name": "gnomAD v4.1, ACTC1 c.488dup: two alleles",
+      "description": "gnomAD v4.1 joint (exomes and genomes) frequency of 15-34792535-G-GT, from the gnomAD browser API, 2026-11-27. Both alleles are in exomes of European (non-Finnish) XX individuals; there is no genome call. No homozygotes. The group maximum FAF (95%) is 2.8e−7, in the European (non-Finnish) group.",
+      "focus": "#/variants/ga4gh:VA.KiIggkcIW2JGziPlBexLh8tdXm9_whdt",
+      "focusCount": 2,
+      "locusCount": 1614150,
+      "alleleFrequency": 1.24e-06,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "subCohortFrequency": [
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:VA.KiIggkcIW2JGziPlBexLh8tdXm9_whdt",
+          "focusCount": 2,
+          "locusCount": 1180026,
+          "alleleFrequency": 1.69e-06,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4:joint:nfe",
+            "name": "European (non-Finnish)"
+          }
+        }
+      ],
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/variant/chr15-34792535-G-GT?dataset=gnomad_r4"
+      ],
+      "ancillaryResults": {
+        "grpMaxFAF95": 2.8e-07,
+        "homozygotes": 0
+      }
+    },
+    "svcv4.record:ACTC1-hypertrophic-cardiomyopathy.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:ACTC1-hypertrophic-cardiomyopathy.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for ACTC1 and hypertrophic cardiomyopathy, autosomal dominant, as given in the PVS v1 tab. The PVS tab names no source for each value. It also says ACTC1 accounts for under 3% of HCM; the locus heterogeneity entered, 0.05, is above that, the high side SM 3 asks for.",
+      "value": {
+        "gene": "#/concepts/HGNC:143",
+        "condition": "#/concepts/MONDO:0005045",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "prevalence": {
+          "estimate": "1 in 200",
+          "value": 0.005
+        },
+        "penetrance": 0.4,
+        "locusHeterogeneity": 0.05,
+        "allelicHeterogeneity": 0.1
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      }
+    },
+    "svcv4.record:ACTC1-hypertrophic-cardiomyopathy.diagnostic-yield": {
+      "type": "DataItem",
+      "id": "svcv4.record:ACTC1-hypertrophic-cardiomyopathy.diagnostic-yield",
+      "name": "locusPhenotypeRecord",
+      "description": "The share of hypertrophic cardiomyopathy explained by ACTC1, which is the diagnostic yield of ACTC1 in HCM. The PVS v1 tab gives under 3%, with no study, testing method, cohort size or confidence interval.",
+      "value": {
+        "gene": "#/concepts/HGNC:143",
+        "condition": "#/concepts/MONDO:0005045",
+        "phenotypes": [
+          {
+            "type": "MappableConcept",
+            "name": "Hypertrophic cardiomyopathy",
+            "primaryCoding": {
+              "system": "HPO",
+              "code": "HP:0001639"
+            }
+          }
+        ],
+        "phenotypeDefinition": "Clinical diagnosis of hypertrophic cardiomyopathy",
+        "diagnosticYield": {
+          "range": "<3%",
+          "high": 0.03
+        }
+      }
+    },
+    "svcv4.record:PVS-V1-ACTC1.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V1-ACTC1.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of ACTC1 c.488dup on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. The new reading frame ends at codon 169, in exon 4, worked from the Ensembl CDS of ENST00000290378.6; that is more than 50 nt before the last exon junction (c.990/991), so NMD is predicted.",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.KiIggkcIW2JGziPlBexLh8tdXm9_whdt",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000015.10:g.34792536dup",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "insertion",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0000667"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_005159.5",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:143",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "frameshift_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001589"
+                }
+              }
+            ],
+            "impact": "HIGH",
+            "exon": "4/7",
+            "cdsPosition": "487-488",
+            "proteinPosition": 163,
+            "aminoAcids": "H/QX",
+            "codons": "cac/cAac",
+            "hgvsc": "NM_005159.5:c.488dup",
+            "hgvsp": "NP_005150.1:p.His163GlnfsTer7",
+            "nmd": {
+              "predicted": true,
+              "ptcExon": "4/7",
+              "novelAminoAcids": 7
+            }
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V1-ACTC1.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V1-ACTC1.spliceai",
+      "name": "SpliceAI, ACTC1 c.488dup",
+      "description": "SpliceAI delta scores for ACTC1 c.488dup, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_005159.5 (ENST00000290378.6). impactScore is the largest delta. The PVS v1 tab says no splicing impact is predicted.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.KiIggkcIW2JGziPlBexLh8tdXm9_whdt",
+      "transcriptVariationContext": "#/concepts/NM_005159.5",
+      "impactScore": 0.002,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.002,
+        "acceptorLoss": 0.001,
+        "donorGain": 0.0,
+        "donorLoss": 0.002
+      }
+    },
+    "svcv4.record:PVS-V1-ACTC1.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V1-ACTC1.pangolin",
+      "name": "Pangolin, ACTC1 c.488dup",
+      "description": "Pangolin scores for ACTC1 c.488dup, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_005159.5 (ENST00000290378.6). impactScore is the largest absolute score (splice loss −0.030).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.KiIggkcIW2JGziPlBexLh8tdXm9_whdt",
+      "transcriptVariationContext": "#/concepts/NM_005159.5",
+      "impactScore": 0.03,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.005,
+        "spliceLoss": -0.03
+      }
+    },
+    "svcv4.record:ACTC1.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:ACTC1.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "ACTC1 protein-coding transcripts in Ensembl release 116 (GRCh38), and whether each contains the VBC's position. Ensembl transcript ENST00000290378 matches the MANE Select RefSeq transcript NM_005159.5. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:143",
+        "variant": "#/variants/ga4gh:VA.KiIggkcIW2JGziPlBexLh8tdXm9_whdt",
+        "transcripts": [
+          {
+            "id": "ENST00000868405.1",
+            "start": 34790224,
+            "end": 34795549,
+            "exonCount": 6,
+            "containsVbc": true,
+            "vbcExon": 3
+          },
+          {
+            "id": "ENST00000713613.2",
+            "start": 34790225,
+            "end": 34795717,
+            "exonCount": 8,
+            "containsVbc": true,
+            "vbcExon": 5
+          },
+          {
+            "id": "ENST00000868406.2",
+            "start": 34790225,
+            "end": 34795717,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000868407.2",
+            "start": 34790225,
+            "end": 34795717,
+            "exonCount": 6,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000868408.2",
+            "start": 34790225,
+            "end": 34795717,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000920920.1",
+            "start": 34790225,
+            "end": 34795717,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00001102908.1",
+            "start": 34790225,
+            "end": 34795717,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000953689.2",
+            "start": 34790229,
+            "end": 34795717,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000290378.6",
+            "refseq": "#/concepts/NM_005159.5",
+            "maneSelect": true,
+            "start": 34790230,
+            "end": 34795549,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000713615.2",
+            "start": 34790230,
+            "end": 34795717,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000713616.2",
+            "start": 34790230,
+            "end": 34795717,
+            "exonCount": 6,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00001134467.1",
+            "start": 34790230,
+            "end": 34795717,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000953688.1",
+            "start": 34790231,
+            "end": 34795912,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00001013114.1",
+            "start": 34790231,
+            "end": 34795717,
+            "exonCount": 6,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00001013126.1",
+            "start": 34790231,
+            "end": 34795717,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00001013129.1",
+            "start": 34790231,
+            "end": 34795717,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000713610.2",
+            "start": 34790250,
+            "end": 34795354,
+            "exonCount": 7,
+            "containsVbc": true,
+            "vbcExon": 4
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/ACTC1?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:ACTC1.exon-expression": {
+      "type": "DataItem",
+      "id": "svcv4.record:ACTC1.exon-expression",
+      "name": "exonExpressionRecord",
+      "description": "Expression of the VBC's exon (MANE exon 4, GRCh38 34792408-34792569) as gnomAD's pext score: the share of the gene's expression, by tissue, from transcripts that include the exon. From the gnomAD browser API (GRCh38), 2026-11-27. Every coding exon of ACTC1 has the same values. GTEx has the MANE Select transcript at 3,910 TPM in heart left ventricle; the Ensembl 116 model that skips exon 4 is not in GTEx's annotation.",
+      "value": {
+        "gene": "#/concepts/HGNC:143",
+        "exon": {
+          "transcript": "#/concepts/NM_005159.5",
+          "number": 4,
+          "start": 34792408,
+          "end": 34792569
+        },
+        "pext": {
+          "mean": 0.995,
+          "heartLeftVentricle": 0.99,
+          "heartAtrialAppendage": 0.984
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "pext",
+        "description": "Proportion expressed across transcripts (Cummings et al. 2020)",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1038/s41586-020-2329-2"
+        }
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://gnomad.broadinstitute.org/gene/ENSG00000159251?dataset=gnomad_r4"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:ACTC1.clingen-dosage": {
+      "type": "DataItem",
+      "id": "svcv4.record:ACTC1.clingen-dosage",
+      "name": "dosageSensitivityRecord",
+      "description": "ClinGen Dosage Sensitivity curation of ACTC1, as in ClinGen's gene curation list (GRCh38) of 2026-11-27. Only haploinsufficiency is used here. ClinGen curates it for cardiogenetic disease (MONDO:0100547), not for the MDE.",
+      "value": {
+        "gene": "#/concepts/HGNC:143",
+        "haploinsufficiency": {
+          "score": 1,
+          "description": "Little evidence for dosage pathogenicity"
+        },
+        "supportingPublications": [
+          "PMID:17947298",
+          "PMID:34495297",
+          "PMID:32233023"
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Dosage Sensitivity curation"
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2024-09-10",
+          "contributor": {
+            "type": "Agent",
+            "name": "ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:143"
+          ]
+        }
+      ]
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V1-ACTC1": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V1-ACTC1",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.KiIggkcIW2JGziPlBexLh8tdXm9_whdt",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0005045",
+        "geneContextQualifier": "#/concepts/HGNC:143",
+        "transcriptQualifier": "#/concepts/NM_005159.5",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by moderate penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000159"
+          }
+        }
+      },
+      "direction": "neutral",
+      "score": 0.5,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "VUS-Low",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "vus_low"
+        },
+        "mappings": [
+          {
+            "coding": {
+              "system": "SVCv4",
+              "code": "variant_of_uncertain_significance",
+              "name": "Variant of uncertain significance"
+            },
+            "relation": "broadMatch"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-1",
+        "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-2",
+        "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-3",
+        "#/evidence/svcv4.record:PVS-V1-ACTC1.gnomad",
+        "#/evidence/svcv4.record:ACTC1-hypertrophic-cardiomyopathy.epidemiology",
+        "#/evidence/svcv4.record:ACTC1-hypertrophic-cardiomyopathy.diagnostic-yield",
+        "#/evidence/svcv4.record:PVS-V1-ACTC1.vep",
+        "#/evidence/svcv4.record:PVS-V1-ACTC1.spliceai",
+        "#/evidence/svcv4.record:PVS-V1-ACTC1.pangolin",
+        "#/evidence/svcv4.record:ACTC1.transcripts",
+        "#/evidence/svcv4.record:ACTC1.exon-expression",
+        "#/evidence/svcv4.record:ACTC1.clingen-dosage",
+        "[ACTC1 gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 0.5,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "faf": 2.8e-07,
+                        "alleleCount": 2,
+                        "alleleNumber": 1614150,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V1-ACTC1.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 3.125e-05,
+                        "method": "calculator",
+                        "prevalence": "1 in 200",
+                        "penetrance": 0.4,
+                        "locusHeterogeneity": 0.05,
+                        "allelicHeterogeneity": 0.1,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:ACTC1-hypertrophic-cardiomyopathy.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 0.5,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 0.5,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_CONS_THOR:4.0",
+                        "name": "CLN_AFF_MONO_CONS_THOR",
+                        "description": "Monoallelic: consistent phenotype, thorough testing",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 0.5,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-1",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "nonGeneticCauseExcluded": true,
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_ALT:4.0",
+                        "name": "CLN_AFF_MONO_ALT",
+                        "description": "Monoallelic: a P/LP variant in another gene explains the phenotype",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-3",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "additionalVariantOfInterest": "P/LP in another gene, explains the phenotype",
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-3"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_UAF:4.0",
+                    "name": "CLN_UAF",
+                    "description": "Unaffected individuals of an age when the MDE would show",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_UAF_LOW:4.0",
+                        "name": "CLN_UAF_LOW",
+                        "description": "Unaffected: age-matched penetrance under 80%",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "unaffectedIndividualObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-2",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "ageMatchedPenetrance": "under 80%",
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-2",
+                              "#/evidence/svcv4.record:ACTC1-hypertrophic-cardiomyopathy.epidemiology"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_ALT:4.0",
+                    "name": "CLN_ALT",
+                    "description": "Affected individuals with another P/LP variant that explains the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "not applicable",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "NA"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alternativeCauseObservation",
+                      "value": {
+                        "case": "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-3",
+                        "alternativeVariant": {
+                          "variant": "[MYBPC3 LoF variant]",
+                          "gene": {
+                            "type": "MappableConcept",
+                            "conceptType": "Gene",
+                            "name": "MYBPC3",
+                            "primaryCoding": {
+                              "system": "HGNC",
+                              "code": "HGNC:7551"
+                            }
+                          },
+                          "geneRelation": "other",
+                          "classification": "[P or LP]"
+                        },
+                        "notCountedReason": "more than one genetic contribution is common in HCM",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-3"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "locusPhenotypeSpecificity",
+                      "value": {
+                        "diagnosticYieldBand": "<33%",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:ACTC1-hypertrophic-cardiomyopathy.diagnostic-yield"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "neutral",
+          "scoreOfEvidenceProvided": 0.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_005159.5",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001589",
+                "changeType": "duplication",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": false,
+                "spliceImpactPredicted": false,
+                "entryWorkflows": [
+                  "frameshift"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V1-ACTC1.vep",
+                  "#/evidence/svcv4.record:PVS-V1-ACTC1.spliceai",
+                  "#/evidence/svcv4.record:PVS-V1-ACTC1.pangolin"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:NUL:4.0",
+                "name": "NUL",
+                "description": "A null VBC: the protein is lost",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_PRD_FXN:4.0",
+                    "name": "NUL_PRD_FXN",
+                    "description": "Held total of the NUL prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_PRD:4.0",
+                        "name": "NUL_PRD",
+                        "description": "NUL predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_INIT:4.0",
+                            "name": "NUL_PRD_INIT",
+                            "description": "Initial points for a null VBC on a decay or whole-gene path",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 6.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "workflowPath": "frameshift, NMD predicted (yellow path)",
+                                "nmdPredicted": true,
+                                "nonStopDecayPredicted": false,
+                                "ptcExon": "4/7",
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V1-ACTC1.vep",
+                                  "#/evidence/svcv4.record:ACTC1.transcripts"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_EXON_REL:4.0",
+                            "name": "NUL_PRD_EXON_REL",
+                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "neutral",
+                          "scoreOfEvidenceProvided": 0.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": false,
+                                "mechanismClass": "Uncertain or Not LOF",
+                                "notRelevant": [
+                                  {
+                                    "transcript": "ENST00000868407.2",
+                                    "reason": "skips the VBC's exon; the exon's pext is 0.99 in heart"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:ACTC1.transcripts",
+                                  "#/evidence/svcv4.record:ACTC1.exon-expression",
+                                  "#/evidence/svcv4.record:ACTC1.clingen-dosage",
+                                  "[ACTC1 gene-disease validity record]"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_FXN:4.0",
+                        "name": "NUL_FXN",
+                        "description": "Functional assays of the NUL VBC",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_INF:4.0",
+                    "name": "NUL_INF",
+                    "description": "Other classified variants that inform the NUL VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

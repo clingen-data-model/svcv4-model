@@ -1,0 +1,1704 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.vZZGDwdTjt8FZQ1YOdsJfb_s_65dwUKl": {
+      "type": "Allele",
+      "id": "ga4gh:VA.vZZGDwdTjt8FZQ1YOdsJfb_s_65dwUKl",
+      "name": "NC_000021.9:g.34792166CG[4]",
+      "digest": "vZZGDwdTjt8FZQ1YOdsJfb_s_65dwUKl",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000021.9:34792164:GCGCGCG:GCGCGCGCG"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000021.9:g.34792166CG[4]"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "21-34792164-G-GGC"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.SSxOvyhZpOtDs4X27YQ7R5Kr_VlNUiEL",
+        "digest": "SSxOvyhZpOtDs4X27YQ7R5Kr_VlNUiEL",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000021.9",
+          "refgetAccession": "SQ.5ZUqxCmDDgN4xTRbaSjN8LwgZironmB8",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 34792164,
+        "end": 34792171
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 9,
+        "sequence": "GCGCGCGCG",
+        "repeatSubunitLength": 2
+      }
+    },
+    "clinvar:1349747": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:1349747",
+      "name": "NM_001754.5(RUNX1):c.1412_1413del (p.Arg471fs)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.oMwABkGJN6ruUreE8v87KXgQNWBFQCTI",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.oMwABkGJN6ruUreE8v87KXgQNWBFQCTI"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "1349747"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA2580616384"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "1555884790"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.oMwABkGJN6ruUreE8v87KXgQNWBFQCTI": {
+      "type": "Allele",
+      "id": "ga4gh:VA.oMwABkGJN6ruUreE8v87KXgQNWBFQCTI",
+      "name": "NC_000021.9:g.34792166CG[2]",
+      "digest": "oMwABkGJN6ruUreE8v87KXgQNWBFQCTI",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000021.9:34792164:GCGCGCG:GCGCG"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000021.9:g.34792166CG[2]"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "21-34792164-GGC-G"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.SSxOvyhZpOtDs4X27YQ7R5Kr_VlNUiEL",
+        "digest": "SSxOvyhZpOtDs4X27YQ7R5Kr_VlNUiEL",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000021.9",
+          "refgetAccession": "SQ.5ZUqxCmDDgN4xTRbaSjN8LwgZironmB8",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 34792164,
+        "end": 34792171
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 5,
+        "sequence": "GCGCG",
+        "repeatSubunitLength": 2
+      }
+    },
+    "clinvar:2028205": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:2028205",
+      "name": "NM_001754.5(RUNX1):c.1417G>T (p.Glu473Ter)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.sM3Pisntr7VWyKNC9oQzbzusAJ984cNj",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.sM3Pisntr7VWyKNC9oQzbzusAJ984cNj"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "2028205"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA410146662"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "2516812694"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.sM3Pisntr7VWyKNC9oQzbzusAJ984cNj": {
+      "type": "Allele",
+      "id": "ga4gh:VA.sM3Pisntr7VWyKNC9oQzbzusAJ984cNj",
+      "name": "NC_000021.9:g.34792161C>A",
+      "digest": "sM3Pisntr7VWyKNC9oQzbzusAJ984cNj",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000021.9:34792160:C:A"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000021.9:g.34792161C>A"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "21-34792161-C-A"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.A8N0cRG3PhNKZ8JpoJe8HFcMIPpVB0Dk",
+        "digest": "A8N0cRG3PhNKZ8JpoJe8HFcMIPpVB0Dk",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000021.9",
+          "refgetAccession": "SQ.5ZUqxCmDDgN4xTRbaSjN8LwgZironmB8",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 34792160,
+        "end": 34792161
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "A"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:10471": {
+      "type": "MappableConcept",
+      "id": "HGNC:10471",
+      "conceptType": "Gene",
+      "name": "RUNX1",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:10471"
+      }
+    },
+    "MONDO:0011071": {
+      "type": "MappableConcept",
+      "id": "MONDO:0011071",
+      "conceptType": "Disease",
+      "name": "hereditary thrombocytopenia and hematologic cancer predisposition syndrome",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0011071"
+      }
+    },
+    "HP:0000006": {
+      "type": "MappableConcept",
+      "id": "HP:0000006",
+      "name": "Autosomal dominant inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000006"
+      }
+    },
+    "NM_001754.5": {
+      "type": "MappableConcept",
+      "id": "NM_001754.5",
+      "conceptType": "Transcript",
+      "name": "NM_001754.5",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_001754.5"
+      }
+    },
+    "clinvar.trait:53344": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:53344",
+      "name": "Hereditary thrombocytopenia and hematologic cancer predisposition syndrome",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "Hereditary thrombocytopenia and hematologic cancer predisposition syndrome",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "CN281654"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0011071"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "71290"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V9-RUNX1.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V9-RUNX1.proband-1",
+      "familyId": "PVS-V9-RUNX1-FAM-1",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Thrombocytopenia",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001873"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Acute myeloid leukemia",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0004808"
+          }
+        }
+      ],
+      "testing": {
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "FALSE",
+      "members": [
+        {
+          "id": "PVS-V9-RUNX1-FAM-1-affected-relative-1",
+          "clinicalDiagnosis": "#/concepts/MONDO:0011071",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        },
+        {
+          "id": "PVS-V9-RUNX1-FAM-1-affected-relative-2",
+          "clinicalDiagnosis": "#/concepts/MONDO:0011071",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        },
+        {
+          "id": "PVS-V9-RUNX1-FAM-1-affected-relative-3",
+          "clinicalDiagnosis": "#/concepts/MONDO:0011071",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        },
+        {
+          "id": "PVS-V9-RUNX1-FAM-1-affected-relative-4",
+          "clinicalDiagnosis": "#/concepts/MONDO:0011071",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        },
+        {
+          "id": "PVS-V9-RUNX1-FAM-1-affected-relative-5",
+          "clinicalDiagnosis": "#/concepts/MONDO:0011071",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        },
+        {
+          "id": "PVS-V9-RUNX1-FAM-1-affected-relative-6",
+          "clinicalDiagnosis": "#/concepts/MONDO:0011071",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        },
+        {
+          "id": "PVS-V9-RUNX1-FAM-1-affected-relative-7",
+          "clinicalDiagnosis": "#/concepts/MONDO:0011071",
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        }
+      ],
+      "reportedIn": "[case report]"
+    },
+    "svcv4.record:PVS-V9-RUNX1.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V9-RUNX1.gnomad",
+      "name": "gnomAD v4.1, RUNX1 c.1412_1413dup: absent",
+      "focus": "#/variants/ga4gh:VA.vZZGDwdTjt8FZQ1YOdsJfb_s_65dwUKl",
+      "focusCount": 0,
+      "locusCount": "[AN at the site]",
+      "alleleFrequency": 0.0,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/region/21-34792144-34792191?dataset=gnomad_r4"
+      ],
+      "qualityMeasures": {
+        "meanDepth": {
+          "exome": 38.29,
+          "genome": 30.67
+        },
+        "fractionOver20x": {
+          "exome": 0.91,
+          "genome": 0.94
+        }
+      }
+    },
+    "svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for RUNX1 and hereditary thrombocytopenia and hematologic cancer predisposition syndrome, autosomal dominant, as given in the PVS v9 tab. The tab names no source for each value. The prevalence, 1 in 40, is entered as the PVS tab gives it; it is far above any published estimate for this syndrome (see the open questions).",
+      "value": {
+        "gene": "#/concepts/HGNC:10471",
+        "condition": "#/concepts/MONDO:0011071",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "prevalence": {
+          "estimate": "1 in 40",
+          "value": 0.025
+        },
+        "penetrance": 0.85,
+        "locusHeterogeneity": 0.1,
+        "allelicHeterogeneity": 0.1
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      }
+    },
+    "svcv4.record:PVS-V9-RUNX1.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V9-RUNX1.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of RUNX1 c.1412_1413dup on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. The new reading frame was worked from the Ensembl cDNA of ENST00000675419.1: it alters residues 472 to 480, including the VWRPY motif (476 to 480), reads through the native stop (codon 481) and stops at codon 594, 113 codons past it, in the 3' UTR. That stop lies about 4 kb before the transcript's end and its last polyadenylation signal, so non-stop decay is not predicted. The VBC is in the last exon, so NMD is not predicted.",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.vZZGDwdTjt8FZQ1YOdsJfb_s_65dwUKl",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000021.9:g.34792170_34792171dup",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "insertion",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0000667"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_001754.5",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:10471",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "frameshift_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001589"
+                }
+              }
+            ],
+            "impact": "HIGH",
+            "exon": "9/9",
+            "cdsPosition": "1411-1412",
+            "proteinPosition": 471,
+            "aminoAcids": "R/RX",
+            "codons": "cgc/cGCgc",
+            "hgvsc": "NM_001754.5:c.1412_1413dup",
+            "hgvsp": "NP_001745.2:p.Leu472AlafsTer123",
+            "nmd": {
+              "predicted": false,
+              "ptcExon": "9/9",
+              "novelAminoAcids": 122
+            },
+            "nonStopDecay": {
+              "predicted": false,
+              "newStopCodon": 594,
+              "extensionBeyondNativeStop": 113
+            }
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V9-RUNX1.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V9-RUNX1.spliceai",
+      "name": "SpliceAI, RUNX1 c.1412_1413dup",
+      "description": "SpliceAI delta scores for RUNX1 c.1412_1413dup (21-34792164-G-GGC), from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_001754.5 (ENST00000675419.1). impactScore is the largest delta. The PVS v9 tab says no splicing impact is predicted.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.vZZGDwdTjt8FZQ1YOdsJfb_s_65dwUKl",
+      "transcriptVariationContext": "#/concepts/NM_001754.5",
+      "impactScore": 0.002,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.001,
+        "acceptorLoss": 0.002,
+        "donorGain": 0.002,
+        "donorLoss": 0.001
+      }
+    },
+    "svcv4.record:PVS-V9-RUNX1.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V9-RUNX1.pangolin",
+      "name": "Pangolin, RUNX1 c.1412_1413dup",
+      "description": "Pangolin scores for RUNX1 c.1412_1413dup, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_001754.5 (ENST00000675419.1). impactScore is the largest absolute score (splice gain 0.006).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.vZZGDwdTjt8FZQ1YOdsJfb_s_65dwUKl",
+      "transcriptVariationContext": "#/concepts/NM_001754.5",
+      "impactScore": 0.006,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.006,
+        "spliceLoss": -0.003
+      }
+    },
+    "svcv4.record:RUNX1.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:RUNX1.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "RUNX1 protein-coding transcripts in Ensembl release 116 (GRCh38), and whether each contains the VBC's position. Ensembl transcript ENST00000675419 matches the MANE Select RefSeq transcript NM_001754.5 (RUNX1c, 480 residues). Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:10471",
+        "variant": "#/variants/ga4gh:VA.vZZGDwdTjt8FZQ1YOdsJfb_s_65dwUKl",
+        "transcripts": [
+          {
+            "id": "ENST00000300305.7",
+            "start": 34787801,
+            "end": 35049344,
+            "exonCount": 8,
+            "proteinLength": 480,
+            "containsVbc": true,
+            "vbcExon": 8
+          },
+          {
+            "id": "ENST00000344691.8",
+            "start": 34787801,
+            "end": 34888690,
+            "exonCount": 6,
+            "proteinLength": 453,
+            "containsVbc": true,
+            "vbcExon": 6
+          },
+          {
+            "id": "ENST00000399240.6",
+            "start": 34787801,
+            "end": 34887183,
+            "exonCount": 5,
+            "proteinLength": 389,
+            "containsVbc": true,
+            "vbcExon": 5
+          },
+          {
+            "id": "ENST00000675419.1",
+            "refseq": "#/concepts/NM_001754.5",
+            "maneSelect": true,
+            "start": 34787801,
+            "end": 35049302,
+            "exonCount": 9,
+            "proteinLength": 480,
+            "containsVbc": true,
+            "vbcExon": 9
+          },
+          {
+            "id": "ENST00000882527.2",
+            "start": 34787801,
+            "end": 35049344,
+            "exonCount": 7,
+            "proteinLength": 467,
+            "containsVbc": true,
+            "vbcExon": 7
+          },
+          {
+            "id": "ENST00001131757.1",
+            "start": 34787801,
+            "end": 35049334,
+            "exonCount": 9,
+            "proteinLength": 480,
+            "containsVbc": true,
+            "vbcExon": 9
+          },
+          {
+            "id": "ENST00000358356.9",
+            "start": 34821279,
+            "end": 34888690,
+            "exonCount": 5,
+            "proteinLength": 250,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001105581.1",
+            "start": 34833122,
+            "end": 35049344,
+            "exonCount": 6,
+            "proteinLength": 364,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000399237.6",
+            "start": 34834410,
+            "end": 34889790,
+            "exonCount": 5,
+            "proteinLength": 256,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000455571.5",
+            "start": 34880606,
+            "end": 35049298,
+            "exonCount": 4,
+            "proteinLength": 140,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000475045.6",
+            "start": 34887046,
+            "end": 36004667,
+            "exonCount": 13,
+            "proteinLength": 49,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000416754.1",
+            "start": 34892925,
+            "end": 35049270,
+            "exonCount": 3,
+            "proteinLength": 32,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001103352.1",
+            "start": 34967789,
+            "end": 35049334,
+            "exonCount": 3,
+            "proteinLength": 49,
+            "containsVbc": false
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/RUNX1?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:RUNX1.clingen-dosage": {
+      "type": "DataItem",
+      "id": "svcv4.record:RUNX1.clingen-dosage",
+      "name": "dosageSensitivityRecord",
+      "description": "ClinGen Dosage Sensitivity curation of RUNX1, as in ClinGen's gene curation list (GRCh38) of 2026-11-27. Only haploinsufficiency is used here. ClinGen curates it for the RUNX1-specific child term (MONDO:0100083), not the MDE's broader term.",
+      "value": {
+        "gene": "#/concepts/HGNC:10471",
+        "haploinsufficiency": {
+          "score": 3,
+          "description": "Sufficient evidence for dosage pathogenicity"
+        },
+        "supportingPublications": [
+          "PMID:31723833",
+          "PMID:18478040",
+          "PMID:19357396",
+          "PMID:33616470"
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Dosage Sensitivity curation"
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2023-06-14",
+          "contributor": {
+            "type": "Agent",
+            "name": "ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:10471"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:RUNX1.vwrpy-motif": {
+      "type": "DataItem",
+      "id": "svcv4.record:RUNX1.vwrpy-motif",
+      "name": "proteinFeatureRecord",
+      "description": "The VWRPY motif, the C-terminal pentapeptide of RUNX1 (residues 476 to 480 of the MANE protein). It binds the Groucho/TLE corepressors and is needed for RUNX1's TLE-mediated transcriptional repression (Aronson et al. 1997; Levanon et al. 1998). Mice whose Runx1 lacks it develop T cells abnormally, but their hematopoiesis is otherwise little affected (Nishimura et al. 2004). The Myeloid Malignancy VCEP's RUNX1 specification treats C-terminal truncations that affect the motif as removing a critical region (Luo et al. 2019). The PVS v9 tab places it as a critical functional domain experimentally implicated in the mechanism.",
+      "value": {
+        "gene": "#/concepts/HGNC:10471",
+        "transcript": "#/concepts/NM_001754.5",
+        "kind": "motif",
+        "name": "VWRPY",
+        "residues": "476-480",
+        "functionalRoleEstablished": true
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "pmid": "9271433",
+          "doi": "10.1128/mcb.17.9.5581",
+          "title": "Groucho-dependent and -independent repression activities of Runt domain proteins"
+        },
+        {
+          "type": "Document",
+          "pmid": "9751710",
+          "doi": "10.1073/pnas.95.20.11590",
+          "title": "Transcriptional repression by AML1 and LEF-1 is mediated by the TLE/Groucho corepressors"
+        },
+        {
+          "type": "Document",
+          "pmid": "14504086",
+          "doi": "10.1182/blood-2003-06-2109",
+          "title": "VWRPY motif-dependent and -independent roles of AML1/Runx1 transcription factor in murine hematopoietic development"
+        },
+        {
+          "type": "Document",
+          "pmid": "31648317",
+          "doi": "10.1182/bloodadvances.2019000644",
+          "title": "ClinGen Myeloid Malignancy Variant Curation Expert Panel recommendations for germline RUNX1 variants"
+        }
+      ]
+    },
+    "clinvar.submission:SCV004176269.2": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV004176269.2",
+      "description": "NM_001754.5(RUNX1):c.1412_1413del (p.Arg471fs) is a frameshift variant which is not predicted to undergo NMD (PVS1_Strong). This variant is downstream of c.98 (PM5_Supporting) and is completely absent from all population databases with at least 20x coverage for RUNX1 (PM2_Supporting). In summary, this variant meets criteria to be classified as likely pathogenic. ACMG/AMP criteria applied, as specified by the ClinGen Myeloid Malignancy Variant Curation Expert Panel for RUNX1: PVS1_Strong, PM5_Supporting, PM2_Supporting.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV004176269-PATH",
+        "subject": "#/variants/clinvar:1349747",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:53344",
+        "geneContextQualifier": "#/concepts/HGNC:10471",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Likely",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen MyeloMalig ACMG Specifications V3.1",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/6gyo5dlz8hwwokub/clingen_myelomalig_acmg_specifications_v3.1.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2026-10-18",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:507107",
+            "name": "ClinGen Myeloid Malignancy Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2023-12-17",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:507107",
+            "name": "ClinGen Myeloid Malignancy Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2026-10-15",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:507107",
+            "name": "ClinGen Myeloid Malignancy Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/ef910371-30e0-4df3-b6ee-2bfab0c3766d"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "CN281654",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0011071"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV005205688.2": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV005205688.2",
+      "description": "NM_001754.5(RUNX1):c.1417G>T (p.Glu473Ter) is a nonsense variant which is not predicted to undergo NMD (PVS1_Strong). This variant is downstream of c.98 (PM5_Supporting) and is completely absent from all population databases with at least 20x coverage for RUNX1 (PM2_Supporting). In summary, this variant meets criteria to be classified as likely pathogenic. ACMG/AMP criteria applied, as specified by the ClinGen Myeloid Malignancy Variant Curation Expert Panel for RUNX1: PVS1_Strong, PM5_Supporting, PM2_Supporting.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV005205688-PATH",
+        "subject": "#/variants/clinvar:2028205",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:53344",
+        "geneContextQualifier": "#/concepts/HGNC:10471",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Likely",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen MyeloMalig ACMG Specifications V3.1",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/6gyo5dlz8hwwokub/clingen_myelomalig_acmg_specifications_v3.1.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2026-10-18",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:507107",
+            "name": "ClinGen Myeloid Malignancy Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2024-09-16",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:507107",
+            "name": "ClinGen Myeloid Malignancy Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2026-10-05",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:507107",
+            "name": "ClinGen Myeloid Malignancy Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/9f6519c6-b96e-4e07-ac25-857af6fcdd65"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "CN281654",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0011071"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V9-RUNX1": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V9-RUNX1",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.vZZGDwdTjt8FZQ1YOdsJfb_s_65dwUKl",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0011071",
+        "geneContextQualifier": "#/concepts/HGNC:10471",
+        "transcriptQualifier": "#/concepts/NM_001754.5",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by high penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000158"
+          }
+        }
+      },
+      "direction": "supports",
+      "score": 8.5,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "likely_pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1",
+        "#/evidence/svcv4.record:PVS-V9-RUNX1.gnomad",
+        "#/evidence/svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.epidemiology",
+        "#/evidence/svcv4.record:PVS-V9-RUNX1.vep",
+        "#/evidence/svcv4.record:PVS-V9-RUNX1.spliceai",
+        "#/evidence/svcv4.record:PVS-V9-RUNX1.pangolin",
+        "#/evidence/svcv4.record:RUNX1.transcripts",
+        "#/evidence/svcv4.record:RUNX1.clingen-dosage",
+        "#/evidence/svcv4.record:RUNX1.vwrpy-motif",
+        "#/evidence/clinvar.submission:SCV004176269.2",
+        "#/evidence/clinvar.submission:SCV005205688.2",
+        "[RUNX1 gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 4.5,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "alleleCount": 0,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V9-RUNX1.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.000147,
+                        "method": "calculator",
+                        "prevalence": "1 in 40",
+                        "penetrance": 0.85,
+                        "locusHeterogeneity": 0.1,
+                        "allelicHeterogeneity": 0.1,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 0.5,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 0.5,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_CONS_THOR:4.0",
+                        "name": "CLN_AFF_MONO_CONS_THOR",
+                        "description": "Monoallelic: consistent phenotype, thorough testing",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 0.5,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 4.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:LOC_SEG_AD_AFF_HET:4.0",
+                        "name": "LOC_SEG_AD_AFF_HET",
+                        "description": "Autosomal dominant: affected relative, heterozygous",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 7.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1/members/0",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1/members/1",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1/members/2",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1/members/3",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1/members/4",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1/members/5",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1/members/6",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V9-RUNX1.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 4.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_001754.5",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001589",
+                "changeType": "duplication",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": false,
+                "spliceImpactPredicted": false,
+                "entryWorkflows": [
+                  "frameshift"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V9-RUNX1.vep",
+                  "#/evidence/svcv4.record:PVS-V9-RUNX1.spliceai",
+                  "#/evidence/svcv4.record:PVS-V9-RUNX1.pangolin"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CDS:4.0",
+                "name": "CDS",
+                "description": "A VBC that alters the coding sequence without loss of the transcript",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 4.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_PRD_FXN:4.0",
+                    "name": "CDS_PRD_FXN",
+                    "description": "Held total of the coding-sequence prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_PRD:4.0",
+                        "name": "CDS_PRD",
+                        "description": "Coding-sequence predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 4.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:CDS_PRD_INIT:4.0",
+                            "name": "CDS_PRD_INIT",
+                            "description": "Initial points for a frameshift not predicted to cause NMD",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 4.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "workflowPath": "frameshift, NMD not predicted, no alternative start (violet path)",
+                                "nmdPredicted": false,
+                                "nonStopDecayPredicted": false,
+                                "ptcExon": "9/9",
+                                "alteredResidues": "472-480",
+                                "proteinFractionAltered": 0.019,
+                                "criticalDomainAffected": true,
+                                "newStopCodon": 594,
+                                "extensionBeyondNativeStop": 113,
+                                "candidatePaths": [
+                                  {
+                                    "workflowPath": "violet: NMD not predicted",
+                                    "initialPoints": 4.0,
+                                    "basis": "alters part of a critical domain experimentally implicated in the mechanism",
+                                    "selected": true
+                                  },
+                                  {
+                                    "workflowPath": "lower green: extension, non-stop decay not predicted",
+                                    "initialPoints": 2.0,
+                                    "basis": "extension of 30 or more amino acids; no data that the added residues are deleterious",
+                                    "selected": false
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V9-RUNX1.vep",
+                                  "#/evidence/svcv4.record:RUNX1.transcripts"
+                                ]
+                              }
+                            },
+                            {
+                              "type": "DataItem",
+                              "name": "criticalRegion",
+                              "value": {
+                                "kind": "motif",
+                                "name": "VWRPY motif (residues 476-480)",
+                                "functionalRoleEstablished": true,
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:RUNX1.vwrpy-motif"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:CDS_PRD_EXON_REL:4.0",
+                            "name": "CDS_PRD_EXON_REL",
+                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": false,
+                                "mechanismClass": "Established",
+                                "notRelevant": [
+                                  {
+                                    "transcript": "ENST00000358356.9",
+                                    "reason": "ends in another last exon, without the C-terminal region; not functionally equivalent"
+                                  },
+                                  {
+                                    "transcript": "ENST00001105581.1",
+                                    "reason": "ends in another last exon, without the C-terminal region; not functionally equivalent"
+                                  },
+                                  {
+                                    "transcript": "ENST00000399237.6",
+                                    "reason": "ends in another last exon, without the C-terminal region; not functionally equivalent"
+                                  },
+                                  {
+                                    "transcript": "ENST00000455571.5",
+                                    "reason": "partial model ending before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000475045.6",
+                                    "reason": "partial model ending before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000416754.1",
+                                    "reason": "partial model ending before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00001103352.1",
+                                    "reason": "partial model ending before the VBC's exon"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:RUNX1.transcripts",
+                                  "#/evidence/svcv4.record:RUNX1.clingen-dosage",
+                                  "[RUNX1 gene-disease validity record]"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_FXN:4.0",
+                        "name": "CDS_FXN",
+                        "description": "Functional assays of the frameshifted protein",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_INF:4.0",
+                    "name": "CDS_INF",
+                    "description": "Other classified variants that inform the coding-sequence VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "informativeVariant",
+                      "value": {
+                        "variant": "#/variants/clinvar:1349747",
+                        "classification": "LP",
+                        "reviewStatus": "3 stars",
+                        "distinctFromVbc": true,
+                        "position": "exon 9, codon 471; new stop at codon 598, past the native stop",
+                        "predictedFate": "C-terminal extension; no NMD, no non-stop decay",
+                        "predictiveEvidenceOnly": true,
+                        "notCountedReason": "its stop is past the native stop, outside the violet path's window; and LP on predictive and population evidence alone (SM 19)",
+                        "sourceRecords": [
+                          "#/evidence/clinvar.submission:SCV004176269.2"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "informativeVariant",
+                      "value": {
+                        "variant": "#/variants/clinvar:2028205",
+                        "classification": "LP",
+                        "reviewStatus": "3 stars",
+                        "distinctFromVbc": true,
+                        "position": "exon 9, stop at codon 473, between the VBC and the native stop",
+                        "predictedFate": "C-terminal truncation; no NMD",
+                        "predictiveEvidenceOnly": true,
+                        "notCountedReason": "LP on predictive and population evidence alone (SM 19)",
+                        "sourceRecords": [
+                          "#/evidence/clinvar.submission:SCV005205688.2"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

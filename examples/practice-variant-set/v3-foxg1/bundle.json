@@ -1,0 +1,1355 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv": {
+      "type": "Allele",
+      "id": "ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+      "name": "NC_000014.9:g.28767498GCC[5]",
+      "digest": "cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000014.9:28767497:GCCGCCGCCGCCGCCGCC:GCCGCCGCCGCCGCC"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000014.9:g.28767498GCC[5]"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "14-28767497-AGCC-A"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.bOSER_L2_UG5hUFqKOg9-AvSRQUWjIk3",
+        "digest": "bOSER_L2_UG5hUFqKOg9-AvSRQUWjIk3",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000014.9",
+          "refgetAccession": "SQ.eK4D2MosgK_ivBkgi6FVPg5UXs1bYESm",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 28767497,
+        "end": 28767515
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 15,
+        "sequence": "GCCGCCGCCGCCGCC",
+        "repeatSubunitLength": 3
+      }
+    },
+    "clinvar:487321": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:487321",
+      "name": "NM_005249.5(FOXG1):c.219GCC[8] (p.Pro79_Pro80dup)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.0p2hPRPNPxjj2clq7hQ2xV3LLgNigxCW",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.0p2hPRPNPxjj2clq7hQ2xV3LLgNigxCW"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "487321"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA658658251"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "786200975"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.0p2hPRPNPxjj2clq7hQ2xV3LLgNigxCW": {
+      "type": "Allele",
+      "id": "ga4gh:VA.0p2hPRPNPxjj2clq7hQ2xV3LLgNigxCW",
+      "name": "NC_000014.9:g.28767498GCC[8]",
+      "digest": "0p2hPRPNPxjj2clq7hQ2xV3LLgNigxCW",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000014.9:28767497:GCCGCCGCCGCCGCCGCC:GCCGCCGCCGCCGCCGCCGCCGCC"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000014.9:g.28767498GCC[8]"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "14-28767497-A-AGCCGCC"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.bOSER_L2_UG5hUFqKOg9-AvSRQUWjIk3",
+        "digest": "bOSER_L2_UG5hUFqKOg9-AvSRQUWjIk3",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000014.9",
+          "refgetAccession": "SQ.eK4D2MosgK_ivBkgi6FVPg5UXs1bYESm",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 28767497,
+        "end": 28767515
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 24,
+        "sequence": "GCCGCCGCCGCCGCCGCCGCCGCC",
+        "repeatSubunitLength": 6
+      }
+    },
+    "clinvar:167090": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:167090",
+      "name": "NM_005249.5(FOXG1):c.219GCC[7] (p.Pro80dup)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.NnmQm2moB4dxewPeSRve_IaXYzpucWTQ",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.NnmQm2moB4dxewPeSRve_IaXYzpucWTQ"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "167090"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA234031"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "786200975"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.NnmQm2moB4dxewPeSRve_IaXYzpucWTQ": {
+      "type": "Allele",
+      "id": "ga4gh:VA.NnmQm2moB4dxewPeSRve_IaXYzpucWTQ",
+      "name": "NC_000014.9:g.28767498GCC[7]",
+      "digest": "NnmQm2moB4dxewPeSRve_IaXYzpucWTQ",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000014.9:28767497:GCCGCCGCCGCCGCCGCC:GCCGCCGCCGCCGCCGCCGCC"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000014.9:g.28767498GCC[7]"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "14-28767497-A-AGCC"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.bOSER_L2_UG5hUFqKOg9-AvSRQUWjIk3",
+        "digest": "bOSER_L2_UG5hUFqKOg9-AvSRQUWjIk3",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000014.9",
+          "refgetAccession": "SQ.eK4D2MosgK_ivBkgi6FVPg5UXs1bYESm",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 28767497,
+        "end": 28767515
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 21,
+        "sequence": "GCCGCCGCCGCCGCCGCCGCC",
+        "repeatSubunitLength": 3
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:3811": {
+      "type": "MappableConcept",
+      "id": "HGNC:3811",
+      "conceptType": "Gene",
+      "name": "FOXG1",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:3811"
+      }
+    },
+    "MONDO:0100040": {
+      "type": "MappableConcept",
+      "id": "MONDO:0100040",
+      "conceptType": "Disease",
+      "name": "FOXG1 disorder",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0100040"
+      }
+    },
+    "HP:0000006": {
+      "type": "MappableConcept",
+      "id": "HP:0000006",
+      "name": "Autosomal dominant inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000006"
+      }
+    },
+    "NM_005249.5": {
+      "type": "MappableConcept",
+      "id": "NM_005249.5",
+      "conceptType": "Transcript",
+      "name": "NM_005249.5",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_005249.5"
+      }
+    },
+    "clinvar.trait:6854": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:6854",
+      "name": "FOXG1 disorder",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "FOXG1 disorder",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "C3150705"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0100040"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/books/",
+            "code": "NBK604176"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.omim.org/",
+            "code": "613454"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "3095"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "561854"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V3-FOXG1.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V3-FOXG1.proband-1",
+      "familyId": "PVS-V3-FOXG1-FAM-1",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Severe intellectual disability",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0010864"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Microcephaly",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0000252"
+          }
+        }
+      ],
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "reportedIn": "[case report]"
+    },
+    "svcv4.record:PVS-V3-FOXG1.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V3-FOXG1.gnomad",
+      "name": "gnomAD v4.1, FOXG1 c.234_236del: 321 alleles",
+      "focus": "#/variants/ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+      "focusCount": 321,
+      "locusCount": 975818,
+      "alleleFrequency": 0.000329,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "subCohortFrequency": [
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+          "focusCount": 277,
+          "locusCount": 809802,
+          "alleleFrequency": 0.000342,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4:joint:nfe",
+            "name": "European (non-Finnish)"
+          }
+        },
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+          "focusCount": 313,
+          "locusCount": 835846,
+          "alleleFrequency": 0.000374,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4:exomes",
+            "name": "gnomAD v4 exomes"
+          }
+        },
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+          "focusCount": 8,
+          "locusCount": 139972,
+          "alleleFrequency": 5.72e-05,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4:genomes",
+            "name": "gnomAD v4 genomes"
+          }
+        }
+      ],
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/variant/chr14-28767497-AGCC-A?dataset=gnomad_r4"
+      ],
+      "ancillaryResults": {
+        "grpMaxFAF95": {
+          "value": 0.00030889,
+          "group": "nfe"
+        },
+        "genomeGrpMaxFAF95": {
+          "value": 2.417e-05,
+          "group": "amr"
+        },
+        "homozygotes": 0
+      },
+      "qualityMeasures": {
+        "lowComplexityRegion": true,
+        "filters": [],
+        "meanDepth": {
+          "exome": 16.39,
+          "genome": 28.83
+        },
+        "fractionOver20x": {
+          "exome": 0.4,
+          "genome": 0.89
+        }
+      }
+    },
+    "svcv4.record:FOXG1.gcc-repeat-alleles": {
+      "type": "DataItem",
+      "id": "svcv4.record:FOXG1.gcc-repeat-alleles",
+      "name": "repeatAlleleRecord",
+      "description": "The GCC repeat at FOXG1 c.219 to c.236 (NM_005249.5; NC_000014.9:g.28767498 to 28767515), six units in the reference, and the lengths gnomAD v4.1 (exomes and genomes) holds at it. Read in frame the units encode part of the run of seven prolines, Pro74 to Pro80. Counts from the gnomAD browser API, 2026-11-27; gnomAD left-aligns each length change to the base before the repeat. A two-unit allele (c.225_236del) is called but filtered, with no carriers, and is left out.",
+      "value": {
+        "gene": "#/concepts/HGNC:3811",
+        "transcript": "#/concepts/NM_005249.5",
+        "repeatUnit": "GCC",
+        "referenceRepeatUnits": 6,
+        "cdsRange": "c.219_236",
+        "alleles": [
+          {
+            "repeatUnits": 3,
+            "gnomadId": "14-28767497-AGCCGCCGCC-A",
+            "hgvsc": "c.228_236del",
+            "alleleCount": 6,
+            "alleleNumber": 978372,
+            "homozygotes": 0
+          },
+          {
+            "repeatUnits": 4,
+            "gnomadId": "14-28767497-AGCCGCC-A",
+            "hgvsc": "c.231_236del",
+            "alleleCount": 4,
+            "alleleNumber": 978444,
+            "homozygotes": 0
+          },
+          {
+            "repeatUnits": 5,
+            "gnomadId": "14-28767497-AGCC-A",
+            "hgvsc": "c.234_236del",
+            "alleleCount": 321,
+            "alleleNumber": 975818,
+            "homozygotes": 0,
+            "vbc": true
+          },
+          {
+            "repeatUnits": 7,
+            "gnomadId": "14-28767497-A-AGCC",
+            "hgvsc": "c.234_236dup",
+            "alleleCount": 476,
+            "alleleNumber": 978456,
+            "homozygotes": 1
+          },
+          {
+            "repeatUnits": 8,
+            "gnomadId": "14-28767497-A-AGCCGCC",
+            "hgvsc": "c.231_236dup",
+            "alleleCount": 33,
+            "alleleNumber": 978466,
+            "homozygotes": 0
+          },
+          {
+            "repeatUnits": 9,
+            "gnomadId": "14-28767497-A-AGCCGCCGCC",
+            "hgvsc": "c.228_236dup",
+            "alleleCount": 2,
+            "alleleNumber": 978372,
+            "homozygotes": 0
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "gnomAD browser API",
+        "description": "region query, dataset gnomad_r4 (v4.1)"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://gnomad.broadinstitute.org/region/14-28767490-28767525?dataset=gnomad_r4"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:FOXG1-foxg1-disorder.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:FOXG1-foxg1-disorder.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for FOXG1 and FOXG1 disorder, autosomal dominant, as given in the PVS v3 tab. The PVS tab names no source for each value.",
+      "value": {
+        "gene": "#/concepts/HGNC:3811",
+        "condition": "#/concepts/MONDO:0100040",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "prevalence": {
+          "estimate": "1 in 40,000",
+          "value": 2.5e-05
+        },
+        "penetrance": 0.5,
+        "locusHeterogeneity": 0.5,
+        "allelicHeterogeneity": 0.1
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      }
+    },
+    "svcv4.record:PVS-V3-FOXG1.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V3-FOXG1.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of FOXG1 c.234_236del on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. VEP shifts the deletion to its 3' position, g.28767513_28767515, and names the protein change p.Pro80del.",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000014.9:g.28767513_28767515del",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "deletion",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0000159"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_005249.5",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:3811",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "inframe_deletion",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001822"
+                }
+              }
+            ],
+            "impact": "MODERATE",
+            "exon": "1/1",
+            "cdsPosition": "234-236",
+            "proteinPosition": "78-79",
+            "aminoAcids": "PP/P",
+            "codons": "ccGCCc/ccc",
+            "hgvsc": "NM_005249.5:c.234_236del",
+            "hgvsp": "NP_005240.3:p.Pro80del"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V3-FOXG1.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V3-FOXG1.spliceai",
+      "name": "SpliceAI, FOXG1 c.234_236del",
+      "description": "SpliceAI delta scores for FOXG1 c.234_236del on NM_005249.5 (ENST00000313071.7), from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27. impactScore is the largest delta. FOXG1's MANE transcript has one exon, so there is no splice site near the VBC.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+      "transcriptVariationContext": "#/concepts/NM_005249.5",
+      "impactScore": 0.001,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "unlikely to affect splicing"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.0,
+        "acceptorLoss": 0.001,
+        "donorGain": 0.0,
+        "donorLoss": 0.0
+      }
+    },
+    "svcv4.record:PVS-V3-FOXG1.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V3-FOXG1.pangolin",
+      "name": "Pangolin, FOXG1 c.234_236del",
+      "description": "Pangolin scores for FOXG1 c.234_236del on NM_005249.5, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27. impactScore is the largest absolute score (splice loss −0.051).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+      "transcriptVariationContext": "#/concepts/NM_005249.5",
+      "impactScore": 0.051,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "unlikely to affect splicing"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.002,
+        "spliceLoss": -0.051
+      }
+    },
+    "clinvar.submission:SCV007127664.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV007127664.1",
+      "description": "The highest population minor allele frequency of the p.Pro79_Pro80dup variant in FOXG1 in gnomAD v4.1.0 is 0.0002219 in the South Asian population, which is higher than the ClinGen Rett and Angelman-like Disorders VCEP threshold (≥0.000083) for BA1, and therefore meets this criterion (BA1). The p.Pro79_Pro80dup variant is an in-frame duplication present in a repetitive region of FOXG1 (BP3). The p.Pro79_Pro80dup variant is found in a patient with an alternate molecular basis of disease (internal database - Ambry) (BP5). In summary, the p.Pro79_Pro80dup variant in FOXG1 is classified as Benign based on the ACMG/AMP criteria (BA1, BP3, BP5). (FOXG1 Specifications v5.0.0; curation approved on 10/28/2025)",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV007127664-PATH",
+        "subject": "#/variants/clinvar:487321",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:6854",
+        "geneContextQualifier": "#/concepts/HGNC:3811",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006"
+      },
+      "direction": "disputes",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Benign",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "benign"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen RettAS ACMG Specifications FOXG1 V5.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/hudsb5kd/clingen_rettas_acmg_specifications_foxg1_v5.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2026-01-03",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508065",
+            "name": "ClinGen Rett and Angelman-like Disorders Variant Curation Expert Panel, ClinGen"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2026-01-03",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508065",
+            "name": "ClinGen Rett and Angelman-like Disorders Variant Curation Expert Panel, ClinGen"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2025-10-28",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508065",
+            "name": "ClinGen Rett and Angelman-like Disorders Variant Curation Expert Panel, ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/6e2dafeb-f2f0-4001-98b4-3b72f6ccff6c"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C3150705",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0100040"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV003933688.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV003933688.1",
+      "description": "The c.234_236dup (p.Pro79_Pro80insPro) variant is observed in at least 2 unaffected individuals (GeneDx internal database)(BS2). The c.234_236dup variant is an in-frame duplication present in a repetitive region of FOXG1 (BP3). The c.234_236dup variant is found in a patient with an alternate molecular basis of disease (GeneDx internal database) (BP5). In summary, the c.234_236dup (p.Pro79_Pro80insPro) variant in FOXG1 is classified as likely benign based on the ACMG/AMP criteria (BS2, BP3, BP5).",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV003933688-PATH",
+        "subject": "#/variants/clinvar:167090",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:6854",
+        "geneContextQualifier": "#/concepts/HGNC:3811",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006"
+      },
+      "direction": "disputes",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Likely",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely benign",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely benign"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen RettAS ACMG Specifications V2",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/bjzrjqbb/clingen_rettas_acmg_specifications_v2.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2023-06-24",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508065",
+            "name": "ClinGen Rett and Angelman-like Disorders Variant Curation Expert Panel, ClinGen"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2023-06-24",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508065",
+            "name": "ClinGen Rett and Angelman-like Disorders Variant Curation Expert Panel, ClinGen"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2023-04-17",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508065",
+            "name": "ClinGen Rett and Angelman-like Disorders Variant Curation Expert Panel, ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/d1830f2b-6b71-48e1-81dc-94274f3b72f2"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C3150705",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0100040"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V3-FOXG1": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V3-FOXG1",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.cXVHwAnfx7A0L6R91nIfmH7g7z5aytnv",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0100040",
+        "geneContextQualifier": "#/concepts/HGNC:3811",
+        "transcriptQualifier": "#/concepts/NM_005249.5",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by moderate penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000159"
+          }
+        }
+      },
+      "direction": "disputes",
+      "score": -10.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Benign",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "benign"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V3-FOXG1.proband-1",
+        "#/evidence/svcv4.record:PVS-V3-FOXG1.gnomad",
+        "#/evidence/svcv4.record:FOXG1.gcc-repeat-alleles",
+        "#/evidence/svcv4.record:FOXG1-foxg1-disorder.epidemiology",
+        "#/evidence/svcv4.record:PVS-V3-FOXG1.vep",
+        "#/evidence/svcv4.record:PVS-V3-FOXG1.spliceai",
+        "#/evidence/svcv4.record:PVS-V3-FOXG1.pangolin",
+        "#/evidence/clinvar.submission:SCV007127664.1",
+        "#/evidence/clinvar.submission:SCV003933688.1",
+        "[FOXG1 gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "disputes",
+          "scoreOfEvidenceProvided": -6.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "disputes",
+              "scoreOfEvidenceProvided": -6.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "disputes",
+                  "scoreOfEvidenceProvided": -6.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "faf": 0.00030889,
+                        "confidenceLevel": 0.95,
+                        "group": "nfe",
+                        "alleleCount": 321,
+                        "alleleNumber": 975818,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V3-FOXG1.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 1.25e-06,
+                        "method": "calculator",
+                        "inheritance": "monoallelic",
+                        "prevalence": "1 in 40,000",
+                        "penetrance": 0.5,
+                        "locusHeterogeneity": 0.5,
+                        "allelicHeterogeneity": 0.1,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:FOXG1-foxg1-disorder.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_HMZ:4.0",
+                    "name": "POP_HMZ",
+                    "description": "Homozygotes in a population database",
+                    "methodType": "count_times_points"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "not applicable",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "NA"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "not applicable",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "NA"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "not applicable",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "NA"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_DNV:4.0",
+                    "name": "CLN_DNV",
+                    "description": "Affected probands in whom the variant arose de novo",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "not applicable",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "NA"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "no data",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "ND"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "disputes",
+          "scoreOfEvidenceProvided": -4.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_005249.5",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001822",
+                "changeType": "deletion",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": true,
+                "entryWorkflows": [
+                  "in-frame indel"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V3-FOXG1.vep"
+                ]
+              }
+            },
+            {
+              "type": "DataItem",
+              "name": "splicePrediction",
+              "value": {
+                "predictor": "SpliceAI",
+                "scores": {
+                  "acceptorGain": 0.0,
+                  "acceptorLoss": 0.001,
+                  "donorGain": 0.0,
+                  "donorLoss": 0.0
+                },
+                "predictedOutcome": "unlikely",
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V3-FOXG1.spliceai"
+                ]
+              }
+            },
+            {
+              "type": "DataItem",
+              "name": "splicePrediction",
+              "value": {
+                "predictor": "Pangolin",
+                "scores": {
+                  "spliceGain": 0.002,
+                  "spliceLoss": -0.051
+                },
+                "predictedOutcome": "unlikely",
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V3-FOXG1.pangolin"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CDS:4.0",
+                "name": "CDS",
+                "description": "An in-frame VBC that alters the coding sequence",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "disputes",
+              "scoreOfEvidenceProvided": -4.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_PRD_FXN:4.0",
+                    "name": "CDS_PRD_FXN",
+                    "description": "Held total of the in-frame prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "disputes",
+                  "scoreOfEvidenceProvided": -1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_PRD:4.0",
+                        "name": "CDS_PRD",
+                        "description": "In-frame indel predictive evidence",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "disputes",
+                      "scoreOfEvidenceProvided": -1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:CDS_PRD_INIT:4.0",
+                            "name": "CDS_PRD_INIT",
+                            "description": "Initial points for an in-frame indel, by repeat or protein impact",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "disputes",
+                          "scoreOfEvidenceProvided": -1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "simpleSequenceRepeat",
+                              "value": {
+                                "workflowPath": "in-frame indel in a simple sequence repeat, no known association of the MDE with repeat length, repeat polymorphic",
+                                "repeatUnit": "GCC",
+                                "referenceRepeatUnits": 6,
+                                "vbcRepeatUnits": 5,
+                                "knownRepeatLengthAssociation": false,
+                                "polymorphicInControls": true,
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:FOXG1.gcc-repeat-alleles"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_FXN:4.0",
+                        "name": "CDS_FXN",
+                        "description": "Functional assays of the in-frame indel",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_INF:4.0",
+                    "name": "CDS_INF",
+                    "description": "Other classified lengths of the VBC's repeat",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "disputes",
+                  "scoreOfEvidenceProvided": -3.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_INF_BLB:4.0",
+                        "name": "CDS_INF_BLB",
+                        "description": "Eligible B/LB repeat lengths longer than the VBC",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "disputes",
+                      "scoreOfEvidenceProvided": -3.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:487321",
+                            "classification": "B",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "repeatUnits": 8,
+                            "longerThanVbc": true,
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV007127664.1",
+                              "#/evidence/svcv4.record:FOXG1.gcc-repeat-alleles"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:167090",
+                            "classification": "LB",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "repeatUnits": 7,
+                            "longerThanVbc": true,
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV003933688.1",
+                              "#/evidence/svcv4.record:FOXG1.gcc-repeat-alleles"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1534 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.Jas07E1vSF8AjDz4BeScevXNoFoGHKge": {
+      "type": "Allele",
+      "id": "ga4gh:VA.Jas07E1vSF8AjDz4BeScevXNoFoGHKge",
+      "name": "NC_000011.10:g.108297383G>A",
+      "digest": "Jas07E1vSF8AjDz4BeScevXNoFoGHKge",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000011.10:108297382:G:A"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000011.10:g.108297383G>A"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "11-108297383-G-A"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.RlLiBG2Hu9MjaDJC3JmCz0J2bYUjT-MX",
+        "digest": "RlLiBG2Hu9MjaDJC3JmCz0J2bYUjT-MX",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000011.10",
+          "refgetAccession": "SQ.2NkFm8HK88MqeNkCgj78KidCAXgnsfV1",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 108297382,
+        "end": 108297383
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "A"
+      }
+    },
+    "clinvar:371636": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:371636",
+      "name": "NM_000051.4(ATM):c.5005+1G>T",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.6Hif-nfcWi5gnCtoOQB1jrnLzGTw_jC5",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.6Hif-nfcWi5gnCtoOQB1jrnLzGTw_jC5"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "371636"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA16041413"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "1057517427"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.6Hif-nfcWi5gnCtoOQB1jrnLzGTw_jC5": {
+      "type": "Allele",
+      "id": "ga4gh:VA.6Hif-nfcWi5gnCtoOQB1jrnLzGTw_jC5",
+      "name": "NC_000011.10:g.108297383G>T",
+      "digest": "6Hif-nfcWi5gnCtoOQB1jrnLzGTw_jC5",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000011.10:108297382:G:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000011.10:g.108297383G>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "11-108297383-G-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.RlLiBG2Hu9MjaDJC3JmCz0J2bYUjT-MX",
+        "digest": "RlLiBG2Hu9MjaDJC3JmCz0J2bYUjT-MX",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000011.10",
+          "refgetAccession": "SQ.2NkFm8HK88MqeNkCgj78KidCAXgnsfV1",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 108297382,
+        "end": 108297383
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:795": {
+      "type": "MappableConcept",
+      "id": "HGNC:795",
+      "conceptType": "Gene",
+      "name": "ATM",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:795"
+      }
+    },
+    "MONDO:0008840": {
+      "type": "MappableConcept",
+      "id": "MONDO:0008840",
+      "conceptType": "Disease",
+      "name": "ataxia telangiectasia",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0008840"
+      }
+    },
+    "HP:0000007": {
+      "type": "MappableConcept",
+      "id": "HP:0000007",
+      "name": "Autosomal recessive inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000007"
+      }
+    },
+    "NM_000051.4": {
+      "type": "MappableConcept",
+      "id": "NM_000051.4",
+      "conceptType": "Transcript",
+      "name": "NM_000051.4",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_000051.4"
+      }
+    },
+    "HP:0000006": {
+      "type": "MappableConcept",
+      "id": "HP:0000006",
+      "name": "Autosomal dominant inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000006"
+      }
+    },
+    "clinvar.trait:76330": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:76330",
+      "name": "ATM-related cancer predisposition",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "ATM-related cancer predisposition",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "CN377759"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0700270"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/books/",
+            "code": "NBK623002"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V2-ATM.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V2-ATM.proband-1",
+      "familyId": "PVS-V2-ATM-FAM-1",
+      "clinicalDiagnosis": "#/concepts/MONDO:0008840",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Elevated circulating alpha-fetoprotein concentration",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0006254"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Serum AFP 200 to 1,000 ng/mL (above 10 ng/mL)"
+        }
+      ],
+      "testing": {
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "compoundHetVariant": {
+        "variant": "[ATM LoF variant confirmed in trans]",
+        "phase": "in trans",
+        "phaseConfidence": "HIGH"
+      },
+      "reportedIn": "[case report]"
+    },
+    "svcv4.record:PVS-V2-ATM.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V2-ATM.gnomad",
+      "name": "gnomAD v4.1, ATM c.5005+1G>A: one allele",
+      "focus": "#/variants/ga4gh:VA.Jas07E1vSF8AjDz4BeScevXNoFoGHKge",
+      "focusCount": 1,
+      "locusCount": 1610400,
+      "alleleFrequency": 6.21e-07,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "subCohortFrequency": [
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:VA.Jas07E1vSF8AjDz4BeScevXNoFoGHKge",
+          "focusCount": 1,
+          "locusCount": 1108728,
+          "alleleFrequency": 9.02e-07,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4:joint:nfe",
+            "name": "European (non-Finnish)"
+          }
+        }
+      ],
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/variant/chr11-108297383-G-A?dataset=gnomad_r4"
+      ],
+      "ancillaryResults": {
+        "grpMaxFAF95": null,
+        "homozygotes": 0
+      }
+    },
+    "svcv4.record:ATM-ataxia-telangiectasia.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATM-ataxia-telangiectasia.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for ATM and ataxia telangiectasia, autosomal recessive, as given in the PVS v2 tab. The prevalence is the PVS tab's A-T estimate; the PVS tab names no source for each value. The calculator's biallelic setting is used.",
+      "value": {
+        "gene": "#/concepts/HGNC:795",
+        "condition": "#/concepts/MONDO:0008840",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "prevalence": {
+          "estimate": "1 in 40,000",
+          "value": 2.5e-05
+        },
+        "penetrance": 0.9,
+        "locusHeterogeneity": 1.0,
+        "allelicHeterogeneity": 0.1
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      }
+    },
+    "svcv4.record:ATM.gnomad-cooccurrence": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATM.gnomad-cooccurrence",
+      "name": "variantCooccurrenceRecord",
+      "description": "gnomAD v2 variant co-occurrence counts for ATM, from the gnomAD browser API (gnomad_r2_1, heterozygous_variant_cooccurrence_counts), 2026-11-27. The VBC is a canonical splice donor change, which gnomAD counts as pLoF, and the second allele is a LoF variant, so the row is pLoF + pLoF at allele frequency below 0.5%. The counts are the same at every frequency cutoff. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
+      "value": {
+        "gene": "#/concepts/HGNC:795",
+        "consequenceCombination": "pLoF + pLoF",
+        "alleleFrequencyCutoff": "<0.5%",
+        "inCis": 4,
+        "inTrans": 0,
+        "unphased": 1,
+        "individuals": 125748,
+        "likelihood": 8e-06
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "gnomAD variant co-occurrence"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://gnomad.broadinstitute.org/gene/ENSG00000149311?dataset=gnomad_r2_1"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:ATM-ataxia-telangiectasia.diagnostic-yield": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATM-ataxia-telangiectasia.diagnostic-yield",
+      "name": "locusPhenotypeRecord",
+      "description": "Diagnostic yield of ATM testing in individuals with classic ataxia telangiectasia. The PVS v2 tab gives a yield above 90%; it gives no study, cohort size or confidence interval.",
+      "value": {
+        "gene": "#/concepts/HGNC:795",
+        "condition": "#/concepts/MONDO:0008840",
+        "phenotypes": [
+          {
+            "type": "MappableConcept",
+            "name": "Elevated circulating alpha-fetoprotein concentration",
+            "primaryCoding": {
+              "system": "HPO",
+              "code": "HP:0006254"
+            }
+          }
+        ],
+        "phenotypeDefinition": "Classic ataxia telangiectasia, with raised serum AFP",
+        "diagnosticYield": {
+          "range": ">90%",
+          "low": 0.9
+        }
+      }
+    },
+    "svcv4.record:PVS-V2-ATM.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V2-ATM.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of ATM c.5005+1G>A on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. VEP calls the change a splice donor variant and predicts nothing about the product; the splice predictions are their own records.",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.Jas07E1vSF8AjDz4BeScevXNoFoGHKge",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000011.10:g.108297383G>A",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "SNV",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0001483"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_000051.4",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:795",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "splice_donor_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001575"
+                }
+              }
+            ],
+            "impact": "HIGH",
+            "intron": "33/62",
+            "hgvsc": "NM_000051.4:c.5005+1G>A"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V2-ATM.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V2-ATM.spliceai",
+      "name": "SpliceAI, ATM c.5005+1G>A",
+      "description": "SpliceAI delta scores for ATM c.5005+1G>A on NM_000051.4 (ENST00000675843.1), from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27. impactScore is the largest delta. The donor of exon 33 is lost (0.584) and its acceptor 96 nt upstream weakens (0.409): exon 33 skipped, in frame. A donor 82 nt into intron 33 also gains 0.218, which would retain part of the intron and add a stop.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.Jas07E1vSF8AjDz4BeScevXNoFoGHKge",
+      "transcriptVariationContext": "#/concepts/NM_000051.4",
+      "impactScore": 0.584,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "likely to affect splicing"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.0,
+        "acceptorLoss": 0.409,
+        "donorGain": 0.218,
+        "donorLoss": 0.584
+      }
+    },
+    "svcv4.record:PVS-V2-ATM.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V2-ATM.pangolin",
+      "name": "Pangolin, ATM c.5005+1G>A",
+      "description": "Pangolin scores for ATM c.5005+1G>A on NM_000051.4 (ENST00000675843.1), from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27. impactScore is the largest absolute score (splice loss −0.692). The gain at the intron 33 donor SpliceAI flags is 0.043 here.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.Jas07E1vSF8AjDz4BeScevXNoFoGHKge",
+      "transcriptVariationContext": "#/concepts/NM_000051.4",
+      "impactScore": 0.692,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "likely to affect splicing"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.043,
+        "spliceLoss": -0.692
+      }
+    },
+    "svcv4.record:ATM.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATM.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "ATM protein-coding transcripts in Ensembl release 116 (GRCh38), and whether each contains exon 33 of the MANE transcript with the donor the VBC breaks. Ensembl transcript ENST00000675843 matches the MANE Select RefSeq transcript NM_000051.4. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:795",
+        "variant": "#/variants/ga4gh:VA.Jas07E1vSF8AjDz4BeScevXNoFoGHKge",
+        "transcripts": [
+          {
+            "id": "ENST00000531525.4",
+            "start": 108222788,
+            "end": 108295996,
+            "exonCount": 30,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000532931.7",
+            "start": 108222788,
+            "end": 108229364,
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000639240.2",
+            "start": 108222788,
+            "end": 108229363,
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000639953.2",
+            "start": 108222788,
+            "end": 108229362,
+            "exonCount": 6,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000640388.2",
+            "start": 108222788,
+            "end": 108229363,
+            "exonCount": 6,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000683150.2",
+            "start": 108222788,
+            "end": 108229366,
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000683914.3",
+            "start": 108222788,
+            "end": 108229366,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000713844.2",
+            "start": 108222788,
+            "end": 108369102,
+            "exonCount": 64,
+            "containsVbc": true,
+            "vbcExon": 34
+          },
+          {
+            "id": "ENST00000923922.2",
+            "start": 108222788,
+            "end": 108369102,
+            "exonCount": 61,
+            "containsVbc": true,
+            "vbcExon": 31
+          },
+          {
+            "id": "ENST00000971291.2",
+            "start": 108222788,
+            "end": 108369102,
+            "exonCount": 62,
+            "containsVbc": true,
+            "vbcExon": 33
+          },
+          {
+            "id": "ENST00001078762.1",
+            "start": 108222788,
+            "end": 108236036,
+            "exonCount": 6,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001078764.1",
+            "start": 108222788,
+            "end": 108229366,
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001078765.1",
+            "start": 108222788,
+            "end": 108229366,
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001109966.1",
+            "start": 108222788,
+            "end": 108236550,
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001143982.1",
+            "start": 108222788,
+            "end": 108369102,
+            "exonCount": 63,
+            "containsVbc": true,
+            "vbcExon": 33
+          },
+          {
+            "id": "ENST00000601453.3",
+            "start": 108222804,
+            "end": 108369102,
+            "exonCount": 64,
+            "containsVbc": true,
+            "vbcExon": 34
+          },
+          {
+            "id": "ENST00000713847.2",
+            "start": 108222804,
+            "end": 108229366,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000452508.7",
+            "start": 108222823,
+            "end": 108369102,
+            "exonCount": 64,
+            "containsVbc": true,
+            "vbcExon": 34
+          },
+          {
+            "id": "ENST00000675843.1",
+            "refseq": "#/concepts/NM_000051.4",
+            "maneSelect": true,
+            "start": 108223067,
+            "end": 108369102,
+            "exonCount": 63,
+            "containsVbc": true,
+            "vbcExon": 33
+          },
+          {
+            "id": "ENST00001096341.1",
+            "start": 108223083,
+            "end": 108229366,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000530958.6",
+            "start": 108223086,
+            "end": 108236534,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000683468.1",
+            "start": 108223086,
+            "end": 108229361,
+            "exonCount": 3,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000278616.11",
+            "start": 108223325,
+            "end": 108369102,
+            "exonCount": 63,
+            "containsVbc": true,
+            "vbcExon": 33
+          },
+          {
+            "id": "ENST00000526567.6",
+            "start": 108223325,
+            "end": 108229364,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000713845.1",
+            "start": 108223325,
+            "end": 108229366,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001078763.1",
+            "start": 108223325,
+            "end": 108235977,
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000713846.1",
+            "start": 108223780,
+            "end": 108229366,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000682465.1",
+            "start": 108224768,
+            "end": 108231720,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000684029.1",
+            "start": 108224768,
+            "end": 108236578,
+            "exonCount": 5,
+            "containsVbc": false
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/ATM?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:ATM.clingen-dosage": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATM.clingen-dosage",
+      "name": "dosageSensitivityRecord",
+      "description": "ClinGen Dosage Sensitivity curation of ATM, as in ClinGen's gene curation list (GRCh38) of 2026-11-27. Only haploinsufficiency is used here.",
+      "value": {
+        "gene": "#/concepts/HGNC:795",
+        "condition": "#/concepts/MONDO:0008840",
+        "haploinsufficiency": {
+          "score": 3,
+          "description": "Sufficient evidence for dosage pathogenicity"
+        },
+        "supportingPublications": [
+          "PMID:3574400",
+          "PMID:27595995",
+          "PMID:15928302"
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Dosage Sensitivity curation"
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2020-04-08",
+          "contributor": {
+            "type": "Agent",
+            "name": "ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:795"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:ATM.critical-region": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATM.critical-region",
+      "name": "proteinFeatureRecord",
+      "description": "The HEAT repeat region of ATM (exons 2 to 38), as the PVS v2 tab gives it. The PVS tab says the ATM VCEP treats it as a critical region and that losing exon 33 removes part of a critical domain experimentally implicated in the mechanism. The VCEP's ATM specification v1.3.0 does not name the region in its text and sets PM1 not applicable; the region may come from the VCEP's ATM PVS1 decision tree, which is a separate document. Not checked against it.",
+      "value": {
+        "gene": "#/concepts/HGNC:795",
+        "transcript": "#/concepts/NM_000051.4",
+        "kind": "domain",
+        "name": "HEAT repeat region",
+        "exons": "2 to 38",
+        "functionalRoleEstablished": true
+      },
+      "reportedIn": [
+        "[ATM VCEP PVS1 decision tree]"
+      ]
+    },
+    "clinvar.submission:SCV005627256.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV005627256.1",
+      "description": "The c.5005+1G>T variant in ATM occurs within the canonical splice donor site (+1,2) of intron 33. It is predicted to cause skipping of a biologically-relevant-exon, resulting in an in-frame deletion that is predicted to escape nonsense mediated decay. This variant has been detected in at least 1 individual with Ataxia-Telangiectasia (PMID: 26896183). This variant is absent from gnomAD v2.1.1. In summary, this variant meets criteria to be classified as likely pathogenic for autosomal dominant ATM-related cancer predisposition and autosomal recessive Ataxia-Telangiectasia based on the ACMG/AMP criteria applied, as specified by the HBOP Variant Curation Expert Panel. (PVS1_Strong, PM3, PM2_Supporting)",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV005627256-PATH",
+        "subject": "#/variants/clinvar:371636",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:76330",
+        "geneContextQualifier": "#/concepts/HGNC:795",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Likely",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen HBOP ACMG Specifications ATM V1.3.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/8nlu43dl/clingen_hbop_acmg_specifications_atm_v1.3.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2025-01-19",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508493",
+            "name": "ClinGen Hereditary Breast, Ovarian and Pancreatic Cancer Variant Curation Expert Panel, ClinGen"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2025-01-19",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508493",
+            "name": "ClinGen Hereditary Breast, Ovarian and Pancreatic Cancer Variant Curation Expert Panel, ClinGen"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2024-11-26",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508493",
+            "name": "ClinGen Hereditary Breast, Ovarian and Pancreatic Cancer Variant Curation Expert Panel, ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/f2c45aa0-d48d-42cc-897e-3103827a3330"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "CN377759",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0700270"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "svcv4.record:PVS-V2-ATM.spliceai-c5005p1GT": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V2-ATM.spliceai-c5005p1GT",
+      "name": "SpliceAI, ATM c.5005+1G>T",
+      "description": "SpliceAI delta scores for ATM c.5005+1G>T on NM_000051.4, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27. impactScore is the largest delta. The same exon 33 donor loss as the VBC (0.584), so the VBC's prediction is no weaker, as SM 11 asks of a P/LP informative variant. Its intron 33 donor gain is 0.156. Pangolin gives splice loss −0.693.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.6Hif-nfcWi5gnCtoOQB1jrnLzGTw_jC5",
+      "transcriptVariationContext": "#/concepts/NM_000051.4",
+      "impactScore": 0.584,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "likely to affect splicing"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.0,
+        "acceptorLoss": 0.481,
+        "donorGain": 0.156,
+        "donorLoss": 0.584
+      }
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V2-ATM": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V2-ATM",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.Jas07E1vSF8AjDz4BeScevXNoFoGHKge",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0008840",
+        "geneContextQualifier": "#/concepts/HGNC:795",
+        "transcriptQualifier": "#/concepts/NM_000051.4",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000007",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by high penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000158"
+          }
+        }
+      },
+      "direction": "supports",
+      "score": 12.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V2-ATM.proband-1",
+        "#/evidence/svcv4.record:PVS-V2-ATM.gnomad",
+        "#/evidence/svcv4.record:ATM-ataxia-telangiectasia.epidemiology",
+        "#/evidence/svcv4.record:ATM.gnomad-cooccurrence",
+        "#/evidence/svcv4.record:ATM-ataxia-telangiectasia.diagnostic-yield",
+        "#/evidence/svcv4.record:PVS-V2-ATM.vep",
+        "#/evidence/svcv4.record:PVS-V2-ATM.spliceai",
+        "#/evidence/svcv4.record:PVS-V2-ATM.pangolin",
+        "#/evidence/svcv4.record:ATM.transcripts",
+        "#/evidence/svcv4.record:ATM.clingen-dosage",
+        "#/evidence/svcv4.record:ATM.critical-region",
+        "#/evidence/clinvar.submission:SCV005627256.1",
+        "#/evidence/svcv4.record:PVS-V2-ATM.spliceai-c5005p1GT",
+        "[ATM gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 7.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "alleleCount": 1,
+                        "alleleNumber": 1610400,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V2-ATM.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.000527,
+                        "method": "calculator",
+                        "inheritance": "biallelic",
+                        "prevalence": "1 in 40,000",
+                        "penetrance": 0.9,
+                        "locusHeterogeneity": 1.0,
+                        "allelicHeterogeneity": 0.1,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:ATM-ataxia-telangiectasia.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 3.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 3.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_BIAL_RARE_CTP:4.0",
+                        "name": "CLN_AFF_BIAL_RARE_CTP",
+                        "description": "Biallelic: thorough testing, genotype likelihood 0.0001 or less, confirmed in trans with P/LP",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 3.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V2-ATM.proband-1",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "compound heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000402"
+                              }
+                            },
+                            "secondAllele": {
+                              "variant": "[ATM LoF variant confirmed in trans]",
+                              "classification": "[P or LP]",
+                              "phase": "in trans",
+                              "phaseConfidence": "HIGH",
+                              "genotypeLikelihood": 8e-06
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V2-ATM.proband-1",
+                              "#/evidence/svcv4.record:ATM.gnomad-cooccurrence"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 4.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "locusPhenotypeSpecificity",
+                      "value": {
+                        "diagnosticYieldBand": ">82%",
+                        "nonSegregationObserved": false,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:ATM-ataxia-telangiectasia.diagnostic-yield"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 5.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_000051.4",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001575",
+                "changeType": "substitution",
+                "location": "canonical splice site",
+                "canonicalDinucleotide": "GT",
+                "met1Affected": false,
+                "extent": "within one intron",
+                "entryWorkflows": [
+                  "canonical splice"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V2-ATM.vep"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:SPL:4.0",
+                "name": "SPL",
+                "description": "A VBC that acts by altering splicing",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 5.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:SPL_PRD_SPA_FXN:4.0",
+                    "name": "SPL_PRD_SPA_FXN",
+                    "description": "Held total of splice prediction, splice assay and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:SPL_PRD_SPA:4.0",
+                        "name": "SPL_PRD_SPA",
+                        "description": "Held total of splice prediction and splice assay",
+                        "methodType": "sum_with_cap"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 4.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:SPL_PRD:4.0",
+                            "name": "SPL_PRD",
+                            "description": "Splice predictive evidence after exon relevance",
+                            "methodType": "product"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 4.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "EvidenceLine",
+                              "specifiedBy": {
+                                "type": "Method",
+                                "id": "svcv4:SPL_PRD_INIT:4.0",
+                                "name": "SPL_PRD_INIT",
+                                "description": "Initial points from the predicted splice outcome",
+                                "methodType": "value_by_path"
+                              },
+                              "directionOfEvidenceProvided": "supports",
+                              "scoreOfEvidenceProvided": 4.0,
+                              "hasEvidenceItems": [
+                                {
+                                  "type": "DataItem",
+                                  "name": "proteinConsequencePrediction",
+                                  "value": {
+                                    "workflowPath": "canonical splice, splice change likely, no frameshift and no NMD (lower orange path)",
+                                    "predictedSpliceProduct": "exon 33 skipped (96 nt, in frame), p.(Asp1637_Leu1668del)",
+                                    "nmdPredicted": false,
+                                    "proteinFractionAltered": 0.0105,
+                                    "criticalDomainAffected": true,
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V2-ATM.spliceai",
+                                      "#/evidence/svcv4.record:PVS-V2-ATM.pangolin",
+                                      "#/evidence/svcv4.record:ATM.transcripts"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "DataItem",
+                                  "name": "criticalRegion",
+                                  "value": {
+                                    "kind": "domain",
+                                    "name": "HEAT repeat region (exons 2 to 38)",
+                                    "functionalRoleEstablished": true,
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:ATM.critical-region"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "DataItem",
+                                  "name": "splicePrediction",
+                                  "value": {
+                                    "predictor": "SpliceAI",
+                                    "scores": {
+                                      "acceptorGain": 0.0,
+                                      "acceptorLoss": 0.409,
+                                      "donorGain": 0.218,
+                                      "donorLoss": 0.584
+                                    },
+                                    "predictedOutcome": "in-frame",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V2-ATM.spliceai"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "DataItem",
+                                  "name": "splicePrediction",
+                                  "value": {
+                                    "predictor": "Pangolin",
+                                    "scores": {
+                                      "spliceGain": 0.043,
+                                      "spliceLoss": -0.692
+                                    },
+                                    "predictedOutcome": "in-frame",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V2-ATM.pangolin"
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "EvidenceLine",
+                              "specifiedBy": {
+                                "type": "Method",
+                                "id": "svcv4:SPL_PRD_EXON_REL:4.0",
+                                "name": "SPL_PRD_EXON_REL",
+                                "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                                "methodType": "category_multiplier"
+                              },
+                              "directionOfEvidenceProvided": "supports",
+                              "scoreOfEvidenceProvided": 1.0,
+                              "hasEvidenceItems": [
+                                {
+                                  "type": "DataItem",
+                                  "name": "transcriptRelevance",
+                                  "value": {
+                                    "exonRelevanceTier": "All",
+                                    "maneStatus": "MANE Select",
+                                    "exonKnownIrrelevant": false,
+                                    "mechanismClass": "Established",
+                                    "notRelevant": [
+                                      {
+                                        "transcript": "ENST00000531525.4",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000532931.7",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000639240.2",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000639953.2",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000640388.2",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000683150.2",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000683914.3",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00001078762.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00001078764.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00001078765.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00001109966.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000713847.2",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00001096341.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000530958.6",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000683468.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000526567.6",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000713845.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00001078763.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000713846.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000682465.1",
+                                        "reason": "ends before the VBC's exon"
+                                      },
+                                      {
+                                        "transcript": "ENST00000684029.1",
+                                        "reason": "ends before the VBC's exon"
+                                      }
+                                    ],
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:ATM.transcripts",
+                                      "#/evidence/svcv4.record:ATM.clingen-dosage"
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:SPL_SPA:4.0",
+                            "name": "SPL_SPA",
+                            "description": "RNA or minigene assays of the VBC's effect on splicing",
+                            "methodType": "value_by_path"
+                          },
+                          "evidenceOutcome": {
+                            "type": "MappableConcept",
+                            "name": "no data",
+                            "primaryCoding": {
+                              "system": "SVCv4",
+                              "code": "ND"
+                            }
+                          },
+                          "directionOfEvidenceProvided": "neutral"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:SPL_FXN:4.0",
+                        "name": "SPL_FXN",
+                        "description": "Functional assays of the splice VBC's protein",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:SPL_INF:4.0",
+                    "name": "SPL_INF",
+                    "description": "Other classified variants that inform the splice VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:SPL_INF_PLP:4.0",
+                        "name": "SPL_INF_PLP",
+                        "description": "Eligible P/LP variants",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:371636",
+                            "classification": "LP",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": false,
+                            "distinctFromVbc": true,
+                            "sameSpliceEvent": true,
+                            "spliceScore": 0.584,
+                            "exonAndMotif": "exon 33 donor, +1 (the VBC's own base)",
+                            "splicePredictionNotStrongerThanVbc": true,
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV005627256.1",
+                              "#/evidence/svcv4.record:PVS-V2-ATM.spliceai-c5005p1GT"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

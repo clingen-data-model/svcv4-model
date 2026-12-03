@@ -1,0 +1,1703 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e": {
+      "type": "Allele",
+      "id": "ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
+      "name": "NC_000023.11:g.154965993C>G",
+      "digest": "ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000023.11:154965992:C:G"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.154965993C>G"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-154965993-C-G"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.53HeeL-WnfeF1CVsDeDvAVdcjxHR11xe",
+        "digest": "53HeeL-WnfeF1CVsDeDvAVdcjxHR11xe",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 154965992,
+        "end": 154965993
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "G"
+      }
+    },
+    "clinvar:3358854": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:3358854",
+      "name": "NM_000132.4(F8):c.1420G>A (p.Gly474Arg)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.2ZBhI8HJULf83YxIWUSxKkvGOpK6VpUO",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.2ZBhI8HJULf83YxIWUSxKkvGOpK6VpUO"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "3358854"
+          },
+          "relation": "exactMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.2ZBhI8HJULf83YxIWUSxKkvGOpK6VpUO": {
+      "type": "Allele",
+      "id": "ga4gh:VA.2ZBhI8HJULf83YxIWUSxKkvGOpK6VpUO",
+      "name": "NC_000023.11:g.154965993C>T",
+      "digest": "2ZBhI8HJULf83YxIWUSxKkvGOpK6VpUO",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000023.11:154965992:C:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.154965993C>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-154965993-C-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.53HeeL-WnfeF1CVsDeDvAVdcjxHR11xe",
+        "digest": "53HeeL-WnfeF1CVsDeDvAVdcjxHR11xe",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 154965992,
+        "end": 154965993
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    },
+    "clinvar:3775065": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:3775065",
+      "name": "NM_000132.4(F8):c.1421G>A (p.Gly474Glu)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.TzsIn4emJzXtOPkQWBtKkg0OREbDUGQ0",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.TzsIn4emJzXtOPkQWBtKkg0OREbDUGQ0"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "3775065"
+          },
+          "relation": "exactMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.TzsIn4emJzXtOPkQWBtKkg0OREbDUGQ0": {
+      "type": "Allele",
+      "id": "ga4gh:VA.TzsIn4emJzXtOPkQWBtKkg0OREbDUGQ0",
+      "name": "NC_000023.11:g.154965992C>T",
+      "digest": "TzsIn4emJzXtOPkQWBtKkg0OREbDUGQ0",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000023.11:154965991:C:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.154965992C>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-154965992-C-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.tzz9HaOnzObWdqAvibErSIED6QTxm7Vp",
+        "digest": "tzz9HaOnzObWdqAvibErSIED6QTxm7Vp",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 154965991,
+        "end": 154965992
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    },
+    "clinvar:3775067": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:3775067",
+      "name": "NM_000132.4(F8):c.1420G>T (p.Gly474Trp)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.zj3hfsZFPgTUZs1V6VKeIRw2Xgo1Y6aa",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.zj3hfsZFPgTUZs1V6VKeIRw2Xgo1Y6aa"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "3775067"
+          },
+          "relation": "exactMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.zj3hfsZFPgTUZs1V6VKeIRw2Xgo1Y6aa": {
+      "type": "Allele",
+      "id": "ga4gh:VA.zj3hfsZFPgTUZs1V6VKeIRw2Xgo1Y6aa",
+      "name": "NC_000023.11:g.154965993C>A",
+      "digest": "zj3hfsZFPgTUZs1V6VKeIRw2Xgo1Y6aa",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000023.11:154965992:C:A"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.154965993C>A"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-154965993-C-A"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.53HeeL-WnfeF1CVsDeDvAVdcjxHR11xe",
+        "digest": "53HeeL-WnfeF1CVsDeDvAVdcjxHR11xe",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 154965992,
+        "end": 154965993
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "A"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:3546": {
+      "type": "MappableConcept",
+      "id": "HGNC:3546",
+      "conceptType": "Gene",
+      "name": "F8",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:3546"
+      }
+    },
+    "MONDO:0010602": {
+      "type": "MappableConcept",
+      "id": "MONDO:0010602",
+      "conceptType": "Disease",
+      "name": "hemophilia A",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0010602"
+      }
+    },
+    "HP:0001417": {
+      "type": "MappableConcept",
+      "id": "HP:0001417",
+      "name": "X-linked inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0001417"
+      }
+    },
+    "NM_000132.4": {
+      "type": "MappableConcept",
+      "id": "NM_000132.4",
+      "conceptType": "Transcript",
+      "name": "NM_000132.4",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_000132.4"
+      }
+    },
+    "clinvar.trait:2126": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:2126",
+      "name": "Hereditary factor VIII deficiency disease",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "Hereditary factor VIII deficiency disease",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "C0019069"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0010602"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/books/",
+            "code": "NBK1404"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.omim.org/",
+            "code": "134500"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.omim.org/",
+            "code": "306700"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "98878"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.snomed.org/",
+            "code": "28293008"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V22-F8.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V22-F8.gnomad",
+      "name": "gnomAD v4.1, F8 c.1420G>C: absent",
+      "focus": "#/variants/ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
+      "focusCount": 0,
+      "locusCount": "[AN at the site]",
+      "alleleFrequency": 0.0,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/region/X-154965973-154966013?dataset=gnomad_r4"
+      ],
+      "qualityMeasures": {
+        "meanDepth": {
+          "exome": 28.98,
+          "genome": 23.95
+        },
+        "fractionOver20x": {
+          "exome": 0.96,
+          "genome": 0.6
+        }
+      }
+    },
+    "svcv4.record:F8-hemophilia-A.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:F8-hemophilia-A.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT binning inputs for F8 and hemophilia A, X-linked, as given in the PVS v22 tab. The PVS tab says to use SM 3's binning approach, which sets locus and allelic heterogeneity to 1, and its X-linked dominant table for combined male and female prevalence, at 1 in 10,000 and 20% penetrance. It names no source for either value.",
+      "value": {
+        "gene": "#/concepts/HGNC:3546",
+        "condition": "#/concepts/MONDO:0010602",
+        "modeOfInheritance": "#/concepts/HP:0001417",
+        "prevalence": {
+          "estimate": "1 in 10,000",
+          "value": 0.0001
+        },
+        "penetrance": 0.2
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "DAFT binning approach",
+        "description": "Lookup of a DAFT by prevalence bin and penetrance bin, with locus and allelic heterogeneity set to 1 (SM 3, November 2026 review version, X-linked dominant table for combined male and female prevalence)"
+      }
+    },
+    "svcv4.record:PVS-V22-F8.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V22-F8.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of F8 c.1420G>C on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. F8 is on the minus strand, so the coding change G>C is C>G on the genome.",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000023.11:g.154965993C>G",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "SNV",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0001483"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_000132.4",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:3546",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "missense_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001583"
+                }
+              }
+            ],
+            "impact": "MODERATE",
+            "exon": "9/26",
+            "cdsPosition": 1420,
+            "proteinPosition": 474,
+            "aminoAcids": "G/R",
+            "codons": "Ggg/Cgg",
+            "hgvsc": "NM_000132.4:c.1420G>C",
+            "hgvsp": "NP_000123.1:p.Gly474Arg"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V22-F8.revel": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V22-F8.revel",
+      "name": "REVEL, F8 c.1420G>C",
+      "description": "REVEL score for F8 c.1420G>C, as given in the PVS v22 tab. It falls in REVEL's top band (0.932 and above), +4.0 points. The VCEP's records give the same score.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "REVEL",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.ajhg.2016.08.016"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
+      "transcriptVariationContext": "#/concepts/NM_000132.4",
+      "impactScore": 0.972
+    },
+    "svcv4.record:F8.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:F8.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "F8 protein-coding transcripts in Ensembl release 116 (GRCh38), and whether each contains the VBC's position. Ensembl transcript ENST00000360256 matches the MANE Select RefSeq transcript NM_000132.4 (2,351 residues). Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:3546",
+        "variant": "#/variants/ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
+        "transcripts": [
+          {
+            "id": "ENST00000330287.10",
+            "start": 154835788,
+            "end": 154886317,
+            "exonCount": 5,
+            "proteinLength": 216,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000644698.2",
+            "start": 154835788,
+            "end": 154884439,
+            "exonCount": 6,
+            "proteinLength": 262,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001132502.1",
+            "start": 154835788,
+            "end": 155022723,
+            "exonCount": 26,
+            "proteinLength": 2351,
+            "containsVbc": true,
+            "vbcExon": 9
+          },
+          {
+            "id": "ENST00000360256.9",
+            "refseq": "#/concepts/NM_000132.4",
+            "maneSelect": true,
+            "start": 154835792,
+            "end": 155022723,
+            "exonCount": 26,
+            "proteinLength": 2351,
+            "containsVbc": true,
+            "vbcExon": 9
+          },
+          {
+            "id": "ENST00001109168.1",
+            "start": 154969256,
+            "end": 155022723,
+            "exonCount": 7,
+            "proteinLength": 342,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001112162.1",
+            "start": 154982884,
+            "end": 155022723,
+            "exonCount": 5,
+            "proteinLength": 277,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000423959.5",
+            "start": 154984701,
+            "end": 155026940,
+            "exonCount": 6,
+            "proteinLength": 222,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000453950.1",
+            "start": 154993025,
+            "end": 155026868,
+            "exonCount": 5,
+            "proteinLength": 164,
+            "containsVbc": false
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/F8?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:PVS-V22-F8.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V22-F8.spliceai",
+      "name": "SpliceAI, F8 c.1420G>C",
+      "description": "SpliceAI delta scores for F8 c.1420G>C (X-154965993-C-G), from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_000132.4 (ENST00000360256.9). impactScore is the largest delta. The PVS v22 tab says splicing predictions suggest no impact.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
+      "transcriptVariationContext": "#/concepts/NM_000132.4",
+      "impactScore": 0.024,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.024,
+        "acceptorLoss": 0.0,
+        "donorGain": 0.004,
+        "donorLoss": 0.013
+      }
+    },
+    "svcv4.record:PVS-V22-F8.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V22-F8.pangolin",
+      "name": "Pangolin, F8 c.1420G>C",
+      "description": "Pangolin scores for F8 c.1420G>C, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_000132.4 (ENST00000360256.9). impactScore is the largest absolute score (splice gain 0.010).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
+      "transcriptVariationContext": "#/concepts/NM_000132.4",
+      "impactScore": 0.01,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.01,
+        "spliceLoss": -0.002
+      }
+    },
+    "clinvar.submission:SCV005367811.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV005367811.1",
+      "description": "The variant, NM_000132.3(F8):c.1420G>A, predicts a missense change, Gly474Arg, which is not reported in gnomAD v2.1.1 or v3. This variant has been reported in at least three patients with severe or mild-moderate Hemophilia A in the literature (PMID: 9603440, 16972227, 29296726) meeting PS4_Moderate and PP4_Moderate criteria. The variant has a REVEL score of 0.972 (threshold >0.6) meeting criteria for PP3. Another nucleotide change at the same codon, c.1421G>A (p.Gly474Glu) is classified as pathogenic by CFD-VCEP meeting criteria for PM5. In summary, the clinical significance of this variant is likely pathogenic. ACMG/AMP criteria applied, as specified by the Coagulation Factor Deficiency Variant Curation Expert Panel for F8: PS4_Moderate, PM5, PP4_Moderate, PP3, PM2_Supporting.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV005367811-PATH",
+        "subject": "#/variants/clinvar:3358854",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:2126",
+        "geneContextQualifier": "#/concepts/HGNC:3546",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0001417"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Likely",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen CoagFactor ACMG Specifications F8 V1.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/wvczdlfl/clingen_coagfactor_acmg_specifications_f8_v1.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2024-10-08",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:509383",
+            "name": "ClinGen Coagulation Factor Deficiency Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2024-10-08",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:509383",
+            "name": "ClinGen Coagulation Factor Deficiency Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2024-09-30",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:509383",
+            "name": "ClinGen Coagulation Factor Deficiency Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/3beb4702-1e52-4da0-bd95-488b63916bbc"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C0019069",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0010602"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV005903421.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV005903421.1",
+      "description": "The variant, NM_000132.3(F8):c.1421G>A predicts a missense change, Gly474Glu, which is not reported in gnomAD v2.1 or v3.1.1, meeting PM2_Supporting. This variant has been reported in at least 8 patients with severe hemophilia A (at least one patient with an inhibitor to factor replacement therapy - PMID: 16601827) in the literature (PMID: 31134694, 10404764, and 29296726) and from internal VCEP data; meeting the F8 phenotype criteria at PS4_Very Strong. The variant has a REVEL score of 0.973 (threshold >0.6) meeting PP3. In summary, the variant meets criteria to be classified as pathogenic. ACMG/AMP criteria applied, as specified by the Coagulation Factor Deficiency Variant Curation Expert Panel for F8: PS4_Very Strong, PP3, PM2_Supporting.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV005903421-PATH",
+        "subject": "#/variants/clinvar:3775065",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:2126",
+        "geneContextQualifier": "#/concepts/HGNC:3546",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0001417"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen CoagFactor ACMG Specifications F8 V1.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/wvczdlfl/clingen_coagfactor_acmg_specifications_f8_v1.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2025-04-13",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:509383",
+            "name": "ClinGen Coagulation Factor Deficiency Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2025-04-13",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:509383",
+            "name": "ClinGen Coagulation Factor Deficiency Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2025-01-14",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:509383",
+            "name": "ClinGen Coagulation Factor Deficiency Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/d7b0efe3-746e-4810-9550-36646f76d60b"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C0019069",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0010602"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV005903424.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV005903424.1",
+      "description": "The variant, NM_000132.3(F8):c.1420G>T, predicts a missense change, Gly474Trp, which is not reported in gnomAD v2.1.1 or v3. This variant has been reported in at least one male patient with severe hemophilia A in the literature meeting PP4_Moderate criteria (PMID: 19473408). Another nucleotide change at the same codon, c.1421G>A; p.Gly474Glu is classified as pathogenic by CFD-VCEP meeting the PM5 criteria. The variant has a REVEL score of 0.952 (threshold >0.6) meeting PP3 criteria. In summary, the clinical significance of this variant is likely pathogenic. ACMG/AMP criteria applied, as specified by the Coagulation Factor Deficiency Variant Curation Expert Panel for F8: PP4_Moderate, PP3, PM2_Supporting, PM5.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV005903424-PATH",
+        "subject": "#/variants/clinvar:3775067",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:2126",
+        "geneContextQualifier": "#/concepts/HGNC:3546",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0001417"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Likely",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen CoagFactor ACMG Specifications F8 V1.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/wvczdlfl/clingen_coagfactor_acmg_specifications_f8_v1.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2025-04-13",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:509383",
+            "name": "ClinGen Coagulation Factor Deficiency Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2025-04-13",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:509383",
+            "name": "ClinGen Coagulation Factor Deficiency Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2025-03-10",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:509383",
+            "name": "ClinGen Coagulation Factor Deficiency Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/64af1bb4-86df-41c1-adc6-2b041e26e8d8"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C0019069",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0010602"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "svcv4.record:PVS-V22-F8.spliceai-c1420GA": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V22-F8.spliceai-c1420GA",
+      "name": "SpliceAI, F8 c.1420G>A",
+      "description": "SpliceAI delta scores for F8 c.1420G>A (X-154965993-C-T), from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_000132.4 (ENST00000360256.9). impactScore is the largest delta. No splice change is predicted, so the variant acts through its amino acid change, as SM 6 asks of a MIS_INF variant.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.2ZBhI8HJULf83YxIWUSxKkvGOpK6VpUO",
+      "transcriptVariationContext": "#/concepts/NM_000132.4",
+      "impactScore": 0.058,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.002,
+        "acceptorLoss": 0.058,
+        "donorGain": 0.01,
+        "donorLoss": 0.035
+      }
+    },
+    "svcv4.record:PVS-V22-F8.spliceai-c1421GA": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V22-F8.spliceai-c1421GA",
+      "name": "SpliceAI, F8 c.1421G>A",
+      "description": "SpliceAI delta scores for F8 c.1421G>A (X-154965992-C-T), from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_000132.4 (ENST00000360256.9). impactScore is the largest delta. No splice change is predicted, so the variant acts through its amino acid change, as SM 6 asks of a MIS_INF variant.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.TzsIn4emJzXtOPkQWBtKkg0OREbDUGQ0",
+      "transcriptVariationContext": "#/concepts/NM_000132.4",
+      "impactScore": 0.019,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.019,
+        "acceptorLoss": 0.0,
+        "donorGain": 0.005,
+        "donorLoss": 0.002
+      }
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V22-F8": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V22-F8",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0010602",
+        "geneContextQualifier": "#/concepts/HGNC:3546",
+        "transcriptQualifier": "#/concepts/NM_000132.4",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0001417",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by moderate penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000159"
+          }
+        }
+      },
+      "direction": "supports",
+      "score": 8.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "likely_pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V22-F8.gnomad",
+        "#/evidence/svcv4.record:F8-hemophilia-A.epidemiology",
+        "#/evidence/svcv4.record:PVS-V22-F8.vep",
+        "#/evidence/svcv4.record:PVS-V22-F8.revel",
+        "#/evidence/svcv4.record:F8.transcripts",
+        "#/evidence/svcv4.record:PVS-V22-F8.spliceai",
+        "#/evidence/svcv4.record:PVS-V22-F8.pangolin",
+        "#/evidence/clinvar.submission:SCV005367811.1",
+        "#/evidence/clinvar.submission:SCV005903421.1",
+        "#/evidence/clinvar.submission:SCV005903424.1",
+        "#/evidence/svcv4.record:PVS-V22-F8.spliceai-c1420GA",
+        "#/evidence/svcv4.record:PVS-V22-F8.spliceai-c1421GA",
+        "[F8 gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "neutral",
+          "scoreOfEvidenceProvided": 0.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "alleleCount": 0,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V22-F8.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.000333,
+                        "method": "binning",
+                        "binningTable": "X-linked dominant, combined male and female prevalence",
+                        "prevalence": "1 in 10,000",
+                        "penetrance": 0.2,
+                        "locusHeterogeneity": 1.0,
+                        "allelicHeterogeneity": 1.0,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:F8-hemophilia-A.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "no data",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "ND"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral"
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "no data",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "ND"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 8.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_000132.4",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001583",
+                "changeType": "substitution",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": true,
+                "entryWorkflows": [
+                  "missense"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V22-F8.vep"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:MIS:4.0",
+                "name": "MIS",
+                "description": "A missense VBC",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 8.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:MIS_PRD_FXN:4.0",
+                    "name": "MIS_PRD_FXN",
+                    "description": "Held total of the missense prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_PRD:4.0",
+                        "name": "MIS_PRD",
+                        "description": "Missense predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 4.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
+                            "name": "MIS_PRD_INIT_INSILICO",
+                            "description": "Initial points from one calibrated missense predictor, chosen in advance",
+                            "methodType": "table_range_lookup"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 4.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "inSilicoPrediction",
+                              "value": {
+                                "predictor": "REVEL",
+                                "score": 0.972,
+                                "chosenInAdvance": true,
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V22-F8.revel"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:MIS_PRD_EXON_REL:4.0",
+                            "name": "MIS_PRD_EXON_REL",
+                            "description": "How many disease-relevant transcripts contain the VBC's exon",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": false,
+                                "notRelevant": [
+                                  {
+                                    "transcript": "ENST00000330287.10",
+                                    "reason": "short isoform (216 residues) starting after the VBC's exon, with only the C-terminal domains; not functionally equivalent"
+                                  },
+                                  {
+                                    "transcript": "ENST00000644698.2",
+                                    "reason": "short isoform (262 residues) starting after the VBC's exon, with only the C-terminal domains; not functionally equivalent"
+                                  },
+                                  {
+                                    "transcript": "ENST00001109168.1",
+                                    "reason": "partial model ending before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00001112162.1",
+                                    "reason": "partial model ending before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000423959.5",
+                                    "reason": "partial model ending before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000453950.1",
+                                    "reason": "partial model ending before the VBC's exon"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:F8.transcripts"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_FXN:4.0",
+                        "name": "MIS_FXN",
+                        "description": "Functional assays of the missense VBC",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:MIS_INF:4.0",
+                    "name": "MIS_INF",
+                    "description": "Other classified variants at the VBC's codon",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_INF_PLP_SAME_AA:4.0",
+                        "name": "MIS_INF_PLP_SAME_AA",
+                        "description": "P/LP, same amino acid change",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 2.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:3358854",
+                            "classification": "LP",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "predictiveEvidenceOnly": false,
+                            "aminoAcid": "p.Gly474Arg",
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV005367811.1",
+                              "#/evidence/svcv4.record:PVS-V22-F8.spliceai-c1420GA"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_INF_PLP_DIST_AA:4.0",
+                        "name": "MIS_INF_PLP_DIST_AA",
+                        "description": "P/LP, different amino acid change no further from the wild type than the VBC's",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 2.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:3775065",
+                            "classification": "P",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "predictiveEvidenceOnly": false,
+                            "aminoAcid": "p.Gly474Glu",
+                            "granthamDistance": 98,
+                            "vbcGranthamDistance": 125,
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV005903421.1",
+                              "#/evidence/svcv4.record:PVS-V22-F8.spliceai-c1421GA"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_INF_OTHER:4.0",
+                        "name": "MIS_INF_OTHER",
+                        "description": "Other informative variants, no points",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:3775067",
+                            "classification": "LP",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "predictiveEvidenceOnly": false,
+                            "aminoAcid": "p.Gly474Trp",
+                            "granthamDistance": 184,
+                            "vbcGranthamDistance": 125,
+                            "notCountedReason": "its Grantham distance from glycine, 184, is more than the VBC's 125 (SM 6)",
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV005903424.1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": false
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:SPL:4.0",
+                "name": "SPL",
+                "description": "A VBC that acts by altering splicing",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "disputes",
+              "scoreOfEvidenceProvided": -1.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:SPL_PRD_SPA_FXN:4.0",
+                    "name": "SPL_PRD_SPA_FXN",
+                    "description": "Held total of splice prediction, splice assay and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "disputes",
+                  "scoreOfEvidenceProvided": -1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:SPL_PRD_SPA:4.0",
+                        "name": "SPL_PRD_SPA",
+                        "description": "Held total of splice prediction and splice assay",
+                        "methodType": "sum_with_cap"
+                      },
+                      "directionOfEvidenceProvided": "disputes",
+                      "scoreOfEvidenceProvided": -1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:SPL_PRD:4.0",
+                            "name": "SPL_PRD",
+                            "description": "Splice predictive evidence after exon relevance",
+                            "methodType": "product"
+                          },
+                          "directionOfEvidenceProvided": "disputes",
+                          "scoreOfEvidenceProvided": -1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "EvidenceLine",
+                              "specifiedBy": {
+                                "type": "Method",
+                                "id": "svcv4:SPL_PRD_INIT:4.0",
+                                "name": "SPL_PRD_INIT",
+                                "description": "Initial points from the predicted splice outcome",
+                                "methodType": "value_by_path"
+                              },
+                              "directionOfEvidenceProvided": "disputes",
+                              "scoreOfEvidenceProvided": -1.0,
+                              "hasEvidenceItems": [
+                                {
+                                  "type": "DataItem",
+                                  "name": "proteinConsequencePrediction",
+                                  "value": {
+                                    "workflowPath": "missense, splice impact unlikely (lower violet path)",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V22-F8.spliceai",
+                                      "#/evidence/svcv4.record:PVS-V22-F8.pangolin"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "DataItem",
+                                  "name": "splicePrediction",
+                                  "value": {
+                                    "predictor": "SpliceAI",
+                                    "scores": {
+                                      "acceptorGain": 0.024,
+                                      "acceptorLoss": 0.0,
+                                      "donorGain": 0.004,
+                                      "donorLoss": 0.013
+                                    },
+                                    "predictedOutcome": "unlikely",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V22-F8.spliceai"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "DataItem",
+                                  "name": "splicePrediction",
+                                  "value": {
+                                    "predictor": "Pangolin",
+                                    "scores": {
+                                      "spliceGain": 0.01,
+                                      "spliceLoss": -0.002
+                                    },
+                                    "predictedOutcome": "unlikely",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V22-F8.pangolin"
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "EvidenceLine",
+                              "specifiedBy": {
+                                "type": "Method",
+                                "id": "svcv4:SPL_PRD_EXON_REL:4.0",
+                                "name": "SPL_PRD_EXON_REL",
+                                "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                                "methodType": "category_multiplier"
+                              },
+                              "evidenceOutcome": {
+                                "type": "MappableConcept",
+                                "name": "not applicable",
+                                "primaryCoding": {
+                                  "system": "SVCv4",
+                                  "code": "NA"
+                                }
+                              },
+                              "directionOfEvidenceProvided": "neutral"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:SPL_SPA:4.0",
+                            "name": "SPL_SPA",
+                            "description": "RNA or minigene assays of the VBC's effect on splicing",
+                            "methodType": "value_by_path"
+                          },
+                          "evidenceOutcome": {
+                            "type": "MappableConcept",
+                            "name": "no data",
+                            "primaryCoding": {
+                              "system": "SVCv4",
+                              "code": "ND"
+                            }
+                          },
+                          "directionOfEvidenceProvided": "neutral"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:SPL_FXN:4.0",
+                        "name": "SPL_FXN",
+                        "description": "Functional assays of the splice VBC's protein",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:SPL_INF:4.0",
+                    "name": "SPL_INF",
+                    "description": "Other classified variants that inform the splice VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
