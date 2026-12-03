@@ -169,7 +169,7 @@ Skeleton (structure only; `…` marks values):
 ### 2.5 Generator — revised 2026-12-02
 
 The generator is a package, `src/svcv4_model/explorer/`, run by an MkDocs hook
-(`docs/hooks/explorer.py`, `on_pre_build`) on every build and serve. Its outputs are **not
+(`hooks/explorer.py`, `on_pre_build`) on every build and serve. Its outputs are **not
 committed**: `docs/explore/codes/`, `docs/explore/blocks/`, `docs/explore/map.md`,
 `docs/examples/practice-variant-set/*.md` and `docs/_generated/pvs-index.json` are gitignored and
 written only when their content changes, so `mkdocs serve` does not loop.
@@ -202,7 +202,7 @@ medium changes, so it must be versioned and updatable). The mechanism below is
 
 ---
 
-## 3. Code pages — PROPOSED — awaiting Larry's review
+## 3. Code pages — IMPLEMENTED 2026-12-02 — awaiting Larry's review
 
 ### 3.1 One page per code, down to the leaf codes — APPROVED
 
@@ -210,7 +210,7 @@ medium changes, so it must be versioned and updatable). The mechanism below is
 0–7; 32 combining, 75 leaf). 53 of them are provisional HOD nodes beneath a leaf code: 9 bands,
 4 subtotals and 40 case-count cells (e.g. `POP_FRQ_NONE`, `CLN_AFF_MONO`,
 `CLN_AFF_MONO_SPEC_THOR`). Under the leaf-code policy these are the specification's rules
-beneath the leaf, so they do **not** get pages of their own. That leaves **54 code pages**.
+beneath the leaf, so they do **not** get pages of their own. That leaves **53 code pages**.
 
 - Each code page is generated at a flat path, `docs/explore/codes/<CODE>.md` (e.g.
   `codes/CLN_AFF.md`), so a URL does not change if a code moves in the tree. Breadcrumbs carry
@@ -322,7 +322,7 @@ built from `pvs-index.json` `lines`. It has one row per line, not per variant:
 
 ---
 
-## 4. Building-blocks catalog — PROPOSED — awaiting Larry's review
+## 4. Building-blocks catalog — IMPLEMENTED 2026-12-02 — awaiting Larry's review
 
 ### 4.1 Three kinds
 
@@ -400,7 +400,7 @@ What follows from the decision:
 
 ---
 
-## 5. The map widget — PROPOSED — awaiting Larry's review
+## 5. The map widget — IMPLEMENTED 2026-12-02 — awaiting Larry's review
 
 ### 5.1 Data contract
 
@@ -469,7 +469,7 @@ for page-minted codes), `pvsCount`. Keys are sorted in the file; children keep r
 
 ---
 
-## 6. Variant bundle pages — PROPOSED — awaiting Larry's review
+## 6. Variant bundle pages — IMPLEMENTED 2026-12-02 — awaiting Larry's review
 
 ### 6.1 Paths
 
@@ -513,7 +513,7 @@ the embargo branch until the embargo lifts.
 
 ---
 
-## 7. Start here and Foundations — PROPOSED — awaiting Larry's review
+## 7. Start here and Foundations — IMPLEMENTED 2026-12-02 — awaiting Larry's review
 
 ### 7.1 Start here (hand-written)
 
@@ -655,7 +655,7 @@ set to Explore › Variant-type pathways, as below.
 | CLN — `workflows/hod/cln/index.md` | Merge | code page `CLN` | One page per code. |
 | CLN_AFF — `workflows/hod/cln/cln-aff.md` | Merge | code page `CLN_AFF` | Same. |
 | CLN_DNV — `workflows/hod/cln/cln-dnv.md` | Merge | code page `CLN_DNV` | Same. |
-| CLN_ALT — `workflows/hod/cln/cln-alt.md` | Merge | code pages `CLN_ALT`, `CLN_ALTV`, `CLN_ALTG` | The registry splits ALTV / ALTG into their own nodes. |
+| CLN_ALT — `workflows/hod/cln/cln-alt.md` | Merge | code pages `CLN_ALT`, `CLN_ALTV`, `CLN_ALTG` | The registry splits ALTV / ALTG into their own nodes; as implemented they are cell rows on the `CLN_ALT` page, not pages. |
 | CLN_UAF — `workflows/hod/cln/cln-uaf.md` | Merge | code page `CLN_UAF` | Same. |
 | LOC — `workflows/hod/loc/index.md` | Merge | code page `LOC` | Same. |
 | LOC_PHE — `workflows/hod/loc/loc-phe.md` | Merge | code page `LOC_PHE`; record-type page `locusPhenotypeRecord` | Gene-level fields now live on the record. |
@@ -733,13 +733,13 @@ nav:
                 spec coverage, glossary, known gaps, presentations, credits, contributing]
 ```
 
-The 54 code pages are too many for a sidebar. The generator writes an `explore/codes/index.md`
+The 53 code pages are too many for a sidebar. The generator writes an `explore/codes/index.md`
 grouped by family; nav lists only that index, and code pages are reached through the map, the
 index and breadcrumbs (MkDocs reports them as "not in nav", which is not a strict-mode failure).
 
 ---
 
-## 9. Testing and CI — PROPOSED — awaiting Larry's review
+## 9. Testing and CI — IMPLEMENTED 2026-12-02 — awaiting Larry's review
 
 | Check | Where | Fails when |
 |---|---|---|
@@ -763,7 +763,7 @@ not edit -->`.
 
 ---
 
-## 10. Branches and the embargo — PROPOSED — awaiting Larry's review
+## 10. Branches and the embargo — IMPLEMENTED 2026-12-02 — awaiting Larry's review
 
 The November 2026 SVCv4 Supplementary Materials are under an ACMG embargo. The bundles are
 derived from them.
@@ -795,7 +795,7 @@ Rules:
 2. **Combination-cap nodes.** `MIS_PRD_FXN`, `NUL_PRD_FXN`, `CDS_PRD_FXN`, `SPL_PRD_SPA` and
    `SPL_PRD_SPA_FXN` are provisional. Do bundles carry lines for them? If not, mark them
    "registry only" on the map?
-3. ~~**Cells beneath leaf codes.**~~ **Decided 2026-12-02:** rows on the leaf's page, 54 code
+3. ~~**Cells beneath leaf codes.**~~ **Decided 2026-12-02:** rows on the leaf's page, 53 code
    pages (§3.1).
 4. **Group vs position.** `POP_FRQ`, `POP_HMZ`, `CLN_AFF`, `CLN_UAF`, `CLN_ALT`, `CLN_DNV`,
    `LOC_PHE` and `LOC_SEG` use an `initial` pattern but have children in the tree. Show the
