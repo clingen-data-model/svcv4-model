@@ -54,7 +54,9 @@ extra_javascript:
   - assets/javascripts/explorer-map.js
 
 plugins:
-  - search
+  - search:
+      # also split on ':' so svcv4:CLN_AFF:4.0 indexes as svcv4, CLN_AFF, 4.0 (spec §3.4)
+      separator: '[\s\-:]+'
   - mkdocstrings:
       default_handler: python
       handlers:

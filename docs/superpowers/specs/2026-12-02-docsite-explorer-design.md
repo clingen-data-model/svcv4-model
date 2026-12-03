@@ -285,7 +285,7 @@ The requirement is **APPROVED** (Larry, 2026-12-02; decision 6 in §1.4). The me
 |---|---|
 | Code page header | Under the title, a fixed line `Method id: svcv4:CLN_AFF:4.0`, in plain text so search indexes it. |
 | Ranking | Code pages set `search: {boost: 2}` in front matter (Material for MkDocs supports this). A search for a code lists its page above the bundle pages whose JSON mentions it. |
-| Tokens | The theme's default search separator already splits on `:`. `svcv4:CLN_AFF:4.0` therefore indexes as `svcv4`, `CLN_AFF` and `4.0`, and `_` is not split, so `CLN_AFF` stays whole. No separator change is needed, but CI checks it (§9). |
+| Tokens | Material's default English separator, `[\s\-]+`, does not split on `:`. `mkdocs.yml` sets `separator: '[\s\-:]+'`, so `svcv4:CLN_AFF:4.0` indexes as `svcv4`, `CLN_AFF` and `4.0`, and `_` is not split, so `CLN_AFF` stays whole. CI checks the separator and each code page's id (§9). |
 | Code index | `explore/codes/index.md`, generated: one row per code, giving code, full id, label, combining or leaf, number of lines in the PVS and number of variants. Rows link to the code pages. The table has a text filter. This is the A–Z lookup when search is not enough. |
 | Map | The map's filter box (§5.2) matches a code or a full id and opens the tree to that node. |
 
