@@ -6,6 +6,7 @@ beneath its leaf, or on a page of its own, with the *not in registry* marker.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from svcv4_model.explorer.build import Context
@@ -154,8 +155,22 @@ def code_description(ctx: Context, code: str) -> str:
     return refs[0].line["specifiedBy"].get("description", "") if refs else ""
 
 
+_CODE_SPAN = re.compile(r"(`+)(.+?)\1", re.S)
+_CELL_ESCAPES = str.maketrans({"[": "\\[", "]": "\\]", "<": "&lt;", ">": "&gt;"})
+
+
 def md_cell(text: str) -> str:
-    return text.replace("|", "\\|").replace("\n", " ")
+    """Plain text made safe for one Markdown table cell, or the text of a link built around it.
+
+    `|` is escaped everywhere; `[`, `]`, `<` and `>` only outside code spans, where an escape
+    would show literally.
+    """
+    out, pos = [], 0
+    for m in _CODE_SPAN.finditer(text):
+        out += [text[pos : m.start()].translate(_CELL_ESCAPES), m.group(0)]
+        pos = m.end()
+    out.append(text[pos:].translate(_CELL_ESCAPES))
+    return "".join(out).replace("|", "\\|").replace("\n", " ")
 
 
 def plural(n: int, word: str) -> str:

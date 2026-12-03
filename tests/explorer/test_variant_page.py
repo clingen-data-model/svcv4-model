@@ -1,12 +1,14 @@
+import copy
 import re
 from pathlib import Path
 
 import pytest
 
-from svcv4_model.explorer.build import GENERATED_HEADER, Context, pages_for
+from svcv4_model.explorer.build import GENERATED_HEADER, Context
 from svcv4_model.explorer.bundles import load_bundles
 from svcv4_model.explorer.pages.catalog import render_catalog
 from svcv4_model.explorer.pages.variant_page import render_variant_page
+from svcv4_model.explorer.site import pages_for
 from svcv4_model.explorer.tree import load_nodes
 
 ROOT = Path(__file__).resolve().parents[1] / "fixtures" / "explorer"
@@ -56,7 +58,7 @@ def test_header_glance_notes(page):
     assert (
         "| [TESTG](#r-HGNC-0001) | [test disease](#r-MONDO-0000001) "
         "| [Autosomal dominant inheritance](#r-HP-0000006) | [NM_000001.1](#r-NM_000001.1) "
-        "| [NC_000001.11:g.1000A>G](#r-ga4gh-VA.TESTTESTTESTTESTTESTTESTTESTTEST) "
+        "| [NC_000001.11:g.1000A&gt;G](#r-ga4gh-VA.TESTTESTTESTTESTTESTTESTTESTTEST) "
         "| Likely Pathogenic | +7.0 |"
     ) in page
     assert "[Download `bundle.json`](tiny.bundle.json)" in page
@@ -168,9 +170,62 @@ def test_every_notes_section_is_kept(nodes, tmp_path):
     assert "### MIS: not in this bundle {#l-MIS}" in notes
     assert "### Untagged heading\n\nKept, without an id." in notes
     assert "s-the-variants-section" not in notes and "s-changes" not in notes
-    # Notes sits after the evidence lines and before the records
-    assert page.index("## Evidence lines") < page.index("## Notes") < page.index("## Variants")
+    # Notes comes after the records and before Changes / Open questions
+    assert (
+        page.index("## Evidence records")
+        < page.index("## Notes")
+        < page.index("## Changes from before")
+        < page.index("## Open questions")
+    )
     variants = page.split("## Variants", 1)[1].split("\n### ", 1)[0]
     assert '<span id="s-the-variants-section"></span>' in variants
     assert "## Changes from before {#s-changes}" in page
     _note_ids_once(notes_md, page)
+
+
+def test_family_subheadings_in_order(page):
+    body = page.split("## Evidence lines", 1)[1].split("\n## ", 1)[0]
+    heads = re.findall(r"^#{3,4} .*$", body, re.M)
+    assert heads[:4] == [
+        "#### `HOD` {#line-SVCV4.HOD}",
+        "### `POP` — Population observations",
+        "#### `POP` {#line-SVCV4.HOD.POP}",
+        "#### `POP_FRQ` {#line-SVCV4.HOD.POP.POP_FRQ}",
+    ]
+    families = [h for h in heads if h.startswith("### ")]
+    assert families == [
+        "### `POP` — Population observations",
+        "### `CLN` — Clinical observations",
+        "### `LOC` — Locus specificity",
+        "### `NUL` — Null / nonsense variant",
+    ]
+    assert heads.index("#### `PFD` {#line-SVCV4.PFD}") < heads.index(families[-1])
+
+
+def test_catalog_sorts_by_slug(nodes, tmp_path):
+    bundles = load_bundles(ROOT)
+    bundles["aaa"] = copy.deepcopy(bundles["tiny"])
+    cat = render_catalog(_ctx(nodes, tmp_path, bundles))
+    assert 0 < cat.index("(aaa.md)") < cat.index("(tiny.md)")
+
+
+def test_catalog_title_with_markdown_characters(nodes, tmp_path):
+    (tmp_path / "tiny").mkdir()
+    (tmp_path / "tiny" / "notes.md").write_text("# A | B [x] <y>\n\nIntro.\n")
+    ctx = Context.create(
+        nodes, load_bundles(ROOT), docs_dir=tmp_path / "docs", bundles_root=tmp_path
+    )
+    out = _html(render_catalog(ctx))
+    row = re.search(r"<tbody>\s*<tr>(.*?)</tr>", out, re.S).group(1)
+    cells = re.findall(r"<td>(.*?)</td>", row, re.S)
+    assert len(cells) == 7
+    assert '<a href="tiny.md">A | B [x] &lt;y&gt;</a>' in cells[0]
+    assert cells[1] == "TESTG"
+
+
+def test_record_anchor_collision_raises(nodes, tmp_path):
+    bundles = load_bundles(ROOT)
+    for key in ("x:y", "x-y"):
+        bundles["tiny"]["evidence"][key] = {"id": key, "type": "CaseObservation"}
+    with pytest.raises(ValueError, match=r"'x:y' and 'x-y'"):
+        render_variant_page("tiny", _ctx(nodes, tmp_path, bundles))

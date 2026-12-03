@@ -112,7 +112,9 @@ def _stub_children(line: dict) -> dict:
     if key not in line:
         return line
     kids = [
-        f"… {i['specifiedBy']['name']} line, below …" if i.get("type") == "EvidenceLine" else i
+        f"… {i.get('specifiedBy', {}).get('name', '?')} line, below …"
+        if i.get("type") == "EvidenceLine"
+        else i
         for i in line[key]
     ]
     return {k: (kids if k == key else v) for k, v in line.items()}
@@ -152,13 +154,18 @@ def _proposition(statement: dict) -> dict:
     return statement.get("proposition") or {}
 
 
+def _first(prop: dict, *keys: str) -> object:
+    """The value of the first key the proposition has (VA-Spec names first, older names after)."""
+    return next((prop[k] for k in keys if k in prop), None)
+
+
 def facts(ctx: Context, slug: str) -> Facts:
     bundle = ctx.bundles[slug]
     sid, st = next(iter(bundle["classification"].items()))
     prop = _proposition(st)
 
     def name(*keys: str) -> str:
-        return _named(bundle, next((prop[k] for k in keys if k in prop), None))[0]
+        return _named(bundle, _first(prop, *keys))[0]
 
     return Facts(
         statement_id=sid,
@@ -179,7 +186,7 @@ def _header(ctx: Context, slug: str, notes: Notes) -> list[str]:
     f = facts(ctx, slug)
 
     def cell(*keys: str) -> str:
-        return _cell(bundle, next((prop[k] for k in keys if k in prop), None))
+        return _cell(bundle, _first(prop, *keys))
 
     intro = notes.intro()
     anchor = f" {{#{intro.id}}}" if intro and intro.id else ""
@@ -247,17 +254,34 @@ def _statement(
     out += [
         _badge(ctx, linker, root, None),
         "",
-        window(_stub_children(root.line), linker, root.pointer, counter),
+        window(_stub_children(root.line), linker, root.code, counter),
         "",
     ]
     return out
 
 
+def _family_label(ctx: Context, r: LineRef) -> str:
+    if ctx.nodes.in_registry(r.code):
+        return ctx.nodes.node(r.code).get("label") or ""
+    return r.line.get("specifiedBy", {}).get("description") or ""
+
+
 def _lines(
-    ctx: Context, linker: Linker, counter: Counter, lines: list[LineRef], notes: Notes
+    ctx: Context,
+    linker: Linker,
+    counter: Counter,
+    root: LineRef,
+    lines: list[LineRef],
+    notes: Notes,
 ) -> list[str]:
+    """Every line but the root. A second-tier family (a child of `HOD` or `PFD`) gets a `###`
+    heading above its line; every line keeps its `####` heading and anchor."""
+    tops = {r.anchor for r in lines if r.parent_anchor == root.anchor}
     out = ["## Evidence lines", ""]
     for r in lines:
+        if r.parent_anchor in tops:
+            label = _family_label(ctx, r)
+            out += [f"### `{r.code}`" + (f" — {label}" if label else ""), ""]
         out += [
             f"#### `{r.code}` {{#{r.anchor}}}",
             "",
@@ -323,7 +347,8 @@ def _records(
         for key, rec in records.items():
             used = by_line.get((sec, key), [])
             cited = by_record.get((sec, key), [])
-            parts = [_kind_link(sec, rec)] if _kind_link(sec, rec) else []
+            kind = _kind_link(sec, rec)
+            parts = [kind] if kind else []
             parts.append(
                 "used at: " + (", ".join(f"[`{r.code}`](#{r.anchor})" for r in used) or "no line")
             )
@@ -352,26 +377,41 @@ def _other_notes(sections: list[NoteSection]) -> list[str]:
     return out
 
 
+def check_record_anchors(slug: str, bundle: dict) -> None:
+    """Refuse a bundle in which two record keys give the same page anchor."""
+    seen: dict[str, str] = {}
+    for sec, _ in SECTIONS:
+        for key in bundle.get(sec, {}):
+            anchor = record_anchor(key)
+            if anchor in seen:
+                raise ValueError(
+                    f"{slug}: record keys {seen[anchor]!r} and {key!r} give the same anchor "
+                    f"{anchor!r}"
+                )
+            seen[anchor] = key
+
+
 def render_variant_page(slug: str, ctx: Context) -> str:
     """The Markdown for `docs/examples/practice-variant-set/<slug>.md` (spec §6.2)."""
     bundle = ctx.bundles[slug]
+    check_record_anchors(slug, bundle)
     statement = next(iter(bundle["classification"].values()))
     lines = [r for r in ctx.lines if r.slug == slug]
     linker = Linker(ctx.nodes, SITE_REL, bundle_parents(ctx.lines, slug))
     counter = Counter()
     notes = notes_of(ctx, slug)
-    out = _header(ctx, slug, notes)
-    out += _glance(ctx, linker, lines)
-    out += _statement(ctx, linker, counter, lines[0], notes)
-    out += _lines(ctx, linker, counter, lines[1:], notes)
-    # take every note placed further down before the leftovers go under Notes
+    # claim the notes with a fixed place first, so none of them also lands under Notes
     section_notes = {
         sec: notes.take_id(f"s-the-{sec}-section") for sec, _ in SECTIONS if bundle.get(sec)
     }
     closing = notes.take(lambda x: x.startswith("s-changes"))
     closing += notes.take(lambda x: x == "s-open-questions")
-    out += _other_notes(notes.rest())
+    out = _header(ctx, slug, notes)
+    out += _glance(ctx, linker, lines)
+    out += _statement(ctx, linker, counter, lines[0], notes)
+    out += _lines(ctx, linker, counter, lines[0], lines[1:], notes)
     out += _records(linker, counter, bundle, statement, lines, section_notes)
+    out += _other_notes(notes.rest())
     for sec in closing:
         out += _heading(sec, 2)
     return "\n".join(out).rstrip("\n") + "\n"

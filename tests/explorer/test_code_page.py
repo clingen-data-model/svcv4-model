@@ -35,7 +35,7 @@ def test_cln_aff_header_cells_and_backrefs(nodes, tmp_path):
     assert "../../examples/practice-variant-set/tiny.md#line-SVCV4.HOD.CLN.CLN_AFF)" in page
     # the cell's own back reference sits on its row
     assert "tiny.md#line-SVCV4.HOD.CLN.CLN_AFF.CLN_AFF_MONO_SPEC_THOR" in page
-    assert "TINY TESTG c.1A>G" in page  # the title from notes.md
+    assert "TINY TESTG c.1A&gt;G" in page  # the title from notes.md
 
 
 def test_cln_aff_sections_in_order(nodes, tmp_path):
@@ -288,7 +288,7 @@ def test_repeat_cell_lines_get_distinct_link_text(nodes, tmp_path):
     cln_aff["hasEvidenceItems"].append(copy.deepcopy(cln_aff["hasEvidenceItems"][0]))
     page = render_code_page("CLN_AFF", _ctx(nodes, tmp_path, bundles=bundles))
     row = next(x for x in page.splitlines() if 'id="CLN_AFF_MONO_SPEC_THOR"' in x)
-    assert "[TINY TESTG c.1A>G](" in row and "[TINY TESTG c.1A>G (2)](" in row
+    assert "[TINY TESTG c.1A&gt;G](" in row and "[TINY TESTG c.1A&gt;G (2)](" in row
     assert row.count("CLN_AFF_MONO_SPEC_THOR-2)") == 1
 
 
