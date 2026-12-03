@@ -1,0 +1,5 @@
+An `SPL_PRD_INIT_SPLICE` line gives the initial predictive points for a splice VBC from a calibrated splice predictor's estimate of its effect on splicing, such as a SpliceAI or Pangolin score. The predictor's result sorts the VBC as likely, uncertain or unlikely to affect splicing, and for a likely effect the predicted consequence (NMD, frameshift without NMD, or no frameshift) selects the splice path. The predictor is chosen and used consistently.
+
+It holds the `splicePrediction` DataItem; the rule reads its `scores`, whose keys differ by predictor. The rule sets the points for each result; see the rules as documented.
+
+This is one of two initial spectra under `SPL_PRD`; the other is `SPL_PRD_INIT_MECH_IMP`. The practice bundles do not carry an `SPL_PRD_INIT_SPLICE` line; they record the splice prediction on a single `SPL_PRD_INIT` line. Positive points from this step are then scaled by `SPL_PRD_EXON_REL`. A high score with an unclear consequence, such as near-equal loss and gain predictions, is treated as uncertain.

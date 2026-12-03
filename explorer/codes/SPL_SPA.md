@@ -1,0 +1,5 @@
+An `SPL_SPA` line holds the splice assay evidence for the VBC: RNA or minigene assays (such as RT-PCR or RNA sequencing) that measure the aberrant splice product the variant produces. RNA splicing assays belong here, not under `SPL_FXN`, so the same experiment is not counted twice.
+
+It holds the `spliceAssayResult` DataItem; the rule reads its `aberrantProductLevel`, the level of aberrant product the assay found (near-complete, substantial, or incomplete or none).
+
+What the assay does depends on the splice path and the entry type. On the predicted-NMD, frameshift and no-frameshift paths it scales the `SPL_PRD` evidence (for canonical splice variants it can reduce it); on the uncertain path it adds evidence in either direction; on the unlikely path it can add only benign evidence. The rule sets the points; see the rules as documented. When no splice assay was done, the line is ND. For canonical splice variants on those same paths, patient-sample splice data may be used; on the uncertain and unlikely paths it may not.

@@ -1,0 +1,5 @@
+A `CDS_PRD_INIT_INSILICO` line stands for initial predictive points from one calibrated in-frame indel in-silico predictor, chosen in advance rather than picked per variant. It belongs to in-frame indels that are not in a simple sequence repeat, where the workflow reads initial points from the fraction of protein removed (or a critical domain removed) together with the indel predictor's result.
+
+It holds the `inSilicoPrediction` data item: `predictor` (the tool used) and `score` (its raw output). The rule turns the score into points, and treats a calibrated tool differently from an uncalibrated one; see Rules as documented.
+
+The points it gives are initial points: `CDS_PRD_EXON_REL` scales them before they count in `CDS_PRD`. For other routes into `CDS` (nonsense, frameshift, start-lost, stop-lost, exon deletion or duplication) the initial points come from the other spectra, and for an in-frame indel in a simple sequence repeat the workflow bases them on whether the repeat is stable in control sets. In practice, check that the predictor named is an indel predictor.

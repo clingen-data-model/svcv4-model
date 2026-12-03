@@ -1,0 +1,5 @@
+A `NUL_PRD_FXN` line holds the combined value of the null predictive evidence and the null functional evidence, under a combination cap. The variant-type workflow pages call this the held PRD + FXN combined value: the SVCv4 Standards give it no evidence code of its own and record the separate values as well. The registry gives it a code so that the held value has its own line; the registry flags it as provisional.
+
+It holds two child lines: `NUL_PRD` (the prediction, scaled by molecular mechanism and exon relevance) and `NUL_FXN` (functional assays). The rule sets the cap, and the workflow pages show that it can differ between branches; see Rules as documented.
+
+Compare this line's score with the sum of its two children: when they differ, the cap has applied. When `NUL_FXN` is ND (no functional data found), or NA on the exon-duplication branch where an unproven copy-number gain predicts NMD, the combined value rests on the prediction alone. This line, not its children, is what `NUL` counts alongside `NUL_INF`.
