@@ -6,7 +6,7 @@ import html
 import json
 import re
 
-from svcv4_model.explorer.links import ID_RE, Linker, record_anchor
+from svcv4_model.explorer.links import ID_RE, Linker
 
 _PTR_RE = re.compile(r"^#/(variants|concepts|evidence)/([^/]+)(/.*)?$", re.S)
 
@@ -27,18 +27,18 @@ def _id_link(sid: str, linker: Linker) -> str | None:
     return f'<a href="{html.escape(href)}" title="method code page">' if href else None
 
 
-def _ptr_link(v: str) -> tuple[str, str] | None:
+def _ptr_link(v: str, linker: Linker) -> tuple[str, str] | None:
     """The opening tag and record key for a `#/variants|concepts|evidence/<key>` pointer."""
     m = _PTR_RE.match(v)
     if not m:
         return None
-    return f'<a href="#{html.escape(record_anchor(m.group(2)))}">', m.group(2)
+    return f'<a href="{html.escape(linker.record_url(m.group(2)))}">', m.group(2)
 
 
 def _json_str(v: str, linker: Linker) -> str:
     text = html.escape(json.dumps(v, ensure_ascii=False), quote=False)
     open_a = _id_link(v, linker)
-    if open_a is None and (ptr := _ptr_link(v)):
+    if open_a is None and (ptr := _ptr_link(v, linker)):
         open_a = ptr[0]
     return f"{open_a}{text}</a>" if open_a else text
 
@@ -75,7 +75,7 @@ def _short(v: str) -> str:
 
 def _scalar(v: object, linker: Linker) -> str:
     if isinstance(v, str):
-        if ptr := _ptr_link(v):
+        if ptr := _ptr_link(v, linker):
             return f"{ptr[0]}→ {_short(ptr[1])}</a>"
         if open_a := _id_link(v, linker):
             return f"{open_a}{html.escape(v)}</a>"

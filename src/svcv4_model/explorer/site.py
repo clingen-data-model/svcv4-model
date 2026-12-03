@@ -4,20 +4,29 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import tempfile
 from itertools import islice
 from pathlib import Path
 
 from svcv4_model.explorer.build import GENERATED_HEADER, Context, load_block_sidecars
-from svcv4_model.explorer.bundles import load_bundles
-from svcv4_model.explorer.pages.blocks import block_names, render_block, render_blocks_index, usage
+from svcv4_model.explorer.bundles import bundle_parents, load_bundles
+from svcv4_model.explorer.links import Linker
+from svcv4_model.explorer.pages.blocks import (
+    block_names,
+    render_block,
+    render_blocks_index,
+    resolve,
+    usage,
+)
 from svcv4_model.explorer.pages.catalog import render_catalog
 from svcv4_model.explorer.pages.code_facts import minted_page_codes
 from svcv4_model.explorer.pages.code_page import render_code_page
 from svcv4_model.explorer.pages.codes_index import render_codes_index
 from svcv4_model.explorer.pages.map_page import render_map, render_map_data
-from svcv4_model.explorer.pages.variant_page import render_variant_page
+from svcv4_model.explorer.pages.variant_page import render_variant_page, stub_children
+from svcv4_model.explorer.render import Counter, window
 from svcv4_model.explorer.tree import load_nodes
 
 REPO = Path(__file__).resolve().parents[3]
@@ -35,6 +44,10 @@ TOURS_DIR = "explorer/tours"
 #: Lines searched for `GENERATED_HEADER`, counted after any YAML front matter (`with_header`
 #: puts it right there).
 HEADER_LINES = 10
+#: A tour line that holds only `{{ window: <slug> <pointer> }}`.
+WINDOW_RE = re.compile(r"^\s*\{\{\s*window:\s*(?P<slug>\S+)\s+(?P<pointer>#\S.*?)\s*\}\}\s*$")
+#: What a window directive renders when its bundle is not loaded.
+NOT_PUBLISHED = "*Practice examples not yet published.*"
 
 
 def pages_for(ctx: Context) -> dict[str, str]:
@@ -88,10 +101,51 @@ def with_header(text: str) -> str:
     return f"{GENERATED_HEADER}\n\n{text}"
 
 
-def tour_pages(repo_root: Path) -> dict[str, str]:
-    """The guided tours: each `explorer/tours/<name>.md` as `explore/<name>.md` (spec §7.4)."""
+def _tour_window(
+    ctx: Context, tour: Path, site_rel: str, slug: str, pointer: str, counter: Counter
+) -> str:
+    """The Compact | JSON window for `pointer` in bundle `slug`; child lines are stubbed, as on
+    the variant page. Record pointers link to the bundle's variant page."""
+    if slug not in ctx.bundles:
+        return NOT_PUBLISHED
+    try:
+        value = resolve(ctx.bundles[slug], pointer)
+    except (KeyError, IndexError, ValueError, TypeError) as e:
+        raise ValueError(
+            f"{TOURS_DIR}/{tour.name}: window pointer {pointer!r} does not resolve in {slug}"
+        ) from e
+    linker = Linker(
+        ctx.nodes,
+        site_rel,
+        bundle_parents(ctx.lines, slug),
+        record_page=f"{site_rel}{PVS_DIR}/{slug}/",
+    )
+    if isinstance(value, dict):
+        value = stub_children(value)
+    return window(value, linker, f"{slug} {pointer}", counter)
+
+
+def render_tour(tour: Path, ctx: Context) -> str:
+    """A tour source with each `{{ window: <slug> <pointer> }}` line replaced by its window
+    (spec §7.4); window ids are numbered per page."""
+    site_rel = "../" if tour.name == "index.md" else "../../"  # served at explore/<name>/
+    counter = Counter()
+    out = []
+    for line in tour.read_text().splitlines(keepends=True):
+        m = WINDOW_RE.match(line.rstrip("\n"))
+        if m is None:
+            out.append(line)
+            continue
+        win = _tour_window(ctx, tour, site_rel, m["slug"], m["pointer"], counter)
+        out.append(f"\n{win}\n\n")
+    return "".join(out)
+
+
+def tour_pages(repo_root: Path, ctx: Context) -> dict[str, str]:
+    """The guided tours: each `explorer/tours/<name>.md` as `explore/<name>.md` (spec §7.4),
+    with its window directives rendered from the bundles in `ctx`."""
     return {
-        f"explore/{p.name}": with_header(p.read_text())
+        f"explore/{p.name}": with_header(render_tour(p, ctx))
         for p in sorted((repo_root / TOURS_DIR).glob("*.md"))
     }
 
@@ -227,7 +281,7 @@ def build_all(repo_root: Path, docs_dir: Path, tracked: set[Path] | None = None)
         block_sidecars=load_block_sidecars(repo_root / "explorer"),
     )
     files = files_for(ctx)
-    tours = tour_pages(repo_root)
+    tours = tour_pages(repo_root, ctx)
     clash = sorted(set(tours) & set(files))
     if clash:
         raise ValueError(f"{', '.join(clash)}: a tour in {TOURS_DIR}/ has a generated page's name")

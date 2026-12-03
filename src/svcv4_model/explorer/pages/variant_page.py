@@ -106,7 +106,7 @@ def _children_key(line: dict) -> str:
     return "hasEvidenceLines" if "hasEvidenceLines" in line else "hasEvidenceItems"
 
 
-def _stub_children(line: dict) -> dict:
+def stub_children(line: dict) -> dict:
     """The line with each child line replaced by a short note; its data items stay."""
     key = _children_key(line)
     if key not in line:
@@ -254,7 +254,7 @@ def _statement(
     out += [
         _badge(ctx, linker, root, None),
         "",
-        window(_stub_children(root.line), linker, root.code, counter),
+        window(stub_children(root.line), linker, root.code, counter),
         "",
     ]
     return out
@@ -289,7 +289,7 @@ def _lines(
             "",
         ]
         out += _placed(notes.take_id(note_id(r.code)))  # once: under the code's first line
-        out += [window(_stub_children(r.line), linker, r.code, counter), ""]
+        out += [window(stub_children(r.line), linker, r.code, counter), ""]
     return out
 
 

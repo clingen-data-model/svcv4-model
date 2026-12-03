@@ -20,7 +20,8 @@ class Linker:
     """Builds links for one page. `site_rel` is the relative URL from the page to the site root.
 
     `bundle_parents` maps a code to its parent line's code in the page's bundle, so page-minted
-    codes find their host row; an explicit `bundle_parent` argument overrides it.
+    codes find their host row; an explicit `bundle_parent` argument overrides it. `record_page`
+    is the URL of the page that holds the bundle's record anchors; empty means this page.
     """
 
     def __init__(
@@ -28,10 +29,16 @@ class Linker:
         nodes: Nodes,
         site_rel: str,
         bundle_parents: Mapping[str, str] | None = None,
+        record_page: str = "",
     ) -> None:
         self.nodes = nodes
         self.site_rel = site_rel
         self.bundle_parents = bundle_parents or {}
+        self.record_page = record_page
+
+    def record_url(self, key: str) -> str:
+        """URL of a record's anchor, on `record_page`."""
+        return f"{self.record_page}#{record_anchor(key)}"
 
     def _host_and_fragment(self, code: str, bundle_parent: str | None) -> tuple[str, str]:
         bundle_parent = bundle_parent or self.bundle_parents.get(code)

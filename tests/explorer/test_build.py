@@ -307,6 +307,48 @@ def test_tour_named_like_a_generated_page_is_refused(repo):
     assert not (docs / "explore").exists()  # nothing written
 
 
+TINY_STATEMENT = "#/classification/svcv4.classification:TINY"
+
+
+def test_tour_window_directive_renders_a_tab_set(repo):
+    _add_fixture(repo)
+    _add_tour(
+        repo,
+        "tour",
+        f"# Tour\n\nThe Statement:\n{{{{ window: tiny {TINY_STATEMENT} }}}}\n"
+        f"Again:\n\n  {{{{window: tiny {TINY_STATEMENT}}}}}\n",
+    )
+    docs = repo / "docs"
+    build_all(repo, docs)
+    page = (docs / "explore" / "tour.md").read_text()
+    assert "{{" not in page
+    assert page.count('<div class="tabbed-set tabbed-alternate win"') == 2
+    assert 'id="__xw_1_1"' in page and 'id="__xw_2_1"' in page  # unique on the page
+    assert f"tiny {TINY_STATEMENT}" in page
+    assert "line, below …" in page  # child lines stubbed, as on the variant page
+    assert "../../examples/practice-variant-set/tiny/#r-" in page  # records link to the bundle
+    assert "Practice examples not yet published" not in page
+
+
+def test_tour_window_for_missing_bundle_says_not_published(repo):
+    _add_tour(repo, "tour", f"# Tour\n\n{{{{ window: tiny {TINY_STATEMENT} }}}}\n\nAfter.\n")
+    docs = repo / "docs"
+    build_all(repo, docs)
+    page = (docs / "explore" / "tour.md").read_text()
+    assert "*Practice examples not yet published.*" in page
+    assert "tabbed-set" not in page and "{{" not in page
+    assert "After." in page
+
+
+def test_tour_window_with_bad_pointer_is_refused(repo):
+    _add_fixture(repo)
+    _add_tour(repo, "tour", "# Tour\n\n{{ window: tiny #/classification/nope }}\n")
+    docs = repo / "docs"
+    with pytest.raises(ValueError, match=r"explorer/tours/tour\.md: .*#/classification/nope"):
+        build_all(repo, docs)
+    assert not (docs / "explore" / "tour.md").exists()
+
+
 def test_tracked_files_cover_explore(repo):
     _git_repo(repo)
     pathway = repo / "docs" / "explore" / "pathways" / "nonsense.md"
