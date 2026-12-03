@@ -386,8 +386,11 @@ What follows from the decision:
 - **The code page's "Data items" table (§3.2 row 7) shows the paths.** It groups them by `DataItem`
   structure and links each structure to its building-block page. This shows where the Method
   Model reads from the Classification Model.
-- **A check fails when a registry path names a structure or field no bundle carries,** once the
-  bundles are present (§9).
+- **Paths no bundle carries are reported, not failed** (§9). Many registry codes have no line in
+  the 32 bundles yet (the bundles fold the spectrum codes into one `<F>_PRD_INIT` line per family,
+  and some cells sit only on their parent line), so a hard check would fail on coverage, not on
+  error. `docs/superpowers/plans/2026-12-02-registry-paths.md` lists which paths are `unverified`,
+  and the hand-off reports them.
 - **This is a registry change, planned as its own task** before the code pages are generated. It
   touches `assessment.py`, its tests and the scoring package's input lookups. It does not change
   any score.
