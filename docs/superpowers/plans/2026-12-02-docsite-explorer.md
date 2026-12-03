@@ -568,11 +568,14 @@ Port the formatting from the prototype's `code_page`. Remove the prototype's har
 ### Task 8: build_all, write-if-changed, MkDocs hook, gitignore
 
 **Files:**
-- Modify: `src/svcv4_model/explorer/build.py`, `src/svcv4_model/explorer/__init__.py`, `.gitignore`, `mkdocs.yml`
+- Modify: `src/svcv4_model/explorer/site.py`, `src/svcv4_model/explorer/__init__.py`, `.gitignore`, `mkdocs.yml`
 - Create: `hooks/explorer.py`
 - Test: `tests/explorer/test_build.py`, `tests/explorer/test_backrefs.py`,
   `tests/explorer/test_search_tokens.py`
 
+`build_all` goes in `src/svcv4_model/explorer/site.py`, next to `pages_for(ctx)` (Task 6; `site.py`
+imports both `build` and the page modules, so `build.py` keeps only `Context`); `__init__.py`
+re-exports it, and `build_all` extends `pages_for` with the Task 7 pages.
 `build_all(repo_root: Path, docs_dir: Path) -> list[Path]` loads the nodes, bundles and sidecars
 (`explorer/codes/*.md`). Leave `Context.descriptions` empty, so code pages use
 `Nodes.short_description()` (first sentence only; later sentences of two registry descriptions
