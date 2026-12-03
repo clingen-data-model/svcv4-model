@@ -98,6 +98,21 @@ nav:
       - SVCv4 Standards in brief: start/svcv4-in-brief.md
       - Classification vs Method model: start/classification-vs-method.md
       - How to read this site: start/reading-this-site.md
+  - Foundations:
+      - foundations/index.md
+      - What is being classified:
+          - The Proposition: foundations/classified/proposition.md
+          - Variant (VBC): foundations/classified/variant.md
+          - Disease (MDE): foundations/classified/disease.md
+          - Gene: foundations/classified/gene.md
+          - Mode of inheritance: foundations/classified/moi.md
+          - Transcript: foundations/classified/transcript.md
+          - Penetrance: foundations/classified/penetrance.md
+      - How the evidence is structured:
+          - Statement: foundations/evidence/statement.md
+          - Evidence lines: foundations/evidence/evidence-lines.md
+          - Data items: foundations/evidence/data-items.md
+          - Records and the bundle: foundations/evidence/records-and-bundle.md
   - Overview:
       - Home: index.md
       - Reviewing this site: overview/review-guide.md

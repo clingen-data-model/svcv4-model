@@ -31,9 +31,9 @@ does not define the methods or rules that produce the scores.
 
     What is being classified (the Proposition, variant, disease, gene, MOI)
     and how the evidence is structured (Statement, evidence lines, data
-    items, records). Coming next.
+    items, records).
 
-    [About Foundations](start/reading-this-site.md#foundations)
+    [Foundations](foundations/index.md)
 
 -   **Explore**
 

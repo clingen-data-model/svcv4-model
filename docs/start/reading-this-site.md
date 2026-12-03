@@ -11,14 +11,14 @@ Method Model begins.
 
 ## Foundations
 
-Coming next. Short pages in two groups:
+[Foundations](../foundations/index.md) has short pages in two groups:
 
 - **What is being classified:** the Proposition, the variant (VBC), the disease
   (MDE), gene, mode of inheritance, transcript and penetrance.
 - **How the evidence is structured:** the `Statement`, evidence lines, data
   items, and records and the bundle.
 
-Each Foundations page will link into the explorer below.
+Each Foundations page links into the explorer below.
 
 ## Explore
 

@@ -20,8 +20,9 @@ SVCv4 classifications can be produced, exchanged and read in one shape.
 
 - **Learn the shape of a classification.** The rest of Start here explains the
   problem the model addresses, the SVCv4 Standards in brief, and where the
-  Classification Model ends and the Method Model begins. Foundations (coming
-  next) covers each part of the structure in turn.
+  Classification Model ends and the Method Model begins.
+  [Foundations](../foundations/index.md) covers each part of the structure in
+  turn.
 - **Walk the code tree.** The [code map](../explore/map.md) shows every SVCv4
   method code as one tree, from the classification down to the leaf codes.
   Every code has a page saying what its line means, what it holds and where it
