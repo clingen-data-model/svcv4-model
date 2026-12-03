@@ -168,4 +168,7 @@ def test_notes():
     notes = ROOT / "tiny" / "notes.md"
     assert title_of(notes) == "TINY TESTG c.1A>G"
     sections = notes_sections(notes)
-    assert "l-HOD" in sections and "_intro" in sections
+    assert [(s.id, s.level) for s in sections] == [(None, 1), ("l-HOD", 2), ("s-open-questions", 2)]
+    assert sections[0].heading == "TINY TESTG c.1A>G"
+    assert sections[0].body.startswith("A synthetic variant")
+    assert sections[1].heading == "HOD: human observational data"

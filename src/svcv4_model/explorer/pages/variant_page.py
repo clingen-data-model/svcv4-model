@@ -2,17 +2,17 @@
 
 The page shows the bundle as it is: the Statement, each evidence line under its code-path anchor,
 then the variants, concepts and evidence records, each with the lines that point to it. Prose comes
-from the bundle's `notes.md`.
+from the bundle's `notes.md`; every notes section appears once, with its own heading id.
 """
 
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 from svcv4_model.explorer.build import GENERATED_HEADER, Context
-from svcv4_model.explorer.bundles import LineRef, bundle_parents, notes_sections
+from svcv4_model.explorer.bundles import LineRef, NoteSection, bundle_parents, notes_sections
 from svcv4_model.explorer.links import Linker, record_anchor
 from svcv4_model.explorer.pages.code_facts import REL, code_link, md_cell
 from svcv4_model.explorer.render import Counter, window
@@ -32,10 +32,57 @@ def score_text(score: float | None) -> str:
     return "—" if score is None else f"{score:+.1f}".replace("+0.0", "0.0").replace("-0.0", "0.0")
 
 
-def notes_of(ctx: Context, slug: str) -> dict[str, str]:
-    """The bundle's `notes.md` sections by heading id; empty when there is no notes file."""
+class Notes:
+    """The bundle's `notes.md` sections, each handed out once; `rest()` gives those not placed."""
+
+    def __init__(self, sections: list[NoteSection]) -> None:
+        self._sections = sections
+        self._taken: set[int] = set()
+
+    def intro(self) -> NoteSection | None:
+        """The text under the `#` title heading."""
+        if self._sections and self._sections[0].level == 1 and 0 not in self._taken:
+            self._taken.add(0)
+            return self._sections[0]
+        return None
+
+    def take(self, wanted: Callable[[str], bool]) -> list[NoteSection]:
+        """The sections not yet placed whose id passes `wanted`, in document order."""
+        out = []
+        for i, sec in enumerate(self._sections):
+            if i not in self._taken and sec.id is not None and wanted(sec.id):
+                self._taken.add(i)
+                out.append(sec)
+        return out
+
+    def take_id(self, nid: str) -> NoteSection | None:
+        found = self.take(lambda x: x == nid)
+        return found[0] if found else None
+
+    def rest(self) -> list[NoteSection]:
+        """The sections not placed elsewhere, in document order; marks them placed."""
+        out = [s for i, s in enumerate(self._sections) if i not in self._taken]
+        self._taken.update(range(len(self._sections)))
+        return out
+
+
+def notes_of(ctx: Context, slug: str) -> Notes:
+    """The bundle's `notes.md` sections; none when there is no notes file."""
     path = ctx.bundles_root / slug / "notes.md" if ctx.bundles_root else None
-    return notes_sections(path) if path and path.is_file() else {}
+    return Notes(notes_sections(path) if path and path.is_file() else [])
+
+
+def _placed(sec: NoteSection | None) -> list[str]:
+    """A note placed under a block: an anchor with the note's own id, then its body."""
+    if sec is None:
+        return []
+    out = [f'<span id="{sec.id}"></span>', ""] if sec.id else []
+    return [*out, sec.body, ""] if sec.body else out
+
+
+def _heading(sec: NoteSection, level: int) -> list[str]:
+    anchor = f" {{#{sec.id}}}" if sec.id else ""
+    return [f"{'#' * level} {sec.heading}{anchor}", "", *([sec.body, ""] if sec.body else [])]
 
 
 def _unescape(key: str) -> str:
@@ -125,7 +172,7 @@ def facts(ctx: Context, slug: str) -> Facts:
     )
 
 
-def _header(ctx: Context, slug: str, notes: dict[str, str]) -> list[str]:
+def _header(ctx: Context, slug: str, notes: Notes) -> list[str]:
     bundle = ctx.bundles[slug]
     st = next(iter(bundle["classification"].values()))
     prop = _proposition(st)
@@ -134,9 +181,11 @@ def _header(ctx: Context, slug: str, notes: dict[str, str]) -> list[str]:
     def cell(*keys: str) -> str:
         return _cell(bundle, next((prop[k] for k in keys if k in prop), None))
 
-    out = [GENERATED_HEADER, "", f"# {ctx.title(slug)}", ""]
-    if notes.get("_intro"):
-        out += [notes["_intro"], ""]
+    intro = notes.intro()
+    anchor = f" {{#{intro.id}}}" if intro and intro.id else ""
+    out = [GENERATED_HEADER, "", f"# {ctx.title(slug)}{anchor}", ""]
+    if intro and intro.body:
+        out += [intro.body, ""]
     out += [
         "| Gene | Condition | MOI | Transcript | Variant | Classification | Score |",
         "|---|---|---|---|---|---|---|",
@@ -191,11 +240,10 @@ def _badge(ctx: Context, linker: Linker, r: LineRef, parent_code: str | None) ->
 
 
 def _statement(
-    ctx: Context, linker: Linker, counter: Counter, root: LineRef, notes: dict[str, str]
+    ctx: Context, linker: Linker, counter: Counter, root: LineRef, notes: Notes
 ) -> list[str]:
     out = [f"## Statement {{#{root.anchor}}}", ""]
-    if notes.get(note_id(root.code)):
-        out += [notes[note_id(root.code)], ""]
+    out += _placed(notes.take_id(note_id(root.code)))
     out += [
         _badge(ctx, linker, root, None),
         "",
@@ -206,10 +254,9 @@ def _statement(
 
 
 def _lines(
-    ctx: Context, linker: Linker, counter: Counter, lines: list[LineRef], notes: dict[str, str]
+    ctx: Context, linker: Linker, counter: Counter, lines: list[LineRef], notes: Notes
 ) -> list[str]:
     out = ["## Evidence lines", ""]
-    noted: set[str] = set()
     for r in lines:
         out += [
             f"#### `{r.code}` {{#{r.anchor}}}",
@@ -217,10 +264,7 @@ def _lines(
             _badge(ctx, linker, r, r.parent_code),
             "",
         ]
-        nid = note_id(r.code)
-        if notes.get(nid) and nid not in noted:
-            noted.add(nid)
-            out += [notes[nid], ""]
+        out += _placed(notes.take_id(note_id(r.code)))  # once: under the code's first line
         out += [window(_stub_children(r.line), linker, r.code, counter), ""]
     return out
 
@@ -266,7 +310,7 @@ def _records(
     bundle: dict,
     statement: dict,
     lines: list[LineRef],
-    notes: dict[str, str],
+    section_notes: dict[str, NoteSection | None],
 ) -> list[str]:
     by_line, by_record = _used_at(statement, lines, bundle)
     out: list[str] = []
@@ -275,8 +319,7 @@ def _records(
         if not records:
             continue
         out += [f"## {heading}", ""]
-        if notes.get(f"s-the-{sec}-section"):
-            out += [notes[f"s-the-{sec}-section"], ""]
+        out += _placed(section_notes.get(sec))
         for key, rec in records.items():
             used = by_line.get((sec, key), [])
             cited = by_record.get((sec, key), [])
@@ -299,13 +342,13 @@ def _records(
     return out
 
 
-def _closing_notes(notes: dict[str, str]) -> list[str]:
-    out: list[str] = []
-    changes = [notes[k] for k in sorted(notes) if k.startswith("s-changes") and notes[k]]
-    if changes:
-        out += ["## Changes", "", "\n\n".join(changes), ""]
-    if notes.get("s-open-questions"):
-        out += ["## Open questions", "", notes["s-open-questions"], ""]
+def _other_notes(sections: list[NoteSection]) -> list[str]:
+    """Notes sections placed nowhere else, under their own headings, one level below Notes."""
+    if not sections:
+        return []
+    out = ["## Notes", ""]
+    for sec in sections:
+        out += _heading(sec, min(max(sec.level + 1, 3), 6))
     return out
 
 
@@ -321,6 +364,14 @@ def render_variant_page(slug: str, ctx: Context) -> str:
     out += _glance(ctx, linker, lines)
     out += _statement(ctx, linker, counter, lines[0], notes)
     out += _lines(ctx, linker, counter, lines[1:], notes)
-    out += _records(linker, counter, bundle, statement, lines, notes)
-    out += _closing_notes(notes)
+    # take every note placed further down before the leftovers go under Notes
+    section_notes = {
+        sec: notes.take_id(f"s-the-{sec}-section") for sec, _ in SECTIONS if bundle.get(sec)
+    }
+    closing = notes.take(lambda x: x.startswith("s-changes"))
+    closing += notes.take(lambda x: x == "s-open-questions")
+    out += _other_notes(notes.rest())
+    out += _records(linker, counter, bundle, statement, lines, section_notes)
+    for sec in closing:
+        out += _heading(sec, 2)
     return "\n".join(out).rstrip("\n") + "\n"

@@ -175,12 +175,27 @@ def title_of(notes_path: Path) -> str:
     return notes_path.parent.name
 
 
-_HEADING = re.compile(r"^#{1,3} (.*?)(?: \{#([^}]+)\})?\n(.*?)(?=^#{1,3} |\Z)", re.S | re.M)
+_HEADING = re.compile(r"^(#{1,3}) (.*?)(?: \{#([^}]+)\})?\n(.*?)(?=^#{1,3} |\Z)", re.S | re.M)
 
 
-def notes_sections(path: Path) -> dict[str, str]:
-    """Heading id (``{#id}``) -> markdown body; text under an id-less heading goes to ``_intro``."""
-    out: dict[str, str] = {}
-    for m in _HEADING.finditer(path.read_text()):
-        out[m.group(2) or "_intro"] = m.group(3).strip()
-    return out
+@dataclass(frozen=True)
+class NoteSection:
+    """One `#`, `##` or `###` section of a notes file; deeper headings stay in the body."""
+
+    id: str | None  # the heading's ``{#id}``, if any
+    heading: str
+    level: int
+    body: str
+
+
+def notes_sections(path: Path) -> list[NoteSection]:
+    """Every section of a notes file, in document order, with heading text, level and id."""
+    return [
+        NoteSection(
+            id=m.group(3),
+            heading=m.group(2).strip(),
+            level=len(m.group(1)),
+            body=m.group(4).strip(),
+        )
+        for m in _HEADING.finditer(path.read_text())
+    ]

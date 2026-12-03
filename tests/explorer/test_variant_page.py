@@ -71,13 +71,25 @@ def test_header_glance_notes(page):
     assert "## Open questions" in page and "## Changes" not in page
 
 
-def test_heading_ids_and_fragment_links_resolve(page):
+def _html(page: str) -> str:
     markdown = pytest.importorskip("markdown")
-    out = markdown.markdown(
+    return markdown.markdown(
         page,
         extensions=["attr_list", "md_in_html", "tables", "pymdownx.tabbed", "pymdownx.superfences"],
         extension_configs={"pymdownx.tabbed": {"alternate_style": True}},
     )
+
+
+def _note_ids_once(notes_md: str, page: str) -> None:
+    """Every heading id in notes.md is an id exactly once in the rendered page."""
+    ids = re.findall(r'\bid="([^"]+)"', _html(page))
+    note_ids = re.findall(r"^#{1,6} .*\{#([^}]+)\}\s*$", notes_md, re.M)
+    assert note_ids
+    assert {i: ids.count(i) for i in note_ids} == dict.fromkeys(note_ids, 1)
+
+
+def test_heading_ids_and_fragment_links_resolve(page):
+    out = _html(page)
     ids = set(re.findall(r'\bid="([^"]+)"', out))
     frags = set(re.findall(r'href="#([^"]+)"', out))
     assert frags and frags <= ids, sorted(frags - ids)
@@ -109,3 +121,56 @@ def test_no_bundles_writes_no_variant_pages(nodes, tmp_path):
 def test_bundles_give_variant_pages(nodes, tmp_path):
     pages = pages_for(_ctx(nodes, tmp_path))
     assert {PVS + "tiny.md", PVS + "index.md"} <= set(pages)
+
+
+def test_fixture_note_ids_once(page):
+    _note_ids_once((ROOT / "tiny" / "notes.md").read_text(), page)
+
+
+EXTRA_NOTES = """
+## Why this matters {#s-why}
+
+A note the page has no fixed place for.
+
+### A detail {#s-why-detail}
+
+Under the note above.
+
+## MIS: not in this bundle {#l-MIS}
+
+A line note for a code the bundle lacks.
+
+## The variants section {#s-the-variants-section}
+
+About the variants.
+
+## Changes from before {#s-changes}
+
+- One change.
+
+## Untagged heading
+
+Kept, without an id.
+"""
+
+
+def test_every_notes_section_is_kept(nodes, tmp_path):
+    notes_md = (ROOT / "tiny" / "notes.md").read_text() + EXTRA_NOTES
+    (tmp_path / "tiny").mkdir()
+    (tmp_path / "tiny" / "notes.md").write_text(notes_md)
+    ctx = Context.create(
+        nodes, load_bundles(ROOT), docs_dir=tmp_path / "docs", bundles_root=tmp_path
+    )
+    page = render_variant_page("tiny", ctx)
+    notes = page.split("\n## Notes\n", 1)[1].split("\n## ", 1)[0]
+    assert "### Why this matters {#s-why}\n\nA note the page has no fixed place for." in notes
+    assert "#### A detail {#s-why-detail}" in notes
+    assert "### MIS: not in this bundle {#l-MIS}" in notes
+    assert "### Untagged heading\n\nKept, without an id." in notes
+    assert "s-the-variants-section" not in notes and "s-changes" not in notes
+    # Notes sits after the evidence lines and before the records
+    assert page.index("## Evidence lines") < page.index("## Notes") < page.index("## Variants")
+    variants = page.split("## Variants", 1)[1].split("\n### ", 1)[0]
+    assert '<span id="s-the-variants-section"></span>' in variants
+    assert "## Changes from before {#s-changes}" in page
+    _note_ids_once(notes_md, page)
