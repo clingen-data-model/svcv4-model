@@ -1,13 +1,18 @@
+import importlib.util
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
+from mkdocs.exceptions import PluginError
 
 from svcv4_model.explorer import build_all
 from svcv4_model.explorer.build import GENERATED_HEADER
+from svcv4_model.explorer.site import MANIFEST, TrackedPageError, tracked_files
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "explorer" / "tiny"
+HOOK = Path(__file__).resolve().parents[2] / "hooks" / "explorer.py"
 PVS = "examples/practice-variant-set"
 
 
@@ -88,13 +93,143 @@ def test_never_touches_hand_maintained_variant_pages(repo):
     assert (pvs / "v1-actc1.md").read_text() == "# ACTC1\n"
 
 
-def test_deletes_stale_generated_pages(repo):
+def _stale_page(docs: Path, rel: str) -> Path:
+    page = docs / rel
+    page.write_text(f"---\nsearch:\n  boost: 2\n---\n{GENERATED_HEADER}\n\n# GONE\n")
+    return page
+
+
+def _list_in_manifest(docs: Path, rel: str) -> None:
+    manifest = docs / MANIFEST
+    manifest.write_text(json.dumps([*json.loads(manifest.read_text()), rel]))
+
+
+def test_deletes_stale_page_listed_in_manifest(repo):
     docs = repo / "docs"
     build_all(repo, docs)
-    stale = docs / "explore" / "codes" / "GONE.md"
-    stale.write_text(f"---\nsearch:\n  boost: 2\n---\n{GENERATED_HEADER}\n\n# GONE\n")
+    stale = _stale_page(docs, "explore/codes/GONE.md")
+    _list_in_manifest(docs, "explore/codes/GONE.md")
     build_all(repo, docs)
     assert not stale.exists()
+
+
+def test_keeps_page_with_header_not_in_manifest(repo):
+    docs = repo / "docs"
+    build_all(repo, docs)
+    page = _stale_page(docs, "explore/codes/GONE.md")
+    build_all(repo, docs)
+    assert page.exists()
+
+
+def test_keeps_manifest_listed_page_without_header(repo):
+    docs = repo / "docs"
+    build_all(repo, docs)
+    page = docs / "explore" / "codes" / "MINE.md"
+    page.write_text("# Mine\n")
+    _list_in_manifest(docs, "explore/codes/MINE.md")
+    build_all(repo, docs)
+    assert page.read_text() == "# Mine\n"
+
+
+@pytest.mark.parametrize("text", [None, "not json", '{"a": 1}'])
+def test_bad_manifest_deletes_nothing(repo, text):
+    _add_fixture(repo)
+    docs = repo / "docs"
+    build_all(repo, docs)
+    manifest = docs / MANIFEST
+    if text is None:
+        manifest.unlink()
+    else:
+        manifest.write_text(text)
+    shutil.rmtree(repo / PVS / "tiny")
+    build_all(repo, docs)
+    assert (docs / PVS / "tiny.md").exists()
+    assert (docs / PVS / "tiny.bundle.json").exists()
+    assert json.loads(manifest.read_text())  # rewritten for the next run
+
+
+def test_manifest_cannot_reach_outside_generated_places(repo):
+    docs = repo / "docs"
+    build_all(repo, docs)
+    outside = docs / "index.md"
+    outside.write_text(f"{GENERATED_HEADER}\n# Home\n")
+    _list_in_manifest(docs, "index.md")
+    build_all(repo, docs)
+    assert outside.exists()
+
+
+def _git_repo(repo: Path) -> None:
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+
+
+def _git_add(repo: Path, *paths: Path) -> None:
+    subprocess.run(["git", "add", "--", *map(str, paths)], cwd=repo, check=True)
+
+
+def test_tracked_files_outside_git_is_empty(repo):
+    (repo / "docs" / PVS).mkdir(parents=True)
+    (repo / "docs" / PVS / "index.md").write_text("# PVS\n")
+    assert tracked_files(repo / "docs") == set()
+
+
+def test_published_build_refuses_to_overwrite_tracked_page(repo):
+    _git_repo(repo)
+    index = repo / "docs" / PVS / "index.md"
+    index.parent.mkdir(parents=True)
+    index.write_text("# Practice variant set\n")
+    _git_add(repo, index)
+    assert tracked_files(repo / "docs") == {index}
+    _add_fixture(repo)
+    with pytest.raises(TrackedPageError, match="index.md: tracked hand-maintained page"):
+        build_all(repo, repo / "docs")
+    assert index.read_text() == "# Practice variant set\n"
+    assert not (repo / "docs" / PVS / "tiny.md").exists()  # nothing written
+
+
+def test_untracked_pages_are_written_then_deleted_by_manifest(repo):
+    _git_repo(repo)
+    docs = repo / "docs"
+    keep = docs / PVS / "v1-actc1.md"  # tracked, hand-maintained, not a slug in the bundles
+    keep.parent.mkdir(parents=True)
+    keep.write_text("# ACTC1\n")
+    _git_add(repo, keep)
+    mine = docs / PVS / "draft.md"  # untracked, no header
+    mine.write_text("# Draft\n")
+    _add_fixture(repo)
+    build_all(repo, docs)
+    assert GENERATED_HEADER in (docs / PVS / "index.md").read_text()
+    shutil.rmtree(repo / PVS / "tiny")
+    build_all(repo, docs)
+    left = sorted(p.name for p in (docs / PVS).iterdir())
+    assert left == ["draft.md", "v1-actc1.md"]
+    assert keep.read_text() == "# ACTC1\n"
+
+
+def _hook():
+    spec = importlib.util.spec_from_file_location("explorer_hook", HOOK)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_hook_reports_a_bad_bundle_in_one_line(repo):
+    bad = repo / PVS / "broken" / "bundle.json"
+    bad.parent.mkdir()
+    bad.write_text("{not json")
+    config = {"config_file_path": str(repo / "mkdocs.yml"), "docs_dir": str(repo / "docs")}
+    with pytest.raises(PluginError) as err:
+        _hook().on_pre_build(config)
+    msg = str(err.value)
+    assert "\n" not in msg
+    assert msg.startswith("explorer: ValueError: ")
+    assert str(bad) in msg
+
+
+def test_writes_leave_no_temp_files(repo):
+    _add_fixture(repo)
+    docs = repo / "docs"
+    build_all(repo, docs)
+    assert not [p for p in docs.rglob("*") if p.name.endswith(".tmp")]
 
 
 def test_removing_bundles_deletes_their_outputs(repo):

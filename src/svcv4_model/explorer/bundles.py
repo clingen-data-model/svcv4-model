@@ -30,7 +30,10 @@ def load_bundles(root: Path) -> dict[str, dict]:
     """Read ``<root>/<slug>/bundle.json`` for every slug, refusing unknown formats."""
     out: dict[str, dict] = {}
     for path in sorted(root.glob("*/bundle.json")):
-        bundle = json.loads(path.read_text())
+        try:
+            bundle = json.loads(path.read_text())
+        except json.JSONDecodeError as e:
+            raise ValueError(f"{path}: invalid JSON: {e}") from e
         fmt = bundle.get("bundleFormat")
         if fmt not in SUPPORTED_BUNDLE_FORMATS:
             raise ValueError(

@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import tempfile
 from itertools import islice
 from pathlib import Path
 
@@ -18,9 +21,9 @@ from svcv4_model.explorer.tree import load_nodes
 
 PVS_DIR = "examples/practice-variant-set"
 PVS_INDEX = "_generated/pvs-index.json"
-#: Every path `build_all` wrote on its last run, so it can delete JSON it no longer produces.
+#: Every path `build_all` produced on its last run; only these can be deleted on the next.
 MANIFEST = "_generated/explorer-manifest.json"
-#: Directories under the docs root that hold only generated pages (and any hand-made extras).
+#: Directories under the docs root that hold generated pages (and any hand-made extras).
 GENERATED_DIRS = ("explore/codes", "explore/blocks")
 #: Lines searched for `GENERATED_HEADER`; on code pages it follows the front matter.
 HEADER_LINES = 10
@@ -64,44 +67,112 @@ def files_for(ctx: Context) -> dict[str, str]:
     return out
 
 
+class TrackedPageError(RuntimeError):
+    """A published build would overwrite a hand-maintained page that git tracks."""
+
+
 def _is_generated(path: Path) -> bool:
     with path.open(encoding="utf-8", errors="replace") as f:
         return any(GENERATED_HEADER in line for line in islice(f, HEADER_LINES))
 
 
-def _stale(docs_dir: Path, produced: set[str]) -> list[Path]:
-    """Generated files this run did not produce: pages carrying `GENERATED_HEADER` under the
-    generated directories or beside the practice variants, and JSON the last run's manifest
-    lists. Hand-written files, which carry no header, are never returned."""
-    pages = [p for d in GENERATED_DIRS for p in (docs_dir / d).rglob("*.md")]
-    pages += (docs_dir / PVS_DIR).glob("*.md")
-    out = [p for p in pages if p.relative_to(docs_dir).as_posix() not in produced]
-    out = [p for p in out if _is_generated(p)]
-    manifest = docs_dir / MANIFEST
-    previous = json.loads(manifest.read_text()) if manifest.is_file() else []
-    for rel in previous:
-        json_output = rel == PVS_INDEX or (
-            rel.startswith(f"{PVS_DIR}/") and rel.endswith(".bundle.json") and rel.count("/") == 2
+def tracked_files(docs_dir: Path) -> set[Path]:
+    """Files under `docs_dir/examples/` that git tracks; none outside a git work tree."""
+    if not docs_dir.is_dir():
+        return set()
+    try:
+        run = subprocess.run(
+            ["git", "ls-files", "-z", "--", "examples"],
+            cwd=docs_dir,
+            capture_output=True,
+            check=False,
         )
-        if json_output and rel not in produced and (docs_dir / rel).is_file():
-            out.append(docs_dir / rel)
+    except OSError:  # no git
+        return set()
+    if run.returncode != 0:  # not a git work tree
+        return set()
+    return {docs_dir / p for p in run.stdout.decode().split("\0") if p}
+
+
+def _hand_maintained(path: Path, tracked: set[Path]) -> bool:
+    return path in tracked and path.is_file() and not _is_generated(path)
+
+
+def _previous_manifest(docs_dir: Path) -> list[str]:
+    """The paths the last run produced; none when the manifest is missing or unreadable."""
+    try:
+        previous = json.loads((docs_dir / MANIFEST).read_text())
+    except (OSError, ValueError):
+        return []
+    if not isinstance(previous, list) or not all(isinstance(p, str) for p in previous):
+        return []
+    return previous
+
+
+def _deletable(rel: str) -> bool:
+    """Whether a manifest path names a place `build_all` writes to."""
+    parts = rel.split("/")
+    if ".." in parts or rel.startswith("/"):
+        return False
+    return (
+        rel == PVS_INDEX
+        or any(rel.startswith(f"{d}/") for d in GENERATED_DIRS)
+        or (rel.startswith(f"{PVS_DIR}/") and len(parts) == 3)
+    )
+
+
+def _stale(docs_dir: Path, produced: set[str], tracked: set[Path]) -> list[Path]:
+    """Files the last run produced and this one did not. A page must still carry
+    `GENERATED_HEADER`; a hand-maintained file git tracks is never returned."""
+    out = []
+    for rel in _previous_manifest(docs_dir):
+        path = docs_dir / rel
+        if rel in produced or not _deletable(rel) or not path.is_file():
+            continue
+        if path.suffix == ".md" and not _is_generated(path):
+            continue
+        if _hand_maintained(path, tracked):
+            continue
+        out.append(path)
     return out
 
 
+def _check_overwrites(docs_dir: Path, files: dict[str, str], tracked: set[Path]) -> None:
+    clash = [rel for rel in files if _hand_maintained(docs_dir / rel, tracked)]
+    if clash:
+        more = f" (and {len(clash) - 1} more)" if len(clash) > 1 else ""
+        raise TrackedPageError(
+            f"{docs_dir / clash[0]}{more}: tracked hand-maintained page would be overwritten; "
+            "remove it from git first (Task 18)"
+        )
+
+
 def _write_if_changed(path: Path, text: str) -> bool:
+    """Write `text` atomically (temp file, then rename) unless the file already holds it."""
     if path.is_file() and path.read_text() == text:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(text)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
     return True
 
 
-def build_all(repo_root: Path, docs_dir: Path) -> list[Path]:
+def build_all(repo_root: Path, docs_dir: Path, tracked: set[Path] | None = None) -> list[Path]:
     """Generate the explorer into `docs_dir` and return the paths written (spec §2.5).
 
     Reads the bundles under `examples/practice-variant-set/` and the sidecars under `explorer/`
     in `repo_root`. A file is written only when its content changed, so `mkdocs serve` does not
-    loop. Generated files no longer produced are deleted; hand-written ones never are.
+    loop. A file the last run produced (by the manifest) and this one did not is deleted, if it
+    still carries the generated header. A git-tracked page under `docs/examples/` without the
+    header is never overwritten or deleted: a published run that would overwrite one raises
+    `TrackedPageError`. `tracked` defaults to `tracked_files(docs_dir)`.
     """
     pvs_root = repo_root / PVS_DIR
     sidecars = {
@@ -116,10 +187,14 @@ def build_all(repo_root: Path, docs_dir: Path) -> list[Path]:
         block_sidecars=load_block_sidecars(repo_root / "explorer"),
     )
     files = files_for(ctx)
+    if tracked is None:
+        tracked = tracked_files(docs_dir)
+    _check_overwrites(docs_dir, files, tracked)
+    stale = _stale(docs_dir, set(files), tracked)
     written = [
         docs_dir / rel for rel, text in files.items() if _write_if_changed(docs_dir / rel, text)
     ]
-    for path in _stale(docs_dir, set(files)):
+    for path in stale:
         path.unlink()
     for d in GENERATED_DIRS:  # drop directories the deletions emptied
         for sub in sorted((docs_dir / d).glob("**/"), reverse=True):
