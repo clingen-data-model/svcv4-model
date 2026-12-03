@@ -16,6 +16,7 @@ from svcv4_model.explorer.pages.catalog import render_catalog
 from svcv4_model.explorer.pages.code_facts import minted_page_codes
 from svcv4_model.explorer.pages.code_page import render_code_page
 from svcv4_model.explorer.pages.codes_index import render_codes_index
+from svcv4_model.explorer.pages.map_page import render_map, render_map_data
 from svcv4_model.explorer.pages.variant_page import render_variant_page
 from svcv4_model.explorer.tree import load_nodes
 
@@ -25,6 +26,9 @@ PVS_INDEX = "_generated/pvs-index.json"
 MANIFEST = "_generated/explorer-manifest.json"
 #: Directories under the docs root that hold generated pages (and any hand-made extras).
 GENERATED_DIRS = ("explore/codes", "explore/blocks")
+#: Single generated files outside those directories.
+MAP_PAGE = "explore/map.md"
+MAP_DATA = "explore/map-data.json"
 #: Lines searched for `GENERATED_HEADER`; on code pages it follows the front matter.
 HEADER_LINES = 10
 
@@ -32,9 +36,9 @@ HEADER_LINES = 10
 def pages_for(ctx: Context) -> dict[str, str]:
     """Every generated Markdown page, by path relative to the docs directory.
 
-    Code pages, building-block pages and their indexes are always written. Variant pages and the
-    catalog are written only when bundles are present; otherwise the tracked, hand-maintained
-    practice-variant pages stay.
+    Code pages, building-block pages, their indexes and the code map are always written. Variant
+    pages and the catalog are written only when bundles are present; otherwise the tracked,
+    hand-maintained practice-variant pages stay.
     """
     out = {
         f"explore/codes/{code}.md": render_code_page(code, ctx)
@@ -46,6 +50,7 @@ def pages_for(ctx: Context) -> dict[str, str]:
         for name in names:
             out[f"explore/blocks/{kind}/{name}.md"] = render_block(kind, name, ctx, use)
     out["explore/blocks/index.md"] = render_blocks_index(ctx, use)
+    out[MAP_PAGE] = render_map(ctx)
     if ctx.published:
         for slug in sorted(ctx.bundles):
             out[f"{PVS_DIR}/{slug}.md"] = render_variant_page(slug, ctx)
@@ -54,9 +59,11 @@ def pages_for(ctx: Context) -> dict[str, str]:
 
 
 def files_for(ctx: Context) -> dict[str, str]:
-    """Every generated file, by path relative to the docs directory: the pages, plus, when
-    published, `pvs-index.json` and a copy of each `bundle.json` beside its variant page."""
+    """Every generated file, by path relative to the docs directory: the pages and the map's
+    `map-data.json`, plus, when published, `pvs-index.json` and a copy of each `bundle.json`
+    beside its variant page."""
     out = pages_for(ctx)
+    out[MAP_DATA] = render_map_data(ctx)
     if ctx.published:
         out[PVS_INDEX] = json.dumps(ctx.index, indent=2, ensure_ascii=False) + "\n"
         assert ctx.bundles_root is not None
@@ -115,7 +122,7 @@ def _deletable(rel: str) -> bool:
     if ".." in parts or rel.startswith("/"):
         return False
     return (
-        rel == PVS_INDEX
+        rel in (PVS_INDEX, MAP_PAGE, MAP_DATA)
         or any(rel.startswith(f"{d}/") for d in GENERATED_DIRS)
         or (rel.startswith(f"{PVS_DIR}/") and len(parts) == 3)
     )

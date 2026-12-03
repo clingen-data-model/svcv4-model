@@ -1,4 +1,5 @@
-/* Explorer pages: the Compact | JSON windows and the code pages' cell rows (spec §3, §6). */
+/* Explorer pages: the Compact | JSON windows, the code pages' cell rows and the code map
+   (spec §3, §5, §6). */
 
 /* ─── Compact | JSON window ──────────────────────────────────────────────── */
 .md-typeset .win {
@@ -38,4 +39,110 @@
 /* ─── Cell rows: highlight the row a #CELL link lands on ─────────────────── */
 .md-typeset table:not([class]) tr:has(span[id]:target) {
   background-color: var(--md-accent-fg-color--transparent);
+}
+
+/* ─── Code map (spec §5) ─────────────────────────────────────────────────── */
+/* Badges read as text with or without the script; the tree styles apply once
+   explorer-map.js has added .xm-tree, so without it the page is a plain list. */
+.md-typeset #explorer-map .xm-badge,
+.md-typeset #explorer-map .xm-hit {
+  display: inline-block;
+  margin-left: 0.2rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.6rem;
+  font-size: 0.62rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset #explorer-map [hidden] {
+  display: none !important;
+}
+.md-typeset #map-filter {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.md-typeset #explorer-map .xm-controls {
+  margin: 0.6rem 0 0.2rem;
+}
+.md-typeset #explorer-map .xm-controls button {
+  cursor: pointer;
+  font-size: 0.66rem;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.md-typeset #explorer-map .xm-controls button:hover {
+  border-color: var(--md-primary-fg-color);
+}
+.md-typeset #explorer-map .xm-status {
+  margin: 0.2rem 0;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset #explorer-map .xm-status:empty {
+  display: none;
+}
+.md-typeset ul.xm-tree,
+.md-typeset ul.xm-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.md-typeset ul.xm-tree ul {
+  margin-left: 1.1rem;
+  border-left: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset ul.xm-tree li {
+  margin: 0.1rem 0 0.1rem 0.3rem;
+  border-radius: 0.2rem;
+}
+.md-typeset ul.xm-tree li:focus {
+  outline: none;
+}
+.md-typeset ul.xm-tree li:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 1px;
+}
+.md-typeset ul.xm-tree .xm-toggle {
+  display: inline-block;
+  width: 1.2rem;
+  margin-right: 0.2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.2rem;
+  background: none;
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  line-height: 1.2;
+  text-align: center;
+}
+.md-typeset ul.xm-tree button.xm-toggle {
+  cursor: pointer;
+  border-color: var(--md-default-fg-color--lighter);
+}
+.md-typeset ul.xm-tree button.xm-toggle:hover {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-default-fg-color);
+}
+/* The selected code (in the URL hash) and filter matches: weight and a text marker, not colour alone. */
+.md-typeset ul.xm-tree li[aria-selected="true"] > a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.md-typeset ul.xm-tree li.xm-match > .xm-label {
+  font-weight: 700;
+}
+.md-typeset ul.xm-tree li.xm-match > .xm-hit {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-default-fg-color);
 }
