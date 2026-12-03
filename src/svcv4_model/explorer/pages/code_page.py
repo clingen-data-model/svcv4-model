@@ -10,33 +10,40 @@ from collections import Counter
 
 from svcv4_model.explorer.build import GENERATED_HEADER, Context
 from svcv4_model.explorer.links import Linker
-from svcv4_model.explorer.pages.code_shape import data_items_section, line_shape
-from svcv4_model.explorer.pages.codes import (
+from svcv4_model.explorer.pages.code_facts import (
     REL,
     CodeInfo,
     code_description,
     code_info,
     code_link,
+    fields_seen,
     index_entries,
     line_refs,
     master_id,
     md_cell,
     minted_children,
     minted_lines,
+    minted_page_codes,
     plural,
     row_codes,
+    trail,
     variant_url,
 )
+from svcv4_model.explorer.pages.code_shape import data_items_section, line_shape, path_blocks
 
 RULE_FAMILIES = ("POP", "CLN", "LOC")
 STATUSES = ("scored", "ND", "NA", "not contributing")
 
 
 def _backref_links(ctx: Context, code: str) -> str:
-    return "; ".join(
-        f"[{md_cell(ctx.title(r.slug))}]({variant_url(r.slug, r.anchor)})"
-        for r in line_refs(ctx, code)
-    )
+    """One link per line; a variant's second and later lines get `(2)`, `(3)`."""
+    seen: Counter[str] = Counter()
+    links = []
+    for r in line_refs(ctx, code):
+        seen[r.slug] += 1
+        text = md_cell(ctx.title(r.slug)) + (f" ({seen[r.slug]})" if seen[r.slug] > 1 else "")
+        links.append(f"[{text}]({variant_url(r.slug, r.anchor)})")
+    return "; ".join(links)
 
 
 def _cells_section(ctx: Context, linker: Linker, code: str, rows: list[str]) -> list[str]:
@@ -78,17 +85,8 @@ def _cells_section(ctx: Context, linker: Linker, code: str, rows: list[str]) -> 
     return [*out, ""]
 
 
-def _record_type(bundle: dict, pointer: str) -> str | None:
-    if not pointer.startswith("#/evidence/"):
-        return None
-    key = pointer.removeprefix("#/evidence/").split("/")[0].replace("~1", "/").replace("~0", "~")
-    rec = bundle.get("evidence", {}).get(key)
-    if rec is None:
-        return None
-    return rec.get("name") if rec.get("type") == "DataItem" else rec.get("type")
-
-
-def _records_section(ctx: Context, codes: list[str]) -> list[str]:
+def _record_types(ctx: Context, codes: list[str]) -> tuple[Counter[str], dict[str, set[str]]]:
+    """Record type -> references, and record type -> slugs, through `sourceRecords`."""
     refs_by_type: Counter[str] = Counter()
     slugs: dict[str, set[str]] = {}
     for code in codes:
@@ -101,6 +99,21 @@ def _records_section(ctx: Context, codes: list[str]) -> list[str]:
                     if rtype:
                         refs_by_type[rtype] += 1
                         slugs.setdefault(rtype, set()).add(r.slug)
+    return refs_by_type, slugs
+
+
+def _record_type(bundle: dict, pointer: str) -> str | None:
+    if not pointer.startswith("#/evidence/"):
+        return None
+    key = pointer.removeprefix("#/evidence/").split("/")[0].replace("~1", "/").replace("~0", "~")
+    rec = bundle.get("evidence", {}).get(key)
+    if rec is None:
+        return None
+    return rec.get("name") if rec.get("type") == "DataItem" else rec.get("type")
+
+
+def _records_section(ctx: Context, codes: list[str]) -> list[str]:
+    refs_by_type, slugs = _record_types(ctx, codes)
     if not refs_by_type:
         return []
     out = [
@@ -141,8 +154,7 @@ def _specification(ctx: Context, info: CodeInfo) -> list[str]:
     out += [
         "",
         "The pattern names the rule; the specification defines it, and this page does not restate "
-        "it. The registry and the bundles name `methodType` differently, and which set the "
-        "profile publishes is still open, so both are shown.",
+        "it.",
         "",
     ]
     return out
@@ -213,8 +225,7 @@ def _in_practice(ctx: Context, code: str, has_rows: bool) -> list[str]:
 
 
 def _rules(ctx: Context, code: str) -> list[str]:
-    ancestors = ctx.nodes.ancestors(code) if ctx.nodes.in_registry(code) else []
-    family = next((a for a in ancestors if a in RULE_FAMILIES), None)
+    family = next((a for a in trail(ctx, code) if a in RULE_FAMILIES), None)
     if (
         family is None
         or not (ctx.docs_dir / "reference" / "rules" / f"{family.lower()}.md").is_file()
@@ -241,11 +252,7 @@ def _header(ctx: Context, linker: Linker, info: CodeInfo, has_lines: bool) -> li
         entries = index_entries(ctx, code)
         n_variants = len({e["slug"] for e in entries})
         facts.append(f"{plural(len(entries), 'line')} in {plural(n_variants, 'practice variant')}")
-    if info.in_registry:
-        trail = ctx.nodes.ancestors(code)
-    else:
-        trail = [*(ctx.nodes.ancestors(info.parent) if info.parent else []), code]
-    crumbs = [f"`{c}`" if c == code else code_link(ctx, linker, c) for c in trail]
+    crumbs = [f"`{c}`" if c == code else code_link(ctx, linker, c) for c in trail(ctx, code)]
     out = [
         "---",
         "search:",
@@ -315,11 +322,29 @@ def _children(ctx: Context, linker: Linker, info: CodeInfo, children: list[str])
     return [*out, ""]
 
 
+def _page_parts(ctx: Context, code: str) -> tuple[CodeInfo, list[str]]:
+    info = code_info(ctx, code)
+    return info, (row_codes(ctx, code) if info.kind == "leaf" else [])
+
+
+def linked_blocks(ctx: Context) -> dict[str, set[str]]:
+    """Every building block a code page links to, by kind, so that page is generated."""
+    out: dict[str, set[str]] = {"data-items": set(), "records": set(), "concepts": set()}
+    for code in [*ctx.nodes.page_codes(), *minted_page_codes(ctx)]:
+        info, rows = _page_parts(ctx, code)
+        if info.kind == "leaf":
+            for kind, names in path_blocks(ctx, code, rows).items():
+                out[kind] |= names
+            if ctx.published:
+                out["data-items"] |= set(fields_seen(ctx, {code, *rows}))
+        out["records"] |= set(_record_types(ctx, [code, *rows])[0])
+    return out
+
+
 def render_code_page(code: str, ctx: Context) -> str:
     """The Markdown for `docs/explore/codes/<code>.md` (spec §3.2)."""
     linker = Linker(ctx.nodes, REL)
-    info = code_info(ctx, code)
-    rows = row_codes(ctx, code) if info.kind == "leaf" else []
+    info, rows = _page_parts(ctx, code)
     children = (ctx.nodes.children(code) if info.in_registry else []) + minted_children(ctx, code)
     has_lines = any(line_refs(ctx, c) for c in [code, *rows])
     what = ctx.sidecars.get(code) or code_description(ctx, code)

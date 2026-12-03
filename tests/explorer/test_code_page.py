@@ -1,12 +1,15 @@
 import copy
-from pathlib import Path
+import posixpath
+import re
+from pathlib import Path, PurePosixPath
 
 import pytest
 
 from svcv4_model.explorer.build import Context
 from svcv4_model.explorer.bundles import load_bundles
-from svcv4_model.explorer.pages.code_page import render_code_page
-from svcv4_model.explorer.pages.codes import minted_page_codes
+from svcv4_model.explorer.pages.code_facts import minted_page_codes
+from svcv4_model.explorer.pages.code_page import linked_blocks, render_code_page
+from svcv4_model.explorer.pages.code_shape import hides_example
 from svcv4_model.explorer.tree import load_nodes
 
 ROOT = Path(__file__).resolve().parents[1] / "fixtures" / "explorer"
@@ -109,43 +112,62 @@ def test_outcomes_counted(nodes, tmp_path):
     assert "ND 1" in section
 
 
-def _with_minted_page(bundles: dict) -> dict:
-    """Add a NUL_PRD_INIT line beneath the combining NUL_PRD line."""
-    out = copy.deepcopy(bundles)
-    stack = [next(iter(out["tiny"]["classification"].values()))]
+def _find_line(bundles: dict, code: str) -> dict:
+    stack = [next(iter(bundles["tiny"]["classification"].values()))]
     while stack:
         line = stack.pop()
-        if line["specifiedBy"]["name"] == "NUL_PRD":
-            break
+        if line["specifiedBy"]["name"] == code:
+            return line
         stack += [
             i
             for i in line.get("hasEvidenceLines", line.get("hasEvidenceItems", []))
             if i.get("type") == "EvidenceLine"
         ]
-    line["hasEvidenceItems"].append(
+    raise KeyError(code)
+
+
+def _add_line(bundles: dict, parent: str, code: str, description: str, items: list) -> None:
+    _find_line(bundles, parent)["hasEvidenceItems"].append(
         {
             "type": "EvidenceLine",
             "specifiedBy": {
                 "type": "Method",
-                "id": "svcv4:NUL_PRD_INIT:4.0",
-                "name": "NUL_PRD_INIT",
-                "description": "Initial null prediction",
+                "id": f"svcv4:{code}:4.0",
+                "name": code,
+                "description": description,
                 "methodType": "value_by_path",
             },
             "directionOfEvidenceProvided": "supports",
             "scoreOfEvidenceProvided": 1.0,
-            "hasEvidenceItems": [
-                {
-                    "type": "DataItem",
-                    "name": "proteinConsequencePrediction",
-                    "value": {
-                        "predictedConsequence": "NMD",
-                        "sourceRecords": ["#/evidence/svcv4.record:TINY.proband-1"],
-                    },
-                }
-            ],
+            "hasEvidenceItems": items,
         }
     )
+
+
+def _data_item(name: str = "proteinConsequencePrediction") -> dict:
+    return {
+        "type": "DataItem",
+        "name": name,
+        "value": {
+            "predictedConsequence": "NMD",
+            "sourceRecords": ["#/evidence/svcv4.record:TINY.proband-1"],
+        },
+    }
+
+
+def _with_minted_page(bundles: dict) -> dict:
+    """Add a NUL_PRD_INIT line beneath the combining NUL_PRD line."""
+    out = copy.deepcopy(bundles)
+    _add_line(out, "NUL_PRD", "NUL_PRD_INIT", "Initial null prediction", [_data_item()])
+    return out
+
+
+def _with_minted_chains(bundles: dict) -> dict:
+    """Page-minted codes beneath page-minted codes, under NUL_PRD and under CLN."""
+    out = _with_minted_page(bundles)
+    _add_line(out, "NUL_PRD_INIT", "NUL_PRD_INIT_SUB", "A nested minted line", [_data_item()])
+    _add_line(out, "CLN", "CLN_MINT", "A minted CLN line", [])
+    _add_line(out, "CLN_MINT", "CLN_MINT_SUB", "A nested minted CLN line", [_data_item()])
     return out
 
 
@@ -177,7 +199,9 @@ def test_every_page_code_renders(nodes, tmp_path):
 def test_line_shape_uses_registry_cells_only(nodes, tmp_path):
     ctx = _ctx(nodes, tmp_path)
     nul_inf = render_code_page("NUL_INF", ctx).split("## Line shape")[1].split("## ")[0]
-    assert "holds `DataItem`s" in nul_inf and "NUL_INF_PLP" not in nul_inf
+    assert "holds `DataItem`s" in nul_inf
+    assert "also hold child lines for `NUL_INF_PLP`" in nul_inf
+    assert "svcv4:NUL_INF_PLP:4.0" not in nul_inf  # not in the JSON skeleton
     cln_aff = render_code_page("CLN_AFF", ctx).split("## Line shape")[1].split("## ")[0]
     assert '"id": "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0"' in cln_aff
     assert '"<number>"' in cln_aff
@@ -187,3 +211,97 @@ def test_read_by_counts_many_cells(nodes, tmp_path):
     page = render_code_page("CLN_AFF", _ctx(nodes, tmp_path))
     row = next(x for x in page.splitlines() if "`affectedCaseObservation.case`" in x)
     assert row.endswith("| 20 cells |")
+
+
+_LINK = re.compile(r"\]\((?!https?:|#)([^)#]+)(?:#[^)]*)?\)")
+_BLOCK = re.compile(r"^explore/blocks/(data-items|records|concepts)/([^/]+)\.md$")
+
+
+@pytest.mark.parametrize("published", [True, False])
+@pytest.mark.parametrize("augment", [False, True])
+def test_every_link_targets_a_generated_page(nodes, tmp_path, published, augment):
+    bundles = load_bundles(ROOT) if published else {}
+    if augment and published:
+        bundles = _with_minted_chains(bundles)
+    ctx = _ctx(nodes, tmp_path, bundles=bundles)
+    codes = set(nodes.page_codes()) | set(minted_page_codes(ctx))
+    blocks = linked_blocks(ctx)
+    found: dict[str, set[str]] = {"data-items": set(), "records": set(), "concepts": set()}
+    base = PurePosixPath("explore/codes")
+    for code in sorted(codes):
+        for target in _LINK.findall(render_code_page(code, ctx)):
+            rel = PurePosixPath(posixpath.normpath(base / target)).as_posix()
+            if rel.startswith("explore/codes/"):
+                assert rel.removeprefix("explore/codes/").removesuffix(".md") in codes, (code, rel)
+            elif m := _BLOCK.match(rel):
+                assert m[2] in blocks[m[1]], (code, rel)
+                found[m[1]].add(m[2])
+            elif rel.startswith("reference/rules/"):
+                assert (ctx.docs_dir / rel).is_file(), (code, rel)
+            else:
+                assert published and rel == "examples/practice-variant-set/tiny.md", (code, rel)
+    assert found == blocks
+
+
+def test_unknown_code_in_a_path_is_plain_text(nodes, tmp_path):
+    ctx = _ctx(nodes, tmp_path)
+    page = render_code_page("NUL_PRD_EXON_REL", ctx)
+    assert "score on the `NUL_PRD_INIT` line" in page  # no page is written for it
+    assert "NUL_PRD_INIT.md" not in page
+
+
+def test_linked_blocks(nodes, tmp_path):
+    blocks = linked_blocks(_ctx(nodes, tmp_path))
+    assert "affectedCaseObservation" in blocks["data-items"]
+    assert "CaseObservation" in blocks["records"]
+    assert "molecularMechanismRecord" in blocks["records"]  # from an evidence: path
+    unpublished = linked_blocks(_ctx(nodes, tmp_path, bundles={}))
+    assert "CaseObservation" not in unpublished["records"]
+    assert "molecularMechanismRecord" in unpublished["records"]
+
+
+def test_minted_chain_breadcrumb_and_rules(nodes, tmp_path):
+    ctx = _ctx(nodes, tmp_path, bundles=_with_minted_chains(load_bundles(ROOT)))
+    assert minted_page_codes(ctx) == [
+        "CLN_MINT",
+        "CLN_MINT_SUB",
+        "NUL_PRD_INIT",
+        "NUL_PRD_INIT_SUB",
+    ]
+    page = render_code_page("NUL_PRD_INIT_SUB", ctx)
+    crumbs = next(x for x in page.splitlines() if x.startswith("[`SVCV4`]"))
+    assert crumbs.endswith(
+        "[`NUL_PRD`](../../explore/codes/NUL_PRD.md) › "
+        "[`NUL_PRD_INIT`](../../explore/codes/NUL_PRD_INIT.md) › `NUL_PRD_INIT_SUB`"
+    )
+    rules = tmp_path / "docs" / "reference" / "rules"
+    rules.mkdir(parents=True)
+    (rules / "cln.md").write_text("# CLN\n")
+    page = render_code_page("CLN_MINT_SUB", ctx)
+    assert "[`CLN`](../../explore/codes/CLN.md) › [`CLN_MINT`]" in page
+    assert "](../../reference/rules/cln.md)" in page
+
+
+def test_repeat_cell_lines_get_distinct_link_text(nodes, tmp_path):
+    bundles = copy.deepcopy(load_bundles(ROOT))
+    cln_aff = _find_line(bundles, "CLN_AFF")
+    cln_aff["hasEvidenceItems"].append(copy.deepcopy(cln_aff["hasEvidenceItems"][0]))
+    page = render_code_page("CLN_AFF", _ctx(nodes, tmp_path, bundles=bundles))
+    row = next(x for x in page.splitlines() if 'id="CLN_AFF_MONO_SPEC_THOR"' in x)
+    assert "[TINY TESTG c.1A>G](" in row and "[TINY TESTG c.1A>G (2)](" in row
+    assert row.count("CLN_AFF_MONO_SPEC_THOR-2)") == 1
+
+
+@pytest.mark.xfail(reason="registry examples to reword at the source; the page hides them")
+def test_no_registry_example_is_hidden(nodes):
+    hidden = sorted(
+        {
+            (code, di["key"], di["example"])
+            for code in nodes.all_codes()
+            for di in nodes.node(code).get("dataItems", [])
+            if hides_example(di.get("example"))
+        }
+    )
+    for row in hidden:
+        print(row)
+    assert hidden == []

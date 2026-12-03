@@ -10,7 +10,7 @@ import re
 
 from svcv4_model.explorer.build import Context
 from svcv4_model.explorer.links import Linker
-from svcv4_model.explorer.pages.codes import (
+from svcv4_model.explorer.pages.code_facts import (
     REL,
     CodeInfo,
     code_link,
@@ -19,8 +19,14 @@ from svcv4_model.explorer.pages.codes import (
     md_cell,
 )
 
-#: Registry examples that state a rule condition (a gate's threshold) are not shown (§1.3).
-_RULE_TEXT = re.compile(r"\bunless\b|\bmust\b|[≥≤]|[<>]=?\s*\d")
+#: Registry examples not shown: a rule condition such as a gate's threshold (§1.3), or the
+#: configuration model of derived specifications (out of scope for now, §12 Q17).
+_HIDDEN_EXAMPLE = re.compile(r"\bunless\b|\bmust\b|[≥≤]|[<>]=?\s*\d|configur", re.I)
+
+
+def hides_example(text: str | None) -> bool:
+    """Whether a registry data-item example is left off the code page."""
+    return bool(text) and bool(_HIDDEN_EXAMPLE.search(text or ""))
 
 
 def _split_path(path: str) -> tuple[str, list[str]]:
@@ -54,6 +60,18 @@ def _data_item_specs(ctx: Context, code: str, rows: list[str]) -> list[dict]:
     return list(by_path.values())
 
 
+def path_blocks(ctx: Context, code: str, rows: list[str]) -> dict[str, set[str]]:
+    """Building blocks the Data items table links: DataItem names and `evidence:` records."""
+    out: dict[str, set[str]] = {"data-items": set(), "records": set()}
+    for s in _data_item_specs(ctx, code, rows):
+        head = _split_path(s["path"])[0]
+        if head.startswith("evidence:"):
+            out["records"].add(head.removeprefix("evidence:"))
+        elif ":" not in head and head != "proposition":
+            out["data-items"].add(head)
+    return out
+
+
 def _readers(code: str, readers: list[str]) -> str:
     """`CODE` and the cells that read a path; more than three cells are counted, not listed."""
     cells = [r for r in readers if r != code]
@@ -83,7 +101,7 @@ def data_items_section(ctx: Context, linker: Linker, info: CodeInfo, rows: list[
         for head, items in groups.items():
             for i, s in enumerate(items):
                 example = s.get("example") or ""
-                example = "" if _RULE_TEXT.search(example) else md_cell(example)
+                example = "" if hides_example(example) else md_cell(example)
                 row = (
                     f"| {_structure_md(ctx, linker, head) if i == 0 else ''} | `{s['path']}` "
                     f"| {s.get('role') or ''} | {example} |"
@@ -168,6 +186,13 @@ def line_shape(ctx: Context, info: CodeInfo, children: list[str], rows: list[str
     else:
         items = _item_stubs(ctx, [code])
         text = "holds `DataItem`s"
+    minted = [r for r in rows if not ctx.nodes.in_registry(r)]
+    if minted:
+        text += (
+            ". In the practice bundles, its lines also hold child lines for "
+            + ", ".join(f"`{m}`" for m in minted)
+            + ", which the registry has no node for"
+        )
     if info.parent is None:
         shape = {
             "type": "Statement",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 
 from svcv4_model.explorer.bundles import LineRef, build_index, index_lines, title_of
@@ -54,6 +55,15 @@ class Context:
             docs_dir=docs_dir,
             bundles_root=bundles_root,
         )
+
+    @cached_property
+    def lines_by_code(self) -> dict[str, list[LineRef]]:
+        """Bundle lines specified by their code's master `svcv4:<CODE>:4.0` id, by code."""
+        out: dict[str, list[LineRef]] = {}
+        for ref in self.lines:
+            if ref.id == f"svcv4:{ref.code}:4.0":
+                out.setdefault(ref.code, []).append(ref)
+        return out
 
     def title(self, slug: str) -> str:
         """The variant's title from its `notes.md` heading, else the slug."""

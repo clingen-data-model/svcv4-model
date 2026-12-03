@@ -38,16 +38,12 @@ class CodeInfo:
 
 def line_refs(ctx: Context, code: str) -> list[LineRef]:
     """The bundle lines specified by the code's master id, in bundle order."""
-    return [r for r in ctx.lines if r.code == code and r.id == master_id(code)]
+    return ctx.lines_by_code.get(code, [])
 
 
 def minted_lines(ctx: Context) -> dict[str, list[LineRef]]:
     """Bundle lines whose code the registry lacks, by code."""
-    out: dict[str, list[LineRef]] = {}
-    for r in ctx.lines:
-        if not ctx.nodes.in_registry(r.code) and r.id == master_id(r.code):
-            out.setdefault(r.code, []).append(r)
-    return out
+    return {c: refs for c, refs in ctx.lines_by_code.items() if not ctx.nodes.in_registry(c)}
 
 
 def minted_page_codes(ctx: Context) -> list[str]:
@@ -57,6 +53,11 @@ def minted_page_codes(ctx: Context) -> list[str]:
         for code, refs in minted_lines(ctx).items()
         if any(ctx.nodes.page_host(code, r.parent_code) == code for r in refs)
     )
+
+
+def generated_pages(ctx: Context) -> set[str]:
+    """Every code whose page `build_all` writes."""
+    return set(ctx.nodes.page_codes()) | set(minted_page_codes(ctx))
 
 
 def code_info(ctx: Context, code: str) -> CodeInfo:
@@ -75,7 +76,7 @@ def code_info(ctx: Context, code: str) -> CodeInfo:
             output_kind=n.get("outputKind"),
             provisional=bool(n.get("provisional")),
         )
-    refs = minted_lines(ctx).get(code)
+    refs = line_refs(ctx, code)
     if not refs:
         raise KeyError(f"{code}: not in the registry and in no bundle")
     sb = refs[0].line["specifiedBy"]
@@ -93,20 +94,39 @@ def code_info(ctx: Context, code: str) -> CodeInfo:
     )
 
 
+def _bundle_parent(ctx: Context, code: str) -> str | None:
+    refs = line_refs(ctx, code)
+    return refs[0].parent_code if refs else None
+
+
 def code_link(ctx: Context, linker: Linker, code: str) -> str:
-    """A Markdown link to a code's page or row; page-minted codes find their host by bundle."""
-    if ctx.nodes.in_registry(code):
-        return linker.code_md(code, REL)
-    refs = minted_lines(ctx).get(code, [])
-    return linker.code_md(code, REL, refs[0].parent_code if refs else None)
+    """A Markdown link to the code's page or row, or plain `` `CODE` `` when no page is written.
+
+    Page-minted codes find their host through their bundle parent.
+    """
+    parent = None if ctx.nodes.in_registry(code) else _bundle_parent(ctx, code)
+    if not ctx.nodes.in_registry(code) and not line_refs(ctx, code):
+        return f"`{code}`"  # e.g. a registry path naming a code no bundle or registry node has
+    if ctx.nodes.page_host(code, parent) not in generated_pages(ctx):
+        return f"`{code}`"
+    return linker.code_md(code, REL, parent)
+
+
+def trail(ctx: Context, code: str) -> list[str]:
+    """Root-first path to the code: registry ancestors, then any chain of page-minted parents."""
+    chain = [code]
+    while not ctx.nodes.in_registry(chain[-1]):
+        parent = _bundle_parent(ctx, chain[-1])
+        if parent is None or parent in chain:
+            return chain[::-1]
+        chain.append(parent)
+    return ctx.nodes.ancestors(chain[-1]) + chain[-2::-1]
 
 
 def minted_children(ctx: Context, code: str) -> list[str]:
     """Page-minted codes with their own page whose bundle parent is `code`."""
     return [
-        c
-        for c in minted_page_codes(ctx)
-        if any(r.parent_code == code for r in minted_lines(ctx)[c])
+        c for c in minted_page_codes(ctx) if any(r.parent_code == code for r in line_refs(ctx, c))
     ]
 
 
@@ -130,7 +150,7 @@ def code_description(ctx: Context, code: str) -> str:
     """The one-line meaning: registry (first sentence), else the bundle line's description."""
     if ctx.nodes.in_registry(code):
         return ctx.descriptions.get(code) or ctx.nodes.short_description(code)
-    refs = minted_lines(ctx).get(code, [])
+    refs = line_refs(ctx, code)
     return refs[0].line["specifiedBy"].get("description", "") if refs else ""
 
 
