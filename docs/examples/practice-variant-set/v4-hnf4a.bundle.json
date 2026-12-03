@@ -1,0 +1,1976 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.TWaWyHoIzCrKii2RztF4vzFQM1OyUKOR": {
+      "type": "Allele",
+      "id": "ga4gh:VA.TWaWyHoIzCrKii2RztF4vzFQM1OyUKOR",
+      "name": "NC_000020.11:g.44413795del",
+      "digest": "TWaWyHoIzCrKii2RztF4vzFQM1OyUKOR",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000020.11:44413792:CCC:CC"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000020.11:g.44413795del"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "20-44413792-TC-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.nSB474JCWbFp89S8Ix45BieqhGOhWjEN",
+        "digest": "nSB474JCWbFp89S8Ix45BieqhGOhWjEN",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000020.11",
+          "refgetAccession": "SQ.-A1QmD_MatoqxvgVxBLZTONHz9-c7nQo",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 44413792,
+        "end": 44413795
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 2,
+        "sequence": "CC",
+        "repeatSubunitLength": 1
+      }
+    },
+    "clinvar:3068531": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:3068531",
+      "name": "NM_175914.5(HNF4A):c.331G>T (p.Glu111Ter)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.PQ0gKd0UuNYY0BlWWK13rGG24veZ_iwR",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.PQ0gKd0UuNYY0BlWWK13rGG24veZ_iwR"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "3068531"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA409105413"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "2515675063"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.PQ0gKd0UuNYY0BlWWK13rGG24veZ_iwR": {
+      "type": "Allele",
+      "id": "ga4gh:VA.PQ0gKd0UuNYY0BlWWK13rGG24veZ_iwR",
+      "name": "NC_000020.11:g.44413705G>T",
+      "digest": "PQ0gKd0UuNYY0BlWWK13rGG24veZ_iwR",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000020.11:44413704:G:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000020.11:g.44413705G>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "20-44413705-G-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.s-bhWtIUOAtMGTFbL0rd0LyJpA5Lp-3B",
+        "digest": "s-bhWtIUOAtMGTFbL0rd0LyJpA5Lp-3B",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000020.11",
+          "refgetAccession": "SQ.-A1QmD_MatoqxvgVxBLZTONHz9-c7nQo",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 44413704,
+        "end": 44413705
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    },
+    "clinvar:1457657": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:1457657",
+      "name": "NM_175914.5(HNF4A):c.352C>T (p.Arg118Ter)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.XTwg23GjUpQWsDuJ67Fkh45XF3pvUz6W",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.XTwg23GjUpQWsDuJ67Fkh45XF3pvUz6W"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "1457657"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA409105512"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "2146412136"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.XTwg23GjUpQWsDuJ67Fkh45XF3pvUz6W": {
+      "type": "Allele",
+      "id": "ga4gh:VA.XTwg23GjUpQWsDuJ67Fkh45XF3pvUz6W",
+      "name": "NC_000020.11:g.44413726C>T",
+      "digest": "XTwg23GjUpQWsDuJ67Fkh45XF3pvUz6W",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000020.11:44413725:C:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000020.11:g.44413726C>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "20-44413726-C-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.2jwYrReliEC8J0XqoXxaILgu0UOOop9q",
+        "digest": "2jwYrReliEC8J0XqoXxaILgu0UOOop9q",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000020.11",
+          "refgetAccession": "SQ.-A1QmD_MatoqxvgVxBLZTONHz9-c7nQo",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 44413725,
+        "end": 44413726
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    },
+    "clinvar:450787": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:450787",
+      "name": "NM_175914.5(HNF4A):c.403C>T (p.Gln135Ter)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.PRf7QtVPBCHlAVko_ehi21D0dPSGyb2R",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.PRf7QtVPBCHlAVko_ehi21D0dPSGyb2R"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "450787"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA409105749"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "1555815158"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.PRf7QtVPBCHlAVko_ehi21D0dPSGyb2R": {
+      "type": "Allele",
+      "id": "ga4gh:VA.PRf7QtVPBCHlAVko_ehi21D0dPSGyb2R",
+      "name": "NC_000020.11:g.44413777C>T",
+      "digest": "PRf7QtVPBCHlAVko_ehi21D0dPSGyb2R",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000020.11:44413776:C:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000020.11:g.44413777C>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "20-44413777-C-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.EW6CdPUL19hblPxVdEzVVPX7YSJ5s26w",
+        "digest": "EW6CdPUL19hblPxVdEzVVPX7YSJ5s26w",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000020.11",
+          "refgetAccession": "SQ.-A1QmD_MatoqxvgVxBLZTONHz9-c7nQo",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 44413776,
+        "end": 44413777
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    },
+    "clinvar:9211": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:9211",
+      "name": "NM_175914.5(HNF4A):c.421C>T (p.Arg141Ter)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.OqCQIIOdDHqlmTWzSTXC3beFyhcXFLU8",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.OqCQIIOdDHqlmTWzSTXC3beFyhcXFLU8"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "9211"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA120194"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "137853335"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.omim.org/",
+            "code": "600281.0002"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.OqCQIIOdDHqlmTWzSTXC3beFyhcXFLU8": {
+      "type": "Allele",
+      "id": "ga4gh:VA.OqCQIIOdDHqlmTWzSTXC3beFyhcXFLU8",
+      "name": "NC_000020.11:g.44413795C>T",
+      "digest": "OqCQIIOdDHqlmTWzSTXC3beFyhcXFLU8",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000020.11:44413794:C:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000020.11:g.44413795C>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "20-44413795-C-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.ZiMBzPnd2pmQVzgA41HzRAG1kF9gblSk",
+        "digest": "ZiMBzPnd2pmQVzgA41HzRAG1kF9gblSk",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000020.11",
+          "refgetAccession": "SQ.-A1QmD_MatoqxvgVxBLZTONHz9-c7nQo",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 44413794,
+        "end": 44413795
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:5024": {
+      "type": "MappableConcept",
+      "id": "HGNC:5024",
+      "conceptType": "Gene",
+      "name": "HNF4A",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:5024"
+      }
+    },
+    "MONDO:0015967": {
+      "type": "MappableConcept",
+      "id": "MONDO:0015967",
+      "conceptType": "Disease",
+      "name": "monogenic diabetes",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0015967"
+      }
+    },
+    "HP:0000006": {
+      "type": "MappableConcept",
+      "id": "HP:0000006",
+      "name": "Autosomal dominant inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000006"
+      }
+    },
+    "NM_175914.5": {
+      "type": "MappableConcept",
+      "id": "NM_175914.5",
+      "conceptType": "Transcript",
+      "name": "NM_175914.5",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_175914.5"
+      }
+    },
+    "clinvar.trait:37052": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:37052",
+      "name": "Monogenic diabetes",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "Monogenic diabetes",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "C3888631"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0015967"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "183625"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-v4-HNF4A.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-v4-HNF4A.proband-1",
+      "familyId": "PVS-v4-HNF4A-FAM-1",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Neonatal hypoglycemia",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001998"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Hyperinsulinemic hypoglycemia",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0000825"
+          }
+        }
+      ],
+      "testing": {
+        "method": "MODY gene panel",
+        "nonGeneticEtiologyExcluded": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "FALSE",
+      "members": [
+        {
+          "id": "PVS-v4-HNF4A-FAM-1-affected-relative-1",
+          "parentOfProband": "UNKNOWN",
+          "phenotypes": [
+            {
+              "type": "MappableConcept",
+              "name": "Maturity-onset diabetes of the young",
+              "primaryCoding": {
+                "system": "HPO",
+                "code": "HP:0004904"
+              }
+            }
+          ],
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        },
+        {
+          "id": "PVS-v4-HNF4A-FAM-1-affected-relative-2",
+          "parentOfProband": "UNKNOWN",
+          "phenotypes": [
+            {
+              "type": "MappableConcept",
+              "name": "Maturity-onset diabetes of the young",
+              "primaryCoding": {
+                "system": "HPO",
+                "code": "HP:0004904"
+              }
+            }
+          ],
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        },
+        {
+          "id": "PVS-v4-HNF4A-FAM-1-affected-relative-3",
+          "parentOfProband": "UNKNOWN",
+          "phenotypes": [
+            {
+              "type": "MappableConcept",
+              "name": "Maturity-onset diabetes of the young",
+              "primaryCoding": {
+                "system": "HPO",
+                "code": "HP:0004904"
+              }
+            }
+          ],
+          "vbcExists": "TRUE",
+          "vbcZygosity": {
+            "type": "MappableConcept",
+            "name": "heterozygous",
+            "primaryCoding": {
+              "system": "GENO",
+              "code": "GENO:0000135"
+            }
+          }
+        }
+      ],
+      "reportedIn": "[case report]"
+    },
+    "svcv4.record:PVS-v4-HNF4A.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-v4-HNF4A.gnomad",
+      "name": "gnomAD v4, HNF4A c.421del: absent",
+      "focus": "#/variants/ga4gh:VA.TWaWyHoIzCrKii2RztF4vzFQM1OyUKOR",
+      "focusCount": 0,
+      "locusCount": "[AN at the site]",
+      "alleleFrequency": 0.0,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "[v4 release]"
+      },
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/region/20-44413773-44413813?dataset=gnomad_r4"
+      ],
+      "ancillaryResults": {
+        "grpMaxFAF95": null,
+        "homozygotes": 0,
+        "hemizygotes": 0
+      }
+    },
+    "svcv4.record:HNF4A-monogenic-diabetes.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:HNF4A-monogenic-diabetes.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for HNF4A and monogenic diabetes, autosomal dominant. Prevalence, locus heterogeneity (rounded up from 7%) and penetrance are from Billings et al. 2022. Allelic heterogeneity was derived by the SM 24 authors from gnomAD: the commonest pathogenic HNF4A variant against all other P/LP HNF4A variants. Values as given in SM 24 section 1 (November 2026 review version) and the PVS v4 tab.",
+      "value": {
+        "gene": "#/concepts/HGNC:5024",
+        "condition": "#/concepts/MONDO:0015967",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "prevalence": {
+          "estimate": "1 in 1,000",
+          "value": 0.001
+        },
+        "penetrance": 0.5,
+        "locusHeterogeneity": 0.1,
+        "allelicHeterogeneity": 0.4
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "doi": "10.1002/edm2.372",
+          "title": "Statistical evidence for high-penetrance MODY-causing genes in a large population-based cohort"
+        }
+      ]
+    },
+    "svcv4.record:HNF4A-hyperinsulinemic-hypoglycemia.diagnostic-yield": {
+      "type": "DataItem",
+      "id": "svcv4.record:HNF4A-hyperinsulinemic-hypoglycemia.diagnostic-yield",
+      "name": "locusPhenotypeRecord",
+      "description": "Diagnostic yield of HNF4A testing in individuals with neonatal hypoglycemia that responds to diazoxide, or hyperinsulinemic hypoglycemia, whose testing of the other MODY genes was negative. SM 24 section 1 (November 2026 review version) tells the reader to assume a published yield of about 35-50%, citing Shields et al. 2012, and scores it at about 35%; the PVS v4 tab gives 33-50%. The value is stipulated for the worked example. No cohort size or confidence interval is given.",
+      "value": {
+        "gene": "#/concepts/HGNC:5024",
+        "condition": "#/concepts/MONDO:0015967",
+        "phenotypes": [
+          {
+            "type": "MappableConcept",
+            "name": "Neonatal hypoglycemia",
+            "primaryCoding": {
+              "system": "HPO",
+              "code": "HP:0001998"
+            }
+          },
+          {
+            "type": "MappableConcept",
+            "name": "Hyperinsulinemic hypoglycemia",
+            "primaryCoding": {
+              "system": "HPO",
+              "code": "HP:0000825"
+            }
+          }
+        ],
+        "phenotypeDefinition": "Neonatal hypoglycemia responsive to diazoxide, or hyperinsulinemic hypoglycemia; other MODY genes negative",
+        "testingMethod": "MODY gene panel",
+        "diagnosticYield": {
+          "range": "35-50%",
+          "low": 0.35,
+          "high": 0.5
+        }
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "doi": "10.1007/s00125-011-2418-8",
+          "title": "The development and validation of a clinical prediction model to determine the probability of MODY in patients with young-onset diabetes"
+        }
+      ]
+    },
+    "svcv4.record:PVS-v4-HNF4A.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-v4-HNF4A.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of HNF4A c.421del on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. Consequence, exon, positions and HGVS are VEP's standard output. The NMD and splicing predictions are as the PVS v4 tab gives them; it does not name the tools, which are usually VEP plugins (an NMD or LOFTEE plugin, SpliceAI).",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.TWaWyHoIzCrKii2RztF4vzFQM1OyUKOR",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000020.11:g.44413795del",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "deletion",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0000159"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_175914.5",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:5024",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "frameshift_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001589"
+                }
+              }
+            ],
+            "impact": "HIGH",
+            "exon": "4/10",
+            "cdsPosition": 421,
+            "proteinPosition": 141,
+            "hgvsc": "NM_175914.5:c.421del",
+            "hgvsp": "NP_787110.2:p.Arg141AspfsTer29",
+            "nmd": {
+              "predicted": true,
+              "ptcExon": "5/10",
+              "novelAminoAcids": 29
+            },
+            "splicing": {
+              "impactPredicted": false
+            }
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release [VEP release]",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:HNF4A.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:HNF4A.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "HNF4A protein-coding transcripts in Ensembl release 116 (GRCh38), and whether each contains the VBC's position. Ensembl transcript ENST00000316673 matches the MANE Select RefSeq transcript NM_175914.5. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:5024",
+        "variant": "#/variants/ga4gh:VA.TWaWyHoIzCrKii2RztF4vzFQM1OyUKOR",
+        "transcripts": [
+          {
+            "id": "ENST00000457232.6",
+            "start": 44355439,
+            "end": 44432845,
+            "exonCount": 10,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000894460.2",
+            "start": 44355439,
+            "end": 44432845,
+            "exonCount": 9,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00001129475.1",
+            "start": 44355439,
+            "end": 44389153,
+            "exonCount": 2,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001133444.1",
+            "start": 44355439,
+            "end": 44432845,
+            "exonCount": 10,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000316673.9",
+            "refseq": "#/concepts/NM_175914.5",
+            "maneSelect": true,
+            "start": 44355699,
+            "end": 44432845,
+            "exonCount": 10,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000609795.5",
+            "start": 44355801,
+            "end": 44424379,
+            "exonCount": 8,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000609262.5",
+            "start": 44355805,
+            "end": 44407474,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000316099.10",
+            "start": 44401239,
+            "end": 44432845,
+            "exonCount": 10,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000443598.6",
+            "start": 44401284,
+            "end": 44424639,
+            "exonCount": 8,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000415691.3",
+            "start": 44401301,
+            "end": 44432845,
+            "exonCount": 10,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000681977.1",
+            "start": 44401397,
+            "end": 44408344,
+            "exonCount": 3,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000682427.1",
+            "start": 44401397,
+            "end": 44403389,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000684046.1",
+            "start": 44401397,
+            "end": 44408577,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000684136.1",
+            "start": 44401397,
+            "end": 44408344,
+            "exonCount": 3,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000684476.1",
+            "start": 44401397,
+            "end": 44408750,
+            "exonCount": 4,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000619550.5",
+            "start": 44401399,
+            "end": 44424928,
+            "exonCount": 9,
+            "containsVbc": true,
+            "vbcExon": 4
+          },
+          {
+            "id": "ENST00000682169.1",
+            "start": 44401401,
+            "end": 44408577,
+            "exonCount": 3,
+            "containsVbc": false
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/HNF4A?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:HNF4A.clingen-dosage": {
+      "type": "DataItem",
+      "id": "svcv4.record:HNF4A.clingen-dosage",
+      "name": "dosageSensitivityRecord",
+      "description": "ClinGen Dosage Sensitivity curation of HNF4A, as in ClinGen's gene curation list (GRCh38) of 2026-11-27. Only haploinsufficiency is used here.",
+      "value": {
+        "gene": "#/concepts/HGNC:5024",
+        "condition": "#/concepts/MONDO:0015967",
+        "haploinsufficiency": {
+          "score": 3,
+          "description": "Sufficient evidence for dosage pathogenicity"
+        },
+        "supportingPublications": [
+          "PMID:21105491",
+          "PMID:23348805",
+          "PMID:34789499",
+          "PMID:31968686",
+          "PMID:20164212",
+          "PMID:29927023"
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Dosage Sensitivity curation"
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2025-07-23",
+          "contributor": {
+            "type": "Agent",
+            "name": "ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:5024"
+          ]
+        }
+      ]
+    },
+    "clinvar.submission:SCV004812229.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV004812229.1",
+      "description": "The c.331G>T variant in the hepatic nuclear factor 4-alpha gene, HNF4A, results in a premature termination at codon 111 (p.(Glu111Ter)) of NM_175914.5. This variant, located in biologically-relevant exon 4 of 10, is predicted to lead to nonsense mediated decay in a gene in which loss-of-function is an established disease mechanism (PVS1; PMID:23348805). This variant is absent in gnomAD v2.1.1 (PM2_Supporting), and was identified in two unrelated individuals with non-autoimmune and non-absolute/near-absolute insulin-deficient diabetes; however, PS4_Moderate cannot be applied because this number is below the ClinGen MDEP threshold (internal lab contributors). One of these individuals has a clinical history highly specific for HNF4A-MODY (MODY probability calculator result >50%, negative genetic testing for HNF1A) (PP4; internal lab contributor). This variant segregated with diabetes with two informative meioses in this family; however, this does not meet the thresholds for PP1 set by the ClinGen MDEP (PMID: 27236918, internal lab contributor). In summary, c.331G>T meets the criteria to be classified as pathogenic for monogenic diabetes. ACMG/AMP criteria applied, as specified by the ClinGen MDEP (specification version 2.0.0, approved 10/11/23): PVS1, PP4, PM2_Supporting.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV004812229-PATH",
+        "subject": "#/variants/clinvar:3068531",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:37052",
+        "geneContextQualifier": "#/concepts/HGNC:5024",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Diabetes ACMG Specifications HNF4A V2.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/mpzvnzo8/clingen_diabetes_acmg_specifications_hnf4a_v2.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2024-04-15",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2024-04-15",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2024-04-05",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/e844c50f-a479-4361-99cf-32cb70bc2444"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C3888631",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0015967"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV004812231.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV004812231.1",
+      "description": "The c.352C>T variant in the hepatocyte nuclear factor 4-alpha gene, HNF4A, results in a premature termination at codon 118 (p.(Arg118Ter)) of NM_175914.5. This variant, located in biologically-relevant exon 4 of 10, is predicted to lead to nonsense mediated decay in a gene in which loss-of-function is an established disease mechanism (PVS1; PMID: 23348805). This variant is absent in gnomAD v2.1.1 (PM2_Supporting), and was identified in four unrelated individuals with non-autoimmune and non-absolute/near-absolute insulin-deficient diabetes (PS4_Moderate; ClinVar ID:1457657, internal lab contributors). One of these individuals has a clinical history highly specific for HNF4A-MODY (MODY probability calculator result >50%, negative genetic testing for HNF1A, and antibody negative) (PP4_Moderate; internal lab contributor). This variant also segregated with diabetes, with four informative meioses in two families (PP1_Strong; internal lab contributors). In summary, c.352C>T meets the criteria to be classified as pathogenic for monogenic diabetes. ACMG/AMP criteria applied, as specified by the ClinGen MDEP (specification version 2.0.0, approved 10/11/23): PVS1, PP1_Strong, PP4_Moderate, PS4_Moderate, PM2_Supporting.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV004812231-PATH",
+        "subject": "#/variants/clinvar:1457657",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:37052",
+        "geneContextQualifier": "#/concepts/HGNC:5024",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Diabetes ACMG Specifications HNF4A V2.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/mpzvnzo8/clingen_diabetes_acmg_specifications_hnf4a_v2.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2024-04-15",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2024-04-15",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2024-04-05",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/0a991cb6-01db-4b23-99fe-4e380bb613bb"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C3888631",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0015967"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV004812234.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV004812234.1",
+      "description": "The c.403C>T variant in the hepatocyte nuclear factor 4-alpha gene, HNF4A, results in a premature termination at codon 135 (p.(Gln135Ter)) of NM_175914.5. This variant, located in biologically-relevant exon 4 of 10, is predicted to lead to nonsense mediated decay in a gene in which loss-of-function is an established disease mechanism (PVS1; PMID: 23348805). This variant is absent in gnomAD v2.1.1 (PM2_Supporting). It was identified in at least three unrelated individuals with non-autoimmune and non-absolute/near-absolute insulin-deficient diabetes; however, PS4_Moderate cannot be applied because this number is below the ClinGen MDEP threshold (ClinVar ID:450787, internal lab contributor). Additionally, the variant segregated with diabetes, with three informative meioses in one family with MODY (PP1; internal lab contributor). In summary, c.403C>T meets the criteria to be classified as pathogenic for monogenic diabetes. ACMG/AMP criteria applied, as specified by the ClinGen MDEP (specidication version 2.0.0, approved 10/11/23): PVS1, PP1,1 PM2_Supporting.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV004812234-PATH",
+        "subject": "#/variants/clinvar:450787",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:37052",
+        "geneContextQualifier": "#/concepts/HGNC:5024",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Diabetes ACMG Specifications HNF4A V2.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/mpzvnzo8/clingen_diabetes_acmg_specifications_hnf4a_v2.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2024-04-15",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2024-04-15",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2024-04-05",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/3fb4a80e-d6d8-49b2-8b52-7ed16c23abe0"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C3888631",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0015967"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV005050166.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV005050166.1",
+      "description": "The c.421C>T variant in the hepatocyte nuclear factor 4-alpha gene, HNF4A, results in a premature termination at codon 141 (p.(Arg141Ter)) of NM_175914.5. This variant, located in biologically-relevant exon 4 of 10, is predicted to lead to nonsense mediated decay in a gene in which loss-of-function is an established disease mechanism (PVS1; PMID:23348805). This variant is absent from gnomAD v2.1.1 (PM2_Supporting), and was identified in at least 10 unrelated individuals with non-autoimmune and non-absolute/near-absolute insulin-deficient diabetes (PS4; PMID: 9294105, internal lab contributors). Three individuals had a clinical history highly specific for HNF4A-MODY monogenic diabetes (MODY probability calculator result >50%, negative genetic testing for HNF1A, and response to low-dose sulfonylureas) (PP4_Moderate; internal lab contributors). This variant also segregated with diabetes, with at least seven informative meioses in two families (PP1_Strong; PMID: 9294105, internal lab contributor). In summary, c.421C>T meets the criteria to be classified as pathogenic for monogenic diabetes. ACMG/AMP criteria applied, as specified by the ClinGen MDEP (specification version 2.0.0, approved 10/11/2023): PVS1, PP1_Strong, PS4, PP4_Moderate, PM2_Supporting).",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV005050166-PATH",
+        "subject": "#/variants/clinvar:9211",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:37052",
+        "geneContextQualifier": "#/concepts/HGNC:5024",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Diabetes ACMG Specifications HNF4A V2.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/mpzvnzo8/clingen_diabetes_acmg_specifications_hnf4a_v2.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2024-06-17",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2024-06-17",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2024-05-09",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:508240",
+            "name": "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/25c9cb77-d5c3-4fa2-8add-89f6e238bf3a"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C3888631",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0015967"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-v4-HNF4A": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-v4-HNF4A",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.TWaWyHoIzCrKii2RztF4vzFQM1OyUKOR",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0015967",
+        "geneContextQualifier": "#/concepts/HGNC:5024",
+        "transcriptQualifier": "#/concepts/NM_175914.5",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by moderate penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000159"
+          }
+        }
+      },
+      "direction": "supports",
+      "score": 15.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1",
+        "#/evidence/svcv4.record:PVS-v4-HNF4A.gnomad",
+        "#/evidence/svcv4.record:HNF4A-monogenic-diabetes.epidemiology",
+        "#/evidence/svcv4.record:HNF4A-hyperinsulinemic-hypoglycemia.diagnostic-yield",
+        "#/evidence/svcv4.record:PVS-v4-HNF4A.vep",
+        "#/evidence/svcv4.record:HNF4A.transcripts",
+        "#/evidence/svcv4.record:HNF4A.clingen-dosage",
+        "#/evidence/clinvar.submission:SCV004812229.1",
+        "#/evidence/clinvar.submission:SCV004812231.1",
+        "#/evidence/clinvar.submission:SCV004812234.1",
+        "#/evidence/clinvar.submission:SCV005050166.1",
+        "[HNF4A gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 5.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "faf": 0.0,
+                        "alleleCount": 0,
+                        "alleleNumber": "[gnomAD AN]",
+                        "dataset": "gnomAD",
+                        "version": "[v4 release]",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-v4-HNF4A.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 4e-05,
+                        "method": "calculator",
+                        "prevalence": "1 in 1,000",
+                        "penetrance": 0.5,
+                        "locusHeterogeneity": 0.1,
+                        "allelicHeterogeneity": 0.4,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:HNF4A-monogenic-diabetes.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 1.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0",
+                        "name": "CLN_AFF_MONO_SPEC_THOR",
+                        "description": "Monoallelic: specific phenotype, thorough testing",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1",
+                            "phenotypeSpecificity": "SPECIFIC",
+                            "testingExtent": "THOROUGH",
+                            "nonGeneticCauseExcluded": true,
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 4.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "locusPhenotypeSpecificity",
+                      "value": {
+                        "diagnosticYield": 0.35,
+                        "nonSegregationObserved": false,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:HNF4A-hyperinsulinemic-hypoglycemia.diagnostic-yield"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 3.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:LOC_SEG_AD_AFF_HET:4.0",
+                        "name": "LOC_SEG_AD_AFF_HET",
+                        "description": "Autosomal dominant: affected relative, heterozygous",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 3.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1/members/0",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1/members/1",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "segregationObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1",
+                            "relative": "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1/members/2",
+                            "affectedStatus": "affected",
+                            "genotype": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-v4-HNF4A.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 10.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_175914.5",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001589",
+                "changeType": "deletion",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": false,
+                "entryWorkflows": [
+                  "frameshift"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-v4-HNF4A.vep"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:NUL:4.0",
+                "name": "NUL",
+                "description": "A null VBC: the protein is lost",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 10.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_PRD_FXN:4.0",
+                    "name": "NUL_PRD_FXN",
+                    "description": "Held total of the NUL prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 6.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_PRD:4.0",
+                        "name": "NUL_PRD",
+                        "description": "NUL predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 6.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_INIT:4.0",
+                            "name": "NUL_PRD_INIT",
+                            "description": "Initial points for a null VBC on a decay or whole-gene path",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 6.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "workflowPath": "frameshift, NMD predicted",
+                                "nmdPredicted": true,
+                                "nonStopDecayPredicted": false,
+                                "alternativeStart": {
+                                  "present": true,
+                                  "functional": false
+                                },
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-v4-HNF4A.vep",
+                                  "#/evidence/clinvar.submission:SCV004812229.1",
+                                  "#/evidence/clinvar.submission:SCV004812231.1",
+                                  "#/evidence/clinvar.submission:SCV004812234.1",
+                                  "#/evidence/clinvar.submission:SCV005050166.1"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_EXON_REL:4.0",
+                            "name": "NUL_PRD_EXON_REL",
+                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": false,
+                                "establishedPathogenicInExon": true,
+                                "mechanismClass": "Established",
+                                "notRelevant": [
+                                  {
+                                    "transcript": "ENST00001129475.1",
+                                    "reason": "ends before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000609262.5",
+                                    "reason": "ends before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000681977.1",
+                                    "reason": "ends before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000682427.1",
+                                    "reason": "ends before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000684046.1",
+                                    "reason": "ends before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000684136.1",
+                                    "reason": "ends before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000684476.1",
+                                    "reason": "ends before the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000682169.1",
+                                    "reason": "ends before the VBC's exon"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:HNF4A.transcripts",
+                                  "#/evidence/svcv4.record:HNF4A.clingen-dosage",
+                                  "#/evidence/clinvar.submission:SCV004812229.1",
+                                  "#/evidence/clinvar.submission:SCV004812231.1",
+                                  "#/evidence/clinvar.submission:SCV004812234.1"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_FXN:4.0",
+                        "name": "NUL_FXN",
+                        "description": "Functional assays of the NUL VBC",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_INF:4.0",
+                    "name": "NUL_INF",
+                    "description": "Other classified variants that inform the NUL VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_INF_PLP:4.0",
+                        "name": "NUL_INF_PLP",
+                        "description": "Eligible P/LP variants",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 4.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:3068531",
+                            "classification": "P",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "position": "exon 4, upstream of the VBC",
+                            "predictedFate": "NMD",
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV004812229.1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:1457657",
+                            "classification": "P",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "position": "exon 4, upstream of the VBC",
+                            "predictedFate": "NMD",
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV004812231.1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:450787",
+                            "classification": "P",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "position": "exon 4, upstream of the VBC",
+                            "predictedFate": "NMD",
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV004812234.1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
