@@ -193,17 +193,35 @@ medium changes, so it must be versioned and updatable). The mechanism below is
 
 ## 3. Code pages — PROPOSED — awaiting Larry's review
 
-### 3.1 One page per registry node
+### 3.1 One page per code, down to the leaf codes — APPROVED
 
-The registry has **107 nodes** in `svcv4:4.0` (depth 0–7; 32 combining, 75 leaf). Each node gets
-one generated page at a flat path, `docs/explore/codes/<CODE>.md` (e.g. `codes/CLN_AFF.md`), so a
-URL does not change if a code moves in the tree. Page-minted codes found in bundles get a page at
-the same path with the *not in registry* marker. Breadcrumbs carry the tree position.
+**Decided (Larry, 2026-12-02; was Q3).** The registry has **107 nodes** in `svcv4:4.0` (depth
+0–7; 32 combining, 75 leaf). 53 of them are provisional HOD nodes beneath a leaf code: 9 bands,
+4 subtotals and 40 case-count cells (e.g. `POP_FRQ_NONE`, `CLN_AFF_MONO`,
+`CLN_AFF_MONO_SPEC_THOR`). Under the leaf-code policy these are the specification's rules
+beneath the leaf, so they do **not** get pages of their own. That leaves **54 code pages**.
 
-Hand-written prose for a code ("what it means") lives in a sidecar,
-`explorer/codes/<CODE>.md` at the repo root (outside `docs/`, so it is never built on its own).
-The generator merges it in. With no sidecar, the page uses the registry `label` and
-`description`, and the generator lists the code in a "missing prose" report (not a failure).
+- Each code page is generated at a flat path, `docs/explore/codes/<CODE>.md` (e.g.
+  `codes/CLN_AFF.md`), so a URL does not change if a code moves in the tree. Breadcrumbs carry
+  the tree position.
+- A leaf code with nodes beneath it has a **Cells** section (§3.2 row 7a). Each band, subtotal
+  or cell is an anchored row there, e.g. `codes/CLN_AFF/#CLN_AFF_MONO_SPEC_THOR`, with its full
+  id, its one-line meaning and its own back references (§3.4). The bundles use these ids as line
+  ids (18 distinct cell or band codes, in 24 of the 32 variants), so a line's link lands on the
+  row, and site search indexes it.
+- Page-minted codes found in bundles get a page, or a row if they sit beneath a leaf, with the
+  *not in registry* marker.
+
+**"What it means" text — decided (Larry, 2026-12-02; was Q8): split by length.**
+- **One-line description: in the registry**, for all 107 nodes, cells included. It is seeded
+  from the `specifiedBy.description` values the bundles already carry (e.g. "Affected probands
+  whose phenotype fits the MDE"), which replaces generated labels such as "Pop Frq None". The
+  registry is the single source; bundle lines copy it, and a check flags a bundle whose
+  description differs (§9). The registry change is part of the registry task in §4.3.
+- **Teaching prose: in a sidecar**, `explorer/codes/<CODE>.md` at the repo root (outside
+  `docs/`, so it is never built on its own): a few paragraphs, links, an optional diagram. The
+  generator merges it in. With no sidecar, the page uses the registry description and the
+  generator lists the code in a "missing prose" report (not a failure).
 
 ### 3.2 Sections
 
@@ -216,11 +234,12 @@ The generator merges it in. With no sidecar, the page uses the registry `label` 
 | 5 | Line shape | an `EvidenceLine` whose `hasEvidenceItems` holds child **lines** | an `EvidenceLine` whose `hasEvidenceItems` holds **`DataItem`s** | profile, shown as a skeleton with Compact \| JSON |
 | 6 | Children | table: code, label, group, output kind; one line per child. How the children combine is named by the pattern (`methodType`) and defined in the specification; the page links out and does not restate it. | — | registry |
 | 7 | Data items | — | table of the rule's inputs as paths into the bundle (§4.3), with role (input / gate / router / provenance) and example, grouped by `DataItem` structure and linked to its data-item-type page; plus "fields seen in practice" from `pvs-index.json` | registry paths + index |
+| 7a | Cells | — | only for a leaf with bands, subtotals or cells beneath it: one anchored row per node, giving full id, one-line meaning, parent cell, and its back references (§3.4) | registry + index |
 | 8 | Records it draws on | — | record types reached through `sourceRecords`, linked to record-type pages | index |
 | 9 | Specification | ruleset id, `methodType`, pattern title, output kind; derived specifications that override this code (e.g. `vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0`) | same | registry |
 | 10 | Outcomes without a score | when the line can be ND or NA, and what each means for this code | same | profile |
 | 11 | In practice | one row per evidence line, across all bundles, whose `specifiedBy.id` is this code's id (§3.4); one JSON excerpt from the guided-tour variant if it has one | same, plus the data items from that excerpt | `pvs-index.json` |
-| 12 | Workflow detail | link to the existing capture page while it exists (§6) | same | nav |
+| 12 | Rules as documented | link to the family's Reference page of scoring tables from the SVCv4 drafts (§8.3, Q9) | same | nav |
 
 Markers, shown as admonitions under the title:
 
@@ -247,7 +266,10 @@ The requirement is **APPROVED** (Larry, 2026-12-02; decision 6 in §1.4). The me
 - A derived id, such as `vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0`, maps to its own section on the
   master code's page, anchor `#<namespace>-<version>`. The section says which master node it
   overrides and has its own back-reference rows.
-- A page-minted id maps to a page with the *not in registry* marker (§3.2).
+- A band, subtotal or cell id beneath a leaf, such as `svcv4:CLN_AFF_MONO_SPEC_THOR:4.0`, maps
+  to its anchored row on the leaf's page, `explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR`
+  (§3.1).
+- A page-minted id maps to a page, or a row, with the *not in registry* marker (§3.2).
 
 **Search.**
 
@@ -534,15 +556,21 @@ same `Statement`:
 
 Whether rungs 0–2 alone are a valid SVCv4 classification under the profile is Q11.
 
-### 7.4 Guided tour
+### 7.4 Guided tours — APPROVED
 
-One page, `docs/explore/tour.md`, walks one anchor variant (HNF4A c.421del, if confirmed) down
-the ladder, linking each step to its code page. Where the anchor has no line for a branch, the
-tour takes a short detour to another variant. Detour candidates are picked from `pvs-index.json`
-once the bundles exist; by variant type, the PVS offers e.g. a missense (MYH7 c.4909G>A), a
-canonical splice (ATM c.5005+1G>A), an in-frame deletion (FOXG1 c.234_236delGCC), a start loss
-(DICER1 c.2T>C) and a multi-exon deletion (USH2A c.12295-?_14133+?del). The tour exists only on
-the embargo branch until the embargo lifts.
+**Decided (Larry, 2026-12-02; was Q13): two tours.**
+
+| Tour | Variant | Why | Codes |
+|---|---|---|---|
+| Main: `docs/explore/tour.md` | HNF4A c.421del | AD; gnomAD absence, DAFT, epidemiology record, `CaseObservation`, summarized VCEP Statements; SM 24's first worked example | 20: POP_FRQ; CLN_AFF with a cell; LOC_PHE and LOC_SEG with a cell; NUL with PRD, FXN, INF and `NUL_INF_PLP` |
+| Second: `docs/explore/tour-pfd.md` | FBN1 (example tab) | how PFD picks one family: MIS scored and contributing, SPL scored and not; CLN_DNV; an NA inside a product; predictor results | 30 |
+
+Each tour walks its variant down the ladder (§7.3), linking each step to its code page or cell
+row. Gaps neither tour covers get short detours to another variant, picked from
+`pvs-index.json` once the bundles exist, e.g. MYH7 c.4909G>A for a case looked at but not counted,
+and by variant type ATM c.5005+1G>A (canonical splice), FOXG1 c.234_236delGCC (in-frame
+deletion), DICER1 c.2T>C (start loss), USH2A c.12295-?_14133+?del (multi-exon deletion). The
+tours exist only on the embargo branch until the embargo lifts.
 
 ---
 
@@ -573,6 +601,14 @@ redirect stub or deleted. **Retire** = removed.
 | 4 · Variant Impact — `collecting/variant-impact.md` | Merge | code pages `PFD`, `PFD_ROUTER`, families | The shared pipeline is the PFD subtree itself. |
 
 ### 8.3 Workflows
+
+**Decided (Larry, 2026-12-02; was Q9): split the HOD workflow pages.** What gets recorded (case
+fields, inputs, gates) folds into the code pages' data-item, cell and record sections. The
+scoring tables move to Reference › *Rules as documented*, one page per family (POP, CLN, LOC),
+under a banner: "SVCv4 rules as documented in the October 2026 drafts; the rules are owned by the
+specification (CSpec), not this model." Code pages link there (§3.2 row 12). When the rules are
+published in CSpec, these pages link out to it instead. The PFD variant-type pages move as a
+set to Explore › Variant-type pathways, as below.
 
 | Current page | Action | Target | Reason |
 |---|---|---|---|
@@ -654,12 +690,12 @@ nav:
       - Building blocks: explore/blocks/…
       - Variant-type pathways: …        # the ten PFD pages
   - Practice variants: [catalog, 32 bundle pages]
-  - Reference: [registry & configuration, VA-Spec profile, schemas, Python API,
-                case applicability matrix, spec coverage, glossary, known gaps,
-                presentations, credits, contributing]
+  - Reference: [registry & configuration, rules as documented (POP, CLN, LOC),
+                VA-Spec profile, schemas, Python API, case applicability matrix,
+                spec coverage, glossary, known gaps, presentations, credits, contributing]
 ```
 
-The 107 code pages are too many for a sidebar. The generator writes an `explore/codes/index.md`
+The 54 code pages are too many for a sidebar. The generator writes an `explore/codes/index.md`
 grouped by family; nav lists only that index, and code pages are reached through the map, the
 index and breadcrumbs (MkDocs reports them as "not in nav", which is not a strict-mode failure).
 
@@ -721,11 +757,8 @@ Rules:
 2. **Combination-cap nodes.** `MIS_PRD_FXN`, `NUL_PRD_FXN`, `CDS_PRD_FXN`, `SPL_PRD_SPA` and
    `SPL_PRD_SPA_FXN` are provisional. Do bundles carry lines for them? If not, mark them
    "registry only" on the map?
-3. **Cells beneath leaf codes.** The registry still has 53 provisional HOD nodes (9 bands,
-   4 subtotals, 40 case-count cells) beneath `POP_FRQ`, `POP_HMZ`, `CLN_*` and `LOC_*` (e.g.
-   `POP_FRQ_NONE`, `CLN_AFF_BIAL_INCP_CTP`). Under the leaf-code policy the rules beneath a leaf belong to the
-   specification. Do these get their own code pages (107 pages), or are they listed inside the
-   parent's page?
+3. ~~**Cells beneath leaf codes.**~~ **Decided 2026-12-02:** rows on the leaf's page, 54 code
+   pages (§3.1).
 4. **Group vs position.** `POP_FRQ`, `POP_HMZ`, `CLN_AFF`, `CLN_UAF`, `CLN_ALT`, `CLN_DNV`,
    `LOC_PHE` and `LOC_SEG` use an `initial` pattern but have children in the tree. Show the
    pattern's group, or derive "combining / leaf" only from position (as the tree JSON does now)?
@@ -735,19 +768,17 @@ Rules:
    a record's type when the record is a plain `DataItem` (epidemiology, `locusPhenotypeRecord`)?
 7. ~~**Two data-item vocabularies.**~~ **Decided 2026-12-02: the bundle names win**; registry
    inputs become paths into the bundle structure (§4.3).
-8. **"What it means" prose.** Only 7 of 107 registry nodes have a description; band and cell
-   labels are generated (`Pop Frq None`). Put the prose in the registry, or in sidecars under
-   `explorer/` as proposed?
-9. **Workflow pages.** Fold the HOD capture pages fully into code pages (with their SM scoring
-   tables in a collapsed "documented from SM n" section), or keep them as separate pages linked
-   from code pages?
+8. ~~**"What it means" prose.**~~ **Decided 2026-12-02:** one-line description in the registry
+   for all 107 nodes; teaching prose in sidecars (§3.1).
+9. ~~**Workflow pages.**~~ **Decided 2026-12-02:** split; capture content into code pages,
+   scoring tables to Reference › Rules as documented (§8.3).
 10. **Bundle format start.** Is the 2026-11-26 shape `0.1.0`? Does `transcriptQualifier` (not in
     `VariantPathogenicityProposition` 1.1.0) go in with a validator exception?
 11. **Minimum valid classification.** Is a `Statement` with lines but no data items (ladder rungs
     0–2) a valid SVCv4 classification under the profile, or only a summary?
 12. **Upstream VA-Spec schemas.** Vendor a pinned copy of VA-Spec 1.1.0 under `schemas/vendor/`,
     or fetch it in CI?
-13. **Guided tour.** Confirm HNF4A c.421del as the anchor.
+13. ~~**Guided tour.**~~ **Decided 2026-12-02:** HNF4A main tour plus an FBN1 PFD tour (§7.4).
 14. **Ballot-era wording.** Several kept pages (`va-spec-profile.md`, `gks-interop.md`,
     `glossary.md`, `collecting/index.md`) still describe the 1.1.0 ballot shape. Fix them in this
     refactor or separately?
