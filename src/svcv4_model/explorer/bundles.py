@@ -63,6 +63,11 @@ def _escape(key: str) -> str:
     return key.replace("~", "~0").replace("/", "~1")
 
 
+def bundle_parents(lines: list[LineRef], slug: str) -> dict[str, str]:
+    """Map each line's code to its parent line's code, for one bundle."""
+    return {x.code: x.parent_code for x in lines if x.slug == slug and x.parent_code}
+
+
 def index_lines(bundles: dict[str, dict]) -> list[LineRef]:
     """Every evidence line (and the root Statement) in every bundle, parents first."""
     out: list[LineRef] = []

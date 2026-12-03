@@ -6,10 +6,9 @@ import html
 import json
 import re
 
-from svcv4_model.explorer.links import Linker, record_anchor
+from svcv4_model.explorer.links import ID_RE, Linker, record_anchor
 
-_ID_RE = re.compile(r'"((?:svcv4|[a-z0-9-]+-svcv4):[A-Z0-9_]+:[0-9.]+)"')
-_PTR_RE = re.compile(r'"(#/(variants|concepts|evidence)/([^"/]+))(/[^"]*)?"')
+_PTR_RE = re.compile(r"^#/(variants|concepts|evidence)/([^/]+)(/.*)?$", re.S)
 
 
 class Counter:
@@ -24,25 +23,47 @@ class Counter:
 
 
 def _id_link(sid: str, linker: Linker) -> str | None:
-    href = linker.id_url(sid)
+    href = linker.id_url(sid) if ID_RE.match(sid) else None
     return f'<a href="{html.escape(href)}" title="method code page">' if href else None
+
+
+def _ptr_link(v: str) -> tuple[str, str] | None:
+    """The opening tag and record key for a `#/variants|concepts|evidence/<key>` pointer."""
+    m = _PTR_RE.match(v)
+    if not m:
+        return None
+    return f'<a href="#{html.escape(record_anchor(m.group(2)))}">', m.group(2)
+
+
+def _json_str(v: str, linker: Linker) -> str:
+    text = html.escape(json.dumps(v, ensure_ascii=False), quote=False)
+    open_a = _id_link(v, linker)
+    if open_a is None and (ptr := _ptr_link(v)):
+        open_a = ptr[0]
+    return f"{open_a}{text}</a>" if open_a else text
+
+
+def _json_text(o: object, linker: Linker, depth: int = 0) -> str:
+    """Same text as `json.dumps(o, indent=2, ensure_ascii=False)`, with linked string values."""
+    pad, inner = "  " * depth, "  " * (depth + 1)
+    if isinstance(o, dict) and o:
+        rows = [
+            f"{inner}{html.escape(json.dumps(k, ensure_ascii=False), quote=False)}: "
+            f"{_json_text(v, linker, depth + 1)}"
+            for k, v in o.items()
+        ]
+        return "{\n" + ",\n".join(rows) + f"\n{pad}}}"
+    if isinstance(o, list) and o:
+        rows = [f"{inner}{_json_text(v, linker, depth + 1)}" for v in o]
+        return "[\n" + ",\n".join(rows) + f"\n{pad}]"
+    if isinstance(o, str):
+        return _json_str(o, linker)
+    return html.escape(json.dumps(o, ensure_ascii=False), quote=False)
 
 
 def json_html(obj: object, linker: Linker) -> str:
     """Pretty JSON in a code block; ids and record pointers wrapped in links, text unchanged."""
-    text = html.escape(json.dumps(obj, indent=2, ensure_ascii=False), quote=False)
-
-    def id_sub(m: re.Match) -> str:
-        open_a = _id_link(html.unescape(m.group(1)), linker)
-        inner = f'"{m.group(1)}"'
-        return f"{open_a}{inner}</a>" if open_a else inner
-
-    def ptr_sub(m: re.Match) -> str:
-        key = html.unescape(m.group(3))
-        return f'<a href="#{html.escape(record_anchor(key))}">"{m.group(1)}{m.group(4) or ""}"</a>'
-
-    text = _ID_RE.sub(id_sub, text)
-    text = _PTR_RE.sub(ptr_sub, text)
+    text = _json_text(obj, linker)
     return f'<div class="highlight"><pre><code class="language-json">{text}</code></pre></div>'
 
 
@@ -54,12 +75,9 @@ def _short(v: str) -> str:
 
 def _scalar(v: object, linker: Linker) -> str:
     if isinstance(v, str):
-        if v.startswith("#/"):
-            m = _PTR_RE.fullmatch(f'"{v}"')
-            if m:
-                anchor = html.escape(record_anchor(m.group(3)))
-                return f'<a href="#{anchor}">→ {_short(m.group(3))}</a>'
-        elif _ID_RE.fullmatch(f'"{v}"') and (open_a := _id_link(v, linker)):
+        if ptr := _ptr_link(v):
+            return f"{ptr[0]}→ {_short(ptr[1])}</a>"
+        if open_a := _id_link(v, linker):
             return f"{open_a}{html.escape(v)}</a>"
         return _short(v)
     return html.escape(json.dumps(v))
@@ -86,14 +104,17 @@ def compact_html(obj: object, linker: Linker, skip: frozenset[str] = frozenset()
                 nested.append((k, v))
             elif isinstance(v, list):
                 flat.append(
-                    ", ".join(_scalar(x, linker) for x in v) + f' <span class="k">({k})</span>'
+                    ", ".join(_scalar(x, linker) for x in v)
+                    + f' <span class="k">({html.escape(k)})</span>'
                 )
             else:
-                flat.append(f'{_scalar(v, linker)} <span class="k">({k})</span>')
+                flat.append(f'{_scalar(v, linker)} <span class="k">({html.escape(k)})</span>')
         head = ", ".join(flat)
         if "type" in o:
             head += f' – <b>{html.escape(str(o["type"]))}</b> <span class="k">(type)</span>'
-        sub = "".join(f'<li><span class="k">{k}:</span>{node(v)}</li>' for k, v in nested)
+        sub = "".join(
+            f'<li><span class="k">{html.escape(k)}:</span>{node(v)}</li>' for k, v in nested
+        )
         return head + (f"<ul>{sub}</ul>" if sub else "")
 
     return f'<div class="compact">{node(obj)}</div>'
