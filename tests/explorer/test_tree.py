@@ -89,3 +89,17 @@ def test_short_description_is_capped():
     s = _nodes(description="word " * 60).short_description("X")
     assert len(s) == 160
     assert s.endswith("…")
+
+
+def test_short_description_cap_cuts_at_a_word_boundary():
+    text = "a" * 150 + " exonrelevance tail"  # the cap falls inside "exonrelevance"
+    s = _nodes(description=text).short_description("X")
+    assert s == "a" * 150 + "…"
+    n = load_nodes()
+    for c in n.all_codes():
+        s = n.short_description(c)
+        if s.endswith("…"):
+            whole = n.node(c)["description"]
+            kept = s[:-1]
+            assert whole.startswith(kept), c
+            assert whole[len(kept)] == " " or not whole[len(kept) - 1].isalnum(), c

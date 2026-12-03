@@ -44,12 +44,17 @@ class Nodes:
         return self._node[code]
 
     def short_description(self, code: str) -> str:
-        """The first sentence of the code's description (else its label), capped."""
+        """The first sentence of the code's description (else its label), capped at a
+        word boundary."""
         node = self._node[code]
         text = (node.get("description") or "").strip()
         text = _SENTENCE_END.split(text, maxsplit=1)[0] if text else node["label"]
         if len(text) > SHORT_DESCRIPTION_MAX:
-            text = text[: SHORT_DESCRIPTION_MAX - 1].rstrip() + "…"
+            head = text[:SHORT_DESCRIPTION_MAX]  # room for "…" once the cut word goes
+            cut = head.rfind(" ")
+            text = (head[:cut] if cut > 0 else head[: SHORT_DESCRIPTION_MAX - 1]).rstrip(
+                " ,;:—–-("
+            ) + "…"
         return text
 
     def in_registry(self, code: str) -> bool:
