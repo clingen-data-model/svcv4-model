@@ -58,6 +58,14 @@
       "description": "Parent ruleset id (hierarchy).",
       "title": "Parent"
     },
+    "paths": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Per-code data-item paths, keyed by DataItemSpec.key; they replace the pattern's default path for this node.",
+      "title": "Paths",
+      "type": "object"
+    },
     "provisional": {
       "default": false,
       "description": "True when this node's CODE is a provisional SVCv4 code/subcode (a combination-cap roll-up, or a deeper method-level subcode).",
