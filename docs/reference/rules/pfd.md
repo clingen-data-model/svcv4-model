@@ -184,9 +184,10 @@ To count, it must have reached its classification via *different* evidence codes
 an external classification is usable only at 3–4 stars, and only when the VBC was not used as
 evidence for it.
 
-**+2.0** for the first distinct Pathogenic informative variant and **+1.0** each additional
-distinct P; **+1.0** each for LP-only. **Only distinct variants count** — a single observation
-counts the same as ten; repeats of the same variant don't re-count. VUS → 0. This evidence has its
+Distinct classified variants at the locus (same-consequence, same MDE) are tallied: **+2.0** for
+the first distinct Pathogenic informative variant and **+1.0** each additional distinct P;
+**+1.0** each for LP-only. **Only distinct variants count** — a single observation counts the
+same as ten; repeats of the same variant don't re-count. VUS → 0. This evidence has its
 own cap of **−8 to +8**; the negative (Benign / Likely-Benign) side is *inferred from that cap*
 rather than spelled out in SM 19 (symmetric negatives for B/LB). `_ND` when nothing is classified.
 Unlike the other pipeline steps, informative-variant points are **not** reduced by the

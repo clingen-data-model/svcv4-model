@@ -7,7 +7,7 @@
 
 These pages hold the scoring tables of the SVCv4 Supplementary Materials as this project read
 them: the points per cell, how cells add up, and the caps and gates between codes. They are the
-one place on this site where rule values appear. The code pages under
+pages that collect the rule values. The code pages under
 [Explore](../../explore/codes/index.md) say what each line records and which data items it holds,
 and link here for the numbers. When the rules are published in CSpec, these pages will link there
 instead.

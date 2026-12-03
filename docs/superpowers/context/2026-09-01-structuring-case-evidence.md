@@ -115,8 +115,7 @@ the **capped** sum of its `hasEvidenceLines` (`CLN_AFF`: floor 0, no upper cap).
 `+1.5 + +1.0 + +0.0 = +2.5`, and `CLN_AFF` = `+2.5`. Every `hasEvidenceItems` element is independently
 auditable — follow its `references` + `id` to the source, then re-derive the leaf code from `data`.
 
-> **PMIDs above are illustrative placeholders.** Want me to pull the real MYH7 citations from the
-> example's `source.md`?
+> **PMIDs above are illustrative placeholders.**
 
 ### Three ways to organize the cases
 

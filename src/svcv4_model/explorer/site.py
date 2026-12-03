@@ -32,7 +32,8 @@ MAP_PAGE = "explore/map.md"
 MAP_DATA = "explore/map-data.json"
 #: Tour sources under the repo root; each `<name>.md` is copied to `explore/<name>.md`.
 TOURS_DIR = "explorer/tours"
-#: Lines searched for `GENERATED_HEADER`; on code pages it follows the front matter.
+#: Lines searched for `GENERATED_HEADER`, counted after any YAML front matter (`with_header`
+#: puts it right there).
 HEADER_LINES = 10
 
 
@@ -101,16 +102,24 @@ class TrackedPageError(RuntimeError):
 
 def _is_generated(path: Path) -> bool:
     with path.open(encoding="utf-8", errors="replace") as f:
+        first = f.readline()
+        if first == "---\n":  # skip the front matter, however long
+            for line in f:
+                if line == "---\n":
+                    break
+        elif GENERATED_HEADER in first:
+            return True
         return any(GENERATED_HEADER in line for line in islice(f, HEADER_LINES))
 
 
 def tracked_files(docs_dir: Path) -> set[Path]:
-    """Files under `docs_dir/examples/` that git tracks; none outside a git work tree."""
+    """Files under `docs_dir/examples/` and `docs_dir/explore/` that git tracks; none outside a
+    git work tree."""
     if not docs_dir.is_dir():
         return set()
     try:
         run = subprocess.run(
-            ["git", "ls-files", "-z", "--", "examples"],
+            ["git", "ls-files", "-z", "--", "examples", "explore"],
             cwd=docs_dir,
             capture_output=True,
             check=False,
@@ -200,8 +209,9 @@ def build_all(repo_root: Path, docs_dir: Path, tracked: set[Path] | None = None)
     under `explorer/` in `repo_root`. A file is written only when its content changed, so
     `mkdocs serve` does not loop. A file the last run produced (by the manifest) and this one
     did not is deleted, if it still carries the generated header. A git-tracked page under
-    `docs/examples/` without the header is never overwritten or deleted: a published run that
-    would overwrite one raises `TrackedPageError`. `tracked` defaults to
+    `docs/examples/` or `docs/explore/` without the header is never overwritten or deleted: a
+    run that would overwrite one raises `TrackedPageError`. A tour whose output path is also a
+    generated page (a tour named `map.md`, say) raises `ValueError`. `tracked` defaults to
     `tracked_files(docs_dir)`.
     """
     pvs_root = repo_root / PVS_DIR
@@ -217,7 +227,11 @@ def build_all(repo_root: Path, docs_dir: Path, tracked: set[Path] | None = None)
         block_sidecars=load_block_sidecars(repo_root / "explorer"),
     )
     files = files_for(ctx)
-    files.update(tour_pages(repo_root))
+    tours = tour_pages(repo_root)
+    clash = sorted(set(tours) & set(files))
+    if clash:
+        raise ValueError(f"{', '.join(clash)}: a tour in {TOURS_DIR}/ has a generated page's name")
+    files.update(tours)
     if tracked is None:
         tracked = tracked_files(docs_dir)
     _check_overwrites(docs_dir, files, tracked)

@@ -1,6 +1,6 @@
 # Variant-impact pathways
 
-The [PFD variant-impact router](../../reference/specialization.md#the-configuration-model) selects
+The [PFD variant-impact router](../codes/PFD.md) selects
 one of four families — **MIS · NUL · CDS · SPL** — from the VBC's molecular
 consequence. But a family is never reached directly: the VBC enters through one of
 **ten variant-type pathways**, each of which branches internally before it resolves
@@ -63,7 +63,7 @@ x_PRD_INIT (initial points)  ─×─  SM 18 mechanism/exon matrix  ──▶  x
 The only entry into `MIS`. Amino-acid effect path (`MIS_PRD` = in-silico predictor
 × exon relevance) + `MIS_FXN` + `MIS_INF`. A splice sub-path (`SPL_`) is assessed in
 parallel and the higher of MIS-vs-SPL is applied. `MIS_INF` is fully modeled — the
-[five-group model](../../reference/specialization.md#informative-variants) keyed on clinical
+[five-group model](../../reference/rules/pfd.md#mis_inf-four-categories-sm-6) keyed on clinical
 significance, same/distinct amino-acid change, and the Grantham relation to the VBC.
 
 ### SPL — splice (SM 11, SM 12)

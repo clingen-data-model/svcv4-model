@@ -38,8 +38,9 @@ Every evidence line, and the `Statement` at the top, carries a `specifiedBy`
 
 The Classification Model **names** a method; the Method Model **defines** what
 it does. Each code page on this site names the pattern and does not restate the
-rule. Point tables, thresholds, ranges, multipliers and caps are not shown
-here.
+rule. Point tables, thresholds, ranges, multipliers and caps are not on the
+code and building-block pages; they are collected under Reference › Rules as
+documented.
 
 A line that carries no score is coded instead: **ND** (no data) or **NA** (not
 applicable), as an `evidenceOutcome` in the `SVCv4` coding system.

@@ -1,4 +1,4 @@
-# Case model
+# Case applicability matrix
 
 A **Case** is the case-level payload a curator captures from the literature to
 represent a single human clinical (CLN) observation supporting (or opposing)
@@ -20,8 +20,8 @@ phase documents the conditional rules but does not enforce them.
 See the `Case` model reference for field types.
 
 This is the **structured backbone** of the
-[Clinical Observations](../explore/codes/CLN.md) workflows: each CLN workflow
-page describes *what evidence to capture*, and the per-workflow tables below say
+[Clinical Observations](../explore/codes/CLN.md) workflows: each CLN code page
+describes *what evidence to capture*, and the per-workflow tables below say
 exactly which fields apply. Terminology follows the
 [Glossary](../reference/glossary.md) — "the variant" is the **VBC**, "the
 disease/condition" is the **MDE**.

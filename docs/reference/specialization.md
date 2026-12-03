@@ -350,4 +350,4 @@ the exact release; prose may say "SVCv4".
 
 **Current representation.** `Specification` and `Ruleset` in
 `svcv4_model.assessment` (`MASTER_NAMESPACE`, `MASTER_VERSION`). See
-[Specialization & the registry](#namespaces-and-versions).
+[Namespaces and versions](#namespaces-and-versions).

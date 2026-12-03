@@ -113,6 +113,17 @@ def test_deletes_stale_page_listed_in_manifest(repo):
     assert not stale.exists()
 
 
+def test_deletes_stale_page_with_long_front_matter(repo):
+    docs = repo / "docs"
+    build_all(repo, docs)
+    stale = docs / "explore" / "codes" / "GONE.md"
+    front = "".join(f"key{i}: {i}\n" for i in range(30))
+    stale.write_text(f"---\n{front}---\n{GENERATED_HEADER}\n\n# GONE\n")
+    _list_in_manifest(docs, "explore/codes/GONE.md")
+    build_all(repo, docs)
+    assert not stale.exists()
+
+
 def test_keeps_page_with_header_not_in_manifest(repo):
     docs = repo / "docs"
     build_all(repo, docs)
@@ -286,3 +297,31 @@ def test_removed_tour_is_deleted_and_pathways_are_never_touched(repo):
     build_all(repo, docs)
     assert not (docs / "explore" / "tour.md").exists()
     assert pathway.exists()
+
+
+def test_tour_named_like_a_generated_page_is_refused(repo):
+    _add_tour(repo, "map", "# Not the map\n")
+    docs = repo / "docs"
+    with pytest.raises(ValueError, match="explore/map.md"):
+        build_all(repo, docs)
+    assert not (docs / "explore").exists()  # nothing written
+
+
+def test_tracked_files_cover_explore(repo):
+    _git_repo(repo)
+    pathway = repo / "docs" / "explore" / "pathways" / "nonsense.md"
+    pathway.parent.mkdir(parents=True)
+    pathway.write_text("# Nonsense\n")
+    _git_add(repo, pathway)
+    assert tracked_files(repo / "docs") == {pathway}
+
+
+def test_tour_refuses_to_overwrite_tracked_explore_page(repo):
+    _add_tour(repo, "tour", "# Tour\n")
+    docs = repo / "docs"
+    page = docs / "explore" / "tour.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("# Hand-written tour\n")
+    with pytest.raises(TrackedPageError, match="tour.md: tracked hand-maintained page"):
+        build_all(repo, docs, tracked={page})
+    assert page.read_text() == "# Hand-written tour\n"
