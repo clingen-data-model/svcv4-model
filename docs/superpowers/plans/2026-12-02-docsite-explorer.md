@@ -271,7 +271,7 @@ copying a recovered bundle. Do not open any `bundle.json` in the local worktree.
 
 - `bundleFormat` `"0.1.0"`.
 - `variants`: one VRS `Allele` with every field the vendored `vrs/json/Allele` schema requires: a
-  `SequenceLocation` with a `SequenceReference` to `"SQ.TESTTESTTESTTESTTESTTESTTESTTEST0"`,
+  `SequenceLocation` with a `SequenceReference` to `"SQ.TESTTESTTESTTESTTESTTESTTESTTEST"`,
   start 999 and end 1000, and `state` `{type: LiteralSequenceExpression, sequence: "G"}`. The key
   and id are `ga4gh:VA.TESTTESTTESTTESTTESTTESTTESTTEST`, and the `name` is
   `"NC_000001.11:g.1000A>G"`.
@@ -282,8 +282,8 @@ copying a recovered bundle. Do not open any `bundle.json` in the local worktree.
 - `evidence`:
   - `svcv4.record:TINY.proband-1`: type `CaseObservation`, with a `subject` pointer to the variant.
   - `svcv4.record:TINY.gnomad`: type `CohortAlleleFrequencyStudyResult`, with every field the
-    vendored schema requires, including `focusAllele` (a pointer to the variant), `focusAlleleCount`
-    0, `locusAlleleCount` 152000, `focusAlleleFrequency` 0.0, and `cohort` /
+    vendored schema requires, including `focus` (a pointer to the variant), `focusCount`
+    0, `locusCount` 152000, `alleleFrequency` 0.0, and `cohort` /
     `sourceDataSet`.
   - `svcv4.record:TESTG-test.epidemiology`: type `DataItem`, name `epidemiologyRecord`, with a
     `value` object.
