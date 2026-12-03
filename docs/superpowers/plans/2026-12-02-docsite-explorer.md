@@ -542,7 +542,9 @@ Port the formatting from the prototype's `code_page`. Remove the prototype's har
   `ComputationalVariantFunctionalImpactAnalysisResult`,
   `ExperimentalVariantFunctionalImpactStudyResult`, `Statement` (other VCEP classifications),
   `epidemiologyRecord`, `locusPhenotypeRecord`; and concepts `Gene`, `Disease`, `MOI`,
-  `Transcript`, `MappableConcept`. Pages then show *Practice examples not yet published*. Paths are
+  `Transcript`, `MappableConcept`. Add every `evidence:<type>` named in the registry paths (e.g.
+  `molecularMechanismRecord`): code pages link them, so strict mode needs the page. Pages then
+  show *Practice examples not yet published*. Paths are
   plural: `explore/blocks/data-items/<name>.md`, `records/`, `concepts/`. Each page merges its
   sidecar `explorer/blocks/<kind>/<name>.md` (Task 16b) under "What it is".
 - **Used by** lists page hosts (e.g. `CLN_AFF`) and names the cells in brackets
@@ -569,7 +571,12 @@ Port the formatting from the prototype's `code_page`. Remove the prototype's har
   `tests/explorer/test_search_tokens.py`
 
 `build_all(repo_root: Path, docs_dir: Path) -> list[Path]` loads the nodes, bundles and sidecars
-(`explorer/codes/*.md`) and the registry descriptions (Task 13). It renders every page, plus
+(`explorer/codes/*.md`). Leave `Context.descriptions` empty, so code pages use
+`Nodes.short_description()` (first sentence only; later sentences of two registry descriptions
+mention specialisation, Q17). Build the Context with `Context.create(...)` (Task 5), and write a
+page for each code from `pages.codes.minted_page_codes(ctx)` as well as each page code. The
+generated header sits after the front matter (MkDocs reads front matter only at byte 0), so the
+delete check looks for it in the first 10 lines. It renders every page, plus
 `docs/_generated/pvs-index.json` and `docs/examples/practice-variant-set/<slug>.bundle.json`
 (copies). It writes a file **only if its content changed**, deletes generated files that are no
 longer produced, and returns the paths written.
