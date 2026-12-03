@@ -21,8 +21,8 @@ tmp/
 # kept locally as working source material. See docs/reference/spec-alignment.md for coverage.
 source-material/
 
-# Explorer pages generated on every MkDocs build by hooks/explorer.py (spec §2.5). The tracked
-# practice-variant pages, docs/examples/practice-variant-set/*.md, stay tracked on this branch.
+# Explorer pages generated on every MkDocs build by hooks/explorer.py (spec §2.5). On this local
+# branch the practice-variant pages and their catalog are generated from the bundles too.
 docs/explore/codes/
 docs/explore/blocks/
 docs/explore/map.md
@@ -32,3 +32,4 @@ docs/explore/tour-pfd.md
 docs/_generated/pvs-index.json
 docs/_generated/explorer-manifest.json
 docs/examples/practice-variant-set/*.bundle.json
+docs/examples/practice-variant-set/*.md

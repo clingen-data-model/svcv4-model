@@ -1,6 +1,0 @@
-.win { margin: .6em 0 1.2em; }
-.win .tabbed-labels .where { margin-left: auto; align-self: center; font-size: .7rem; opacity: .6; font-family: var(--md-code-font-family); }
-.compact { font-size: .75rem; line-height: 1.5; padding: .5em .8em; background: var(--md-code-bg-color); border-radius: .2rem; }
-.compact ul { margin: .1em 0 .1em 1.1em; padding: 0; list-style: none; }
-.compact li { margin: 0; }
-.compact .k { opacity: .55; }

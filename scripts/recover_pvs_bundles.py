@@ -153,11 +153,17 @@ def merge_homozygotes(bundle: dict, log: list[str]) -> None:
     def walk(o, path="#"):
         if isinstance(o, dict):
             items = o.get("hasEvidenceItems", [])
-            obs = [i for i in items if isinstance(i, dict) and i.get("name") == "homozygousObservation"]
+            obs = [
+                i for i in items if isinstance(i, dict) and i.get("name") == "homozygousObservation"
+            ]
             if obs:
-                shared = [{k: v for k, v in i["value"].items() if k not in PER_INDIVIDUAL} for i in obs]
+                shared = [
+                    {k: v for k, v in i["value"].items() if k not in PER_INDIVIDUAL} for i in obs
+                ]
                 if any(s != shared[0] for s in shared):
-                    raise ValueError(f"{path}: homozygousObservation items differ beyond {PER_INDIVIDUAL}")
+                    raise ValueError(
+                        f"{path}: homozygousObservation items differ beyond {PER_INDIVIDUAL}"
+                    )
                 tally = {"count": len(obs)}
                 tally.update({k: v for k, v in shared[0].items() if k != "sourceRecords"})
                 tally["observations"] = [
@@ -166,8 +172,13 @@ def merge_homozygotes(bundle: dict, log: list[str]) -> None:
                 tally["sourceRecords"] = shared[0]["sourceRecords"]
                 first = items.index(obs[0])
                 o["hasEvidenceItems"] = [i for i in items if i not in obs]
-                o["hasEvidenceItems"].insert(first, {"type": "DataItem", "name": "homozygoteTally", "value": tally})
-                log.append(f"{path}: {len(obs)} homozygousObservation -> homozygoteTally (count {len(obs)})")
+                o["hasEvidenceItems"].insert(
+                    first, {"type": "DataItem", "name": "homozygoteTally", "value": tally}
+                )
+                log.append(
+                    f"{path}: {len(obs)} homozygousObservation -> homozygoteTally "
+                    f"(count {len(obs)})"
+                )
             for k, v in o.items():
                 walk(v, f"{path}/{k}")
         elif isinstance(o, list):
@@ -196,7 +207,10 @@ def notes(page: str) -> str:
         title = html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
         md = subprocess.run(
             ["pandoc", "-f", "html", "-t", "gfm", "--wrap=none"],
-            input=chunk, capture_output=True, text=True, check=True,
+            input=chunk,
+            capture_output=True,
+            text=True,
+            check=True,
         ).stdout.strip()
         level = "#" * int(tag[1])
         anchor = f" {{#{m.group(1)}}}" if m else ""

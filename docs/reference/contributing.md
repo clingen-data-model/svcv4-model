@@ -61,10 +61,12 @@ encode a captured entry:
    workflow assignment), a validated `case-<WORKFLOW>.json` for the primary
    workflow, and a rolled-up `classification.json` conforming to `Statement`.
 2. Validate: `uv run python scripts/validate_examples.py`.
-3. Generate its page: `uv run python scripts/export_example_pages.py` (writes
-   `docs/examples/practice-variant-set/<slug>.md` from the fixtures).
-4. Add the page to the `Examples` nav in `mkdocs.yml` and refresh the catalog
-   status/link in `docs/examples/practice-variant-set/index.md`.
+3. Add its explorer bundle, `bundle.json` and `notes.md` in the same folder, and
+   check it: `uv run python scripts/validate_bundles.py`.
+4. Build the site: `uv run mkdocs build --strict`. The explorer hook generates
+   the page, `docs/examples/practice-variant-set/<slug>.md`, and the catalog,
+   `docs/examples/practice-variant-set/index.md`, from the bundles. Neither is
+   tracked or listed in `mkdocs.yml` by hand.
 
 The synthetic `examples/classification-example-01.json` scaffold remains only as
 a minimal `Statement` test fixture; new examples come from the pilots.
