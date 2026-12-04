@@ -1502,7 +1502,7 @@
                 "framePreserved": true,
                 "nmdPredicted": false,
                 "entryWorkflows": [
-                  "single- or multi-exon deletion"
+                  "exon deletion"
                 ],
                 "sourceRecords": [
                   "#/evidence/svcv4.record:PVS-V20-USH2A.vep",

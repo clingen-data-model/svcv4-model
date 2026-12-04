@@ -1,8 +1,7 @@
 # Variant-impact pathways
 
-The [PFD variant-impact router](../codes/PFD.md) selects
-one of four families — **MIS · NUL · CDS · SPL** — from the VBC's molecular
-consequence. But a family is never reached directly: the VBC enters through one of
+[PFD](../codes/PFD.md) routes the VBC to one or more of four families —
+**MIS · NUL · CDS · SPL** — by the `variantConsequence` data item on its line. But a family is never reached directly: the VBC enters through one of
 **ten variant-type pathways**, each of which branches internally before it resolves
 to a family. **That pathway — the entry type _and_ the branch taken — is what
 shapes the subcodes**, not the family alone.
@@ -43,18 +42,18 @@ x_PRD_INIT (initial points)  ─×─  SM 18 mechanism/exon matrix  ──▶  x
 
 ## The map
 
-| entry type (SM) | consequence | family | internal branches | informative keys on |
+| entry type (SM) | `entryWorkflows` | family | internal branches | informative keys on |
 |---|---|---|---|---|
-| **Missense** (SM 6) | `MISSENSE` | **MIS** *(+ SPL sub-path)* | in-silico predictor; MIS-vs-SPL compare | same/distinct **AA** + **Grantham** ✅ |
-| **Canonical splice** (SM 11) | `SPLICE` | **SPL** | 5 splice paths: NMD / FS-no-NMD / no-FS / uncertain / unlikely | similar **splice effect** — TBD |
-| **Intronic / synonymous** (SM 12) | `INTRONIC` · `SYNONYMOUS` | **SPL** | same 5 splice paths (field-identical to SM 11) | similar **splice effect** — TBD |
-| **Nonsense** (SM 8) | `NONSENSE` | **NUL** \| **CDS** | `NMD_NO_RESCUE`→NUL · `NMD_WITH_RESCUE`→CDS · `NO_NMD`→CDS | **same exon** premature termination — TBD |
-| **Frameshift** (SM 9) | `FRAMESHIFT` | **NUL** \| **CDS** | +`NON_STOP_DECAY`→NUL · +`PROTEIN_EXTENSION`→CDS (5 total) | same exon / similar consequence — TBD |
-| **In-frame indel** (SM 10) | `INFRAME_INDEL` | **CDS** | `SIMPLE_SEQUENCE_REPEAT` · `NON_REPEAT` | in-frame length change — TBD |
-| **Start-lost** (SM 15) | `START_LOST` | **NUL** \| **CDS** | `NO_ALT_START`→NUL · `ALT_START_UNPROVEN`→CDS · `ALT_START_FUNCTIONAL`→CDS *(fixed −1, benign-only)* | branch-restricted — TBD |
-| **Stop-lost** (SM 16) | `STOP_LOST` | **NUL** \| **CDS** | `NSD_PREDICTED`→NUL · `NO_NSD`→CDS | extension length / similar variants — TBD |
-| **Exon deletion** (SM 13) | `EXON_DELETION` | **NUL** \| **CDS** | `WHOLE_GENE`→NUL *(mechanism-only)* · `SUBGENIC_NMD`→NUL · `SUBGENIC_NO_NMD`→CDS · start-codon ×3 (alt-start logic) | **whole-gene deletion** (distinct breakpoints ok) — TBD |
-| **Exon duplication** (SM 14) | `EXON_DUPLICATION` | **NUL** \| **CDS** | `TANDEM_*` / `GAIN_*` × NMD × terminal-exon (6) · `WHOLE_GENE_NA`→NA | **tandem duplication** — TBD |
+| **Missense** (SM 6) | missense | **MIS** *(+ SPL sub-path)* | in-silico predictor; MIS-vs-SPL compare | same/distinct **AA** + **Grantham** ✅ |
+| **Canonical splice** (SM 11) | canonical splice | **SPL** | 5 splice paths: NMD / FS-no-NMD / no-FS / uncertain / unlikely | similar **splice effect** — TBD |
+| **Intronic / synonymous** (SM 12) | intronic · synonymous | **SPL** | same 5 splice paths (field-identical to SM 11) | similar **splice effect** — TBD |
+| **Nonsense** (SM 8) | nonsense | **NUL** \| **CDS** | `NMD_NO_RESCUE`→NUL · `NMD_WITH_RESCUE`→CDS · `NO_NMD`→CDS | **same exon** premature termination — TBD |
+| **Frameshift** (SM 9) | frameshift | **NUL** \| **CDS** | +`NON_STOP_DECAY`→NUL · +`PROTEIN_EXTENSION`→CDS (5 total) | same exon / similar consequence — TBD |
+| **In-frame indel** (SM 10) | in-frame indel | **CDS** | `SIMPLE_SEQUENCE_REPEAT` · `NON_REPEAT` | in-frame length change — TBD |
+| **Start-lost** (SM 15) | start lost | **NUL** \| **CDS** | `NO_ALT_START`→NUL · `ALT_START_UNPROVEN`→CDS · `ALT_START_FUNCTIONAL`→CDS *(fixed −1, benign-only)* | branch-restricted — TBD |
+| **Stop-lost** (SM 16) | stop lost | **NUL** \| **CDS** | `NSD_PREDICTED`→NUL · `NO_NSD`→CDS | extension length / similar variants — TBD |
+| **Exon deletion** (SM 13) | exon deletion | **NUL** \| **CDS** | `WHOLE_GENE`→NUL *(mechanism-only)* · `SUBGENIC_NMD`→NUL · `SUBGENIC_NO_NMD`→CDS · start-codon ×3 (alt-start logic) | **whole-gene deletion** (distinct breakpoints ok) — TBD |
+| **Exon duplication** (SM 14) | exon duplication | **NUL** \| **CDS** | `TANDEM_*` / `GAIN_*` × NMD × terminal-exon (6) · `WHOLE_GENE_NA`→NA | **tandem duplication** — TBD |
 
 ## Families in detail
 
@@ -118,7 +117,7 @@ Notes that already fall out of the pathway map:
 
 ## Status and next steps
 
-**Modeled today:** the PFD router + family tree; the `MIS` configs (`MIS_PRD_INIT_INSILICO`,
+**Modeled today:** the PFD routing + family tree; the `MIS` configs (`MIS_PRD_INIT_INSILICO`,
 `MIS_PRD_EXON_REL`, and the five-group `MIS_INF`). `NUL_INF` / `CDS_INF` / `SPL_INF`
 carry **provisional generic** P/LP + B/LB paths — explicitly placeholders.
 

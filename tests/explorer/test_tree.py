@@ -5,10 +5,10 @@ from svcv4_model.explorer.tree import Nodes, load_nodes
 
 def test_counts():
     n = load_nodes()
-    assert len(n.all_codes()) == 96
+    assert len(n.all_codes()) == 95
     assert len([c for c in n.all_codes() if n.is_cell(c)]) == 42
     assert len(n.page_codes()) == 53
-    assert "PFD_ROUTER" not in n.page_codes()
+    assert "PFD_ROUTER" not in n.all_codes()  # folded into PFD
 
 
 def test_cell_host_and_ancestry():
@@ -17,7 +17,7 @@ def test_cell_host_and_ancestry():
     assert n.page_host("CLN_AFF_MONO_SPEC_THOR") == "CLN_AFF"
     assert n.page_host("CLN_AFF") == "CLN_AFF"
     assert not n.is_cell("NUL_PRD_FXN")  # PFD combination cap: own page
-    assert n.ancestors("MIS") == ["SVCV4", "PFD", "MIS"]  # PFD_ROUTER hidden
+    assert n.ancestors("MIS") == ["SVCV4", "PFD", "MIS"]
     assert n.parent("MIS") == "PFD"
     assert "MIS" in n.children("PFD")
 

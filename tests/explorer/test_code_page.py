@@ -81,6 +81,17 @@ def test_mis_has_no_practice_example(nodes, tmp_path):
     assert "## Data items" not in page
 
 
+def test_pfd_shows_its_own_data_item(nodes, tmp_path):
+    """PFD is a combining code that reads variantConsequence on its own line."""
+    page = render_code_page("PFD", _ctx(nodes, tmp_path))
+    assert "## Children" in page and "## Data items" in page
+    assert page.index("## Children") < page.index("## Data items")
+    assert "its own `variantConsequence` `DataItem`" in page
+    assert "`variantConsequence.entryWorkflows` | router |" in page
+    assert "`variantConsequence.nmdPredicted` | gate |" in page
+    assert "variantConsequence" in linked_blocks(_ctx(nodes, tmp_path, bundles={}))["data-items"]
+
+
 def test_unpublished(nodes, tmp_path):
     page = render_code_page("CLN_AFF", _ctx(nodes, tmp_path, bundles={}))
     assert "Practice examples not yet published" in page

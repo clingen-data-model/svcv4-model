@@ -113,11 +113,29 @@ The bundles carry no line for the spectrum codes (`x_PRD_INIT_<spectrum>`). Each
 its spectrum inputs on one `x_PRD_INIT` line instead, so those rows are `unverified` and the notes
 name that line.
 
-**`variant-impact-router`** (`PFD_ROUTER`)
+**`predictive-functional-data-assessment`** (`PFD`)
+
+2026-12-03: `PFD_ROUTER` and its `variant-impact-router` pattern (one row, `variant_type`,
+unverified) were folded into `PFD`, which now reads `variantConsequence` on its own line. The
+gate rows are the facts the pathway pages branch on; which of them an item carries depends on its
+entry type (`PFD`'s `entry_gates` param).
 
 | key | path | seen in bundles | notes |
 |---|---|---|---|
-| `variant_type` | `variantConsequence.molecularConsequence` | unverified | bundles have no `PFD_ROUTER` line; seen on the `PFD` line |
+| `entry_workflows` | `variantConsequence.entryWorkflows` | yes | role `router`; the route map's key |
+| `molecular_consequence` | `variantConsequence.molecularConsequence` | yes | |
+| `frame_preserved` | `variantConsequence.framePreserved` | yes | gate |
+| `met1_affected` | `variantConsequence.met1Affected` | yes | gate |
+| `nmd_predicted` | `variantConsequence.nmdPredicted` | yes | gate |
+| `non_stop_decay_predicted` | `variantConsequence.nonStopDecayPredicted` | no | gate; recorded on the family line's `proteinConsequencePrediction` |
+| `rescue_predicted` | `variantConsequence.rescuePredicted` | no | gate; recorded on the family line as `alternativeStart` |
+| `whole_gene` | `variantConsequence.wholeGene` | yes | gate |
+| `first_coding_exon_deleted` | `variantConsequence.firstCodingExonDeleted` | yes | gate |
+| `molecularly_tandem` | `variantConsequence.molecularlyTandem` | unverified | gate; no exon-duplication bundle |
+| `includes_terminal_exon_or_utr` | `variantConsequence.includesTerminalExonOrUtr` | unverified | gate; no exon-duplication bundle |
+| `intron_position` | `variantConsequence.intronPosition` | yes | gate |
+| `canonical_dinucleotide` | `variantConsequence.canonicalDinucleotide` | yes | gate |
+| `splice_impact_predicted` | `variantConsequence.spliceImpactPredicted` | yes | gate |
 
 **`insilico-predictor-assessment`** (`MIS_PRD_INIT_INSILICO`, `CDS_PRD_INIT_INSILICO`)
 
@@ -231,8 +249,11 @@ Population and Locus tables above; the bands are rules (Reference › Rules as d
 
 ## Totals
 
-21 patterns with data items: 57 pattern defaults and 12 per-code override rows, 69 rows in all.
-47 `yes`, 0 `no`, 22 `unverified`.
+21 patterns with data items: 70 pattern defaults and 12 per-code override rows, 82 rows in all.
+57 `yes`, 2 `no`, 23 `unverified`.
+
+(2026-12-03, `PFD_ROUTER` folded into `PFD`: was 57 defaults, 69 rows; 47 `yes`, 0 `no`,
+22 `unverified`.)
 
 ## Follow-up: bundle line codes not in the registry
 

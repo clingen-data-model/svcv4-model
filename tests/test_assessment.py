@@ -40,8 +40,7 @@ def test_svcv4_method_composes_hod_and_prd() -> None:
     assert {r.code for r in roots()} == {"SVCV4"}
     assert {c.code for c in children("svcv4:SVCV4:4.0")} == {"HOD", "PFD"}
     assert {c.code for c in children("svcv4:HOD:4.0")} == {"POP", "CLN", "LOC"}
-    assert {c.code for c in children("svcv4:PFD:4.0")} == {"PFD_ROUTER"}
-    assert {c.code for c in children("svcv4:PFD_ROUTER:4.0")} == {"MIS", "NUL", "CDS", "SPL"}
+    assert {c.code for c in children("svcv4:PFD:4.0")} == {"MIS", "NUL", "CDS", "SPL"}
 
 
 def test_id_round_trips() -> None:
@@ -297,28 +296,65 @@ def test_hod_count_grouping_cells() -> None:
         assert children(f"svcv4:{leaf}:4.0") == []
 
 
-def test_pfd_router_selects_family_from_consequence() -> None:
-    """The PFD variant-impact router carries the consequence→family route map."""
-    from svcv4_model.assessment import ASSESSMENT_TYPES
-    from svcv4_model.inputs import VBC, MolecularConsequence
+def test_pfd_routes_by_variant_consequence() -> None:
+    """PFD carries the route map (entry type → families) and reads variantConsequence."""
+    from svcv4_model.assessment import (
+        ASSESSMENT_TYPES,
+        PFD_ENTRY_GATES,
+        PFD_ROUTE_MAP,
+    )
+    from svcv4_model.inputs import MolecularConsequence
 
-    r = resolve("svcv4:PFD_ROUTER:4.0")
+    assert "svcv4:PFD_ROUTER:4.0" not in RULESETS  # folded into PFD
+    assert "variant-impact-router" not in ASSESSMENT_TYPES
+    r = resolve("svcv4:PFD:4.0")
     pat = ASSESSMENT_TYPES[r.method_type]
-    assert pat.group == "router" and pat.output_kind == "route"
-    assert [di.role for di in pat.data_items] == ["router"]
+    assert pat.group == "rollup" and pat.output_kind == "points"
+    paths = {di.path: di.role for di in pat.data_items}
+    assert paths["variantConsequence.entryWorkflows"] == "router"
+    assert paths["variantConsequence.molecularConsequence"] == "input"
+    assert all(p.startswith("variantConsequence.") for p in paths)
 
     route = r.params["route_map"]
-    assert route["MISSENSE"] == ["MIS"]  # unambiguous
-    assert route["SPLICE"] == ["SPL"]
-    assert route["INFRAME_INDEL"] == ["CDS"]
-    assert set(route["FRAMESHIFT"]) == {"NUL", "CDS"}  # resolved by a within-workflow branch
+    assert route is PFD_ROUTE_MAP
+    assert route["missense"] == ["MIS", "SPL"]  # both assessed, one applies
+    assert route["canonical splice"] == ["SPL"]
+    assert route["in-frame indel"] == ["CDS"]
+    assert set(route["frameshift"]) == {"NUL", "CDS"}  # resolved by a within-workflow branch
+    # one entry type per variant-type value, in the bundle vocabulary
+    assert len(route) == len(MolecularConsequence)
 
-    # every routed family is a real child of the router
-    router_kids = {c.code for c in children("svcv4:PFD_ROUTER:4.0")}
+    # every routed family is a real child of PFD
+    kids = {c.code for c in children("svcv4:PFD:4.0")}
     for fams in route.values():
-        assert set(fams) <= router_kids
+        assert set(fams) <= kids
 
-    # the VBC carries the routing evidence
-    vbc = VBC(variation={}, molecular_consequence=MolecularConsequence.MISSENSE)
-    assert vbc.molecular_consequence == "MISSENSE"
-    assert route[vbc.molecular_consequence] == ["MIS"]
+    # every entry type has its gates, each a gate data item on the pattern
+    assert r.params["entry_gates"] is PFD_ENTRY_GATES
+    assert set(PFD_ENTRY_GATES) == set(route)
+    gate_fields = {p.split(".", 1)[1] for p, role in paths.items() if role == "gate"}
+    for gates in PFD_ENTRY_GATES.values():
+        assert set(gates) <= gate_fields
+        for when in gates.values():
+            assert when is None or set(when) <= set(gates)
+
+
+def test_required_gates_follow_their_conditions() -> None:
+    from svcv4_model.assessment import required_gates
+
+    assert required_gates("missense", {}) == ["spliceImpactPredicted"]
+    assert required_gates("nonsense", {"nmdPredicted": False}) == ["nmdPredicted"]
+    assert required_gates("nonsense", {"nmdPredicted": True}) == [
+        "nmdPredicted",
+        "rescuePredicted",
+    ]
+    assert required_gates("exon deletion", {"wholeGene": True}) == ["wholeGene"]
+    assert required_gates("exon deletion", {"wholeGene": False}) == [
+        "wholeGene",
+        "firstCodingExonDeleted",
+    ]
+    assert required_gates(
+        "exon deletion", {"wholeGene": False, "firstCodingExonDeleted": False}
+    ) == ["wholeGene", "firstCodingExonDeleted", "nmdPredicted"]
+    with pytest.raises(KeyError):
+        required_gates("single- or multi-exon deletion", {})

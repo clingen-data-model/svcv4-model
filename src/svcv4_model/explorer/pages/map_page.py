@@ -22,31 +22,23 @@ from svcv4_model.explorer.pages.code_facts import (
     minted_lines,
     plural,
 )
-from svcv4_model.explorer.tree import HIDDEN
 
 INDENT = "    "  # Python-Markdown nests a list four spaces in
 _MD_SPECIAL = re.compile(r"([\\`*_{}\[\]])")
 
 
-def _shown(ctx: Context, code: str | None) -> str | None:
-    """The code the map shows in place of `code`: hidden nodes give way to their parent."""
-    while code in HIDDEN:
-        code = ctx.nodes.parent(code)
-    return code
-
-
 def map_tree(ctx: Context) -> tuple[list[str], dict[str, list[str]]]:
-    """The map's top-level codes and each code's children: registry children (hidden nodes
-    skipped), then page-minted codes beneath their first bundle line's parent."""
+    """The map's top-level codes and each code's children: registry children, then
+    page-minted codes beneath their first bundle line's parent."""
     nodes = ctx.nodes
-    codes = [c for c in nodes.all_codes() if c not in HIDDEN]
+    codes = nodes.all_codes()
     kids = {c: nodes.children(c) for c in codes}
     top = [c for c in codes if nodes.parent(c) is None]
     minted = sorted(minted_lines(ctx))
     for code in minted:
         kids.setdefault(code, [])
     for code in minted:
-        parent = _shown(ctx, line_refs(ctx, code)[0].parent_code)
+        parent = line_refs(ctx, code)[0].parent_code
         (kids[parent] if parent in kids and parent != code else top).append(code)
     return top, kids
 

@@ -206,8 +206,8 @@ medium changes, so it must be versioned and updatable). The mechanism below is
 
 ### 3.1 One page per code, down to the leaf codes — APPROVED
 
-**Decided (Larry, 2026-12-02; was Q3).** The registry has **96 nodes** in `svcv4:4.0` (depth
-0–7; 29 combining, 67 leaf). 42 of them are provisional HOD nodes beneath a leaf code:
+**Decided (Larry, 2026-12-02; was Q3).** The registry has **95 nodes** in `svcv4:4.0` (depth
+0–6; 28 combining, 67 leaf). 42 of them are provisional HOD nodes beneath a leaf code:
 4 subtotals and 38 case-count cells (e.g. `CLN_AFF_MONO`, `CLN_AFF_MONO_SPEC_THOR`). Under the
 leaf-code policy these are the specification's rules beneath the leaf, so they do **not** get
 pages of their own. That leaves **53 code pages**.
@@ -215,6 +215,10 @@ pages of their own. That leaves **53 code pages**.
 2026-12-03: band subcodes under POP_FRQ, POP_HMZ and LOC_PHE removed per the leaf-code decision;
 the bands are rules (Reference › Rules as documented). The registry had 107 nodes, 53 of them
 cells (9 bands, 4 subtotals, 40 case-count cells); the code-page count did not change.
+
+2026-12-03: `PFD_ROUTER` folded into `PFD` (Q1); the registry went from 96 nodes (depth 0–7,
+29 combining) to 95 (depth 0–6, 28 combining). It had no page, so the code-page count did not
+change.
 
 - Each code page is generated at a flat path, `docs/explore/codes/<CODE>.md` (e.g.
   `codes/CLN_AFF.md`), so a URL does not change if a code moves in the tree. Breadcrumbs carry
@@ -228,7 +232,7 @@ cells (9 bands, 4 subtotals, 40 case-count cells); the code-page count did not c
   *not in registry* marker.
 
 **"What it means" text — decided (Larry, 2026-12-02; was Q8): split by length.**
-- **One-line description: in the registry**, for all 96 nodes, cells included. It is seeded
+- **One-line description: in the registry**, for all 95 nodes, cells included. It is seeded
   from the `specifiedBy.description` values the bundles already carry (e.g. "Affected probands
   whose phenotype fits the MDE"), which replaces generated labels such as "Cln Aff Mono Spec
   Thor". The registry is the single source; bundle lines copy it, and a check flags a bundle whose
@@ -261,9 +265,10 @@ Markers, shown as admonitions under the title:
 - *No practice example yet* — the code is in the registry; no bundle has a line for it.
 - *Not in registry* — a bundle uses the code; the registry has no node for it.
 - *Provisional* — the registry flags the node `provisional` (a combination-cap roll-up, a
-  deeper method-level subcode, or a modeling node; 64 of 96 nodes today).
-- *Routing node* — `PFD_ROUTER` only: it selects a family and has no evidence line of its own
-  (see open question Q1).
+  deeper method-level subcode, or a modeling node; 63 of 95 nodes today).
+
+(A *Routing node* marker for `PFD_ROUTER` was dropped on 2026-12-03, when the node was folded
+into `PFD`; see Q1.)
 
 ### 3.3 What a code page does not show
 
@@ -416,7 +421,7 @@ The map reads `docs/_generated/explorer-tree.json`, written by `scripts/export_e
   "treeFormat": "0.1.0",
   "specification": "svcv4:4.0",
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 96,
+  "nodeCount": 95,
   "tree": { "…node…" }
 }
 ```
@@ -433,10 +438,10 @@ Each node:
 | `description` | string \| null | registry description (one line on every node) |
 | `provisional` | bool | registry `provisional` flag |
 | `kind` | `combining` \| `leaf` | has children or not |
-| `group` | `rollup` \| `router` \| `initial` \| `adjuster` \| `module` | the pattern's group |
+| `group` | `rollup` \| `initial` \| `adjuster` \| `module` | the pattern's group |
 | `methodType` | string | the pattern |
 | `patternTitle` | string | the pattern's title |
-| `outputKind` | `points` \| `multiplier` \| `route` | the pattern's output kind |
+| `outputKind` | `points` \| `multiplier` | the pattern's output kind |
 | `dataItems` | list of `{key, role, example}` | the pattern's data items |
 | `children` | list of nodes | registry order |
 
@@ -639,7 +644,7 @@ redirect stub or deleted. **Retire** = removed.
 | 1 · Starting curation activities — `collecting/curation-activities.md` | Merge | Foundations › What is being classified (all pages); Foundations › Records & the bundle | VBC / MDE / MOI / gene / transcript are the Proposition's slots and the bundle's `variants` and `concepts` entries; the gates and sources sections go to the POP / CLN code pages. |
 | 2 · Population observations — `collecting/population.md` | Merge | code pages `POP`, `POP_FRQ`, `POP_HMZ` | One page per code replaces the narrative. |
 | 3 · Case & segregation — `collecting/case/index.md` | Merge | record-type page `CaseObservation`; code pages `CLN`, `LOC` | The Case superset is now a collected record; judged fields moved to leaf data items. The per-code subpages (`collecting/case/cln-*.md`, `loc-*.md`, not in nav) merge into the matching code pages. |
-| 4 · Variant Impact — `collecting/variant-impact.md` | Merge | code pages `PFD`, `PFD_ROUTER`, families | The shared pipeline is the PFD subtree itself. |
+| 4 · Variant Impact — `collecting/variant-impact.md` | Merge | code pages `PFD`, families | The shared pipeline is the PFD subtree itself. |
 
 ### 8.3 Workflows
 
@@ -665,7 +670,7 @@ set to Explore › Variant-type pathways, as below.
 | LOC_PHE — `workflows/hod/loc/loc-phe.md` | Merge | code page `LOC_PHE`; record-type page `locusPhenotypeRecord` | Gene-level fields now live on the record. |
 | LOC_SEG — `workflows/hod/loc/loc-seg.md` | Merge | code page `LOC_SEG` | Same. |
 | PFD — `workflows/pfd/index.md` | Merge | code page `PFD`; `x_PRD_EXON_REL`, `x_INF`, `x_FXN` code pages; critical-amino-acid data-item page | Its SM 7 / 18 / 19 / 20 submodule sections map to these nodes. |
-| Missense — `workflows/pfd/missense.md` | Move | Explore › Variant-type pathways | Variant types are entry paths, not codes (frameshift reaches `NUL` or `CDS`); they do not fit one code page. Linked from `PFD_ROUTER` and each family page. |
+| Missense — `workflows/pfd/missense.md` | Move | Explore › Variant-type pathways | Variant types are entry paths, not codes (frameshift reaches `NUL` or `CDS`); they do not fit one code page. Linked from `PFD` and each family page. |
 | Nonsense — `workflows/pfd/nonsense.md` | Move | Explore › Variant-type pathways | Same. |
 | Frameshift — `workflows/pfd/frameshift.md` | Move | Explore › Variant-type pathways | Same. |
 | In-Frame InDel — `workflows/pfd/inframe-indel.md` | Move | Explore › Variant-type pathways | Same. |
@@ -801,9 +806,9 @@ has to be retired or bypassed by hand before that branch is pushed. Rule 4 still
 
 ## 11. Open questions for Larry
 
-1. **`PFD_ROUTER`.** The registry puts a provisional routing node between `PFD` and the families.
-   Do bundles carry a line for it, or does `PFD` hold the family line directly? On the map: show
-   it as a labelled junction, or hide it?
+1. ~~**`PFD_ROUTER`.**~~ **Decided 2026-12-03: folded into PFD; routing data on
+   `variantConsequence`.** `PFD`'s params carry the route map (entry type to families) and the
+   gates per entry type; the families are `PFD`'s children.
 2. **Combination-cap nodes.** `MIS_PRD_FXN`, `NUL_PRD_FXN`, `CDS_PRD_FXN`, `SPL_PRD_SPA` and
    `SPL_PRD_SPA_FXN` are provisional. Do bundles carry lines for them? If not, mark them
    "registry only" on the map?
@@ -820,7 +825,7 @@ has to be retired or bypassed by hand before that branch is pushed. Rule 4 still
 7. ~~**Two data-item vocabularies.**~~ **Decided 2026-12-02: the bundle names win**; registry
    inputs become paths into the bundle structure (§4.3).
 8. ~~**"What it means" prose.**~~ **Decided 2026-12-02:** one-line description in the registry
-   for all 96 nodes; teaching prose in sidecars (§3.1).
+   for all 95 nodes; teaching prose in sidecars (§3.1).
 9. ~~**Workflow pages.**~~ **Decided 2026-12-02:** split; capture content into code pages,
    scoring tables to Reference › Rules as documented (§8.3).
 10. **Bundle format start.** Is the 2026-11-26 shape `0.1.0`? Does `transcriptQualifier` (not in
@@ -846,7 +851,7 @@ defaults below so the build can proceed. Each can be changed later; the plan not
 
 | Q | Default | Why |
 |---|---|---|
-| 1 `PFD_ROUTER` | Hidden on the map and given no page. Bundles carry no `PFD_ROUTER` line (PFD's children are the families). Removing it from the registry is a follow-up (it touches the scorer and its tests). | The shared doc collapsed it into PFD on 2026-11-04. |
+| 1 `PFD_ROUTER` | Superseded 2026-12-03 (decided, §11): folded into `PFD`; the routing data is on `variantConsequence`. Before that it was hidden on the map and given no page. | The shared doc collapsed it into PFD on 2026-11-04. |
 | 2 Combination-cap nodes | Own code pages. Bundles carry these lines (e.g. `NUL_PRD_FXN`, `SPL_PRD_SPA_FXN`). | They are lines with their own `specifiedBy.id`. |
 | 4 Group vs position | Combining / leaf by position; the pattern's group shown as a small badge. | Position is what a reader sees in a bundle. |
 | 5 Page-minted codes | Shown as rows (beneath a leaf) or pages with the *not in registry* marker; not added to the registry yet. | Adding codes to the registry is a specification decision. |

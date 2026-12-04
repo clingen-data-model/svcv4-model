@@ -18,7 +18,6 @@ from svcv4_model.explorer.pages.code_facts import code_link, host_of, master_id,
 from svcv4_model.explorer.pages.code_page import linked_blocks
 from svcv4_model.explorer.pages.code_shape import hides_example
 from svcv4_model.explorer.pages.variant_page import pointers
-from svcv4_model.explorer.tree import HIDDEN
 
 REL = "../../../"  # from docs/explore/blocks/<kind>/<name>.md up to docs/
 PVS = "examples/practice-variant-set"
@@ -73,8 +72,6 @@ def registry_paths(ctx: Context) -> list[RegistryPath]:
     """
     out = []
     for code in ctx.nodes.all_codes():
-        if code in HIDDEN:
-            continue
         for di in ctx.nodes.node(code).get("dataItems", []):
             head, *rest = (di.get("path") or "").split(".")
             if head.startswith("evidence:"):

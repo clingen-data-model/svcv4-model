@@ -132,7 +132,6 @@ def test_derived_copies_keep_the_master_paths(derived) -> None:
 #: Master nodes whose long descriptions predate the one-line descriptions (Q8).
 LONG_DESCRIPTIONS = frozenset(
     {
-        "PFD_ROUTER",
         "MIS_PRD_INIT_INSILICO",
         "MIS_PRD_EXON_REL",
         "MIS_INF",
