@@ -14,12 +14,20 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
    of it (same sign, smaller magnitude); ``product`` lines equal the product;
    ``select_one`` lines equal the contributing child. ND / NA lines carry no
    score; scored lines carry no ``evidenceOutcome``.
+5. Routing: each ``variantConsequence`` on a ``PFD`` line carries the core fields and,
+   for each of its ``entryWorkflows`` (an entry type of PFD's route map), the gate
+   fields that entry type branches on (``PFD_ENTRY_GATES`` in the registry); the
+   ``PFD`` line's family lines are among the families its entry types route to.
 
 Upstream schemas are read from ``$GKS_SCHEMA_DIR`` (default: the vendored copy in
 ``schemas/vendor/gks``, va-spec tag 1.1.0).
 
 A schema failure on a bracketed placeholder value (``"[AN at the site]"``) is a
-value still to be looked up; it is reported as PENDING, not as an error.
+value still to be looked up; it is reported as PENDING, not as an error. A gate field
+the bundle's own data cannot supply is left out of the bundle (no placeholder) and
+listed in ``<root>/pending-gates.json`` as ``{slug: {entry type: {field: why}}}``; it
+is reported as PENDING too. A listed gate that the item carries, or that its entry
+type does not ask for, is an error, so the list cannot go stale.
 
 Usage: uv run python scripts/validate_bundles.py [--root DIR] [slug ...]
 ``--root`` is the folder holding ``<slug>/bundle.json`` (default
@@ -41,6 +49,11 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
+from svcv4_model.assessment import (
+    PFD_ROUTE_MAP,
+    VARIANT_CONSEQUENCE_CORE_FIELDS,
+    required_gates,
+)
 from svcv4_model.scoring.classification import reference_classify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +64,7 @@ SCHEMA_DIR = Path(os.environ.get("GKS_SCHEMA_DIR", ROOT / "schemas" / "vendor" /
 NO_UPSTREAM = {"CaseObservation"}  # proposed VA-Spec classes, validated later
 TOLERANCE = 1e-9
 PLACEHOLDER = re.compile(r"\[[^\]]+\]")  # a value still to be looked up
+PENDING_GATES = "pending-gates.json"  # gates the bundles cannot supply yet, per slug
 
 
 def class_code(score: float) -> str:
@@ -153,6 +167,77 @@ def check_scores(line: dict, path: str, errors: list[str], notes: list[str]) -> 
         check_scores(k, f"{path}/{key}/{idx}", errors, notes)
 
 
+def load_pending_gates(root: Path) -> dict[str, dict[str, dict[str, str]]]:
+    path = root / PENDING_GATES
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def check_routing(
+    st: dict,
+    where: str,
+    waived: dict[str, dict[str, str]],
+    errors: list[str],
+    pending: list[str],
+) -> None:
+    """Check each PFD line's variantConsequence: core fields, entry types, gates, families."""
+    used: set[tuple[str, str]] = set()
+    for path, line in walk(st, where):
+        if not isinstance(line, dict) or line.get("type") != "EvidenceLine":
+            continue
+        if line.get("specifiedBy", {}).get("name") != "PFD":
+            continue
+        items = line.get("hasEvidenceItems", [])
+        consequences = [
+            (i, x)
+            for i, x in enumerate(items)
+            if x.get("type") == "DataItem" and x.get("name") == "variantConsequence"
+        ]
+        routed: set[str] = set()
+        for i, item in consequences:
+            at = f"{path}/hasEvidenceItems/{i}"
+            value = item.get("value", {})
+            missing = [f for f in VARIANT_CONSEQUENCE_CORE_FIELDS if f not in value]
+            if missing:
+                errors.append(f"{at}: variantConsequence lacks core field(s) {missing}")
+            for entry in value.get("entryWorkflows", []):
+                if entry not in PFD_ROUTE_MAP:
+                    errors.append(
+                        f"{at}: entry type {entry!r} is not in PFD's route map "
+                        f"{sorted(PFD_ROUTE_MAP)}"
+                    )
+                    continue
+                routed |= set(PFD_ROUTE_MAP[entry])
+                asked = required_gates(entry, value)
+                for field in asked:
+                    if field in value:
+                        continue
+                    why = waived.get(entry, {}).get(field)
+                    if why:
+                        used.add((entry, field))
+                        pending.append(f"{at}: gate {field} ({entry}) pending: {why}")
+                    else:
+                        errors.append(f"{at}: {entry} variantConsequence lacks gate {field}")
+                for field in waived.get(entry, {}):
+                    if field in value or field not in asked:
+                        used.add((entry, field))
+                        errors.append(
+                            f"{at}: {PENDING_GATES} lists {entry} gate {field}, which the "
+                            "item " + ("carries" if field in value else "is not asked for")
+                        )
+        if consequences:
+            entries = [
+                e for _, c in consequences for e in c.get("value", {}).get("entryWorkflows", [])
+            ]
+            for k in child_lines(line):
+                code = k["specifiedBy"]["name"]
+                if code not in routed:
+                    errors.append(f"{path}: family line {code} is not routed by {entries}")
+    for entry, fields in waived.items():
+        for field in fields:
+            if (entry, field) not in used:
+                errors.append(f"{PENDING_GATES} lists {entry} gate {field}, matching no item")
+
+
 def validate(
     slug: str, registry: Registry, by_name: dict[str, str], root: Path = PVS
 ) -> tuple[list[str], list[str], list[str]]:
@@ -207,6 +292,13 @@ def validate(
         st2["proposition"].pop("transcriptQualifier", None)
         schema_check(st2, f"#/classification/{sid}", "Statement")
         check_scores(st, f"#/classification/{sid}", errors, notes)
+        check_routing(
+            st,
+            f"#/classification/{sid}",
+            load_pending_gates(root).get(slug, {}),
+            errors,
+            pending,
+        )
         want = class_code(st["score"])
         got = st["classification"]["primaryCoding"]["code"]
         if got != want:
@@ -241,7 +333,7 @@ def main(argv: list[str]) -> int:
         failed += bool(errors)
         n_pending += len(pending)
     passed = len(slugs) - failed
-    print(f"\n{passed}/{len(slugs)} bundles pass; {n_pending} schema value(s) pending lookup")
+    print(f"\n{passed}/{len(slugs)} bundles pass; {n_pending} value(s) pending lookup")
     return 1 if failed else 0
 
 

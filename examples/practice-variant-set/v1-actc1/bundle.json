@@ -1059,13 +1059,17 @@
                 "extent": "within one exon",
                 "framePreserved": false,
                 "spliceImpactPredicted": false,
+                "nmdPredicted": true,
+                "nonStopDecayPredicted": false,
+                "rescuePredicted": false,
                 "entryWorkflows": [
                   "frameshift"
                 ],
                 "sourceRecords": [
                   "#/evidence/svcv4.record:PVS-V1-ACTC1.vep",
                   "#/evidence/svcv4.record:PVS-V1-ACTC1.spliceai",
-                  "#/evidence/svcv4.record:PVS-V1-ACTC1.pangolin"
+                  "#/evidence/svcv4.record:PVS-V1-ACTC1.pangolin",
+                  "#/evidence/svcv4.record:ACTC1.transcripts"
                 ]
               }
             },

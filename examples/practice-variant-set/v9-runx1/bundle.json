@@ -1448,13 +1448,16 @@
                 "extent": "within one exon",
                 "framePreserved": false,
                 "spliceImpactPredicted": false,
+                "nmdPredicted": false,
+                "nonStopDecayPredicted": false,
                 "entryWorkflows": [
                   "frameshift"
                 ],
                 "sourceRecords": [
                   "#/evidence/svcv4.record:PVS-V9-RUNX1.vep",
                   "#/evidence/svcv4.record:PVS-V9-RUNX1.spliceai",
-                  "#/evidence/svcv4.record:PVS-V9-RUNX1.pangolin"
+                  "#/evidence/svcv4.record:PVS-V9-RUNX1.pangolin",
+                  "#/evidence/svcv4.record:RUNX1.transcripts"
                 ]
               }
             },

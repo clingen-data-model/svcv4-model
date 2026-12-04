@@ -9,4 +9,4 @@ The record is a plain VA-Spec `DataItem` with `name` `splicePredictionRecord`. I
 
 **Where it comes from.** A splice predictor, named in `specifiedBy`, or a source that reports its output.
 
-**What points to it.** The `splicePrediction` data item on an `SPL_PRD_INIT` line lists this record in `sourceRecords`, and holds the scores the curator reads. The `proteinConsequencePrediction` data item on the same line cites it for the predicted consequence.
+**What points to it.** The `splicePrediction` data item on an `SPL_PRD_INIT` line lists this record in `sourceRecords`, and holds the scores the curator reads. The `proteinConsequencePrediction` data item on the same line cites it for the predicted consequence, and the `variantConsequence` data item on the `PFD` line for `spliceImpactPredicted`.

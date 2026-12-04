@@ -61,7 +61,7 @@ def test_cln_aff_nested_under_cln(ctx):
     assert _parent_of(items, "CLN_AFF") == "CLN"
 
 
-def test_no_hidden_router(ctx):
+def test_no_router_node(ctx):  # PFD_ROUTER was folded into PFD
     page = render_map(ctx)
     assert "PFD_ROUTER" not in page
     assert "PFD_ROUTER" not in render_map_data(ctx)

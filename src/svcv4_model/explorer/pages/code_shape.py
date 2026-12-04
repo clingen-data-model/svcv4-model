@@ -177,8 +177,15 @@ def _child_stub(code: str) -> dict:
 def line_shape(ctx: Context, info: CodeInfo, children: list[str], rows: list[str]) -> list[str]:
     code = info.code
     if info.kind == "combining":
-        items: list = [_child_stub(c) for c in children]
+        # a combining line may carry DataItems of its own (PFD reads variantConsequence)
+        own = _item_stubs(ctx, [code]) if path_blocks(ctx, code, [])["data-items"] else []
+        items: list = [*own, *(_child_stub(c) for c in children)]
         text = f"holds one line per child code ({', '.join(f'`{c}`' for c in children)})"
+        if own:
+            names = ", ".join(f"`{s['name']}`" for s in own)
+            text = f"holds its own {names} `DataItem` and one line per child code (" + (
+                ", ".join(f"`{c}`" for c in children) + ")"
+            )
     elif cells := [r for r in rows if ctx.nodes.in_registry(r)]:
         first = next((c for c in cells if not ctx.nodes.children(c)), cells[0])
         items = [_line_stub(first, _item_stubs(ctx, [first, code])), "…"]

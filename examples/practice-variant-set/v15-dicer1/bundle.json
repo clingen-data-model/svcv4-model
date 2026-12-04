@@ -1524,13 +1524,17 @@
                 "extent": "within one exon",
                 "framePreserved": true,
                 "spliceImpactPredicted": false,
+                "rescuePredicted": true,
                 "entryWorkflows": [
                   "start lost"
                 ],
                 "sourceRecords": [
                   "#/evidence/svcv4.record:PVS-V15-DICER1.vep",
                   "#/evidence/svcv4.record:PVS-V15-DICER1.spliceai",
-                  "#/evidence/svcv4.record:PVS-V15-DICER1.pangolin"
+                  "#/evidence/svcv4.record:PVS-V15-DICER1.pangolin",
+                  "#/evidence/svcv4.record:DICER1.alternative-starts",
+                  "#/evidence/clinvar.submission:SCV002141320.5",
+                  "#/evidence/clinvar.submission:SCV005755988.2"
                 ]
               }
             },

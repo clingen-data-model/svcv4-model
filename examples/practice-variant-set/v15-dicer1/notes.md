@@ -70,7 +70,7 @@ No diagnostic yield in the PVS tab and no genotyped relatives: LOC_PHE and LOC_S
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the start-lost change to SM 15. Its first branch point sends it to CDS (the orange path), the only candidate family; no splicing change is predicted. The CDS line is shown in its own section below.
+variantConsequence routes the start-lost change to SM 15. Its first branch point sends it to CDS (the orange path) rather than NUL, because an alternative start is predicted to rescue it; no splicing change is predicted. The CDS line is shown in its own section below.
 
 ### CDS: A VBC that alters the coding sequence {#l-CDS}
 

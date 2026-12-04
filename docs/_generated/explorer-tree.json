@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 96,
+  "nodeCount": 95,
   "specification": "svcv4:4.0",
   "tree": {
     "children": [
@@ -1553,1196 +1553,1257 @@
                   {
                     "children": [
                       {
-                        "children": [
-                          {
-                            "children": [],
-                            "code": "MIS_PRD_INIT_INSILICO",
-                            "dataItems": [
-                              {
-                                "example": "selected from configured set",
-                                "key": "predictor",
-                                "path": "inSilicoPrediction.predictor",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "raw_score",
-                                "path": "inSilicoPrediction.score",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Missense in-silico predictor — initial predictive points (SM 6, Fig 2). For a missense VBC the analyst selects one ClinGen-approved calibrated predictor in advance; its raw score maps through that tool's calibration table (per_tool_bands) to an initial point value (−4 benign … +4 pathogenic). These points feed MIS_PRD and are then scaled by MIS_PRD_EXON_REL. Missense only. A specialisation may recalibrate a tool's bands, narrow selectable_tools, or pin selected_tool.",
-                            "group": "initial",
-                            "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
-                            "kind": "leaf",
-                            "label": "In-silico predictor initial points",
-                            "methodType": "insilico-predictor-assessment",
-                            "outputKind": "points",
-                            "parent": "MIS_PRD",
-                            "patternTitle": "In-silico predictor spectrum (tool-agnostic)",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "MIS_PRD_EXON_REL",
-                            "dataItems": [
-                              {
-                                "example": "the points being scaled",
-                                "key": "initial_points",
-                                "path": "line:MIS_PRD_INIT_INSILICO.score",
-                                "role": "input"
-                              },
-                              {
-                                "example": "All/Most/Few",
-                                "key": "exon_relevance",
-                                "path": "transcriptRelevance.exonRelevanceTier",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "mane_status",
-                                "path": "transcriptRelevance.maneStatus",
-                                "role": "gate"
-                              },
-                              {
-                                "example": "optional — required when a mechanism type is configured",
-                                "key": "mechanism_type",
-                                "path": "evidence:molecularMechanismRecord.mechanism",
-                                "role": "input"
-                              },
-                              {
-                                "example": "optional — the classification value for that type",
-                                "key": "mechanism_class",
-                                "path": "transcriptRelevance.mechanismClass",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Exon relevance (missense) — a multiplier (SM 6, Fig 2 matrix) scaling the initial predictive points by how many clinically-relevant transcripts contain the exon(s) harbouring the VBC: All=1.0, Most=0.5, Few=0.0. MIS_PRD = MIS_PRD_INIT × this multiplier. Missense configures NO mechanism type (predictors already capture mechanism); only_positive scales positive points only. A specialisation may re-weight the tiers.",
-                            "group": "adjuster",
-                            "id": "svcv4:MIS_PRD_EXON_REL:4.0",
-                            "kind": "leaf",
-                            "label": "Exon relevance (missense)",
-                            "methodType": "exon-relevance-assessment",
-                            "outputKind": "multiplier",
-                            "parent": "MIS_PRD",
-                            "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                            "provisional": true
-                          }
-                        ],
-                        "code": "MIS_PRD",
-                        "dataItems": [],
-                        "depth": 5,
-                        "description": "Single-AA-change prediction, scaled by exon relevance",
-                        "group": "rollup",
-                        "id": "svcv4:MIS_PRD:4.0",
-                        "kind": "combining",
-                        "label": "Single-AA-change prediction",
-                        "methodType": "single-aa-change-prediction-assessment",
-                        "outputKind": "points",
-                        "parent": "MIS_PRD_FXN",
-                        "patternTitle": "Single-AA-change prediction (MIS_PRD)",
-                        "provisional": false
-                      },
-                      {
                         "children": [],
-                        "code": "MIS_FXN",
+                        "code": "MIS_PRD_INIT_INSILICO",
                         "dataItems": [
                           {
-                            "example": null,
-                            "key": "assay_result",
-                            "path": "functionalAssayResult.result",
+                            "example": "selected from configured set",
+                            "key": "predictor",
+                            "path": "inSilicoPrediction.predictor",
                             "role": "input"
                           },
-                          {
-                            "example": "OddsPath/MaveDB",
-                            "key": "calibrated_weight",
-                            "path": "functionalAssayResult.calibratedStrength",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Functional assays of the missense VBC",
-                        "group": "module",
-                        "id": "svcv4:MIS_FXN:4.0",
-                        "kind": "leaf",
-                        "label": "Missense functional assay",
-                        "methodType": "functional-assay-assessment",
-                        "outputKind": "points",
-                        "parent": "MIS_PRD_FXN",
-                        "patternTitle": "Functional assay (generic)",
-                        "provisional": false
-                      }
-                    ],
-                    "code": "MIS_PRD_FXN",
-                    "dataItems": [],
-                    "depth": 4,
-                    "description": "Missense predictive + functional evidence, under a combination cap",
-                    "group": "rollup",
-                    "id": "svcv4:MIS_PRD_FXN:4.0",
-                    "kind": "combining",
-                    "label": "Missense predictive + functional (combination cap)",
-                    "methodType": "predictive-functional-combination-assessment",
-                    "outputKind": "points",
-                    "parent": "MIS",
-                    "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "MIS_INF",
-                    "dataItems": [
-                      {
-                        "example": "same codon, distinct nucleotide (SM 19)",
-                        "key": "informative_variant",
-                        "path": "informativeVariant.variant",
-                        "role": "input"
-                      },
-                      {
-                        "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
-                        "key": "classification",
-                        "path": "informativeVariant.classification",
-                        "role": "input"
-                      },
-                      {
-                        "example": "same | distinct amino-acid change vs the VBC",
-                        "key": "aa",
-                        "path": "informativeVariant.aminoAcid",
-                        "role": "router"
-                      },
-                      {
-                        "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                        "key": "grantham",
-                        "path": "informativeVariant.grantham",
-                        "role": "input"
-                      },
-                      {
-                        "example": "VBC-level: in a robust deleterious motif (SM 7)",
-                        "key": "motif_qualifying",
-                        "path": "criticalRegion.kind",
-                        "role": "input"
-                      },
-                      {
-                        "example": "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
-                        "key": "star_rating",
-                        "path": "informativeVariant.reviewStatus",
-                        "role": "gate"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Informative variants for a missense VBC (SM 19). A distinct ranked variant at the SAME codon (different nucleotide, ≥ 3-star / expert panel) joins one of five groups by clinical significance, same/distinct AA, and the Grantham difference (VBC−INF): (a) clin-sig same-AA +2 (b) clin-sig distinct-AA, VBC−INF≥0 +1 (c) not-sig distinct-AA, VBC−INF≤0 −1 (d) not-sig same-AA −2 (e) other 0. Each group scores count×points, +an equal 'definitive' bonus if it holds a Path (or Benign) call; sums add, cap ±8. A VBC in a robust deleterious motif (SM 7, motif_qualifying) awards +2 once as a virtual group-b P — only when there are no P/LP and no benign informative variants. No qualifying variants (and no motif) → MIS_INF_ND.",
-                    "group": "module",
-                    "id": "svcv4:MIS_INF:4.0",
-                    "kind": "leaf",
-                    "label": "Missense informative variants",
-                    "methodType": "informative-variants-assessment",
-                    "outputKind": "points",
-                    "parent": "MIS",
-                    "patternTitle": "Informative variants (generic)",
-                    "provisional": false
-                  }
-                ],
-                "code": "MIS",
-                "dataItems": [],
-                "depth": 3,
-                "description": "A missense VBC",
-                "group": "rollup",
-                "id": "svcv4:MIS:4.0",
-                "kind": "combining",
-                "label": "Missense variant",
-                "methodType": "missense-variant-assessment",
-                "outputKind": "points",
-                "parent": "PFD_ROUTER",
-                "patternTitle": "Missense variant (MIS)",
-                "provisional": false
-              },
-              {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [
-                          {
-                            "children": [],
-                            "code": "NUL_PRD_INIT_PROT_IMP",
-                            "dataItems": [
-                              {
-                                "example": "nmd | non_stop_decay | no_nmd | extension",
-                                "key": "decay_pathway",
-                                "path": "proteinConsequencePrediction.workflowPath",
-                                "role": "input"
-                              },
-                              {
-                                "example": "1.0 ⇒ 100% removed (truncation axis)",
-                                "key": "protein_fraction_lost",
-                                "path": "proteinConsequencePrediction.proteinFractionLost",
-                                "role": "input"
-                              },
-                              {
-                                "example": "non-native C-terminal extension",
-                                "key": "extension_length_aa",
-                                "path": "proteinConsequencePrediction.extensionBeyondNativeStop",
-                                "role": "input"
-                              },
-                              {
-                                "example": "routes NMD → with/without rescue",
-                                "key": "alt_met_rescue",
-                                "path": "proteinConsequencePrediction.alternativeStart.rescuePredicted",
-                                "role": "input"
-                              },
-                              {
-                                "example": "SM7 alternative axis (deferred)",
-                                "key": "critical_domain_loss",
-                                "path": "proteinConsequencePrediction.criticalDomainAffected",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Predicted effect of the null VBC on the protein, by decay pathway",
-                            "group": "initial",
-                            "id": "svcv4:NUL_PRD_INIT_PROT_IMP:4.0",
-                            "kind": "leaf",
-                            "label": "Protein-impact spectrum (null)",
-                            "methodType": "protein-impact-spectrum-assessment",
-                            "outputKind": "points",
-                            "parent": "NUL_PRD",
-                            "patternTitle": "VBC protein-impact spectrum (_PROT_IMP) — SM9 frameshift-initial common pattern",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "NUL_PRD_INIT_ALT_START_IMP",
-                            "dataItems": [
-                              {
-                                "example": null,
-                                "key": "alt_start_present",
-                                "path": "proteinConsequencePrediction.alternativeStart.present",
-                                "role": "input"
-                              },
-                              {
-                                "example": "proven | unproven",
-                                "key": "alt_start_proven",
-                                "path": "proteinConsequencePrediction.alternativeStart.experimentalData",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "position_downstream_of_vbc",
-                                "path": "proteinConsequencePrediction.alternativeStart.candidates",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Whether a downstream alternate start codon could rescue the null VBC",
-                            "group": "initial",
-                            "id": "svcv4:NUL_PRD_INIT_ALT_START_IMP:4.0",
-                            "kind": "leaf",
-                            "label": "Alternate start-codon impact (null)",
-                            "methodType": "alt-start-impact-spectrum-assessment",
-                            "outputKind": "points",
-                            "parent": "NUL_PRD",
-                            "patternTitle": "Alternate start-codon impact spectrum (_ALT_START_IMP)",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "NUL_PRD_INIT_ALT_START_FXN",
-                            "dataItems": [
-                              {
-                                "example": "retains function vs full length",
-                                "key": "alt_met_functional_rescue",
-                                "path": "proteinConsequencePrediction.alternativeStart.functional",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "no_plp_between_starts",
-                                "path": "proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Functional data that protein from a downstream in-frame start still works (null)",
-                            "group": "initial",
-                            "id": "svcv4:NUL_PRD_INIT_ALT_START_FXN:4.0",
-                            "kind": "leaf",
-                            "label": "Alt in-frame-start functional rescue (null)",
-                            "methodType": "alt-start-rescue-assessment",
-                            "outputKind": "points",
-                            "parent": "NUL_PRD",
-                            "patternTitle": "Alternate in-frame-start functional rescue (_ALT_START_FXN)",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "NUL_PRD_INIT_MECH_IMP",
-                            "dataItems": [
-                              {
-                                "example": "Established/Likely/Suspected/Uncertain",
-                                "key": "gencc_mechanism",
-                                "path": "evidence:molecularMechanismRecord.confidence",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "region_alteration",
-                                "path": "proteinConsequencePrediction.regionWithSomeEvidenceAffected",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "mechanism_match",
-                                "path": "criticalRegion.mechanismEvidence",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "How the region the null VBC alters relates to the disease mechanism",
-                            "group": "initial",
-                            "id": "svcv4:NUL_PRD_INIT_MECH_IMP:4.0",
-                            "kind": "leaf",
-                            "label": "Molecular-mechanism impact spectrum (null)",
-                            "methodType": "molecular-mechanism-spectrum-assessment",
-                            "outputKind": "points",
-                            "parent": "NUL_PRD",
-                            "patternTitle": "Region alteration on molecular mechanism spectrum (_MECH_IMP)",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "NUL_PRD_EXON_REL",
-                            "dataItems": [
-                              {
-                                "example": "the points being scaled",
-                                "key": "initial_points",
-                                "path": "line:NUL_PRD_INIT.score",
-                                "role": "input"
-                              },
-                              {
-                                "example": "All/Most/Few",
-                                "key": "exon_relevance",
-                                "path": "transcriptRelevance.exonRelevanceTier",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "mane_status",
-                                "path": "transcriptRelevance.maneStatus",
-                                "role": "gate"
-                              },
-                              {
-                                "example": "optional — required when a mechanism type is configured",
-                                "key": "mechanism_type",
-                                "path": "evidence:molecularMechanismRecord.mechanism",
-                                "role": "input"
-                              },
-                              {
-                                "example": "optional — the classification value for that type",
-                                "key": "mechanism_class",
-                                "path": "transcriptRelevance.mechanismClass",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
-                            "group": "adjuster",
-                            "id": "svcv4:NUL_PRD_EXON_REL:4.0",
-                            "kind": "leaf",
-                            "label": "Exon relevance (null)",
-                            "methodType": "exon-relevance-assessment",
-                            "outputKind": "multiplier",
-                            "parent": "NUL_PRD",
-                            "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                            "provisional": true
-                          }
-                        ],
-                        "code": "NUL_PRD",
-                        "dataItems": [],
-                        "depth": 5,
-                        "description": "Null predictive evidence, scaled by exon relevance",
-                        "group": "rollup",
-                        "id": "svcv4:NUL_PRD:4.0",
-                        "kind": "combining",
-                        "label": "Null predictive",
-                        "methodType": "null-predictive-assessment",
-                        "outputKind": "points",
-                        "parent": "NUL_PRD_FXN",
-                        "patternTitle": "Null predictive roll-up (NUL_PRD)",
-                        "provisional": false
-                      },
-                      {
-                        "children": [],
-                        "code": "NUL_FXN",
-                        "dataItems": [
                           {
                             "example": null,
-                            "key": "assay_result",
-                            "path": "functionalAssayResult.result",
-                            "role": "input"
-                          },
-                          {
-                            "example": "OddsPath/MaveDB",
-                            "key": "calibrated_weight",
-                            "path": "functionalAssayResult.calibratedStrength",
+                            "key": "raw_score",
+                            "path": "inSilicoPrediction.score",
                             "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Functional assays of the null VBC",
-                        "group": "module",
-                        "id": "svcv4:NUL_FXN:4.0",
+                        "description": "Missense in-silico predictor — initial predictive points (SM 6, Fig 2). For a missense VBC the analyst selects one ClinGen-approved calibrated predictor in advance; its raw score maps through that tool's calibration table (per_tool_bands) to an initial point value (−4 benign … +4 pathogenic). These points feed MIS_PRD and are then scaled by MIS_PRD_EXON_REL. Missense only. A specialisation may recalibrate a tool's bands, narrow selectable_tools, or pin selected_tool.",
+                        "group": "initial",
+                        "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
                         "kind": "leaf",
-                        "label": "Null functional assay",
-                        "methodType": "functional-assay-assessment",
+                        "label": "In-silico predictor initial points",
+                        "methodType": "insilico-predictor-assessment",
                         "outputKind": "points",
-                        "parent": "NUL_PRD_FXN",
-                        "patternTitle": "Functional assay (generic)",
-                        "provisional": false
-                      }
-                    ],
-                    "code": "NUL_PRD_FXN",
-                    "dataItems": [],
-                    "depth": 4,
-                    "description": "Null predictive + functional evidence, under a combination cap",
-                    "group": "rollup",
-                    "id": "svcv4:NUL_PRD_FXN:4.0",
-                    "kind": "combining",
-                    "label": "Null predictive + functional (combination cap)",
-                    "methodType": "predictive-functional-combination-assessment",
-                    "outputKind": "points",
-                    "parent": "NUL",
-                    "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "NUL_INF",
-                    "dataItems": [
-                      {
-                        "example": "same codon, distinct nucleotide (SM 19)",
-                        "key": "informative_variant",
-                        "path": "informativeVariant.variant",
-                        "role": "input"
-                      },
-                      {
-                        "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
-                        "key": "classification",
-                        "path": "informativeVariant.classification",
-                        "role": "input"
-                      },
-                      {
-                        "example": "same | distinct amino-acid change vs the VBC",
-                        "key": "aa",
-                        "path": "informativeVariant.aminoAcid",
-                        "role": "router"
-                      },
-                      {
-                        "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                        "key": "grantham",
-                        "path": "informativeVariant.grantham",
-                        "role": "input"
-                      },
-                      {
-                        "example": "VBC-level: in a robust deleterious motif (SM 7)",
-                        "key": "motif_qualifying",
-                        "path": "criticalRegion.kind",
-                        "role": "input"
-                      },
-                      {
-                        "example": "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
-                        "key": "star_rating",
-                        "path": "informativeVariant.reviewStatus",
-                        "role": "gate"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Informative variants for a null VBC (SM 19). Provisional: a clinically-significant group (+2/variant, +2 definitive) and a not-significant group (−2/−2), cap ±8 — the null pathway's own groups (per its branches) replace these placeholders.",
-                    "group": "module",
-                    "id": "svcv4:NUL_INF:4.0",
-                    "kind": "leaf",
-                    "label": "Null informative variants",
-                    "methodType": "informative-variants-assessment",
-                    "outputKind": "points",
-                    "parent": "NUL",
-                    "patternTitle": "Informative variants (generic)",
-                    "provisional": false
-                  }
-                ],
-                "code": "NUL",
-                "dataItems": [],
-                "depth": 3,
-                "description": "A null or nonsense VBC",
-                "group": "rollup",
-                "id": "svcv4:NUL:4.0",
-                "kind": "combining",
-                "label": "Null / nonsense variant",
-                "methodType": "null-variant-assessment",
-                "outputKind": "points",
-                "parent": "PFD_ROUTER",
-                "patternTitle": "Null / nonsense variant (NUL)",
-                "provisional": false
-              },
-              {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [
-                          {
-                            "children": [],
-                            "code": "CDS_PRD_INIT_INSILICO",
-                            "dataItems": [
-                              {
-                                "example": "selected from configured set",
-                                "key": "predictor",
-                                "path": "inSilicoPrediction.predictor",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "raw_score",
-                                "path": "inSilicoPrediction.score",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Initial points from one calibrated in-frame indel predictor, chosen in advance",
-                            "group": "initial",
-                            "id": "svcv4:CDS_PRD_INIT_INSILICO:4.0",
-                            "kind": "leaf",
-                            "label": "In-silico indel predictor initial points (CDS)",
-                            "methodType": "insilico-predictor-assessment",
-                            "outputKind": "points",
-                            "parent": "CDS_PRD",
-                            "patternTitle": "In-silico predictor spectrum (tool-agnostic)",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "CDS_PRD_INIT_PROT_IMP",
-                            "dataItems": [
-                              {
-                                "example": "nmd | non_stop_decay | no_nmd | extension",
-                                "key": "decay_pathway",
-                                "path": "proteinConsequencePrediction.workflowPath",
-                                "role": "input"
-                              },
-                              {
-                                "example": "1.0 ⇒ 100% removed (truncation axis)",
-                                "key": "protein_fraction_lost",
-                                "path": "proteinConsequencePrediction.proteinFractionLost",
-                                "role": "input"
-                              },
-                              {
-                                "example": "non-native C-terminal extension",
-                                "key": "extension_length_aa",
-                                "path": "proteinConsequencePrediction.extensionBeyondNativeStop",
-                                "role": "input"
-                              },
-                              {
-                                "example": "routes NMD → with/without rescue",
-                                "key": "alt_met_rescue",
-                                "path": "proteinConsequencePrediction.alternativeStart.rescuePredicted",
-                                "role": "input"
-                              },
-                              {
-                                "example": "SM7 alternative axis (deferred)",
-                                "key": "critical_domain_loss",
-                                "path": "proteinConsequencePrediction.criticalDomainAffected",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Predicted effect of the CDS VBC on the protein, by decay pathway or extension",
-                            "group": "initial",
-                            "id": "svcv4:CDS_PRD_INIT_PROT_IMP:4.0",
-                            "kind": "leaf",
-                            "label": "Protein-impact spectrum (CDS)",
-                            "methodType": "protein-impact-spectrum-assessment",
-                            "outputKind": "points",
-                            "parent": "CDS_PRD",
-                            "patternTitle": "VBC protein-impact spectrum (_PROT_IMP) — SM9 frameshift-initial common pattern",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "CDS_PRD_INIT_ALT_START_IMP",
-                            "dataItems": [
-                              {
-                                "example": null,
-                                "key": "alt_start_present",
-                                "path": "proteinConsequencePrediction.alternativeStart.present",
-                                "role": "input"
-                              },
-                              {
-                                "example": "proven | unproven",
-                                "key": "alt_start_proven",
-                                "path": "proteinConsequencePrediction.alternativeStart.experimentalData",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "position_downstream_of_vbc",
-                                "path": "proteinConsequencePrediction.alternativeStart.candidates",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Whether a downstream alternate start codon could rescue the CDS VBC",
-                            "group": "initial",
-                            "id": "svcv4:CDS_PRD_INIT_ALT_START_IMP:4.0",
-                            "kind": "leaf",
-                            "label": "Alternate start-codon impact (CDS)",
-                            "methodType": "alt-start-impact-spectrum-assessment",
-                            "outputKind": "points",
-                            "parent": "CDS_PRD",
-                            "patternTitle": "Alternate start-codon impact spectrum (_ALT_START_IMP)",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "CDS_PRD_INIT_ALT_START_FXN",
-                            "dataItems": [
-                              {
-                                "example": "retains function vs full length",
-                                "key": "alt_met_functional_rescue",
-                                "path": "proteinConsequencePrediction.alternativeStart.functional",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "no_plp_between_starts",
-                                "path": "proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Functional data that protein from a downstream in-frame start still works (CDS)",
-                            "group": "initial",
-                            "id": "svcv4:CDS_PRD_INIT_ALT_START_FXN:4.0",
-                            "kind": "leaf",
-                            "label": "Alt in-frame-start functional rescue (CDS)",
-                            "methodType": "alt-start-rescue-assessment",
-                            "outputKind": "points",
-                            "parent": "CDS_PRD",
-                            "patternTitle": "Alternate in-frame-start functional rescue (_ALT_START_FXN)",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "CDS_PRD_INIT_MECH_IMP",
-                            "dataItems": [
-                              {
-                                "example": "Established/Likely/Suspected/Uncertain",
-                                "key": "gencc_mechanism",
-                                "path": "evidence:molecularMechanismRecord.confidence",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "region_alteration",
-                                "path": "proteinConsequencePrediction.regionWithSomeEvidenceAffected",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "mechanism_match",
-                                "path": "criticalRegion.mechanismEvidence",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "How the region the CDS VBC alters relates to the disease mechanism",
-                            "group": "initial",
-                            "id": "svcv4:CDS_PRD_INIT_MECH_IMP:4.0",
-                            "kind": "leaf",
-                            "label": "Molecular-mechanism impact spectrum (CDS)",
-                            "methodType": "molecular-mechanism-spectrum-assessment",
-                            "outputKind": "points",
-                            "parent": "CDS_PRD",
-                            "patternTitle": "Region alteration on molecular mechanism spectrum (_MECH_IMP)",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "CDS_PRD_EXON_REL",
-                            "dataItems": [
-                              {
-                                "example": "the points being scaled",
-                                "key": "initial_points",
-                                "path": "line:CDS_PRD_INIT.score",
-                                "role": "input"
-                              },
-                              {
-                                "example": "All/Most/Few",
-                                "key": "exon_relevance",
-                                "path": "transcriptRelevance.exonRelevanceTier",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "mane_status",
-                                "path": "transcriptRelevance.maneStatus",
-                                "role": "gate"
-                              },
-                              {
-                                "example": "optional — required when a mechanism type is configured",
-                                "key": "mechanism_type",
-                                "path": "evidence:molecularMechanismRecord.mechanism",
-                                "role": "input"
-                              },
-                              {
-                                "example": "optional — the classification value for that type",
-                                "key": "mechanism_class",
-                                "path": "transcriptRelevance.mechanismClass",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
-                            "group": "adjuster",
-                            "id": "svcv4:CDS_PRD_EXON_REL:4.0",
-                            "kind": "leaf",
-                            "label": "Exon relevance (CDS)",
-                            "methodType": "exon-relevance-assessment",
-                            "outputKind": "multiplier",
-                            "parent": "CDS_PRD",
-                            "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                            "provisional": true
-                          }
-                        ],
-                        "code": "CDS_PRD",
-                        "dataItems": [],
-                        "depth": 5,
-                        "description": "Coding-sequence prediction, scaled by exon relevance",
-                        "group": "rollup",
-                        "id": "svcv4:CDS_PRD:4.0",
-                        "kind": "combining",
-                        "label": "Coding-sequence prediction",
-                        "methodType": "coding-sequence-prediction-assessment",
-                        "outputKind": "points",
-                        "parent": "CDS_PRD_FXN",
-                        "patternTitle": "Coding-sequence prediction (CDS_PRD)",
-                        "provisional": false
-                      },
-                      {
-                        "children": [],
-                        "code": "CDS_FXN",
-                        "dataItems": [
-                          {
-                            "example": null,
-                            "key": "assay_result",
-                            "path": "functionalAssayResult.result",
-                            "role": "input"
-                          },
-                          {
-                            "example": "OddsPath/MaveDB",
-                            "key": "calibrated_weight",
-                            "path": "functionalAssayResult.calibratedStrength",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Functional assays of the CDS VBC",
-                        "group": "module",
-                        "id": "svcv4:CDS_FXN:4.0",
-                        "kind": "leaf",
-                        "label": "CDS functional assay",
-                        "methodType": "functional-assay-assessment",
-                        "outputKind": "points",
-                        "parent": "CDS_PRD_FXN",
-                        "patternTitle": "Functional assay (generic)",
-                        "provisional": false
-                      }
-                    ],
-                    "code": "CDS_PRD_FXN",
-                    "dataItems": [],
-                    "depth": 4,
-                    "description": "CDS predictive + functional evidence, under a combination cap",
-                    "group": "rollup",
-                    "id": "svcv4:CDS_PRD_FXN:4.0",
-                    "kind": "combining",
-                    "label": "CDS predictive + functional (combination cap)",
-                    "methodType": "predictive-functional-combination-assessment",
-                    "outputKind": "points",
-                    "parent": "CDS",
-                    "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "CDS_INF",
-                    "dataItems": [
-                      {
-                        "example": "same codon, distinct nucleotide (SM 19)",
-                        "key": "informative_variant",
-                        "path": "informativeVariant.variant",
-                        "role": "input"
-                      },
-                      {
-                        "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
-                        "key": "classification",
-                        "path": "informativeVariant.classification",
-                        "role": "input"
-                      },
-                      {
-                        "example": "same | distinct amino-acid change vs the VBC",
-                        "key": "aa",
-                        "path": "informativeVariant.aminoAcid",
-                        "role": "router"
-                      },
-                      {
-                        "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                        "key": "grantham",
-                        "path": "informativeVariant.grantham",
-                        "role": "input"
-                      },
-                      {
-                        "example": "VBC-level: in a robust deleterious motif (SM 7)",
-                        "key": "motif_qualifying",
-                        "path": "criticalRegion.kind",
-                        "role": "input"
-                      },
-                      {
-                        "example": "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
-                        "key": "star_rating",
-                        "path": "informativeVariant.reviewStatus",
-                        "role": "gate"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Informative variants for a coding-sequence VBC (SM 19). Provisional clinically-significant (+2/+2) and not-significant (−2/−2) groups, cap ±8 — CDS is multi-origin, so its real groups are branch-scoped (see the variant-impact pathways reference).",
-                    "group": "module",
-                    "id": "svcv4:CDS_INF:4.0",
-                    "kind": "leaf",
-                    "label": "CDS informative variants",
-                    "methodType": "informative-variants-assessment",
-                    "outputKind": "points",
-                    "parent": "CDS",
-                    "patternTitle": "Informative variants (generic)",
-                    "provisional": false
-                  }
-                ],
-                "code": "CDS",
-                "dataItems": [],
-                "depth": 3,
-                "description": "A coding-sequence VBC",
-                "group": "rollup",
-                "id": "svcv4:CDS:4.0",
-                "kind": "combining",
-                "label": "Coding-sequence variant",
-                "methodType": "coding-sequence-variant-assessment",
-                "outputKind": "points",
-                "parent": "PFD_ROUTER",
-                "patternTitle": "Coding-sequence variant (CDS)",
-                "provisional": false
-              },
-              {
-                "children": [
-                  {
-                    "children": [
-                      {
-                        "children": [
-                          {
-                            "children": [
-                              {
-                                "children": [],
-                                "code": "SPL_PRD_INIT_SPLICE",
-                                "dataItems": [
-                                  {
-                                    "example": "SpliceAI Δ 0.82",
-                                    "key": "splice_prediction",
-                                    "path": "splicePrediction.scores",
-                                    "role": "input"
-                                  }
-                                ],
-                                "depth": 7,
-                                "description": "A calibrated splice predictor's estimate of the VBC's effect on splicing",
-                                "group": "initial",
-                                "id": "svcv4:SPL_PRD_INIT_SPLICE:4.0",
-                                "kind": "leaf",
-                                "label": "Splice-prediction spectrum",
-                                "methodType": "splice-prediction-assessment",
-                                "outputKind": "points",
-                                "parent": "SPL_PRD",
-                                "patternTitle": "Splice prediction",
-                                "provisional": true
-                              },
-                              {
-                                "children": [],
-                                "code": "SPL_PRD_INIT_MECH_IMP",
-                                "dataItems": [
-                                  {
-                                    "example": "Established/Likely/Suspected/Uncertain",
-                                    "key": "gencc_mechanism",
-                                    "path": "evidence:molecularMechanismRecord.confidence",
-                                    "role": "input"
-                                  },
-                                  {
-                                    "example": null,
-                                    "key": "region_alteration",
-                                    "path": "proteinConsequencePrediction.regionWithSomeEvidenceAffected",
-                                    "role": "input"
-                                  },
-                                  {
-                                    "example": null,
-                                    "key": "mechanism_match",
-                                    "path": "criticalRegion.mechanismEvidence",
-                                    "role": "input"
-                                  }
-                                ],
-                                "depth": 7,
-                                "description": "How the region the splice VBC alters relates to the disease mechanism",
-                                "group": "initial",
-                                "id": "svcv4:SPL_PRD_INIT_MECH_IMP:4.0",
-                                "kind": "leaf",
-                                "label": "Molecular-mechanism impact spectrum (splice)",
-                                "methodType": "molecular-mechanism-spectrum-assessment",
-                                "outputKind": "points",
-                                "parent": "SPL_PRD",
-                                "patternTitle": "Region alteration on molecular mechanism spectrum (_MECH_IMP)",
-                                "provisional": true
-                              },
-                              {
-                                "children": [],
-                                "code": "SPL_PRD_EXON_REL",
-                                "dataItems": [
-                                  {
-                                    "example": "the points being scaled",
-                                    "key": "initial_points",
-                                    "path": "line:SPL_PRD_INIT.score",
-                                    "role": "input"
-                                  },
-                                  {
-                                    "example": "All/Most/Few",
-                                    "key": "exon_relevance",
-                                    "path": "transcriptRelevance.exonRelevanceTier",
-                                    "role": "input"
-                                  },
-                                  {
-                                    "example": null,
-                                    "key": "mane_status",
-                                    "path": "transcriptRelevance.maneStatus",
-                                    "role": "gate"
-                                  },
-                                  {
-                                    "example": "optional — required when a mechanism type is configured",
-                                    "key": "mechanism_type",
-                                    "path": "evidence:molecularMechanismRecord.mechanism",
-                                    "role": "input"
-                                  },
-                                  {
-                                    "example": "optional — the classification value for that type",
-                                    "key": "mechanism_class",
-                                    "path": "transcriptRelevance.mechanismClass",
-                                    "role": "input"
-                                  }
-                                ],
-                                "depth": 7,
-                                "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
-                                "group": "adjuster",
-                                "id": "svcv4:SPL_PRD_EXON_REL:4.0",
-                                "kind": "leaf",
-                                "label": "Exon relevance (splice)",
-                                "methodType": "exon-relevance-assessment",
-                                "outputKind": "multiplier",
-                                "parent": "SPL_PRD",
-                                "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                                "provisional": true
-                              }
-                            ],
-                            "code": "SPL_PRD",
-                            "dataItems": [],
-                            "depth": 6,
-                            "description": "Splice predictive evidence, scaled by exon relevance",
-                            "group": "rollup",
-                            "id": "svcv4:SPL_PRD:4.0",
-                            "kind": "combining",
-                            "label": "Splice predictive",
-                            "methodType": "splice-predictive-assessment",
-                            "outputKind": "points",
-                            "parent": "SPL_PRD_SPA",
-                            "patternTitle": "Splice predictive roll-up (SPL_PRD)",
-                            "provisional": false
-                          },
-                          {
-                            "children": [],
-                            "code": "SPL_SPA",
-                            "dataItems": [
-                              {
-                                "example": null,
-                                "key": "aberrant_product_level",
-                                "path": "spliceAssayResult.aberrantProductLevel",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "RNA or minigene assays of the VBC's effect on splicing",
-                            "group": "module",
-                            "id": "svcv4:SPL_SPA:4.0",
-                            "kind": "leaf",
-                            "label": "Splice assay",
-                            "methodType": "splice-assay-assessment",
-                            "outputKind": "points",
-                            "parent": "SPL_PRD_SPA",
-                            "patternTitle": "Splice assay",
-                            "provisional": false
-                          }
-                        ],
-                        "code": "SPL_PRD_SPA",
-                        "dataItems": [],
-                        "depth": 5,
-                        "description": "Splice prediction + splice assay, under a combination cap",
-                        "group": "rollup",
-                        "id": "svcv4:SPL_PRD_SPA:4.0",
-                        "kind": "combining",
-                        "label": "Splice prediction + assay (combination cap)",
-                        "methodType": "predictive-spliceassay-combination-assessment",
-                        "outputKind": "points",
-                        "parent": "SPL_PRD_SPA_FXN",
-                        "patternTitle": "Splice prediction + assay combination cap (SPL_PRD_SPA)",
+                        "parent": "MIS_PRD",
+                        "patternTitle": "In-silico predictor spectrum (tool-agnostic)",
                         "provisional": true
                       },
                       {
                         "children": [],
-                        "code": "SPL_FXN",
+                        "code": "MIS_PRD_EXON_REL",
                         "dataItems": [
                           {
-                            "example": null,
-                            "key": "assay_result",
-                            "path": "functionalAssayResult.result",
+                            "example": "the points being scaled",
+                            "key": "initial_points",
+                            "path": "line:MIS_PRD_INIT_INSILICO.score",
                             "role": "input"
                           },
                           {
-                            "example": "OddsPath/MaveDB",
-                            "key": "calibrated_weight",
-                            "path": "functionalAssayResult.calibratedStrength",
+                            "example": "All/Most/Few",
+                            "key": "exon_relevance",
+                            "path": "transcriptRelevance.exonRelevanceTier",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "mane_status",
+                            "path": "transcriptRelevance.maneStatus",
+                            "role": "gate"
+                          },
+                          {
+                            "example": "optional — required when a mechanism type is configured",
+                            "key": "mechanism_type",
+                            "path": "evidence:molecularMechanismRecord.mechanism",
+                            "role": "input"
+                          },
+                          {
+                            "example": "optional — the classification value for that type",
+                            "key": "mechanism_class",
+                            "path": "transcriptRelevance.mechanismClass",
                             "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Functional assays of the splice VBC's protein",
-                        "group": "module",
-                        "id": "svcv4:SPL_FXN:4.0",
+                        "description": "Exon relevance (missense) — a multiplier (SM 6, Fig 2 matrix) scaling the initial predictive points by how many clinically-relevant transcripts contain the exon(s) harbouring the VBC: All=1.0, Most=0.5, Few=0.0. MIS_PRD = MIS_PRD_INIT × this multiplier. Missense configures NO mechanism type (predictors already capture mechanism); only_positive scales positive points only. A specialisation may re-weight the tiers.",
+                        "group": "adjuster",
+                        "id": "svcv4:MIS_PRD_EXON_REL:4.0",
                         "kind": "leaf",
-                        "label": "Splice functional assay",
-                        "methodType": "functional-assay-assessment",
-                        "outputKind": "points",
-                        "parent": "SPL_PRD_SPA_FXN",
-                        "patternTitle": "Functional assay (generic)",
-                        "provisional": false
+                        "label": "Exon relevance (missense)",
+                        "methodType": "exon-relevance-assessment",
+                        "outputKind": "multiplier",
+                        "parent": "MIS_PRD",
+                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
+                        "provisional": true
                       }
                     ],
-                    "code": "SPL_PRD_SPA_FXN",
+                    "code": "MIS_PRD",
                     "dataItems": [],
                     "depth": 4,
-                    "description": "Splice prediction + splice assay + functional evidence, under a combination cap",
+                    "description": "Single-AA-change prediction, scaled by exon relevance",
                     "group": "rollup",
-                    "id": "svcv4:SPL_PRD_SPA_FXN:4.0",
+                    "id": "svcv4:MIS_PRD:4.0",
                     "kind": "combining",
-                    "label": "Splice (pred+assay) + functional (combination cap)",
-                    "methodType": "predictive-functional-combination-assessment",
+                    "label": "Single-AA-change prediction",
+                    "methodType": "single-aa-change-prediction-assessment",
                     "outputKind": "points",
-                    "parent": "SPL",
-                    "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                    "provisional": true
+                    "parent": "MIS_PRD_FXN",
+                    "patternTitle": "Single-AA-change prediction (MIS_PRD)",
+                    "provisional": false
                   },
                   {
                     "children": [],
-                    "code": "SPL_INF",
+                    "code": "MIS_FXN",
                     "dataItems": [
                       {
-                        "example": "same codon, distinct nucleotide (SM 19)",
-                        "key": "informative_variant",
-                        "path": "informativeVariant.variant",
+                        "example": null,
+                        "key": "assay_result",
+                        "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
-                        "key": "classification",
-                        "path": "informativeVariant.classification",
+                        "example": "OddsPath/MaveDB",
+                        "key": "calibrated_weight",
+                        "path": "functionalAssayResult.calibratedStrength",
                         "role": "input"
-                      },
-                      {
-                        "example": "same | distinct amino-acid change vs the VBC",
-                        "key": "aa",
-                        "path": "informativeVariant.aminoAcid",
-                        "role": "router"
-                      },
-                      {
-                        "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                        "key": "grantham",
-                        "path": "informativeVariant.grantham",
-                        "role": "input"
-                      },
-                      {
-                        "example": "VBC-level: in a robust deleterious motif (SM 7)",
-                        "key": "motif_qualifying",
-                        "path": "criticalRegion.kind",
-                        "role": "input"
-                      },
-                      {
-                        "example": "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
-                        "key": "star_rating",
-                        "path": "informativeVariant.reviewStatus",
-                        "role": "gate"
                       }
                     ],
                     "depth": 4,
-                    "description": "Informative variants for a splice VBC (SM 19). Provisional clinically-significant (+2/+2) and not-significant (−2/−2) groups, cap ±8 — the splice pathway's own rules (e.g. c.123+1G>A informs a c.123+2T>A VBC) replace these placeholders.",
+                    "description": "Functional assays of the missense VBC",
                     "group": "module",
-                    "id": "svcv4:SPL_INF:4.0",
+                    "id": "svcv4:MIS_FXN:4.0",
                     "kind": "leaf",
-                    "label": "Splice informative variants",
-                    "methodType": "informative-variants-assessment",
+                    "label": "Missense functional assay",
+                    "methodType": "functional-assay-assessment",
                     "outputKind": "points",
-                    "parent": "SPL",
-                    "patternTitle": "Informative variants (generic)",
+                    "parent": "MIS_PRD_FXN",
+                    "patternTitle": "Functional assay (generic)",
                     "provisional": false
                   }
                 ],
-                "code": "SPL",
+                "code": "MIS_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "A splice VBC",
+                "description": "Missense predictive + functional evidence, under a combination cap",
                 "group": "rollup",
-                "id": "svcv4:SPL:4.0",
+                "id": "svcv4:MIS_PRD_FXN:4.0",
                 "kind": "combining",
-                "label": "Splice variant",
-                "methodType": "splice-variant-assessment",
+                "label": "Missense predictive + functional (combination cap)",
+                "methodType": "predictive-functional-combination-assessment",
                 "outputKind": "points",
-                "parent": "PFD_ROUTER",
-                "patternTitle": "Splice variant (SPL)",
+                "parent": "MIS",
+                "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
+                "provisional": false
+              },
+              {
+                "children": [],
+                "code": "MIS_INF",
+                "dataItems": [
+                  {
+                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "key": "informative_variant",
+                    "path": "informativeVariant.variant",
+                    "role": "input"
+                  },
+                  {
+                    "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
+                    "key": "classification",
+                    "path": "informativeVariant.classification",
+                    "role": "input"
+                  },
+                  {
+                    "example": "same | distinct amino-acid change vs the VBC",
+                    "key": "aa",
+                    "path": "informativeVariant.aminoAcid",
+                    "role": "router"
+                  },
+                  {
+                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
+                    "key": "grantham",
+                    "path": "informativeVariant.grantham",
+                    "role": "input"
+                  },
+                  {
+                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
+                    "key": "motif_qualifying",
+                    "path": "criticalRegion.kind",
+                    "role": "input"
+                  },
+                  {
+                    "example": "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
+                    "key": "star_rating",
+                    "path": "informativeVariant.reviewStatus",
+                    "role": "gate"
+                  }
+                ],
+                "depth": 3,
+                "description": "Informative variants for a missense VBC (SM 19). A distinct ranked variant at the SAME codon (different nucleotide, ≥ 3-star / expert panel) joins one of five groups by clinical significance, same/distinct AA, and the Grantham difference (VBC−INF): (a) clin-sig same-AA +2 (b) clin-sig distinct-AA, VBC−INF≥0 +1 (c) not-sig distinct-AA, VBC−INF≤0 −1 (d) not-sig same-AA −2 (e) other 0. Each group scores count×points, +an equal 'definitive' bonus if it holds a Path (or Benign) call; sums add, cap ±8. A VBC in a robust deleterious motif (SM 7, motif_qualifying) awards +2 once as a virtual group-b P — only when there are no P/LP and no benign informative variants. No qualifying variants (and no motif) → MIS_INF_ND.",
+                "group": "module",
+                "id": "svcv4:MIS_INF:4.0",
+                "kind": "leaf",
+                "label": "Missense informative variants",
+                "methodType": "informative-variants-assessment",
+                "outputKind": "points",
+                "parent": "MIS",
+                "patternTitle": "Informative variants (generic)",
                 "provisional": false
               }
             ],
-            "code": "PFD_ROUTER",
-            "dataItems": [
+            "code": "MIS",
+            "dataItems": [],
+            "depth": 2,
+            "description": "A missense VBC",
+            "group": "rollup",
+            "id": "svcv4:MIS:4.0",
+            "kind": "combining",
+            "label": "Missense variant",
+            "methodType": "missense-variant-assessment",
+            "outputKind": "points",
+            "parent": "PFD",
+            "patternTitle": "Missense variant (MIS)",
+            "provisional": false
+          },
+          {
+            "children": [
               {
-                "example": "VBC molecular_consequence, e.g. MISSENSE",
-                "key": "variant_type",
-                "path": "variantConsequence.molecularConsequence",
-                "role": "router"
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "code": "NUL_PRD_INIT_PROT_IMP",
+                        "dataItems": [
+                          {
+                            "example": "nmd | non_stop_decay | no_nmd | extension",
+                            "key": "decay_pathway",
+                            "path": "proteinConsequencePrediction.workflowPath",
+                            "role": "input"
+                          },
+                          {
+                            "example": "1.0 ⇒ 100% removed (truncation axis)",
+                            "key": "protein_fraction_lost",
+                            "path": "proteinConsequencePrediction.proteinFractionLost",
+                            "role": "input"
+                          },
+                          {
+                            "example": "non-native C-terminal extension",
+                            "key": "extension_length_aa",
+                            "path": "proteinConsequencePrediction.extensionBeyondNativeStop",
+                            "role": "input"
+                          },
+                          {
+                            "example": "routes NMD → with/without rescue",
+                            "key": "alt_met_rescue",
+                            "path": "proteinConsequencePrediction.alternativeStart.rescuePredicted",
+                            "role": "input"
+                          },
+                          {
+                            "example": "SM7 alternative axis (deferred)",
+                            "key": "critical_domain_loss",
+                            "path": "proteinConsequencePrediction.criticalDomainAffected",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Predicted effect of the null VBC on the protein, by decay pathway",
+                        "group": "initial",
+                        "id": "svcv4:NUL_PRD_INIT_PROT_IMP:4.0",
+                        "kind": "leaf",
+                        "label": "Protein-impact spectrum (null)",
+                        "methodType": "protein-impact-spectrum-assessment",
+                        "outputKind": "points",
+                        "parent": "NUL_PRD",
+                        "patternTitle": "VBC protein-impact spectrum (_PROT_IMP) — SM9 frameshift-initial common pattern",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "NUL_PRD_INIT_ALT_START_IMP",
+                        "dataItems": [
+                          {
+                            "example": null,
+                            "key": "alt_start_present",
+                            "path": "proteinConsequencePrediction.alternativeStart.present",
+                            "role": "input"
+                          },
+                          {
+                            "example": "proven | unproven",
+                            "key": "alt_start_proven",
+                            "path": "proteinConsequencePrediction.alternativeStart.experimentalData",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "position_downstream_of_vbc",
+                            "path": "proteinConsequencePrediction.alternativeStart.candidates",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Whether a downstream alternate start codon could rescue the null VBC",
+                        "group": "initial",
+                        "id": "svcv4:NUL_PRD_INIT_ALT_START_IMP:4.0",
+                        "kind": "leaf",
+                        "label": "Alternate start-codon impact (null)",
+                        "methodType": "alt-start-impact-spectrum-assessment",
+                        "outputKind": "points",
+                        "parent": "NUL_PRD",
+                        "patternTitle": "Alternate start-codon impact spectrum (_ALT_START_IMP)",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "NUL_PRD_INIT_ALT_START_FXN",
+                        "dataItems": [
+                          {
+                            "example": "retains function vs full length",
+                            "key": "alt_met_functional_rescue",
+                            "path": "proteinConsequencePrediction.alternativeStart.functional",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "no_plp_between_starts",
+                            "path": "proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Functional data that protein from a downstream in-frame start still works (null)",
+                        "group": "initial",
+                        "id": "svcv4:NUL_PRD_INIT_ALT_START_FXN:4.0",
+                        "kind": "leaf",
+                        "label": "Alt in-frame-start functional rescue (null)",
+                        "methodType": "alt-start-rescue-assessment",
+                        "outputKind": "points",
+                        "parent": "NUL_PRD",
+                        "patternTitle": "Alternate in-frame-start functional rescue (_ALT_START_FXN)",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "NUL_PRD_INIT_MECH_IMP",
+                        "dataItems": [
+                          {
+                            "example": "Established/Likely/Suspected/Uncertain",
+                            "key": "gencc_mechanism",
+                            "path": "evidence:molecularMechanismRecord.confidence",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "region_alteration",
+                            "path": "proteinConsequencePrediction.regionWithSomeEvidenceAffected",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "mechanism_match",
+                            "path": "criticalRegion.mechanismEvidence",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "How the region the null VBC alters relates to the disease mechanism",
+                        "group": "initial",
+                        "id": "svcv4:NUL_PRD_INIT_MECH_IMP:4.0",
+                        "kind": "leaf",
+                        "label": "Molecular-mechanism impact spectrum (null)",
+                        "methodType": "molecular-mechanism-spectrum-assessment",
+                        "outputKind": "points",
+                        "parent": "NUL_PRD",
+                        "patternTitle": "Region alteration on molecular mechanism spectrum (_MECH_IMP)",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "NUL_PRD_EXON_REL",
+                        "dataItems": [
+                          {
+                            "example": "the points being scaled",
+                            "key": "initial_points",
+                            "path": "line:NUL_PRD_INIT.score",
+                            "role": "input"
+                          },
+                          {
+                            "example": "All/Most/Few",
+                            "key": "exon_relevance",
+                            "path": "transcriptRelevance.exonRelevanceTier",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "mane_status",
+                            "path": "transcriptRelevance.maneStatus",
+                            "role": "gate"
+                          },
+                          {
+                            "example": "optional — required when a mechanism type is configured",
+                            "key": "mechanism_type",
+                            "path": "evidence:molecularMechanismRecord.mechanism",
+                            "role": "input"
+                          },
+                          {
+                            "example": "optional — the classification value for that type",
+                            "key": "mechanism_class",
+                            "path": "transcriptRelevance.mechanismClass",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                        "group": "adjuster",
+                        "id": "svcv4:NUL_PRD_EXON_REL:4.0",
+                        "kind": "leaf",
+                        "label": "Exon relevance (null)",
+                        "methodType": "exon-relevance-assessment",
+                        "outputKind": "multiplier",
+                        "parent": "NUL_PRD",
+                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
+                        "provisional": true
+                      }
+                    ],
+                    "code": "NUL_PRD",
+                    "dataItems": [],
+                    "depth": 4,
+                    "description": "Null predictive evidence, scaled by exon relevance",
+                    "group": "rollup",
+                    "id": "svcv4:NUL_PRD:4.0",
+                    "kind": "combining",
+                    "label": "Null predictive",
+                    "methodType": "null-predictive-assessment",
+                    "outputKind": "points",
+                    "parent": "NUL_PRD_FXN",
+                    "patternTitle": "Null predictive roll-up (NUL_PRD)",
+                    "provisional": false
+                  },
+                  {
+                    "children": [],
+                    "code": "NUL_FXN",
+                    "dataItems": [
+                      {
+                        "example": null,
+                        "key": "assay_result",
+                        "path": "functionalAssayResult.result",
+                        "role": "input"
+                      },
+                      {
+                        "example": "OddsPath/MaveDB",
+                        "key": "calibrated_weight",
+                        "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Functional assays of the null VBC",
+                    "group": "module",
+                    "id": "svcv4:NUL_FXN:4.0",
+                    "kind": "leaf",
+                    "label": "Null functional assay",
+                    "methodType": "functional-assay-assessment",
+                    "outputKind": "points",
+                    "parent": "NUL_PRD_FXN",
+                    "patternTitle": "Functional assay (generic)",
+                    "provisional": false
+                  }
+                ],
+                "code": "NUL_PRD_FXN",
+                "dataItems": [],
+                "depth": 3,
+                "description": "Null predictive + functional evidence, under a combination cap",
+                "group": "rollup",
+                "id": "svcv4:NUL_PRD_FXN:4.0",
+                "kind": "combining",
+                "label": "Null predictive + functional (combination cap)",
+                "methodType": "predictive-functional-combination-assessment",
+                "outputKind": "points",
+                "parent": "NUL",
+                "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
+                "provisional": false
+              },
+              {
+                "children": [],
+                "code": "NUL_INF",
+                "dataItems": [
+                  {
+                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "key": "informative_variant",
+                    "path": "informativeVariant.variant",
+                    "role": "input"
+                  },
+                  {
+                    "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
+                    "key": "classification",
+                    "path": "informativeVariant.classification",
+                    "role": "input"
+                  },
+                  {
+                    "example": "same | distinct amino-acid change vs the VBC",
+                    "key": "aa",
+                    "path": "informativeVariant.aminoAcid",
+                    "role": "router"
+                  },
+                  {
+                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
+                    "key": "grantham",
+                    "path": "informativeVariant.grantham",
+                    "role": "input"
+                  },
+                  {
+                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
+                    "key": "motif_qualifying",
+                    "path": "criticalRegion.kind",
+                    "role": "input"
+                  },
+                  {
+                    "example": "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
+                    "key": "star_rating",
+                    "path": "informativeVariant.reviewStatus",
+                    "role": "gate"
+                  }
+                ],
+                "depth": 3,
+                "description": "Informative variants for a null VBC (SM 19). Provisional: a clinically-significant group (+2/variant, +2 definitive) and a not-significant group (−2/−2), cap ±8 — the null pathway's own groups (per its branches) replace these placeholders.",
+                "group": "module",
+                "id": "svcv4:NUL_INF:4.0",
+                "kind": "leaf",
+                "label": "Null informative variants",
+                "methodType": "informative-variants-assessment",
+                "outputKind": "points",
+                "parent": "NUL",
+                "patternTitle": "Informative variants (generic)",
+                "provisional": false
               }
             ],
+            "code": "NUL",
+            "dataItems": [],
             "depth": 2,
-            "description": "Selects the PFD variant-impact family from the VBC molecular consequence (VBC.molecular_consequence). MISSENSE → MIS; SPLICE/INTRONIC/SYNONYMOUS → SPL; INFRAME_INDEL → CDS; the remaining LoF-type consequences route to a candidate {NUL, CDS} set that the variant-type workflow's own branch (NMD / non-stop decay / alt-start / whole-gene) resolves to one lane. Provisional modeling node — the routing is implicit in the SM flow diagrams, not an official SVCv4 code.",
-            "group": "router",
-            "id": "svcv4:PFD_ROUTER:4.0",
+            "description": "A null or nonsense VBC",
+            "group": "rollup",
+            "id": "svcv4:NUL:4.0",
             "kind": "combining",
-            "label": "Variant-impact router",
-            "methodType": "variant-impact-router",
-            "outputKind": "route",
+            "label": "Null / nonsense variant",
+            "methodType": "null-variant-assessment",
+            "outputKind": "points",
             "parent": "PFD",
-            "patternTitle": "Variant-impact router (PFD family selection)",
-            "provisional": true
+            "patternTitle": "Null / nonsense variant (NUL)",
+            "provisional": false
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "code": "CDS_PRD_INIT_INSILICO",
+                        "dataItems": [
+                          {
+                            "example": "selected from configured set",
+                            "key": "predictor",
+                            "path": "inSilicoPrediction.predictor",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "raw_score",
+                            "path": "inSilicoPrediction.score",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Initial points from one calibrated in-frame indel predictor, chosen in advance",
+                        "group": "initial",
+                        "id": "svcv4:CDS_PRD_INIT_INSILICO:4.0",
+                        "kind": "leaf",
+                        "label": "In-silico indel predictor initial points (CDS)",
+                        "methodType": "insilico-predictor-assessment",
+                        "outputKind": "points",
+                        "parent": "CDS_PRD",
+                        "patternTitle": "In-silico predictor spectrum (tool-agnostic)",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "CDS_PRD_INIT_PROT_IMP",
+                        "dataItems": [
+                          {
+                            "example": "nmd | non_stop_decay | no_nmd | extension",
+                            "key": "decay_pathway",
+                            "path": "proteinConsequencePrediction.workflowPath",
+                            "role": "input"
+                          },
+                          {
+                            "example": "1.0 ⇒ 100% removed (truncation axis)",
+                            "key": "protein_fraction_lost",
+                            "path": "proteinConsequencePrediction.proteinFractionLost",
+                            "role": "input"
+                          },
+                          {
+                            "example": "non-native C-terminal extension",
+                            "key": "extension_length_aa",
+                            "path": "proteinConsequencePrediction.extensionBeyondNativeStop",
+                            "role": "input"
+                          },
+                          {
+                            "example": "routes NMD → with/without rescue",
+                            "key": "alt_met_rescue",
+                            "path": "proteinConsequencePrediction.alternativeStart.rescuePredicted",
+                            "role": "input"
+                          },
+                          {
+                            "example": "SM7 alternative axis (deferred)",
+                            "key": "critical_domain_loss",
+                            "path": "proteinConsequencePrediction.criticalDomainAffected",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Predicted effect of the CDS VBC on the protein, by decay pathway or extension",
+                        "group": "initial",
+                        "id": "svcv4:CDS_PRD_INIT_PROT_IMP:4.0",
+                        "kind": "leaf",
+                        "label": "Protein-impact spectrum (CDS)",
+                        "methodType": "protein-impact-spectrum-assessment",
+                        "outputKind": "points",
+                        "parent": "CDS_PRD",
+                        "patternTitle": "VBC protein-impact spectrum (_PROT_IMP) — SM9 frameshift-initial common pattern",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "CDS_PRD_INIT_ALT_START_IMP",
+                        "dataItems": [
+                          {
+                            "example": null,
+                            "key": "alt_start_present",
+                            "path": "proteinConsequencePrediction.alternativeStart.present",
+                            "role": "input"
+                          },
+                          {
+                            "example": "proven | unproven",
+                            "key": "alt_start_proven",
+                            "path": "proteinConsequencePrediction.alternativeStart.experimentalData",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "position_downstream_of_vbc",
+                            "path": "proteinConsequencePrediction.alternativeStart.candidates",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Whether a downstream alternate start codon could rescue the CDS VBC",
+                        "group": "initial",
+                        "id": "svcv4:CDS_PRD_INIT_ALT_START_IMP:4.0",
+                        "kind": "leaf",
+                        "label": "Alternate start-codon impact (CDS)",
+                        "methodType": "alt-start-impact-spectrum-assessment",
+                        "outputKind": "points",
+                        "parent": "CDS_PRD",
+                        "patternTitle": "Alternate start-codon impact spectrum (_ALT_START_IMP)",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "CDS_PRD_INIT_ALT_START_FXN",
+                        "dataItems": [
+                          {
+                            "example": "retains function vs full length",
+                            "key": "alt_met_functional_rescue",
+                            "path": "proteinConsequencePrediction.alternativeStart.functional",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "no_plp_between_starts",
+                            "path": "proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Functional data that protein from a downstream in-frame start still works (CDS)",
+                        "group": "initial",
+                        "id": "svcv4:CDS_PRD_INIT_ALT_START_FXN:4.0",
+                        "kind": "leaf",
+                        "label": "Alt in-frame-start functional rescue (CDS)",
+                        "methodType": "alt-start-rescue-assessment",
+                        "outputKind": "points",
+                        "parent": "CDS_PRD",
+                        "patternTitle": "Alternate in-frame-start functional rescue (_ALT_START_FXN)",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "CDS_PRD_INIT_MECH_IMP",
+                        "dataItems": [
+                          {
+                            "example": "Established/Likely/Suspected/Uncertain",
+                            "key": "gencc_mechanism",
+                            "path": "evidence:molecularMechanismRecord.confidence",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "region_alteration",
+                            "path": "proteinConsequencePrediction.regionWithSomeEvidenceAffected",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "mechanism_match",
+                            "path": "criticalRegion.mechanismEvidence",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "How the region the CDS VBC alters relates to the disease mechanism",
+                        "group": "initial",
+                        "id": "svcv4:CDS_PRD_INIT_MECH_IMP:4.0",
+                        "kind": "leaf",
+                        "label": "Molecular-mechanism impact spectrum (CDS)",
+                        "methodType": "molecular-mechanism-spectrum-assessment",
+                        "outputKind": "points",
+                        "parent": "CDS_PRD",
+                        "patternTitle": "Region alteration on molecular mechanism spectrum (_MECH_IMP)",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "CDS_PRD_EXON_REL",
+                        "dataItems": [
+                          {
+                            "example": "the points being scaled",
+                            "key": "initial_points",
+                            "path": "line:CDS_PRD_INIT.score",
+                            "role": "input"
+                          },
+                          {
+                            "example": "All/Most/Few",
+                            "key": "exon_relevance",
+                            "path": "transcriptRelevance.exonRelevanceTier",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "mane_status",
+                            "path": "transcriptRelevance.maneStatus",
+                            "role": "gate"
+                          },
+                          {
+                            "example": "optional — required when a mechanism type is configured",
+                            "key": "mechanism_type",
+                            "path": "evidence:molecularMechanismRecord.mechanism",
+                            "role": "input"
+                          },
+                          {
+                            "example": "optional — the classification value for that type",
+                            "key": "mechanism_class",
+                            "path": "transcriptRelevance.mechanismClass",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                        "group": "adjuster",
+                        "id": "svcv4:CDS_PRD_EXON_REL:4.0",
+                        "kind": "leaf",
+                        "label": "Exon relevance (CDS)",
+                        "methodType": "exon-relevance-assessment",
+                        "outputKind": "multiplier",
+                        "parent": "CDS_PRD",
+                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
+                        "provisional": true
+                      }
+                    ],
+                    "code": "CDS_PRD",
+                    "dataItems": [],
+                    "depth": 4,
+                    "description": "Coding-sequence prediction, scaled by exon relevance",
+                    "group": "rollup",
+                    "id": "svcv4:CDS_PRD:4.0",
+                    "kind": "combining",
+                    "label": "Coding-sequence prediction",
+                    "methodType": "coding-sequence-prediction-assessment",
+                    "outputKind": "points",
+                    "parent": "CDS_PRD_FXN",
+                    "patternTitle": "Coding-sequence prediction (CDS_PRD)",
+                    "provisional": false
+                  },
+                  {
+                    "children": [],
+                    "code": "CDS_FXN",
+                    "dataItems": [
+                      {
+                        "example": null,
+                        "key": "assay_result",
+                        "path": "functionalAssayResult.result",
+                        "role": "input"
+                      },
+                      {
+                        "example": "OddsPath/MaveDB",
+                        "key": "calibrated_weight",
+                        "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Functional assays of the CDS VBC",
+                    "group": "module",
+                    "id": "svcv4:CDS_FXN:4.0",
+                    "kind": "leaf",
+                    "label": "CDS functional assay",
+                    "methodType": "functional-assay-assessment",
+                    "outputKind": "points",
+                    "parent": "CDS_PRD_FXN",
+                    "patternTitle": "Functional assay (generic)",
+                    "provisional": false
+                  }
+                ],
+                "code": "CDS_PRD_FXN",
+                "dataItems": [],
+                "depth": 3,
+                "description": "CDS predictive + functional evidence, under a combination cap",
+                "group": "rollup",
+                "id": "svcv4:CDS_PRD_FXN:4.0",
+                "kind": "combining",
+                "label": "CDS predictive + functional (combination cap)",
+                "methodType": "predictive-functional-combination-assessment",
+                "outputKind": "points",
+                "parent": "CDS",
+                "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
+                "provisional": false
+              },
+              {
+                "children": [],
+                "code": "CDS_INF",
+                "dataItems": [
+                  {
+                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "key": "informative_variant",
+                    "path": "informativeVariant.variant",
+                    "role": "input"
+                  },
+                  {
+                    "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
+                    "key": "classification",
+                    "path": "informativeVariant.classification",
+                    "role": "input"
+                  },
+                  {
+                    "example": "same | distinct amino-acid change vs the VBC",
+                    "key": "aa",
+                    "path": "informativeVariant.aminoAcid",
+                    "role": "router"
+                  },
+                  {
+                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
+                    "key": "grantham",
+                    "path": "informativeVariant.grantham",
+                    "role": "input"
+                  },
+                  {
+                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
+                    "key": "motif_qualifying",
+                    "path": "criticalRegion.kind",
+                    "role": "input"
+                  },
+                  {
+                    "example": "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
+                    "key": "star_rating",
+                    "path": "informativeVariant.reviewStatus",
+                    "role": "gate"
+                  }
+                ],
+                "depth": 3,
+                "description": "Informative variants for a coding-sequence VBC (SM 19). Provisional clinically-significant (+2/+2) and not-significant (−2/−2) groups, cap ±8 — CDS is multi-origin, so its real groups are branch-scoped (see the variant-impact pathways reference).",
+                "group": "module",
+                "id": "svcv4:CDS_INF:4.0",
+                "kind": "leaf",
+                "label": "CDS informative variants",
+                "methodType": "informative-variants-assessment",
+                "outputKind": "points",
+                "parent": "CDS",
+                "patternTitle": "Informative variants (generic)",
+                "provisional": false
+              }
+            ],
+            "code": "CDS",
+            "dataItems": [],
+            "depth": 2,
+            "description": "A coding-sequence VBC",
+            "group": "rollup",
+            "id": "svcv4:CDS:4.0",
+            "kind": "combining",
+            "label": "Coding-sequence variant",
+            "methodType": "coding-sequence-variant-assessment",
+            "outputKind": "points",
+            "parent": "PFD",
+            "patternTitle": "Coding-sequence variant (CDS)",
+            "provisional": false
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [],
+                            "code": "SPL_PRD_INIT_SPLICE",
+                            "dataItems": [
+                              {
+                                "example": "SpliceAI Δ 0.82",
+                                "key": "splice_prediction",
+                                "path": "splicePrediction.scores",
+                                "role": "input"
+                              }
+                            ],
+                            "depth": 6,
+                            "description": "A calibrated splice predictor's estimate of the VBC's effect on splicing",
+                            "group": "initial",
+                            "id": "svcv4:SPL_PRD_INIT_SPLICE:4.0",
+                            "kind": "leaf",
+                            "label": "Splice-prediction spectrum",
+                            "methodType": "splice-prediction-assessment",
+                            "outputKind": "points",
+                            "parent": "SPL_PRD",
+                            "patternTitle": "Splice prediction",
+                            "provisional": true
+                          },
+                          {
+                            "children": [],
+                            "code": "SPL_PRD_INIT_MECH_IMP",
+                            "dataItems": [
+                              {
+                                "example": "Established/Likely/Suspected/Uncertain",
+                                "key": "gencc_mechanism",
+                                "path": "evidence:molecularMechanismRecord.confidence",
+                                "role": "input"
+                              },
+                              {
+                                "example": null,
+                                "key": "region_alteration",
+                                "path": "proteinConsequencePrediction.regionWithSomeEvidenceAffected",
+                                "role": "input"
+                              },
+                              {
+                                "example": null,
+                                "key": "mechanism_match",
+                                "path": "criticalRegion.mechanismEvidence",
+                                "role": "input"
+                              }
+                            ],
+                            "depth": 6,
+                            "description": "How the region the splice VBC alters relates to the disease mechanism",
+                            "group": "initial",
+                            "id": "svcv4:SPL_PRD_INIT_MECH_IMP:4.0",
+                            "kind": "leaf",
+                            "label": "Molecular-mechanism impact spectrum (splice)",
+                            "methodType": "molecular-mechanism-spectrum-assessment",
+                            "outputKind": "points",
+                            "parent": "SPL_PRD",
+                            "patternTitle": "Region alteration on molecular mechanism spectrum (_MECH_IMP)",
+                            "provisional": true
+                          },
+                          {
+                            "children": [],
+                            "code": "SPL_PRD_EXON_REL",
+                            "dataItems": [
+                              {
+                                "example": "the points being scaled",
+                                "key": "initial_points",
+                                "path": "line:SPL_PRD_INIT.score",
+                                "role": "input"
+                              },
+                              {
+                                "example": "All/Most/Few",
+                                "key": "exon_relevance",
+                                "path": "transcriptRelevance.exonRelevanceTier",
+                                "role": "input"
+                              },
+                              {
+                                "example": null,
+                                "key": "mane_status",
+                                "path": "transcriptRelevance.maneStatus",
+                                "role": "gate"
+                              },
+                              {
+                                "example": "optional — required when a mechanism type is configured",
+                                "key": "mechanism_type",
+                                "path": "evidence:molecularMechanismRecord.mechanism",
+                                "role": "input"
+                              },
+                              {
+                                "example": "optional — the classification value for that type",
+                                "key": "mechanism_class",
+                                "path": "transcriptRelevance.mechanismClass",
+                                "role": "input"
+                              }
+                            ],
+                            "depth": 6,
+                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "group": "adjuster",
+                            "id": "svcv4:SPL_PRD_EXON_REL:4.0",
+                            "kind": "leaf",
+                            "label": "Exon relevance (splice)",
+                            "methodType": "exon-relevance-assessment",
+                            "outputKind": "multiplier",
+                            "parent": "SPL_PRD",
+                            "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
+                            "provisional": true
+                          }
+                        ],
+                        "code": "SPL_PRD",
+                        "dataItems": [],
+                        "depth": 5,
+                        "description": "Splice predictive evidence, scaled by exon relevance",
+                        "group": "rollup",
+                        "id": "svcv4:SPL_PRD:4.0",
+                        "kind": "combining",
+                        "label": "Splice predictive",
+                        "methodType": "splice-predictive-assessment",
+                        "outputKind": "points",
+                        "parent": "SPL_PRD_SPA",
+                        "patternTitle": "Splice predictive roll-up (SPL_PRD)",
+                        "provisional": false
+                      },
+                      {
+                        "children": [],
+                        "code": "SPL_SPA",
+                        "dataItems": [
+                          {
+                            "example": null,
+                            "key": "aberrant_product_level",
+                            "path": "spliceAssayResult.aberrantProductLevel",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "RNA or minigene assays of the VBC's effect on splicing",
+                        "group": "module",
+                        "id": "svcv4:SPL_SPA:4.0",
+                        "kind": "leaf",
+                        "label": "Splice assay",
+                        "methodType": "splice-assay-assessment",
+                        "outputKind": "points",
+                        "parent": "SPL_PRD_SPA",
+                        "patternTitle": "Splice assay",
+                        "provisional": false
+                      }
+                    ],
+                    "code": "SPL_PRD_SPA",
+                    "dataItems": [],
+                    "depth": 4,
+                    "description": "Splice prediction + splice assay, under a combination cap",
+                    "group": "rollup",
+                    "id": "svcv4:SPL_PRD_SPA:4.0",
+                    "kind": "combining",
+                    "label": "Splice prediction + assay (combination cap)",
+                    "methodType": "predictive-spliceassay-combination-assessment",
+                    "outputKind": "points",
+                    "parent": "SPL_PRD_SPA_FXN",
+                    "patternTitle": "Splice prediction + assay combination cap (SPL_PRD_SPA)",
+                    "provisional": false
+                  },
+                  {
+                    "children": [],
+                    "code": "SPL_FXN",
+                    "dataItems": [
+                      {
+                        "example": null,
+                        "key": "assay_result",
+                        "path": "functionalAssayResult.result",
+                        "role": "input"
+                      },
+                      {
+                        "example": "OddsPath/MaveDB",
+                        "key": "calibrated_weight",
+                        "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Functional assays of the splice VBC's protein",
+                    "group": "module",
+                    "id": "svcv4:SPL_FXN:4.0",
+                    "kind": "leaf",
+                    "label": "Splice functional assay",
+                    "methodType": "functional-assay-assessment",
+                    "outputKind": "points",
+                    "parent": "SPL_PRD_SPA_FXN",
+                    "patternTitle": "Functional assay (generic)",
+                    "provisional": false
+                  }
+                ],
+                "code": "SPL_PRD_SPA_FXN",
+                "dataItems": [],
+                "depth": 3,
+                "description": "Splice prediction + splice assay + functional evidence, under a combination cap",
+                "group": "rollup",
+                "id": "svcv4:SPL_PRD_SPA_FXN:4.0",
+                "kind": "combining",
+                "label": "Splice (pred+assay) + functional (combination cap)",
+                "methodType": "predictive-functional-combination-assessment",
+                "outputKind": "points",
+                "parent": "SPL",
+                "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
+                "provisional": false
+              },
+              {
+                "children": [],
+                "code": "SPL_INF",
+                "dataItems": [
+                  {
+                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "key": "informative_variant",
+                    "path": "informativeVariant.variant",
+                    "role": "input"
+                  },
+                  {
+                    "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
+                    "key": "classification",
+                    "path": "informativeVariant.classification",
+                    "role": "input"
+                  },
+                  {
+                    "example": "same | distinct amino-acid change vs the VBC",
+                    "key": "aa",
+                    "path": "informativeVariant.aminoAcid",
+                    "role": "router"
+                  },
+                  {
+                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
+                    "key": "grantham",
+                    "path": "informativeVariant.grantham",
+                    "role": "input"
+                  },
+                  {
+                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
+                    "key": "motif_qualifying",
+                    "path": "criticalRegion.kind",
+                    "role": "input"
+                  },
+                  {
+                    "example": "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
+                    "key": "star_rating",
+                    "path": "informativeVariant.reviewStatus",
+                    "role": "gate"
+                  }
+                ],
+                "depth": 3,
+                "description": "Informative variants for a splice VBC (SM 19). Provisional clinically-significant (+2/+2) and not-significant (−2/−2) groups, cap ±8 — the splice pathway's own rules (e.g. c.123+1G>A informs a c.123+2T>A VBC) replace these placeholders.",
+                "group": "module",
+                "id": "svcv4:SPL_INF:4.0",
+                "kind": "leaf",
+                "label": "Splice informative variants",
+                "methodType": "informative-variants-assessment",
+                "outputKind": "points",
+                "parent": "SPL",
+                "patternTitle": "Informative variants (generic)",
+                "provisional": false
+              }
+            ],
+            "code": "SPL",
+            "dataItems": [],
+            "depth": 2,
+            "description": "A splice VBC",
+            "group": "rollup",
+            "id": "svcv4:SPL:4.0",
+            "kind": "combining",
+            "label": "Splice variant",
+            "methodType": "splice-variant-assessment",
+            "outputKind": "points",
+            "parent": "PFD",
+            "patternTitle": "Splice variant (SPL)",
+            "provisional": false
           }
         ],
         "code": "PFD",
-        "dataItems": [],
+        "dataItems": [
+          {
+            "example": "missense",
+            "key": "entry_workflows",
+            "path": "variantConsequence.entryWorkflows",
+            "role": "router"
+          },
+          {
+            "example": "SO:0001583 (missense variant)",
+            "key": "molecular_consequence",
+            "path": "variantConsequence.molecularConsequence",
+            "role": "input"
+          },
+          {
+            "example": "false for a frameshift",
+            "key": "frame_preserved",
+            "path": "variantConsequence.framePreserved",
+            "role": "gate"
+          },
+          {
+            "example": "true for a start-lost VBC",
+            "key": "met1_affected",
+            "path": "variantConsequence.met1Affected",
+            "role": "gate"
+          },
+          {
+            "example": "true",
+            "key": "nmd_predicted",
+            "path": "variantConsequence.nmdPredicted",
+            "role": "gate"
+          },
+          {
+            "example": "false",
+            "key": "non_stop_decay_predicted",
+            "path": "variantConsequence.nonStopDecayPredicted",
+            "role": "gate"
+          },
+          {
+            "example": "false",
+            "key": "rescue_predicted",
+            "path": "variantConsequence.rescuePredicted",
+            "role": "gate"
+          },
+          {
+            "example": "false",
+            "key": "whole_gene",
+            "path": "variantConsequence.wholeGene",
+            "role": "gate"
+          },
+          {
+            "example": "false",
+            "key": "first_coding_exon_deleted",
+            "path": "variantConsequence.firstCodingExonDeleted",
+            "role": "gate"
+          },
+          {
+            "example": "true",
+            "key": "molecularly_tandem",
+            "path": "variantConsequence.molecularlyTandem",
+            "role": "gate"
+          },
+          {
+            "example": "false",
+            "key": "includes_terminal_exon_or_utr",
+            "path": "variantConsequence.includesTerminalExonOrUtr",
+            "role": "gate"
+          },
+          {
+            "example": "-2",
+            "key": "intron_position",
+            "path": "variantConsequence.intronPosition",
+            "role": "gate"
+          },
+          {
+            "example": "AG",
+            "key": "canonical_dinucleotide",
+            "path": "variantConsequence.canonicalDinucleotide",
+            "role": "gate"
+          },
+          {
+            "example": "false",
+            "key": "splice_impact_predicted",
+            "path": "variantConsequence.spliceImpactPredicted",
+            "role": "gate"
+          }
+        ],
         "depth": 1,
-        "description": "Predictive and functional data",
+        "description": "Predictive and functional data. The VBC's variantConsequence routes it to one or more families, each is assessed, and the contributing family line supplies the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher total applies; a negative splice total or a tie keeps MIS.",
         "group": "rollup",
         "id": "svcv4:PFD:4.0",
         "kind": "combining",

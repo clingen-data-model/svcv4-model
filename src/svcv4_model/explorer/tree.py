@@ -7,14 +7,13 @@ import re
 from pathlib import Path
 
 TREE_PATH = Path(__file__).resolve().parents[3] / "docs" / "_generated" / "explorer-tree.json"
-HIDDEN = frozenset({"PFD_ROUTER"})
 SHORT_DESCRIPTION_MAX = 160
 #: A sentence ends at ". " before an uppercase letter, but not after "e.g." or "i.e.".
 _SENTENCE_END = re.compile(r"(?<!\be\.g\.)(?<!\bi\.e\.)(?<=\.)\s+(?=[A-Z])")
 
 
 class Nodes:
-    """Registry nodes with hidden-node re-parenting and cell/page-host rules."""
+    """Registry nodes with their parent/child links and cell/page-host rules."""
 
     def __init__(self, tree: dict) -> None:
         self._node: dict[str, dict] = {}
@@ -25,18 +24,15 @@ class Nodes:
     def _walk(self, node: dict, parent: str | None) -> None:
         code = node["code"]
         self._node[code] = node
-        shown_parent = parent
-        while shown_parent in HIDDEN:
-            shown_parent = self._parent[shown_parent]
-        self._parent[code] = shown_parent
+        self._parent[code] = parent
         self._kids.setdefault(code, [])
-        if shown_parent is not None and code not in HIDDEN:
-            self._kids[shown_parent].append(code)
+        if parent is not None:
+            self._kids[parent].append(code)
         for child in node.get("children", []):
             self._walk(child, code)
 
     def all_codes(self) -> list[str]:
-        """Every code in the registry tree, hidden and cells included."""
+        """Every code in the registry tree, cells included."""
         return list(self._node)
 
     def node(self, code: str) -> dict:
@@ -62,11 +58,11 @@ class Nodes:
         return code in self._node
 
     def parent(self, code: str) -> str | None:
-        """The displayed parent (hidden nodes skipped)."""
+        """The parent code."""
         return self._parent.get(code)
 
     def children(self, code: str) -> list[str]:
-        """The displayed children (hidden nodes' children re-parented)."""
+        """The child codes."""
         return list(self._kids.get(code, []))
 
     def ancestors(self, code: str) -> list[str]:
@@ -103,8 +99,8 @@ class Nodes:
         return c
 
     def page_codes(self) -> list[str]:
-        """Codes that get a page: neither hidden nor a cell."""
-        return [c for c in self._node if c not in HIDDEN and not self.is_cell(c)]
+        """Codes that get a page: every code but a cell."""
+        return [c for c in self._node if not self.is_cell(c)]
 
     def display_kind(self, code: str) -> str:
         """Leaf if every child is a cell (e.g. CLN_AFF), else the tree's kind."""

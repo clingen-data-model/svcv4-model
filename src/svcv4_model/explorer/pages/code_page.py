@@ -334,11 +334,10 @@ def linked_blocks(ctx: Context) -> dict[str, set[str]]:
     out: dict[str, set[str]] = {"data-items": set(), "records": set(), "concepts": set()}
     for code in [*ctx.nodes.page_codes(), *minted_page_codes(ctx)]:
         info, rows = _page_parts(ctx, code)
-        if info.kind == "leaf":
-            for kind, names in path_blocks(ctx, code, rows).items():
-                out[kind] |= names
-            if ctx.published:
-                out["data-items"] |= set(fields_seen(ctx, {code, *rows}))
+        for kind, names in path_blocks(ctx, code, rows).items():
+            out[kind] |= names
+        if info.kind == "leaf" and ctx.published:
+            out["data-items"] |= set(fields_seen(ctx, {code, *rows}))
         out["records"] |= set(_record_types(ctx, [code, *rows])[0])
     return out
 
@@ -356,6 +355,8 @@ def render_code_page(code: str, ctx: Context) -> str:
     out += line_shape(ctx, info, children, rows)
     if info.kind == "combining":
         out += _children(ctx, linker, info, children)
+        if any(path_blocks(ctx, code, []).values()):  # its own DataItems (PFD)
+            out += data_items_section(ctx, linker, info, rows)
     else:
         out += data_items_section(ctx, linker, info, rows)
     if rows:

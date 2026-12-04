@@ -20,11 +20,10 @@ from svcv4_model.explorer.pages.code_facts import (
     md_cell,
     minted_lines,
 )
-from svcv4_model.explorer.tree import HIDDEN
 
 
 def ordered_codes(ctx: Context) -> list[str]:
-    """Registry codes in pre-order (hidden nodes left out), each followed by the page-minted
+    """Registry codes in pre-order, each followed by the page-minted
     codes whose bundle parent it is."""
     minted: dict[str | None, list[str]] = {}
     for code in sorted(minted_lines(ctx)):
@@ -37,9 +36,8 @@ def ordered_codes(ctx: Context) -> list[str]:
             emit(child)
 
     for code in ctx.nodes.all_codes():
-        if code not in HIDDEN:
-            emit(code)
-    for orphans in list(minted.values()):  # a parent no row shows, e.g. a hidden node
+        emit(code)
+    for orphans in list(minted.values()):  # a parent no row shows
         for code in orphans:
             if code not in out:
                 emit(code)

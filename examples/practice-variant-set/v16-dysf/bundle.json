@@ -1498,11 +1498,14 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
+                "spliceImpactPredicted": false,
                 "entryWorkflows": [
                   "missense"
                 ],
                 "sourceRecords": [
-                  "#/evidence/svcv4.record:PVS-V16-DYSF.vep"
+                  "#/evidence/svcv4.record:PVS-V16-DYSF.vep",
+                  "#/evidence/svcv4.record:PVS-V16-DYSF.spliceai",
+                  "#/evidence/svcv4.record:PVS-V16-DYSF.pangolin"
                 ]
               }
             },

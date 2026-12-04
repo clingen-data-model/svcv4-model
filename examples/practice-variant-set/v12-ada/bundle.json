@@ -933,11 +933,15 @@
                 "canonicalDinucleotide": "AG",
                 "met1Affected": false,
                 "extent": "within one intron",
+                "intronPosition": -2,
+                "spliceImpactPredicted": true,
                 "entryWorkflows": [
                   "canonical splice"
                 ],
                 "sourceRecords": [
-                  "#/evidence/svcv4.record:PVS-V12-ADA.vep"
+                  "#/evidence/svcv4.record:PVS-V12-ADA.vep",
+                  "#/evidence/svcv4.record:PVS-V12-ADA.spliceai",
+                  "#/evidence/svcv4.record:PVS-V12-ADA.pangolin"
                 ]
               }
             },

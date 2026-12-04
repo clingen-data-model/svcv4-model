@@ -1501,8 +1501,9 @@
                 "extent": "two whole exons (63 and 64)",
                 "framePreserved": true,
                 "nmdPredicted": false,
+                "firstCodingExonDeleted": false,
                 "entryWorkflows": [
-                  "single- or multi-exon deletion"
+                  "exon deletion"
                 ],
                 "sourceRecords": [
                   "#/evidence/svcv4.record:PVS-V20-USH2A.vep",

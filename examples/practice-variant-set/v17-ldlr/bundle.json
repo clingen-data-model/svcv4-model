@@ -1351,11 +1351,13 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
+                "spliceImpactPredicted": true,
                 "entryWorkflows": [
                   "synonymous"
                 ],
                 "sourceRecords": [
-                  "#/evidence/svcv4.record:PVS-v17-LDLR.vep"
+                  "#/evidence/svcv4.record:PVS-v17-LDLR.vep",
+                  "#/evidence/svcv4.record:PVS-v17-LDLR.splice-prediction"
                 ]
               }
             },

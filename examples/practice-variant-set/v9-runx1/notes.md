@@ -68,7 +68,7 @@ No diagnostic yield is given, so LOC_PHE is ND. Seven affected heterozygous rela
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the frameshift to SM 9; no splicing change is predicted. The VBC is in the last exon, so NMD is not predicted, and the new frame reads past the native stop. SM 9 codes both paths that apply as CDS, so CDS is the only candidate family. The CDS line is shown in its own section below.
+variantConsequence routes the frameshift to SM 9; no splicing change is predicted. The VBC is in the last exon, so NMD is not predicted, and the new frame reads past the native stop. SM 9 codes both paths that apply as CDS, so the frameshift reaches CDS rather than NUL. The CDS line is shown in its own section below.
 
 ### CDS: A VBC that alters the coding sequence without loss of the transcript {#l-CDS}
 

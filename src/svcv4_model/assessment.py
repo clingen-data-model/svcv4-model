@@ -43,9 +43,9 @@ from svcv4_model.config import (
     SPL_INF_V4,
 )
 
-GROUP = Literal["rollup", "router", "initial", "adjuster", "module"]
+GROUP = Literal["rollup", "initial", "adjuster", "module"]
 DATA_ROLE = Literal["input", "gate", "router", "provenance"]
-OUTPUT_KIND = Literal["points", "multiplier", "route"]
+OUTPUT_KIND = Literal["points", "multiplier"]
 
 MASTER_NAMESPACE = "svcv4"
 MASTER_VERSION = "4.0"
@@ -181,7 +181,7 @@ class Ruleset(BaseModel):
     provisional: bool = Field(
         default=False,
         description="True when this node's CODE is a provisional SVCv4 code/subcode "
-        "(a combination-cap roll-up, or a deeper method-level subcode).",
+        "(a deeper method-level subcode, or a cell beneath a leaf code).",
     )
     description: str | None = None
     paths: dict[str, str] = Field(
@@ -481,6 +481,38 @@ _pat(
     "Predictive & Functional Data (PRD)",
     "rollup",
     "points",
+    params=("route_map", "entry_gates"),
+    data_items=(
+        _di(
+            "entry_workflows",
+            "router",
+            "missense",
+            path="variantConsequence.entryWorkflows",
+        ),
+        _di(
+            "molecular_consequence",
+            "input",
+            "SO:0001583 (missense variant)",
+            path="variantConsequence.molecularConsequence",
+        ),
+        *(
+            _di(key, "gate", example, path=f"variantConsequence.{field}")
+            for key, field, example in (
+                ("frame_preserved", "framePreserved", "false for a frameshift"),
+                ("met1_affected", "met1Affected", "true for a start-lost VBC"),
+                ("nmd_predicted", "nmdPredicted", "true"),
+                ("non_stop_decay_predicted", "nonStopDecayPredicted", "false"),
+                ("rescue_predicted", "rescuePredicted", "false"),
+                ("whole_gene", "wholeGene", "false"),
+                ("first_coding_exon_deleted", "firstCodingExonDeleted", "false"),
+                ("molecularly_tandem", "molecularlyTandem", "true"),
+                ("includes_terminal_exon_or_utr", "includesTerminalExonOrUtr", "false"),
+                ("intron_position", "intronPosition", "-2"),
+                ("canonical_dinucleotide", "canonicalDinucleotide", "AG"),
+                ("splice_impact_predicted", "spliceImpactPredicted", "false"),
+            )
+        ),
+    ),
 )
 # HOD — names as specified by the SVCv4 team
 _pat("population-observation-assessment", "Population observations (POP)", "rollup", "points")
@@ -639,22 +671,6 @@ _pat(
 )
 
 # PFD — rollups + MIS_PRD (named by the team) + shared/proposed patterns
-# Variant-impact router: reads the VBC molecular consequence and selects the family.
-_pat(
-    "variant-impact-router",
-    "Variant-impact router (PFD family selection)",
-    "router",
-    "route",
-    params=("route_map",),
-    data_items=(
-        _di(
-            "variant_type",
-            "router",
-            "VBC molecular_consequence, e.g. MISSENSE",
-            path="variantConsequence.molecularConsequence",
-        ),
-    ),
-)
 _pat("missense-variant-assessment", "Missense variant (MIS)", "rollup", "points")
 _pat("null-variant-assessment", "Null / nonsense variant (NUL)", "rollup", "points")
 _pat(
@@ -1009,6 +1025,85 @@ register_specification(
     description="Every SVCv4 code and subcode with its default rules, values and points.",
 )
 
+# PFD routing. `entryWorkflows` on the PFD line's `variantConsequence` names the
+# variant-type workflow (the bundle labels below); the route map gives the families
+# that workflow can reach. Where it names two, the workflow's own gates (recorded on
+# `variantConsequence`, listed in PFD_ENTRY_GATES) pick one; missense assesses both
+# MIS and SPL and keeps one by the selection rule in PFD's description.
+PFD_ROUTE_MAP: dict[str, list[str]] = {
+    "missense": ["MIS", "SPL"],
+    "nonsense": ["NUL", "CDS"],
+    "frameshift": ["NUL", "CDS"],
+    "in-frame indel": ["CDS"],
+    "canonical splice": ["SPL"],
+    "intronic": ["SPL"],
+    "synonymous": ["SPL"],
+    "exon deletion": ["NUL", "CDS"],
+    "exon duplication": ["NUL", "CDS"],
+    "start lost": ["NUL", "CDS"],
+    "stop lost": ["NUL", "CDS"],
+}
+#: Fields every `variantConsequence` carries, whatever the entry type.
+VARIANT_CONSEQUENCE_CORE_FIELDS: tuple[str, ...] = (
+    "genesAffected",
+    "geneType",
+    "transcript",
+    "transcriptStatus",
+    "molecularConsequence",
+    "changeType",
+    "location",
+    "entryWorkflows",
+    "sourceRecords",
+)
+#: The gate fields a `variantConsequence` carries for each entry type: the facts the
+#: pathway pages branch on to pick the family and branch. Each gate maps to the
+#: condition under which it is asked (other gate values), or None when always asked.
+PFD_ENTRY_GATES: dict[str, dict[str, dict[str, Any] | None]] = {
+    "missense": {"spliceImpactPredicted": None},
+    "nonsense": {"nmdPredicted": None, "rescuePredicted": {"nmdPredicted": True}},
+    "frameshift": {
+        "framePreserved": None,
+        "nmdPredicted": None,
+        "nonStopDecayPredicted": None,
+        "rescuePredicted": {"nmdPredicted": True},
+    },
+    "in-frame indel": {"framePreserved": None},
+    "canonical splice": {
+        "intronPosition": None,
+        "canonicalDinucleotide": None,
+        "spliceImpactPredicted": None,
+    },
+    "intronic": {"intronPosition": None, "spliceImpactPredicted": None},
+    "synonymous": {"spliceImpactPredicted": None},
+    "exon deletion": {
+        "wholeGene": None,
+        "firstCodingExonDeleted": {"wholeGene": False},
+        "nmdPredicted": {"firstCodingExonDeleted": False},
+        "rescuePredicted": {"firstCodingExonDeleted": True},
+    },
+    "exon duplication": {
+        "wholeGene": None,
+        "molecularlyTandem": {"wholeGene": False},
+        "includesTerminalExonOrUtr": {"wholeGene": False},
+        "nmdPredicted": {"includesTerminalExonOrUtr": False},
+    },
+    "start lost": {"met1Affected": None, "rescuePredicted": None},
+    "stop lost": {"nonStopDecayPredicted": None},
+}
+
+
+def required_gates(entry: str, value: dict[str, Any]) -> list[str]:
+    """The gate fields a `variantConsequence` with this entry type must carry, given the
+    gate values it already has (a conditional gate is asked only when its condition
+    holds). Raises ``KeyError`` for an entry type outside PFD_ROUTE_MAP."""
+    gates = PFD_ENTRY_GATES[entry]
+    return [
+        field
+        for field, when in gates.items()
+        if when is None or all(value.get(k) == v for k, v in when.items())
+    ]
+
+
 # SVCV4 — the whole method: the top-level classification Statement's specifiedBy.
 ruleset(
     "SVCV4",
@@ -1028,7 +1123,13 @@ ruleset(
     "Predictive & Functional Data",
     "predictive-functional-data-assessment",
     parent="SVCV4",
-    description="Predictive and functional data",
+    params={"route_map": PFD_ROUTE_MAP, "entry_gates": PFD_ENTRY_GATES},
+    description=(
+        "Predictive and functional data. The VBC's variantConsequence routes it to one "
+        "or more families, each is assessed, and the contributing family line supplies "
+        "the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher "
+        "total applies; a negative splice total or a tie keeps MIS."
+    ),
 )
 # POP
 ruleset(
@@ -1331,45 +1432,12 @@ for _c, _p, _d in [
         description=_d,
         paths=_CASE_COUNT_PATHS.get(_p),
     )
-# PFD variant-impact router — reads the VBC molecular consequence and selects ONE
-# family lane. Missense → MIS (unambiguous); the LoF-ish consequences name a
-# candidate {NUL, CDS} set that a branch inside that variant-type workflow resolves.
-ruleset(
-    "PFD_ROUTER",
-    "Variant-impact router",
-    "variant-impact-router",
-    parent="PFD",
-    provisional=True,
-    params={
-        "route_map": {
-            "MISSENSE": ["MIS"],
-            "NONSENSE": ["NUL", "CDS"],
-            "FRAMESHIFT": ["NUL", "CDS"],
-            "INFRAME_INDEL": ["CDS"],
-            "START_LOST": ["NUL", "CDS"],
-            "STOP_LOST": ["NUL", "CDS"],
-            "SPLICE": ["SPL"],
-            "EXON_DELETION": ["NUL", "CDS"],
-            "EXON_DUPLICATION": ["NUL", "CDS"],
-            "INTRONIC": ["SPL"],
-            "SYNONYMOUS": ["SPL"],
-        }
-    },
-    description=(
-        "Selects the PFD variant-impact family from the VBC molecular consequence "
-        "(VBC.molecular_consequence). MISSENSE → MIS; SPLICE/INTRONIC/SYNONYMOUS → SPL; "
-        "INFRAME_INDEL → CDS; the remaining LoF-type consequences route to a candidate "
-        "{NUL, CDS} set that the variant-type workflow's own branch (NMD / non-stop decay "
-        "/ alt-start / whole-gene) resolves to one lane. Provisional modeling node — the "
-        "routing is implicit in the SM flow diagrams, not an official SVCv4 code."
-    ),
-)
 # MIS: MIS = (MIS_PRD + MIS_FXN -> MIS_PRD_FXN) + MIS_INF
 ruleset(
     "MIS",
     "Missense variant",
     "missense-variant-assessment",
-    parent="PFD_ROUTER",
+    parent="PFD",
     description="A missense VBC",
 )
 ruleset(
@@ -1377,7 +1445,6 @@ ruleset(
     "Missense predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="MIS",
-    provisional=True,
     description="Missense predictive + functional evidence, under a combination cap",
 )
 ruleset(
@@ -1454,7 +1521,7 @@ ruleset(
     "NUL",
     "Null / nonsense variant",
     "null-variant-assessment",
-    parent="PFD_ROUTER",
+    parent="PFD",
     description="A null or nonsense VBC",
 )
 ruleset(
@@ -1462,7 +1529,6 @@ ruleset(
     "Null predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="NUL",
-    provisional=True,
     description="Null predictive + functional evidence, under a combination cap",
 )
 ruleset(
@@ -1541,7 +1607,7 @@ ruleset(
     "CDS",
     "Coding-sequence variant",
     "coding-sequence-variant-assessment",
-    parent="PFD_ROUTER",
+    parent="PFD",
     description="A coding-sequence VBC",
 )
 ruleset(
@@ -1549,7 +1615,6 @@ ruleset(
     "CDS predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="CDS",
-    provisional=True,
     description="CDS predictive + functional evidence, under a combination cap",
 )
 ruleset(
@@ -1636,7 +1701,7 @@ ruleset(
     "SPL",
     "Splice variant",
     "splice-variant-assessment",
-    parent="PFD_ROUTER",
+    parent="PFD",
     description="A splice VBC",
 )
 ruleset(
@@ -1644,7 +1709,6 @@ ruleset(
     "Splice (pred+assay) + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="SPL",
-    provisional=True,
     description="Splice prediction + splice assay + functional evidence, under a combination cap",
 )
 ruleset(
@@ -1652,7 +1716,6 @@ ruleset(
     "Splice prediction + assay (combination cap)",
     "predictive-spliceassay-combination-assessment",
     parent="SPL_PRD_SPA_FXN",
-    provisional=True,
     description="Splice prediction + splice assay, under a combination cap",
 )
 ruleset(

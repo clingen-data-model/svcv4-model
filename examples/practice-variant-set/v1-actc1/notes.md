@@ -71,7 +71,7 @@ LOC_PHE 0.0: ACTC1 explains under 3% of HCM, in SM 5's \<33% band. No segregatio
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the frameshift to NUL, the only candidate family; no splicing change is predicted. The NUL line is shown in its own section below.
+variantConsequence routes the frameshift to NUL rather than CDS: NMD is predicted and no alternative start rescues it; no splicing change is predicted. The NUL line is shown in its own section below.
 
 ### NUL: A null VBC: the protein is lost {#l-NUL}
 

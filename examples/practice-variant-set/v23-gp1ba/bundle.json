@@ -575,11 +575,14 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
+                "spliceImpactPredicted": false,
                 "entryWorkflows": [
                   "missense"
                 ],
                 "sourceRecords": [
-                  "#/evidence/svcv4.record:PVS-V23-GP1BA.vep"
+                  "#/evidence/svcv4.record:PVS-V23-GP1BA.vep",
+                  "#/evidence/svcv4.record:PVS-V23-GP1BA.spliceai",
+                  "#/evidence/svcv4.record:PVS-V23-GP1BA.pangolin"
                 ]
               }
             },
