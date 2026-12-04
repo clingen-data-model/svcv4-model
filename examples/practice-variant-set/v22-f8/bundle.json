@@ -1236,11 +1236,14 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
+                "spliceImpactPredicted": false,
                 "entryWorkflows": [
                   "missense"
                 ],
                 "sourceRecords": [
-                  "#/evidence/svcv4.record:PVS-V22-F8.vep"
+                  "#/evidence/svcv4.record:PVS-V22-F8.vep",
+                  "#/evidence/svcv4.record:PVS-V22-F8.spliceai",
+                  "#/evidence/svcv4.record:PVS-V22-F8.pangolin"
                 ]
               }
             },

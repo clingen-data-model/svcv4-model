@@ -127,8 +127,8 @@ entry type (`PFD`'s `entry_gates` param).
 | `frame_preserved` | `variantConsequence.framePreserved` | yes | gate |
 | `met1_affected` | `variantConsequence.met1Affected` | yes | gate |
 | `nmd_predicted` | `variantConsequence.nmdPredicted` | yes | gate |
-| `non_stop_decay_predicted` | `variantConsequence.nonStopDecayPredicted` | no | gate; recorded on the family line's `proteinConsequencePrediction` |
-| `rescue_predicted` | `variantConsequence.rescuePredicted` | no | gate; recorded on the family line as `alternativeStart` |
+| `non_stop_decay_predicted` | `variantConsequence.nonStopDecayPredicted` | yes | gate; backfilled 2026-12-03 from the family line's `proteinConsequencePrediction` |
+| `rescue_predicted` | `variantConsequence.rescuePredicted` | yes | gate; backfilled 2026-12-03 from the family line (`alternativeStart`, workflow path) |
 | `whole_gene` | `variantConsequence.wholeGene` | yes | gate |
 | `first_coding_exon_deleted` | `variantConsequence.firstCodingExonDeleted` | yes | gate |
 | `molecularly_tandem` | `variantConsequence.molecularlyTandem` | unverified | gate; no exon-duplication bundle |
@@ -250,7 +250,7 @@ Population and Locus tables above; the bands are rules (Reference › Rules as d
 ## Totals
 
 21 patterns with data items: 70 pattern defaults and 12 per-code override rows, 82 rows in all.
-57 `yes`, 2 `no`, 23 `unverified`.
+59 `yes`, 0 `no`, 23 `unverified`.
 
 (2026-12-03, `PFD_ROUTER` folded into `PFD`: was 57 defaults, 69 rows; 47 `yes`, 0 `no`,
 22 `unverified`.)

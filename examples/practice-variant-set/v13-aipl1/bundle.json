@@ -817,11 +817,14 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
+                "spliceImpactPredicted": false,
                 "entryWorkflows": [
                   "synonymous"
                 ],
                 "sourceRecords": [
-                  "#/evidence/svcv4.record:PVS-V13-AIPL1.vep"
+                  "#/evidence/svcv4.record:PVS-V13-AIPL1.vep",
+                  "#/evidence/svcv4.record:PVS-V13-AIPL1.spliceai",
+                  "#/evidence/svcv4.record:PVS-V13-AIPL1.pangolin"
                 ]
               }
             },

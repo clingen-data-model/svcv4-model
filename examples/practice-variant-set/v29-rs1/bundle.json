@@ -1329,6 +1329,7 @@
                 "firstCodingExonDeleted": false,
                 "extent": "one whole exon (exon 2 of 6), breakpoints in introns 1 and 2",
                 "framePreserved": false,
+                "nmdPredicted": true,
                 "entryWorkflows": [
                   "exon deletion"
                 ],

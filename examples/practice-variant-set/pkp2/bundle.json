@@ -1016,6 +1016,7 @@
                 "location": "intron",
                 "intron": "5/12",
                 "spliceImpactPredicted": true,
+                "intronPosition": -2006,
                 "entryWorkflows": [
                   "intronic"
                 ],
@@ -1041,13 +1042,16 @@
                 "extent": "within one exon",
                 "framePreserved": true,
                 "spliceImpactPredicted": true,
+                "nmdPredicted": true,
+                "rescuePredicted": false,
                 "entryWorkflows": [
                   "nonsense"
                 ],
                 "sourceRecords": [
                   "#/evidence/svcv4.record:PVS-PKP2.vep",
                   "#/evidence/svcv4.record:PVS-PKP2.spliceai",
-                  "#/evidence/svcv4.record:PVS-PKP2.pangolin"
+                  "#/evidence/svcv4.record:PVS-PKP2.pangolin",
+                  "#/evidence/svcv4.record:PKP2.transcripts"
                 ]
               }
             },

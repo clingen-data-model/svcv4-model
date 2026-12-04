@@ -959,11 +959,14 @@
                 "location": "intron",
                 "intronPosition": -3,
                 "extent": "within one intron",
+                "spliceImpactPredicted": false,
                 "entryWorkflows": [
                   "intronic"
                 ],
                 "sourceRecords": [
-                  "#/evidence/svcv4.record:PVS-V28-PTEN.vep"
+                  "#/evidence/svcv4.record:PVS-V28-PTEN.vep",
+                  "#/evidence/svcv4.record:PVS-V28-PTEN.spliceai",
+                  "#/evidence/svcv4.record:PVS-V28-PTEN.pangolin"
                 ]
               }
             },

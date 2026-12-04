@@ -1501,6 +1501,7 @@
                 "extent": "two whole exons (63 and 64)",
                 "framePreserved": true,
                 "nmdPredicted": false,
+                "firstCodingExonDeleted": false,
                 "entryWorkflows": [
                   "exon deletion"
                 ],

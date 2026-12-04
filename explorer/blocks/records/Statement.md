@@ -15,6 +15,6 @@ Only what the source reports is kept; other fields are left out.
 
 **Where it comes from.** A public classification by another group, usually read from ClinVar.
 
-**What points to it.** The `informativeVariant` data item on the informative-variant codes (`MIS_INF`, `NUL_INF`, `CDS_INF`, `SPL_INF`) lists this record in `sourceRecords`, and can also cite a `ComputationalVariantFunctionalImpactAnalysisResult` for predictions about the informative variant. The curator records on the data item what the rule reads: `variant`, the informative variant; `classification`, its class as cited; `reviewStatus`; and, for missense, `aminoAcid` (whether it changes the same amino acid as the VBC) and `grantham`.
+**What points to it.** The `informativeVariant` data item on the informative-variant codes (`MIS_INF`, `NUL_INF`, `CDS_INF`, `SPL_INF`) lists this record in `sourceRecords`, and can also cite a `ComputationalVariantFunctionalImpactAnalysisResult` for predictions about the informative variant. The curator records on the data item what the rule reads: `variant`, the informative variant; `classification`, its class as cited; `reviewStatus`; and, for missense, `aminoAcid` (whether it changes the same amino acid as the VBC) and `grantham`. The `variantConsequence` data item on the `PFD` line can cite ClinVar submissions for `rescuePredicted`, where they bear on an alternative start.
 
 Records in `evidence` never point into the bundle's own `classification`, so a cited `Statement` does not depend on the conclusion it is used for.

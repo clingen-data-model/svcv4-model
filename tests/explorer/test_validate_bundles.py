@@ -35,3 +35,85 @@ def test_wrong_statement_score_fails(tmp_path: Path) -> None:
     result = run(tmp_path)
     assert result.returncode == 1
     assert "!= sum" in result.stdout
+
+
+#: A nonsense variantConsequence with every core field; NMD predicted, so rescue is asked.
+CONSEQUENCE = {
+    "genesAffected": "one",
+    "geneType": "protein-coding",
+    "transcript": "#/concepts/NM_000001.1",
+    "transcriptStatus": "MANE Select",
+    "molecularConsequence": "SO:0001587",
+    "changeType": "substitution",
+    "location": "CDS",
+    "nmdPredicted": True,
+    "rescuePredicted": False,
+    "entryWorkflows": ["nonsense"],
+    "sourceRecords": [],
+}
+
+
+def with_consequence(tmp_path: Path, pending: dict | None = None, **changes) -> Path:
+    """The tiny bundle with a variantConsequence on its PFD line (which holds NUL)."""
+    bundle = json.loads((FIXTURES / "tiny" / "bundle.json").read_text())
+    st = bundle["classification"]["svcv4.classification:TINY"]
+    pfd = next(x for x in st["hasEvidenceLines"] if x["specifiedBy"]["name"] == "PFD")
+    value = {k: v for k, v in {**CONSEQUENCE, **changes}.items() if v is not None}
+    pfd["hasEvidenceItems"].insert(
+        0, {"type": "DataItem", "name": "variantConsequence", "value": value}
+    )
+    (tmp_path / "tiny").mkdir()
+    (tmp_path / "tiny" / "bundle.json").write_text(json.dumps(bundle))
+    if pending is not None:
+        (tmp_path / "pending-gates.json").write_text(json.dumps(pending))
+    return tmp_path
+
+
+def test_consequence_with_its_gates_passes(tmp_path: Path) -> None:
+    result = run(with_consequence(tmp_path))
+    assert result.returncode == 0, result.stdout
+
+
+def test_conditional_gate_not_asked(tmp_path: Path) -> None:
+    result = run(with_consequence(tmp_path, nmdPredicted=False, rescuePredicted=None))
+    assert result.returncode == 0, result.stdout
+
+
+def test_missing_gate_fails(tmp_path: Path) -> None:
+    result = run(with_consequence(tmp_path, rescuePredicted=None))
+    assert result.returncode == 1
+    assert "nonsense variantConsequence lacks gate rescuePredicted" in result.stdout
+
+
+def test_missing_core_field_fails(tmp_path: Path) -> None:
+    result = run(with_consequence(tmp_path, location=None))
+    assert result.returncode == 1
+    assert "lacks core field(s) ['location']" in result.stdout
+
+
+def test_unknown_entry_type_fails(tmp_path: Path) -> None:
+    result = run(with_consequence(tmp_path, entryWorkflows=["single- or multi-exon deletion"]))
+    assert result.returncode == 1
+    assert "is not in PFD's route map" in result.stdout
+
+
+def test_family_outside_the_route_fails(tmp_path: Path) -> None:
+    result = run(
+        with_consequence(tmp_path, entryWorkflows=["missense"], spliceImpactPredicted=False)
+    )
+    assert result.returncode == 1
+    assert "family line NUL is not routed by ['missense']" in result.stdout
+
+
+def test_listed_gate_is_pending(tmp_path: Path) -> None:
+    pending = {"tiny": {"nonsense": {"rescuePredicted": "no alternative-start data"}}}
+    result = run(with_consequence(tmp_path, pending, rescuePredicted=None))
+    assert result.returncode == 0, result.stdout
+    assert "PENDING" in result.stdout and "gate rescuePredicted (nonsense) pending" in result.stdout
+
+
+def test_stale_pending_entry_fails(tmp_path: Path) -> None:
+    pending = {"tiny": {"nonsense": {"rescuePredicted": "no alternative-start data"}}}
+    result = run(with_consequence(tmp_path, pending))
+    assert result.returncode == 1
+    assert "lists nonsense gate rescuePredicted, which the item carries" in result.stdout

@@ -1719,11 +1719,18 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": false,
+                "nmdPredicted": true,
+                "nonStopDecayPredicted": false,
+                "rescuePredicted": false,
                 "entryWorkflows": [
                   "frameshift"
                 ],
                 "sourceRecords": [
-                  "#/evidence/svcv4.record:PVS-v4-HNF4A.vep"
+                  "#/evidence/svcv4.record:PVS-v4-HNF4A.vep",
+                  "#/evidence/clinvar.submission:SCV004812229.1",
+                  "#/evidence/clinvar.submission:SCV004812231.1",
+                  "#/evidence/clinvar.submission:SCV004812234.1",
+                  "#/evidence/clinvar.submission:SCV005050166.1"
                 ]
               }
             },

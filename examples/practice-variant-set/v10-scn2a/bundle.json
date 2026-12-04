@@ -801,11 +801,14 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
+                "spliceImpactPredicted": false,
                 "entryWorkflows": [
                   "missense"
                 ],
                 "sourceRecords": [
-                  "#/evidence/svcv4.record:PVS-V10-SCN2A.vep"
+                  "#/evidence/svcv4.record:PVS-V10-SCN2A.vep",
+                  "#/evidence/svcv4.record:PVS-V10-SCN2A.spliceai",
+                  "#/evidence/svcv4.record:PVS-V10-SCN2A.pangolin"
                 ]
               }
             },

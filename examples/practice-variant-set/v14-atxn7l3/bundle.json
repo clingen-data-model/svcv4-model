@@ -883,13 +883,17 @@
                 "extent": "within one exon",
                 "framePreserved": false,
                 "spliceImpactPredicted": false,
+                "nmdPredicted": true,
+                "nonStopDecayPredicted": false,
+                "rescuePredicted": false,
                 "entryWorkflows": [
                   "frameshift"
                 ],
                 "sourceRecords": [
                   "#/evidence/svcv4.record:PVS-V14-ATXN7L3.vep",
                   "#/evidence/svcv4.record:PVS-V14-ATXN7L3.spliceai",
-                  "#/evidence/svcv4.record:PVS-V14-ATXN7L3.pangolin"
+                  "#/evidence/svcv4.record:PVS-V14-ATXN7L3.pangolin",
+                  "#/evidence/svcv4.record:ATXN7L3.transcripts"
                 ]
               }
             },

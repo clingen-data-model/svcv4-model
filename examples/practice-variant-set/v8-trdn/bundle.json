@@ -1207,13 +1207,16 @@
                 "extent": "within one exon",
                 "framePreserved": true,
                 "spliceImpactPredicted": false,
+                "nmdPredicted": true,
+                "rescuePredicted": false,
                 "entryWorkflows": [
                   "nonsense"
                 ],
                 "sourceRecords": [
                   "#/evidence/svcv4.record:PVS-V8-TRDN.vep",
                   "#/evidence/svcv4.record:PVS-V8-TRDN.spliceai",
-                  "#/evidence/svcv4.record:PVS-V8-TRDN.pangolin"
+                  "#/evidence/svcv4.record:PVS-V8-TRDN.pangolin",
+                  "#/evidence/svcv4.record:TRDN.transcripts"
                 ]
               }
             },
