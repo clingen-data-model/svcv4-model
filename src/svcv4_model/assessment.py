@@ -181,7 +181,7 @@ class Ruleset(BaseModel):
     provisional: bool = Field(
         default=False,
         description="True when this node's CODE is a provisional SVCv4 code/subcode "
-        "(a combination-cap roll-up, or a deeper method-level subcode).",
+        "(a deeper method-level subcode, or a cell beneath a leaf code).",
     )
     description: str | None = None
     paths: dict[str, str] = Field(
@@ -1445,7 +1445,6 @@ ruleset(
     "Missense predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="MIS",
-    provisional=True,
     description="Missense predictive + functional evidence, under a combination cap",
 )
 ruleset(
@@ -1530,7 +1529,6 @@ ruleset(
     "Null predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="NUL",
-    provisional=True,
     description="Null predictive + functional evidence, under a combination cap",
 )
 ruleset(
@@ -1617,7 +1615,6 @@ ruleset(
     "CDS predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="CDS",
-    provisional=True,
     description="CDS predictive + functional evidence, under a combination cap",
 )
 ruleset(
@@ -1712,7 +1709,6 @@ ruleset(
     "Splice (pred+assay) + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="SPL",
-    provisional=True,
     description="Splice prediction + splice assay + functional evidence, under a combination cap",
 )
 ruleset(
@@ -1720,7 +1716,6 @@ ruleset(
     "Splice prediction + assay (combination cap)",
     "predictive-spliceassay-combination-assessment",
     parent="SPL_PRD_SPA_FXN",
-    provisional=True,
     description="Splice prediction + splice assay, under a combination cap",
 )
 ruleset(

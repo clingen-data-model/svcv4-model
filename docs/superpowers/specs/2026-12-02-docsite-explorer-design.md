@@ -264,8 +264,9 @@ Markers, shown as admonitions under the title:
 
 - *No practice example yet* — the code is in the registry; no bundle has a line for it.
 - *Not in registry* — a bundle uses the code; the registry has no node for it.
-- *Provisional* — the registry flags the node `provisional` (a combination-cap roll-up, a
-  deeper method-level subcode, or a modeling node; 63 of 95 nodes today).
+- *Provisional* — the registry flags the node `provisional` (a deeper method-level subcode or
+  a cell beneath a leaf code; 58 of 95 nodes today). The five combination-cap codes lost the
+  flag on 2026-12-03 (Q2).
 
 (A *Routing node* marker for `PFD_ROUTER` was dropped on 2026-12-03, when the node was folded
 into `PFD`; see Q1.)
@@ -809,9 +810,10 @@ has to be retired or bypassed by hand before that branch is pushed. Rule 4 still
 1. ~~**`PFD_ROUTER`.**~~ **Decided 2026-12-03: folded into PFD; routing data on
    `variantConsequence`.** `PFD`'s params carry the route map (entry type to families) and the
    gates per entry type; the families are `PFD`'s children.
-2. **Combination-cap nodes.** `MIS_PRD_FXN`, `NUL_PRD_FXN`, `CDS_PRD_FXN`, `SPL_PRD_SPA` and
-   `SPL_PRD_SPA_FXN` are provisional. Do bundles carry lines for them? If not, mark them
-   "registry only" on the map?
+2. ~~**Combination-cap nodes.**~~ **Decided 2026-12-03: every bundle carries these lines; no
+   longer provisional.** `MIS_PRD_FXN` (15 bundles), `NUL_PRD_FXN` (6), `CDS_PRD_FXN` (5),
+   `SPL_PRD_SPA` (22) and `SPL_PRD_SPA_FXN` (22) each have a scored line under every family
+   line of their family.
 3. ~~**Cells beneath leaf codes.**~~ **Decided 2026-12-02:** rows on the leaf's page, 53 code
    pages (§3.1).
 4. **Group vs position.** `CLN_AFF`, `CLN_UAF`, `CLN_ALT`, `CLN_DNV` and `LOC_SEG` use an
@@ -852,7 +854,7 @@ defaults below so the build can proceed. Each can be changed later; the plan not
 | Q | Default | Why |
 |---|---|---|
 | 1 `PFD_ROUTER` | Superseded 2026-12-03 (decided, §11): folded into `PFD`; the routing data is on `variantConsequence`. Before that it was hidden on the map and given no page. | The shared doc collapsed it into PFD on 2026-11-04. |
-| 2 Combination-cap nodes | Own code pages. Bundles carry these lines (e.g. `NUL_PRD_FXN`, `SPL_PRD_SPA_FXN`). | They are lines with their own `specifiedBy.id`. |
+| 2 Combination-cap nodes | Own code pages. Bundles carry these lines (e.g. `NUL_PRD_FXN`, `SPL_PRD_SPA_FXN`). Decided 2026-12-03 (§11): no longer provisional. | They are lines with their own `specifiedBy.id`. |
 | 4 Group vs position | Combining / leaf by position; the pattern's group shown as a small badge. | Position is what a reader sees in a bundle. |
 | 5 Page-minted codes | Shown as rows (beneath a leaf) or pages with the *not in registry* marker; not added to the registry yet. | Adding codes to the registry is a specification decision. |
 | 6 Type keys | Data-item type = `DataItem.name`. Record type = `type`, or `name` when `type` is `DataItem` (e.g. `epidemiologyRecord`). Concept type = `conceptType`, else `MappableConcept`. | These are what the 32 bundles use. |

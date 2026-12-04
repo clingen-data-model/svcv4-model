@@ -68,7 +68,7 @@ The PVS tab gives no diagnostic yield and no relatives, so LOC_PHE and LOC_SEG a
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the exon 2 deletion to SM 13: one gene, not the whole gene, first coding exon kept, frame shifted. NUL is the only candidate family; the PVS tab says no SPL workflow is needed. The NUL line is shown in its own section below.
+variantConsequence routes the exon 2 deletion to SM 13: one gene, not the whole gene, first coding exon kept, frame shifted. NMD is predicted, so it reaches NUL rather than CDS; the PVS tab says no SPL workflow is needed. The NUL line is shown in its own section below.
 
 ### NUL: A null VBC: the protein is lost {#l-NUL}
 

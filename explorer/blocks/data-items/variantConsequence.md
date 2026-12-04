@@ -62,7 +62,8 @@ What the gates mean:
   decide between the canonical splice and intronic workflows.
 - `spliceImpactPredicted` — whether the splice predictors call a splice effect
   likely; for a missense VBC it sets which splice path is taken beside the
-  amino-acid path.
+  amino-acid path. The splice pathways also have an "uncertain" outcome, which this
+  true/false field does not model yet.
 
 The family line keeps the detail behind each gate: the predicted protein,
 the alternative-start candidates and the splice product are recorded further

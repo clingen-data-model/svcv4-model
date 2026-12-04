@@ -68,7 +68,7 @@
     },
     "provisional": {
       "default": false,
-      "description": "True when this node's CODE is a provisional SVCv4 code/subcode (a combination-cap roll-up, or a deeper method-level subcode).",
+      "description": "True when this node's CODE is a provisional SVCv4 code/subcode (a deeper method-level subcode, or a cell beneath a leaf code).",
       "title": "Provisional",
       "type": "boolean"
     },

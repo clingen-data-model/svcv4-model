@@ -358,3 +358,11 @@ def test_required_gates_follow_their_conditions() -> None:
     ) == ["wholeGene", "firstCodingExonDeleted", "nmdPredicted"]
     with pytest.raises(KeyError):
         required_gates("single- or multi-exon deletion", {})
+
+
+def test_combination_caps_are_not_provisional() -> None:
+    """Every bundle carries scored lines for the combination caps (decided 2026-12-03)."""
+    for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA", "SPL_PRD_SPA_FXN"):
+        assert not resolve(f"svcv4:{code}:4.0").provisional, code
+    master = [r for r in RULESETS.values() if r.namespace == MASTER_NAMESPACE]
+    assert sum(r.provisional for r in master) == 58

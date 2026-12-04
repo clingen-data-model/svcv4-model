@@ -84,7 +84,7 @@ practice; the values are illustrative.
 | combining | The code's line holds child lines and combines their scores. |
 | leaf | The code's line holds data items. |
 | cell | A band, subtotal or cell beneath a leaf code; a row on the leaf's page. |
-| provisional | The registry flags the node as provisional, for example a combination cap or a modeling node. |
+| provisional | The registry flags the node as provisional, for example a deeper method-level subcode. |
 | *No practice example yet* | The code is in the registry, but no practice variant has a line for it. |
 | *Not in registry* | A practice variant uses the code, but the registry has no node for it. |
 

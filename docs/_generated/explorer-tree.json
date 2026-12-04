@@ -1685,7 +1685,7 @@
                 "outputKind": "points",
                 "parent": "MIS",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": true
+                "provisional": false
               },
               {
                 "children": [],
@@ -2011,7 +2011,7 @@
                 "outputKind": "points",
                 "parent": "NUL",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": true
+                "provisional": false
               },
               {
                 "children": [],
@@ -2366,7 +2366,7 @@
                 "outputKind": "points",
                 "parent": "CDS",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": true
+                "provisional": false
               },
               {
                 "children": [],
@@ -2600,7 +2600,7 @@
                     "outputKind": "points",
                     "parent": "SPL_PRD_SPA_FXN",
                     "patternTitle": "Splice prediction + assay combination cap (SPL_PRD_SPA)",
-                    "provisional": true
+                    "provisional": false
                   },
                   {
                     "children": [],
@@ -2644,7 +2644,7 @@
                 "outputKind": "points",
                 "parent": "SPL",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": true
+                "provisional": false
               },
               {
                 "children": [],

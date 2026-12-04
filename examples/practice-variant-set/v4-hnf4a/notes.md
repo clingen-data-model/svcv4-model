@@ -69,7 +69,7 @@ LOC sums to exactly its +4 cap: LOC_PHE +1.0, and LOC_SEG +3.0 for 3 affected he
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the frameshift to NUL, the only candidate family. The NUL line is shown in its own section below.
+variantConsequence routes the frameshift to NUL rather than CDS: NMD is predicted and no alternative start rescues it. The NUL line is shown in its own section below.
 
 ### NUL: A null VBC: the protein is lost {#l-NUL}
 
