@@ -1,8 +1,8 @@
 # V16: DYSF — source capture
 
 Verbatim transcription of the **v16-dysf** tab of the Practice Variant Set
-spreadsheet. Nothing here is interpreted; interpretation lives in a `mapping.md`
-(added when the entry is encoded).
+spreadsheet. Nothing here is interpreted; the encoded example is
+[`bundle.json`](bundle.json), described in [`notes.md`](notes.md).
 
 - Source tab: [v16-dysf ↗](https://docs.google.com/spreadsheets/d/1cxgrH3EZKFLBkUvCRbYdm7evP_vSXApB9_UWgeDT6SI/edit?gid=678750638#gid=678750638)
 - PVS id: `PVS-V16-DYSF`

@@ -1,0 +1,1054 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.SqxYFcFhtAd0LNeE5ISgaxvxNlIU0PQB": {
+      "type": "Allele",
+      "id": "ga4gh:VA.SqxYFcFhtAd0LNeE5ISgaxvxNlIU0PQB",
+      "name": "NC_000017.11:g.44197253del",
+      "digest": "SqxYFcFhtAd0LNeE5ISgaxvxNlIU0PQB",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000017.11:44197251:TT:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000017.11:g.44197253del"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "17-44197251-GT-G"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.-6TiNHlO_draHs4y5J2zCHCVQyzOCK0R",
+        "digest": "-6TiNHlO_draHs4y5J2zCHCVQyzOCK0R",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000017.11",
+          "refgetAccession": "SQ.dLZ15tNO1Ur0IcGjwc3Sdi_0A6Yf4zm7",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 44197251,
+        "end": 44197253
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 1,
+        "sequence": "T",
+        "repeatSubunitLength": 1
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:25416": {
+      "type": "MappableConcept",
+      "id": "HGNC:25416",
+      "conceptType": "Gene",
+      "name": "ATXN7L3",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:25416"
+      }
+    },
+    "MONDO:0100038": {
+      "type": "MappableConcept",
+      "id": "MONDO:0100038",
+      "conceptType": "Disease",
+      "name": "complex neurodevelopmental disorder",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0100038"
+      },
+      "description": "Stands in for ATXN7L3-related developmental delay, hypotonia and facial dysmorphism, which the PVS v14 tab says has no MONDO id yet."
+    },
+    "HP:0000006": {
+      "type": "MappableConcept",
+      "id": "HP:0000006",
+      "name": "Autosomal dominant inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000006"
+      }
+    },
+    "NM_001382309.1": {
+      "type": "MappableConcept",
+      "id": "NM_001382309.1",
+      "conceptType": "Transcript",
+      "name": "NM_001382309.1",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_001382309.1"
+      }
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V14-ATXN7L3.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V14-ATXN7L3.proband-1",
+      "familyId": "PVS-V14-ATXN7L3-FAM-1",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Global developmental delay",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001263"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Expressive language delay",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0002474"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Specific learning disability",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001328"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Hypotonia",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001252"
+          }
+        }
+      ],
+      "testing": {
+        "method": "exome",
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "confirmedParentalRelationship": "TRUE",
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "FALSE",
+      "members": [
+        {
+          "id": "PVS-V14-ATXN7L3-FAM-1-parent-1",
+          "parentOfProband": "TRUE",
+          "vbcExists": "FALSE"
+        },
+        {
+          "id": "PVS-V14-ATXN7L3-FAM-1-parent-2",
+          "parentOfProband": "TRUE",
+          "vbcExists": "FALSE"
+        }
+      ],
+      "reportedIn": [
+        "[case report]"
+      ]
+    },
+    "svcv4.record:PVS-V14-ATXN7L3.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V14-ATXN7L3.gnomad",
+      "name": "gnomAD v4.1, ATXN7L3 c.332del: absent",
+      "focus": "#/variants/ga4gh:VA.SqxYFcFhtAd0LNeE5ISgaxvxNlIU0PQB",
+      "focusCount": 0,
+      "locusCount": "[AN at the site]",
+      "alleleFrequency": 0.0,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/region/17-44197233-44197273?dataset=gnomad_r4"
+      ],
+      "qualityMeasures": {
+        "meanDepth": {
+          "exome": 31.36,
+          "genome": 31.08
+        },
+        "fractionOver20x": {
+          "exome": 0.97,
+          "genome": 0.97
+        }
+      }
+    },
+    "svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT binning inputs for ATXN7L3 and developmental delay, hypotonia and facial dysmorphism, autosomal dominant, as given in the PVS v14 tab. The gene-disease association is new, so the PVS tab gives no locus or allelic heterogeneity and uses SM 3's binning approach, which sets both to 1. The PVS tab calls its prevalence and penetrance a cautious choice and names no source for them.",
+      "value": {
+        "gene": "#/concepts/HGNC:25416",
+        "condition": "#/concepts/MONDO:0100038",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "prevalence": {
+          "estimate": "1 in 1,000",
+          "value": 0.001
+        },
+        "penetrance": 0.5
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "DAFT binning approach",
+        "description": "Lookup of a DAFT by prevalence bin and penetrance bin, with locus and allelic heterogeneity set to 1 (SM 3, November 2026 review version, autosomal dominant table)"
+      }
+    },
+    "svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.lof-mechanism": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.lof-mechanism",
+      "name": "molecularMechanismRecord",
+      "description": "How well loss of function is supported as the mechanism of ATXN7L3-related developmental delay, hypotonia and facial dysmorphism, under the GenCC LoF score framework, as given in the PVS v14 tab. The PVS tab gives the level only, with no score or curation record behind it; it notes that few LoF variants have been found so far.",
+      "value": {
+        "gene": "#/concepts/HGNC:25416",
+        "condition": "#/concepts/MONDO:0100038",
+        "mechanism": "loss of function",
+        "confidence": "Suspected"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "GenCC mechanism framework",
+        "description": "GenCC semi-quantitative framework for the mechanism of disease",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://thegencc.org/mechanism-frameworks"
+          ]
+        }
+      }
+    },
+    "svcv4.record:PVS-V14-ATXN7L3.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V14-ATXN7L3.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of ATXN7L3 c.332del on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. The new reading frame ends at codon 126, in exon 5 of 13, worked from the Ensembl CDS of ENST00000587097.6; that is far more than 50 nt before the last exon junction (c.895/896), so NMD is predicted.",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.SqxYFcFhtAd0LNeE5ISgaxvxNlIU0PQB",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000017.11:g.44197253del",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "deletion",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0000159"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_001382309.1",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:25416",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "frameshift_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001589"
+                }
+              }
+            ],
+            "impact": "HIGH",
+            "exon": "4/13",
+            "cdsPosition": 332,
+            "proteinPosition": 111,
+            "aminoAcids": "N/X",
+            "codons": "aAc/ac",
+            "hgvsc": "NM_001382309.1:c.332del",
+            "hgvsp": "NP_001369238.1:p.Asn111ThrfsTer16",
+            "nmd": {
+              "predicted": true,
+              "ptcExon": "5/13",
+              "novelAminoAcids": 16
+            }
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V14-ATXN7L3.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V14-ATXN7L3.spliceai",
+      "name": "SpliceAI, ATXN7L3 c.332del",
+      "description": "SpliceAI delta scores for ATXN7L3 c.332del, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_001382309.1 (ENST00000587097.6). impactScore is the largest delta. The PVS v14 tab says no splicing impact is predicted.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.SqxYFcFhtAd0LNeE5ISgaxvxNlIU0PQB",
+      "transcriptVariationContext": "#/concepts/NM_001382309.1",
+      "impactScore": 0.024,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.024,
+        "acceptorLoss": 0.022,
+        "donorGain": 0.017,
+        "donorLoss": 0.002
+      }
+    },
+    "svcv4.record:PVS-V14-ATXN7L3.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V14-ATXN7L3.pangolin",
+      "name": "Pangolin, ATXN7L3 c.332del",
+      "description": "Pangolin scores for ATXN7L3 c.332del, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_001382309.1 (ENST00000587097.6). impactScore is the largest absolute score (splice gain 0.072, 500 bp away).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.SqxYFcFhtAd0LNeE5ISgaxvxNlIU0PQB",
+      "transcriptVariationContext": "#/concepts/NM_001382309.1",
+      "impactScore": 0.072,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.072,
+        "spliceLoss": -0.051
+      }
+    },
+    "svcv4.record:ATXN7L3.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATXN7L3.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "ATXN7L3 protein-coding transcripts in Ensembl release 116 (GRCh38), whether each contains the VBC's position, and, for those that do, whether each also has the whole of MANE exon 5, where the new stop codon falls. Ensembl transcript ENST00000587097 matches the MANE Select RefSeq transcript NM_001382309.1. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:25416",
+        "variant": "#/variants/ga4gh:VA.SqxYFcFhtAd0LNeE5ISgaxvxNlIU0PQB",
+        "transcripts": [
+          {
+            "id": "ENST00000389384.8",
+            "start": 44191805,
+            "end": 44198379,
+            "exonCount": 12,
+            "containsVbc": true,
+            "vbcExon": 3,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000454077.6",
+            "start": 44191805,
+            "end": 44198070,
+            "exonCount": 12,
+            "containsVbc": true,
+            "vbcExon": 3,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000587097.6",
+            "refseq": "#/concepts/NM_001382309.1",
+            "maneSelect": true,
+            "start": 44191805,
+            "end": 44199884,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000591295.5",
+            "start": 44191805,
+            "end": 44196053,
+            "exonCount": 7,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000889834.2",
+            "start": 44191805,
+            "end": 44200085,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000889835.2",
+            "start": 44191805,
+            "end": 44199380,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000889836.2",
+            "start": 44191805,
+            "end": 44199364,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000889837.2",
+            "start": 44191805,
+            "end": 44199380,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000889838.1",
+            "start": 44191805,
+            "end": 44198466,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000889839.2",
+            "start": 44191805,
+            "end": 44200085,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000913339.1",
+            "start": 44191805,
+            "end": 44200085,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000913340.2",
+            "start": 44191805,
+            "end": 44199745,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000913341.2",
+            "start": 44191805,
+            "end": 44200085,
+            "exonCount": 10,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000913342.1",
+            "start": 44191805,
+            "end": 44199380,
+            "exonCount": 10,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000913343.2",
+            "start": 44191805,
+            "end": 44199380,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000913344.1",
+            "start": 44191805,
+            "end": 44199348,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000962113.2",
+            "start": 44191805,
+            "end": 44200961,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000962114.2",
+            "start": 44191805,
+            "end": 44200085,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000962115.2",
+            "start": 44191805,
+            "end": 44199380,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00001136777.1",
+            "start": 44191805,
+            "end": 44200085,
+            "exonCount": 13,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": true
+          },
+          {
+            "id": "ENST00000590537.5",
+            "start": 44194540,
+            "end": 44196166,
+            "exonCount": 6,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000590169.5",
+            "start": 44196941,
+            "end": 44198511,
+            "exonCount": 5,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": false
+          },
+          {
+            "id": "ENST00000589805.1",
+            "start": 44196964,
+            "end": 44199206,
+            "exonCount": 5,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "containsPtcExon": false
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/ATXN7L3?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V14-ATXN7L3": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V14-ATXN7L3",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.SqxYFcFhtAd0LNeE5ISgaxvxNlIU0PQB",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0100038",
+        "geneContextQualifier": "#/concepts/HGNC:25416",
+        "transcriptQualifier": "#/concepts/NM_001382309.1",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by moderate penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000159"
+          }
+        }
+      },
+      "direction": "supports",
+      "score": 6.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "likely_pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V14-ATXN7L3.proband-1",
+        "#/evidence/svcv4.record:PVS-V14-ATXN7L3.gnomad",
+        "#/evidence/svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.epidemiology",
+        "#/evidence/svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.lof-mechanism",
+        "#/evidence/svcv4.record:PVS-V14-ATXN7L3.vep",
+        "#/evidence/svcv4.record:PVS-V14-ATXN7L3.spliceai",
+        "#/evidence/svcv4.record:PVS-V14-ATXN7L3.pangolin",
+        "#/evidence/svcv4.record:ATXN7L3.transcripts",
+        "[ATXN7L3 gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 4.5,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "alleleCount": 0,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V14-ATXN7L3.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.001,
+                        "method": "binning",
+                        "prevalence": "1 in 1,000",
+                        "penetrance": 0.5,
+                        "locusHeterogeneity": 1.0,
+                        "allelicHeterogeneity": 1.0,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 4.5,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 0.5,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_CONS_THOR:4.0",
+                        "name": "CLN_AFF_MONO_CONS_THOR",
+                        "description": "Monoallelic: consistent phenotype, thorough testing",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 0.5,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V14-ATXN7L3.proband-1",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V14-ATXN7L3.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_DNV:4.0",
+                    "name": "CLN_DNV",
+                    "description": "Affected probands in whom the variant arose de novo",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_DNV_CONS_CONF:4.0",
+                        "name": "CLN_DNV_CONS_CONF",
+                        "description": "De novo: consistent phenotype, parentage confirmed",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 4.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "deNovoCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V14-ATXN7L3.proband-1",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "parentageConfirmed": true,
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V14-ATXN7L3.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "no data",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "ND"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 1.5,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_001382309.1",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001589",
+                "changeType": "deletion",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": false,
+                "spliceImpactPredicted": false,
+                "entryWorkflows": [
+                  "frameshift"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V14-ATXN7L3.vep",
+                  "#/evidence/svcv4.record:PVS-V14-ATXN7L3.spliceai",
+                  "#/evidence/svcv4.record:PVS-V14-ATXN7L3.pangolin"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:NUL:4.0",
+                "name": "NUL",
+                "description": "A null VBC: the protein is lost",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 1.5,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_PRD_FXN:4.0",
+                    "name": "NUL_PRD_FXN",
+                    "description": "Held total of the NUL prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 1.5,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_PRD:4.0",
+                        "name": "NUL_PRD",
+                        "description": "NUL predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 1.5,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_INIT:4.0",
+                            "name": "NUL_PRD_INIT",
+                            "description": "Initial points for a null VBC on a decay or whole-gene path",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 6.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "workflowPath": "frameshift, NMD predicted (yellow path)",
+                                "nmdPredicted": true,
+                                "nonStopDecayPredicted": false,
+                                "ptcExon": "5/13",
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V14-ATXN7L3.vep",
+                                  "#/evidence/svcv4.record:ATXN7L3.transcripts"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_EXON_REL:4.0",
+                            "name": "NUL_PRD_EXON_REL",
+                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 0.25,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": false,
+                                "mechanismClass": "Suspected",
+                                "notRelevant": [
+                                  {
+                                    "transcript": "ENST00000591295.5",
+                                    "reason": "starts after the VBC's exon"
+                                  },
+                                  {
+                                    "transcript": "ENST00000590537.5",
+                                    "reason": "starts after the VBC's exon"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:ATXN7L3.transcripts",
+                                  "#/evidence/svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.lof-mechanism",
+                                  "[ATXN7L3 gene-disease validity record]"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_FXN:4.0",
+                        "name": "NUL_FXN",
+                        "description": "Functional assays of the NUL VBC",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_INF:4.0",
+                    "name": "NUL_INF",
+                    "description": "Other classified variants that inform the NUL VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

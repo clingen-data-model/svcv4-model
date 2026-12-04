@@ -110,8 +110,7 @@ A line that is not counted carries this extension:
 
 On a practice variant's page, each line's code links to its code page. Each
 code page's *In practice* section lists every practice line specified by that
-code, with links back to the line. Until the practice bundles are published,
-that section says so.
+code, with links back to the line.
 
 ## See also
 

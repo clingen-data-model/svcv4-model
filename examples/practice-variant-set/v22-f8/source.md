@@ -1,8 +1,8 @@
 # V22: F8 — source capture
 
 Verbatim transcription of the **v22-f8** tab of the Practice Variant Set
-spreadsheet. Nothing here is interpreted; interpretation lives in a `mapping.md`
-(added when the entry is encoded).
+spreadsheet. Nothing here is interpreted; the encoded example is
+[`bundle.json`](bundle.json), described in [`notes.md`](notes.md).
 
 - Source tab: [v22-f8 ↗](https://docs.google.com/spreadsheets/d/1cxgrH3EZKFLBkUvCRbYdm7evP_vSXApB9_UWgeDT6SI/edit?gid=1776447041#gid=1776447041)
 - PVS id: `PVS-V22-F8`

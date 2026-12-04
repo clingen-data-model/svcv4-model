@@ -1,0 +1,1633 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.rAb1IrhkIM5OQt5d64MsLObTJsUF3hQE": {
+      "type": "Allele",
+      "id": "ga4gh:VA.rAb1IrhkIM5OQt5d64MsLObTJsUF3hQE",
+      "name": "NC_000023.11:g.154030790_154030963del",
+      "digest": "rAb1IrhkIM5OQt5d64MsLObTJsUF3hQE",
+      "expressions": [
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.154030790_154030963del"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-154030783-TCTCCTTGCTTTTCCGCCCAGGGCTCTTACAGGTCTTCAGTCCTTTCCCGCTCTTCTCACCGAGGGTGGACACCAGCAGGGGCTTCACCACTTCCTTGACCTCGATGCTGACCGTCTCCCGGGTCTTGCGCTTCTTGATGGGGAGTACGGTCTCCTGCACAGATCGGATAGAAGA-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.nOW6c-izIB8wsbsVKVFRRQr4ozfA-_5g",
+        "digest": "nOW6c-izIB8wsbsVKVFRRQr4ozfA-_5g",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 154030783,
+        "end": 154030963
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 6,
+        "sequence": "CTCCTT",
+        "repeatSubunitLength": 174
+      }
+    },
+    "clinvar:1076937": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:1076937",
+      "name": "NM_001110792.2(MECP2):c.954_962del (p.Lys319_Arg321del)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.en3Dq_ROLLiw0bK3ZwKeV60SMljSEnY9",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.en3Dq_ROLLiw0bK3ZwKeV60SMljSEnY9"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "1076937"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA2499226474"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "2148661892"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.en3Dq_ROLLiw0bK3ZwKeV60SMljSEnY9": {
+      "type": "Allele",
+      "id": "ga4gh:VA.en3Dq_ROLLiw0bK3ZwKeV60SMljSEnY9",
+      "name": "NC_000023.11:g.154030904_154030912del",
+      "digest": "en3Dq_ROLLiw0bK3ZwKeV60SMljSEnY9",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000023.11:154030901:CGGGTCTTGCG:CG"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.154030904_154030912del"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-154030901-CCGGGTCTTG-C"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.xwbybOAEP3BqN54ZiszPwLIp196-4Ph9",
+        "digest": "xwbybOAEP3BqN54ZiszPwLIp196-4Ph9",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 154030901,
+        "end": 154030912
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 2,
+        "sequence": "CG",
+        "repeatSubunitLength": 9
+      }
+    },
+    "clinvar:1006548": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:1006548",
+      "name": "NM_001110792.2(MECP2):c.933_968del (p.Leu313_Val324del)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.JT4pu9TseaYWUX09mVG7OsEGDWwn8Rdc",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.JT4pu9TseaYWUX09mVG7OsEGDWwn8Rdc"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "1006548"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA2466570710"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "2065935510"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.JT4pu9TseaYWUX09mVG7OsEGDWwn8Rdc": {
+      "type": "Allele",
+      "id": "ga4gh:VA.JT4pu9TseaYWUX09mVG7OsEGDWwn8Rdc",
+      "name": "NC_000023.11:g.154030902_154030937del",
+      "digest": "JT4pu9TseaYWUX09mVG7OsEGDWwn8Rdc",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000023.11:154030895:GTCTCCCGGGTCTTGCGCTTCTTGATGGGGAGTACGGTCTCC:GTCTCC"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.154030902_154030937del"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-154030895-CGTCTCCCGGGTCTTGCGCTTCTTGATGGGGAGTACG-C"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.e45CvJis11dgTjQhLPheRXNi2x1n5cZ4",
+        "digest": "e45CvJis11dgTjQhLPheRXNi2x1n5cZ4",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 154030895,
+        "end": 154030937
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 6,
+        "sequence": "GTCTCC",
+        "repeatSubunitLength": 36
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:6990": {
+      "type": "MappableConcept",
+      "id": "HGNC:6990",
+      "conceptType": "Gene",
+      "name": "MECP2",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:6990"
+      }
+    },
+    "MONDO:0010726": {
+      "type": "MappableConcept",
+      "id": "MONDO:0010726",
+      "conceptType": "Disease",
+      "name": "Rett syndrome",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0010726"
+      }
+    },
+    "HP:0001423": {
+      "type": "MappableConcept",
+      "id": "HP:0001423",
+      "name": "X-linked dominant inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0001423"
+      }
+    },
+    "NM_001110792.2": {
+      "type": "MappableConcept",
+      "id": "NM_001110792.2",
+      "conceptType": "Transcript",
+      "name": "NM_001110792.2",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_001110792.2"
+      }
+    },
+    "clinvar.trait:1150": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:1150",
+      "name": "Severe neonatal-onset encephalopathy with microcephaly",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "Severe neonatal-onset encephalopathy with microcephaly",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "C1968556"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0010397"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/books/",
+            "code": "NBK1497"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.omim.org/",
+            "code": "300673"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "209370"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V24-MECP2.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V24-MECP2.proband-1",
+      "familyId": "PVS-V24-MECP2-FAM-1",
+      "sex": {
+        "type": "MappableConcept",
+        "name": "female-typical",
+        "primaryCoding": {
+          "system": "http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use",
+          "code": "female-typical"
+        }
+      },
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Seizure",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001250"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Cerebral cortical hemiatrophy",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0100308"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Intellectual disability",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001249"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Abnormal facial shape",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001999"
+          }
+        }
+      ],
+      "testing": {
+        "method": "exome",
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "FALSE",
+      "reportedIn": [
+        "[case report]"
+      ]
+    },
+    "svcv4.record:PVS-V24-MECP2.proband-2": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V24-MECP2.proband-2",
+      "familyId": "PVS-V24-MECP2-FAM-2",
+      "sex": {
+        "type": "MappableConcept",
+        "name": "female-typical",
+        "primaryCoding": {
+          "system": "http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use",
+          "code": "female-typical"
+        }
+      },
+      "clinicalDiagnosis": {
+        "type": "MappableConcept",
+        "name": "atypical Rett syndrome",
+        "primaryCoding": {
+          "system": "MONDO",
+          "code": "MONDO:0017746"
+        }
+      },
+      "testing": {
+        "method": "exome",
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "FALSE",
+      "reportedIn": [
+        "[case report]"
+      ]
+    },
+    "svcv4.record:PVS-V24-MECP2.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V24-MECP2.gnomad",
+      "name": "gnomAD v4.1, MECP2 c.907_1080del: absent",
+      "description": "gnomAD v4.1 has no call of the 174-base deletion (exomes or genomes), from the gnomAD browser API, 2026-11-27. gnomAD gives no allele number for a site it has no call at, so locusCount is the joint allele number of the calls at the deletion's first bases (g.154030789 and g.154030790): 1,098,234 in exomes and 111,816 in genomes. On chrX an XY sample adds one allele and an XX sample two. gnomAD-SV v4 has no deletion of this size here; the only overlapping one is a 667-base deletion in one sample.",
+      "focus": "#/variants/ga4gh:VA.rAb1IrhkIM5OQt5d64MsLObTJsUF3hQE",
+      "focusCount": 0,
+      "locusCount": 1210050,
+      "alleleFrequency": 0.0,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/region/X-154030783-154030963?dataset=gnomad_r4"
+      ],
+      "ancillaryResults": {
+        "hemizygotes": 0,
+        "homozygotes": 0
+      },
+      "qualityMeasures": {
+        "meanDepth": {
+          "exome": 48.64,
+          "genome": 24.11
+        },
+        "fractionOver20x": {
+          "exome": 1.0,
+          "genome": 0.61
+        }
+      }
+    },
+    "svcv4.record:MECP2-Rett-syndrome.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:MECP2-Rett-syndrome.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT binning inputs for MECP2 and Rett syndrome, X-linked dominant, as given in the PVS v24 tab: SM 3's X-linked dominant table for combined male and female prevalence, with a prevalence of 1 in 10,000 and a penetrance of 0.80. The binning approach sets locus and allelic heterogeneity to 1. The PVS tab names no source for the values.",
+      "value": {
+        "gene": "#/concepts/HGNC:6990",
+        "condition": "#/concepts/MONDO:0010726",
+        "modeOfInheritance": "#/concepts/HP:0001423",
+        "prevalence": {
+          "estimate": "1 in 10,000",
+          "value": 0.0001
+        },
+        "penetrance": 0.8
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "DAFT binning approach",
+        "description": "Lookup of a DAFT by prevalence bin and penetrance bin, with locus and allelic heterogeneity set to 1 (SM 3, November 2026 review version, X-linked dominant table, combined male and female prevalence)"
+      }
+    },
+    "svcv4.record:PVS-V24-MECP2.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V24-MECP2.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of MECP2 c.907_1080del on GRCh38, on the MANE Select and the MANE Plus Clinical transcripts; other transcripts are left out. The same six bases flank the deleted 174 at each end, so the deletion can shift by six, from g.154030784_154030957 to g.154030790_154030963. VEP's cdsPosition and proteinPosition are for g.154030790_154030963, the genomic 3' placement; MECP2 is on the minus strand, so the transcript 3' placement, which its HGVS names use, is c.907_1080 (g.154030784_154030957).",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.rAb1IrhkIM5OQt5d64MsLObTJsUF3hQE",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000023.11:g.154030790_154030963del",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "deletion",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0000159"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_001110792.2",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:6990",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "inframe_deletion",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001822"
+                }
+              }
+            ],
+            "impact": "MODERATE",
+            "exon": "3/3",
+            "cdsPosition": "901-1074",
+            "proteinPosition": "301-358",
+            "hgvsc": "NM_001110792.2:c.907_1080del",
+            "hgvsp": "NP_001104262.1:p.Ile305_Ser362del"
+          },
+          {
+            "transcript": "NM_004992.4",
+            "manePlusClinical": true,
+            "gene": "#/concepts/HGNC:6990",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "inframe_deletion",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001822"
+                }
+              }
+            ],
+            "impact": "MODERATE",
+            "exon": "4/4",
+            "cdsPosition": "865-1038",
+            "proteinPosition": "289-346",
+            "hgvsc": "ENST00000303391.11:c.871_1044del",
+            "hgvsp": "ENSP00000301948.6:p.Ile293_Ser350del"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V24-MECP2.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V24-MECP2.spliceai",
+      "name": "SpliceAI, MECP2 c.907_1080del",
+      "description": "SpliceAI delta scores for MECP2 c.907_1080del on NM_001110792.2 (ENST00000453960.7), from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, with the deletion left-aligned as gnomAD writes it. impactScore is the largest delta. The scores are the same on NM_004992.4. The deletion sits 487 bases or more from the last exon's acceptor.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.rAb1IrhkIM5OQt5d64MsLObTJsUF3hQE",
+      "transcriptVariationContext": "#/concepts/NM_001110792.2",
+      "impactScore": 0.077,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "unlikely to affect splicing"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.001,
+        "acceptorLoss": 0.077,
+        "donorGain": 0.051,
+        "donorLoss": 0.009
+      }
+    },
+    "svcv4.record:PVS-V24-MECP2.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V24-MECP2.pangolin",
+      "name": "Pangolin, MECP2 c.907_1080del",
+      "description": "Pangolin scores for MECP2 c.907_1080del on NM_001110792.2, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27. impactScore is the largest absolute score (splice loss −0.625). The lost site, g.154030936, is inside the deleted bases: it is the last-exon acceptor of a minor model (ENST00000637917) that neither MANE transcript uses, so its loss is not read as a splice effect on them.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.rAb1IrhkIM5OQt5d64MsLObTJsUF3hQE",
+      "transcriptVariationContext": "#/concepts/NM_001110792.2",
+      "impactScore": 0.625,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "unlikely to affect splicing of the MANE transcripts"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.129,
+        "spliceLoss": -0.625
+      }
+    },
+    "svcv4.record:MECP2.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:MECP2.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "MECP2 protein-coding transcripts in Ensembl release 116 (GRCh38), and whether the VBC lies wholly inside a coding exon of each. ENST00000453960 matches the MANE Select transcript NM_001110792.2 (the e1 isoform, 498 residues) and ENST00000303391 the MANE Plus Clinical transcript NM_004992.4 (e2, 486 residues); the VBC is in the last exon of both. MECP2 is on the minus strand, so exons are numbered from the high coordinate. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:6990",
+        "variant": "#/variants/ga4gh:VA.rAb1IrhkIM5OQt5d64MsLObTJsUF3hQE",
+        "transcripts": [
+          {
+            "id": "ENST00000303391.11",
+            "refseq": "NM_004992.4",
+            "manePlusClinical": true,
+            "start": 154021573,
+            "end": 154097717,
+            "exonCount": 4,
+            "proteinLength": 486,
+            "containsVbc": true,
+            "vbcExon": "4/4"
+          },
+          {
+            "id": "ENST00000453960.7",
+            "refseq": "#/concepts/NM_001110792.2",
+            "maneSelect": true,
+            "start": 154021573,
+            "end": 154097717,
+            "exonCount": 3,
+            "proteinLength": 498,
+            "containsVbc": true,
+            "vbcExon": "3/3"
+          },
+          {
+            "id": "ENST00000630151.3",
+            "start": 154021573,
+            "end": 154094476,
+            "exonCount": 4,
+            "proteinLength": 486,
+            "containsVbc": true,
+            "vbcExon": "4/4"
+          },
+          {
+            "id": "ENST00001133154.1",
+            "start": 154021573,
+            "end": 154097746,
+            "exonCount": 3,
+            "proteinLength": 498,
+            "containsVbc": true,
+            "vbcExon": "3/3"
+          },
+          {
+            "id": "ENST00000407218.6",
+            "start": 154024770,
+            "end": 154097746,
+            "exonCount": 4,
+            "proteinLength": 184,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000415944.5",
+            "start": 154024770,
+            "end": 154097136,
+            "exonCount": 5,
+            "proteinLength": 172,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000628176.3",
+            "start": 154024770,
+            "end": 154097737,
+            "exonCount": 5,
+            "proteinLength": 172,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000637917.3",
+            "start": 154030252,
+            "end": 154097737,
+            "exonCount": 5,
+            "proteinLength": 333,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001108823.1",
+            "start": 154090126,
+            "end": 154097746,
+            "exonCount": 2,
+            "proteinLength": 34,
+            "containsVbc": false
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/MECP2?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:MECP2.trd-critical-region": {
+      "type": "DataItem",
+      "id": "svcv4.record:MECP2.trd-critical-region",
+      "name": "proteinFeatureRecord",
+      "description": "The part of the transcriptional repression domain (TRD) that the Rett and Angelman-like Disorders VCEP names as critical for PM1 in its MECP2 specification (version 6.0): residues 302 to 306 on NM_004992, which are 314 to 318 (PIKKR) on NM_001110792. The PVS tab calls it the critical minimal region and says its loss can cause Rett syndrome. The PVS tab gives the TRD itself as residues 285 to 313; that range holds 302 to 306 only in NM_004992 numbering (297 to 325 on NM_001110792). Every placement of the VBC's 58 deleted residues covers 314 to 318.",
+      "value": {
+        "gene": "#/concepts/HGNC:6990",
+        "transcript": "#/concepts/NM_001110792.2",
+        "kind": "region",
+        "name": "TRD critical region, residues 314 to 318 (NM_004992 302 to 306)",
+        "start": 314,
+        "end": 318,
+        "sequence": "PIKKR",
+        "functionalRoleEstablished": true,
+        "enclosingDomain": {
+          "name": "transcriptional repression domain (TRD), as the PVS tab gives it",
+          "start": 297,
+          "end": 325,
+          "nm004992Range": "285-313"
+        }
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "title": "ClinGen Rett and Angelman-like Disorders Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for MECP2, Version 6.0",
+          "urls": [
+            "https://cspec.genome.network/cspec/ui/svi/doc/GN036"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:MECP2.clingen-dosage": {
+      "type": "DataItem",
+      "id": "svcv4.record:MECP2.clingen-dosage",
+      "name": "dosageSensitivityRecord",
+      "description": "ClinGen Dosage Sensitivity curation of MECP2, as in ClinGen's gene curation list (GRCh38) of 2026-11-27. Only haploinsufficiency is used here, curated for Rett syndrome. The PVS tab says LoF is an established mechanism.",
+      "value": {
+        "gene": "#/concepts/HGNC:6990",
+        "condition": "#/concepts/MONDO:0010726",
+        "haploinsufficiency": {
+          "score": 3,
+          "description": "Sufficient evidence for dosage pathogenicity"
+        },
+        "supportingPublications": [
+          "PMID:31206249",
+          "PMID:10508514",
+          "PMID:16647997"
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Dosage Sensitivity curation"
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2021-02-22",
+          "contributor": {
+            "type": "Agent",
+            "name": "ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:6990"
+          ]
+        }
+      ]
+    },
+    "clinvar.submission:SCV001592909.7": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV001592909.7",
+      "description": "For these reasons, this variant has been classified as Pathogenic. This variant disrupts the p.Arg309 amino acid residue in MECP2. Other variant(s) that disrupt this residue have been determined to be pathogenic (PMID: 26936630, 21160487, 30536762, 17084570). This suggests that this residue is clinically significant, and that variants that disrupt this residue are likely to be disease-causing. This variant has been observed in individual(s) with clinical features of MECP2-related conditions (Invitae). In at least one individual the variant was observed to be de novo. This variant is not present in population databases (ExAC no frequency). This variant, c.918_926del, results in the deletion of 3 amino acid(s) of the MECP2 protein (p.Lys307_Arg309del), but otherwise preserves the integrity of the reading frame.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV001592909-PATH",
+        "subject": "#/variants/clinvar:1076937",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:1150",
+        "geneContextQualifier": "#/concepts/HGNC:6990"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "criteria provided"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Invitae Variant Classification Sherloc (09022015)",
+        "methodType": "clinical testing",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/28492532"
+          ],
+          "pmid": "28492532"
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2026-02-15",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2021-05-10",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2020-05-20",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/17084570"
+          ],
+          "pmid": "17084570"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/21160487"
+          ],
+          "pmid": "21160487"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/26936630"
+          ],
+          "pmid": "26936630"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/30536762"
+          ],
+          "pmid": "30536762"
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "criteria provided, single submitter"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C1968556",
+            "xrefs": [
+              {
+                "system": "MedGen",
+                "code": "C1968556"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV001492857.6": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV001492857.6",
+      "description": "For these reasons, this variant has been classified as Pathogenic. This variant disrupts a region of the MECP2 protein in which other variant(s) (p.Arg309Pro) have been determined to be pathogenic (PMID: 17084570, 21160487, 26936630). This suggests that this is a clinically significant region of the protein, and that variants that disrupt it are likely to be disease-causing. This variant, c.897_932del, results in the deletion of 12 amino acid(s) of the MECP2 protein (p.Leu301_Val312del), but otherwise preserves the integrity of the reading frame. This variant is not present in population databases (gnomAD no frequency). This variant has been observed in individual(s) with Rett syndrome (Invitae). ClinVar contains an entry for this variant (Variation ID: 1006548).",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV001492857-PATH",
+        "subject": "#/variants/clinvar:1006548",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:1150",
+        "geneContextQualifier": "#/concepts/HGNC:6990"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "criteria provided"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Invitae Variant Classification Sherloc (09022015)",
+        "methodType": "clinical testing",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/28492532"
+          ],
+          "pmid": "28492532"
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2026-02-15",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2021-03-07",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2023-07-14",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/17084570"
+          ],
+          "pmid": "17084570"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/21160487"
+          ],
+          "pmid": "21160487"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/26936630"
+          ],
+          "pmid": "26936630"
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "criteria provided, single submitter"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C1968556",
+            "xrefs": [
+              {
+                "system": "MedGen",
+                "code": "C1968556"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V24-MECP2": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V24-MECP2",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.rAb1IrhkIM5OQt5d64MsLObTJsUF3hQE",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0010726",
+        "geneContextQualifier": "#/concepts/HGNC:6990",
+        "transcriptQualifier": "#/concepts/NM_001110792.2",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0001423",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by high penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000158"
+          }
+        }
+      },
+      "direction": "supports",
+      "score": 7.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "likely_pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V24-MECP2.proband-1",
+        "#/evidence/svcv4.record:PVS-V24-MECP2.proband-2",
+        "#/evidence/svcv4.record:PVS-V24-MECP2.gnomad",
+        "#/evidence/svcv4.record:MECP2-Rett-syndrome.epidemiology",
+        "#/evidence/svcv4.record:PVS-V24-MECP2.vep",
+        "#/evidence/svcv4.record:PVS-V24-MECP2.spliceai",
+        "#/evidence/svcv4.record:PVS-V24-MECP2.pangolin",
+        "#/evidence/svcv4.record:MECP2.transcripts",
+        "#/evidence/svcv4.record:MECP2.trd-critical-region",
+        "#/evidence/svcv4.record:MECP2.clingen-dosage",
+        "#/evidence/clinvar.submission:SCV001592909.7",
+        "#/evidence/clinvar.submission:SCV001492857.6",
+        "[MECP2 gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 1.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "alleleCount": 0,
+                        "alleleNumber": 1210050,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V24-MECP2.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 8.33e-05,
+                        "method": "binning",
+                        "inheritance": "X-linked dominant, combined male and female prevalence",
+                        "prevalence": "1 in 10,000",
+                        "penetrance": 0.8,
+                        "locusHeterogeneity": 1.0,
+                        "allelicHeterogeneity": 1.0,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:MECP2-Rett-syndrome.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_HMZ:4.0",
+                    "name": "POP_HMZ",
+                    "description": "Homozygotes in a population database",
+                    "methodType": "count_times_points"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "not applicable",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "NA"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 1.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_CONS_THOR:4.0",
+                        "name": "CLN_AFF_MONO_CONS_THOR",
+                        "description": "Monoallelic: consistent phenotype, thorough testing",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V24-MECP2.proband-1",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V24-MECP2.proband-1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V24-MECP2.proband-2",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V24-MECP2.proband-2"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_DNV:4.0",
+                    "name": "CLN_DNV",
+                    "description": "Affected probands in whom the variant arose de novo",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "no data",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "ND"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 6.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_001110792.2",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001822",
+                "changeType": "deletion",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": true,
+                "entryWorkflows": [
+                  "in-frame indel"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V24-MECP2.vep"
+                ]
+              }
+            },
+            {
+              "type": "DataItem",
+              "name": "splicePrediction",
+              "value": {
+                "predictor": "SpliceAI",
+                "scores": {
+                  "acceptorGain": 0.001,
+                  "acceptorLoss": 0.077,
+                  "donorGain": 0.051,
+                  "donorLoss": 0.009
+                },
+                "predictedOutcome": "unlikely",
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V24-MECP2.spliceai"
+                ]
+              }
+            },
+            {
+              "type": "DataItem",
+              "name": "splicePrediction",
+              "value": {
+                "predictor": "Pangolin",
+                "scores": {
+                  "spliceGain": 0.129,
+                  "spliceLoss": -0.625
+                },
+                "predictedOutcome": "unlikely",
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V24-MECP2.pangolin"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CDS:4.0",
+                "name": "CDS",
+                "description": "An in-frame VBC that alters the coding sequence",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 6.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_PRD_FXN:4.0",
+                    "name": "CDS_PRD_FXN",
+                    "description": "Held total of the in-frame prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 6.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_PRD:4.0",
+                        "name": "CDS_PRD",
+                        "description": "In-frame indel predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 6.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:CDS_PRD_INIT:4.0",
+                            "name": "CDS_PRD_INIT",
+                            "description": "Initial points for an in-frame indel, by protein impact",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 6.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "workflowPath": "in-frame indel, not a simple sequence repeat",
+                                "deletedResidues": "58 residues; 303-360 as the PVS tab places them, 305-362 by the HGVS 3' rule",
+                                "proteinLength": 498,
+                                "proteinFractionAltered": 0.116,
+                                "criticalDomainAffected": true,
+                                "criticalDomainExtent": "entire",
+                                "candidateRows": [
+                                  {
+                                    "initialPoints": 6.0,
+                                    "selected": true,
+                                    "basis": "removes the entire critical region the VCEP names in the TRD (residues 314-318)"
+                                  },
+                                  {
+                                    "initialPoints": 4.0,
+                                    "selected": false,
+                                    "basis": "removes part of the TRD as the PVS tab gives it (residues 285-313, NM_004992 numbering)"
+                                  },
+                                  {
+                                    "initialPoints": 2.0,
+                                    "selected": false,
+                                    "basis": "removes more than 10% of the protein (11.6%)"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V24-MECP2.vep",
+                                  "#/evidence/svcv4.record:MECP2.trd-critical-region"
+                                ]
+                              }
+                            },
+                            {
+                              "type": "DataItem",
+                              "name": "criticalRegion",
+                              "value": {
+                                "kind": "region",
+                                "name": "TRD critical region, residues 314-318 (NM_004992 302-306)",
+                                "functionalRoleEstablished": true,
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:MECP2.trd-critical-region"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:CDS_PRD_EXON_REL:4.0",
+                            "name": "CDS_PRD_EXON_REL",
+                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select and MANE Plus Clinical",
+                                "exonKnownIrrelevant": false,
+                                "mechanismClass": "Established",
+                                "notRelevant": [
+                                  {
+                                    "transcript": "ENST00000407218.6",
+                                    "reason": "VBC in the 3' UTR: a 184-residue model whose last exon is split and whose coding sequence ends before the VBC"
+                                  },
+                                  {
+                                    "transcript": "ENST00000415944.5",
+                                    "reason": "VBC in the 3' UTR: a 172-residue model whose last exon is split and whose coding sequence ends before the VBC"
+                                  },
+                                  {
+                                    "transcript": "ENST00000628176.3",
+                                    "reason": "VBC in the 3' UTR: a 172-residue model whose last exon is split and whose coding sequence ends before the VBC"
+                                  },
+                                  {
+                                    "transcript": "ENST00000637917.3",
+                                    "reason": "a 333-residue model whose last exon starts inside the VBC; its acceptor is the site Pangolin scores"
+                                  },
+                                  {
+                                    "transcript": "ENST00001108823.1",
+                                    "reason": "a 34-residue model of exons 1 and 2 only"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:MECP2.transcripts",
+                                  "#/evidence/svcv4.record:MECP2.clingen-dosage",
+                                  "[MECP2 gene-disease validity record]"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_FXN:4.0",
+                        "name": "CDS_FXN",
+                        "description": "Functional assays of the in-frame indel",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_INF:4.0",
+                    "name": "CDS_INF",
+                    "description": "Other classified variants that inform the in-frame VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "informativeVariant",
+                      "value": {
+                        "variant": "#/variants/clinvar:1076937",
+                        "classification": "P",
+                        "reviewStatus": "1 star",
+                        "circularityChecked": true,
+                        "distinctFromVbc": true,
+                        "deletedResidues": "319-321",
+                        "withinVbc": true,
+                        "lessDamagingThanVbc": true,
+                        "notCountedReason": "one star, below SM 19's three-star bar; classified for severe neonatal-onset encephalopathy with microcephaly, not Rett syndrome",
+                        "sourceRecords": [
+                          "#/evidence/clinvar.submission:SCV001592909.7"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "informativeVariant",
+                      "value": {
+                        "variant": "#/variants/clinvar:1006548",
+                        "classification": "P",
+                        "reviewStatus": "1 star",
+                        "circularityChecked": true,
+                        "distinctFromVbc": true,
+                        "deletedResidues": "313-324",
+                        "withinVbc": true,
+                        "lessDamagingThanVbc": true,
+                        "notCountedReason": "one star, below SM 19's three-star bar; classified for severe neonatal-onset encephalopathy with microcephaly, not Rett syndrome",
+                        "sourceRecords": [
+                          "#/evidence/clinvar.submission:SCV001492857.6"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

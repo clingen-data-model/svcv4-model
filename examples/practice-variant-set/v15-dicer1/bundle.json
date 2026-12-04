@@ -1,0 +1,1732 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM": {
+      "type": "Allele",
+      "id": "ga4gh:VA.FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM",
+      "name": "NC_000014.9:g.95133457A>G",
+      "digest": "FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000014.9:95133456:A:G"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000014.9:g.95133457A>G"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "14-95133457-A-G"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.L-TO_dkx_6k_IAeM2A5Xu0v1S2vxoWLT",
+        "digest": "L-TO_dkx_6k_IAeM2A5Xu0v1S2vxoWLT",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000014.9",
+          "refgetAccession": "SQ.eK4D2MosgK_ivBkgi6FVPg5UXs1bYESm",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 95133456,
+        "end": 95133457
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "G"
+      }
+    },
+    "clinvar:1376724": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:1376724",
+      "name": "NM_177438.3(DICER1):c.8dup (p.Ser3fs)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.pKHHWQfUvalIeC69W8hy7BFD0SDNl-_m",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.pKHHWQfUvalIeC69W8hy7BFD0SDNl-_m"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "1376724"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA2573150345"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "2140296865"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.pKHHWQfUvalIeC69W8hy7BFD0SDNl-_m": {
+      "type": "Allele",
+      "id": "ga4gh:VA.pKHHWQfUvalIeC69W8hy7BFD0SDNl-_m",
+      "name": "NC_000014.9:g.95133451dup",
+      "digest": "pKHHWQfUvalIeC69W8hy7BFD0SDNl-_m",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000014.9:95133450:C:CC"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000014.9:g.95133451dup"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "14-95133450-G-GC"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.DZs8uWBeWg7nOxXp3S6-47UV3eJjE62k",
+        "digest": "DZs8uWBeWg7nOxXp3S6-47UV3eJjE62k",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000014.9",
+          "refgetAccession": "SQ.eK4D2MosgK_ivBkgi6FVPg5UXs1bYESm",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 95133450,
+        "end": 95133451
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 2,
+        "sequence": "CC",
+        "repeatSubunitLength": 1
+      }
+    },
+    "clinvar:3653575": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:3653575",
+      "name": "NM_177438.3(DICER1):c.11del (p.Pro4fs)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.w2Khc-xEm6ctV1B9rxST4ARMVS-BhV0x",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.w2Khc-xEm6ctV1B9rxST4ARMVS-BhV0x"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "3653575"
+          },
+          "relation": "exactMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.w2Khc-xEm6ctV1B9rxST4ARMVS-BhV0x": {
+      "type": "Allele",
+      "id": "ga4gh:VA.w2Khc-xEm6ctV1B9rxST4ARMVS-BhV0x",
+      "name": "NC_000014.9:g.95133450del",
+      "digest": "w2Khc-xEm6ctV1B9rxST4ARMVS-BhV0x",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000014.9:95133447:GGG:GG"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000014.9:g.95133450del"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "14-95133447-AG-A"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.nteI2_aMgOFwMxUm0dzTqy9FNLXamRtk",
+        "digest": "nteI2_aMgOFwMxUm0dzTqy9FNLXamRtk",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000014.9",
+          "refgetAccession": "SQ.eK4D2MosgK_ivBkgi6FVPg5UXs1bYESm",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 95133447,
+        "end": 95133450
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 2,
+        "sequence": "GG",
+        "repeatSubunitLength": 1
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:17098": {
+      "type": "MappableConcept",
+      "id": "HGNC:17098",
+      "conceptType": "Gene",
+      "name": "DICER1",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:17098"
+      }
+    },
+    "MONDO:0100216": {
+      "type": "MappableConcept",
+      "id": "MONDO:0100216",
+      "conceptType": "Disease",
+      "name": "DICER1-related tumor predisposition",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0100216"
+      }
+    },
+    "HP:0000006": {
+      "type": "MappableConcept",
+      "id": "HP:0000006",
+      "name": "Autosomal dominant inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000006"
+      }
+    },
+    "NM_177438.3": {
+      "type": "MappableConcept",
+      "id": "NM_177438.3",
+      "conceptType": "Transcript",
+      "name": "NM_177438.3",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_177438.3"
+      }
+    },
+    "clinvar.trait:13889": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:13889",
+      "name": "DICER1-related tumor predisposition",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "DICER1-related tumor predisposition",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "C3839822"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0100216"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://ncit.nci.nih.gov/",
+            "code": "C123317"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/books/",
+            "code": "NBK196157"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "284343"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V15-DICER1.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V15-DICER1.proband-1",
+      "familyId": "PVS-V15-DICER1-FAM-1",
+      "excludedPhenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Neoplasm",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0002664"
+          }
+        }
+      ],
+      "familyHistory": [
+        {
+          "type": "MappableConcept",
+          "name": "Neoplasm",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0002664"
+          }
+        }
+      ],
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "reportedIn": [
+        "[case report]"
+      ]
+    },
+    "svcv4.record:PVS-V15-DICER1.proband-2": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V15-DICER1.proband-2",
+      "familyId": "PVS-V15-DICER1-FAM-2",
+      "sex": {
+        "type": "MappableConcept",
+        "name": "female-typical",
+        "primaryCoding": {
+          "system": "http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use",
+          "code": "female-typical"
+        }
+      },
+      "age": {
+        "value": 40,
+        "unit": "YEAR",
+        "qualifier": "EXACT"
+      },
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Breast carcinoma",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0003002"
+          }
+        }
+      ],
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "TRUE",
+      "additionalVariants": [
+        {
+          "variant": "[BRCA1 pathogenic variant]",
+          "gene": {
+            "type": "MappableConcept",
+            "conceptType": "Gene",
+            "name": "BRCA1",
+            "primaryCoding": {
+              "system": "HGNC",
+              "code": "HGNC:1100"
+            }
+          },
+          "classification": "Pathogenic"
+        }
+      ],
+      "reportedIn": [
+        "[case report]"
+      ]
+    },
+    "svcv4.record:PVS-V15-DICER1.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V15-DICER1.gnomad",
+      "name": "gnomAD v4.1, DICER1 c.2T>C: eight alleles",
+      "description": "gnomAD v4.1 joint (exomes and genomes) frequency of 14-95133457-A-G, from the gnomAD browser API, 2026-11-27: six alleles in exomes and two in genomes, all in the European (non-Finnish) group. No homozygotes; no filters. The group maximum FAF (95%) is 2.92e−6, in the European (non-Finnish) group. gnomAD gives the variant CAID CA10583232 and rs878855254.",
+      "focus": "#/variants/ga4gh:VA.FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM",
+      "focusCount": 8,
+      "locusCount": 1612216,
+      "alleleFrequency": 4.96e-06,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "subCohortFrequency": [
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:VA.FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM",
+          "focusCount": 8,
+          "locusCount": 1179020,
+          "alleleFrequency": 6.79e-06,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4:joint:nfe",
+            "name": "European (non-Finnish)"
+          }
+        }
+      ],
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/variant/chr14-95133457-A-G?dataset=gnomad_r4"
+      ],
+      "ancillaryResults": {
+        "grpMaxFAF95": 2.92e-06,
+        "homozygotes": 0
+      }
+    },
+    "svcv4.record:DICER1-tumor-predisposition.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:DICER1-tumor-predisposition.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for DICER1 and DICER1-related tumor predisposition, autosomal dominant, as given in the PVS v15 tab. The PVS tab names no source for each value. Locus heterogeneity is 1.0 because the MDE is defined by the gene.",
+      "value": {
+        "gene": "#/concepts/HGNC:17098",
+        "condition": "#/concepts/MONDO:0100216",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "prevalence": {
+          "estimate": "1 in 800",
+          "value": 0.00125
+        },
+        "penetrance": 0.1,
+        "locusHeterogeneity": 1.0,
+        "allelicHeterogeneity": 0.07
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      }
+    },
+    "svcv4.record:PVS-V15-DICER1.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V15-DICER1.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of DICER1 c.2T>C on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. VEP calls start_lost on all 22 DICER1 protein-coding transcripts in release 116. It gives the protein change as p.Met1?; ClinVar and the PVS tab name it p.Met1Thr.",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000014.9:g.95133457A>G",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "SNV",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0001483"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_177438.3",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:17098",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "start_lost",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0002012"
+                }
+              }
+            ],
+            "impact": "HIGH",
+            "exon": "2/27",
+            "cdsPosition": 2,
+            "proteinPosition": 1,
+            "aminoAcids": "M/T",
+            "codons": "aTg/aCg",
+            "hgvsc": "NM_177438.3:c.2T>C",
+            "hgvsp": "NP_803187.1:p.Met1?"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V15-DICER1.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V15-DICER1.spliceai",
+      "name": "SpliceAI, DICER1 c.2T>C",
+      "description": "SpliceAI delta scores for DICER1 c.2T>C, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_177438.3 (ENST00000343455.8). impactScore is the largest delta (acceptor loss 28 nt away).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM",
+      "transcriptVariationContext": "#/concepts/NM_177438.3",
+      "impactScore": 0.03,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.002,
+        "acceptorLoss": 0.03,
+        "donorGain": 0.001,
+        "donorLoss": 0.0
+      }
+    },
+    "svcv4.record:PVS-V15-DICER1.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V15-DICER1.pangolin",
+      "name": "Pangolin, DICER1 c.2T>C",
+      "description": "Pangolin scores for DICER1 c.2T>C, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_177438.3 (ENST00000343455.8). impactScore is the largest absolute score (splice loss −0.010).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM",
+      "transcriptVariationContext": "#/concepts/NM_177438.3",
+      "impactScore": 0.01,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.009,
+        "spliceLoss": -0.01
+      }
+    },
+    "svcv4.record:DICER1.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:DICER1.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "DICER1 protein-coding transcripts in Ensembl release 116 (GRCh38), whether each contains the VBC's position, and whether its translation starts at the VBC's codon. Ensembl transcript ENST00000343455 matches the MANE Select RefSeq transcript NM_177438.3. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:17098",
+        "variant": "#/variants/ga4gh:VA.FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM",
+        "transcripts": [
+          {
+            "id": "ENST00000343455.8",
+            "refseq": "#/concepts/NM_177438.3",
+            "maneSelect": true,
+            "start": 95086228,
+            "end": 95157529,
+            "exonCount": 27,
+            "containsVbc": true,
+            "vbcExon": 2,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000393063.7",
+            "start": 95086228,
+            "end": 95157907,
+            "exonCount": 29,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000526495.7",
+            "start": 95086228,
+            "end": 95158010,
+            "exonCount": 29,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000527414.6",
+            "start": 95086228,
+            "end": 95136810,
+            "exonCount": 27,
+            "containsVbc": true,
+            "vbcExon": 2,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000529720.3",
+            "start": 95086228,
+            "end": 95157907,
+            "exonCount": 30,
+            "containsVbc": true,
+            "vbcExon": 5,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000531162.8",
+            "start": 95086228,
+            "end": 95156403,
+            "exonCount": 29,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000541352.6",
+            "start": 95086228,
+            "end": 95133467,
+            "exonCount": 25,
+            "containsVbc": true,
+            "vbcExon": 1,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000674628.3",
+            "start": 95086228,
+            "end": 95157907,
+            "exonCount": 30,
+            "containsVbc": true,
+            "vbcExon": 5,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000860615.2",
+            "start": 95086228,
+            "end": 95157571,
+            "exonCount": 29,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000860616.2",
+            "start": 95086228,
+            "end": 95157907,
+            "exonCount": 28,
+            "containsVbc": true,
+            "vbcExon": 3,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000860617.2",
+            "start": 95086228,
+            "end": 95157907,
+            "exonCount": 28,
+            "containsVbc": true,
+            "vbcExon": 3,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000860618.2",
+            "start": 95086228,
+            "end": 95157571,
+            "exonCount": 27,
+            "containsVbc": true,
+            "vbcExon": 2,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000860619.2",
+            "start": 95086228,
+            "end": 95157571,
+            "exonCount": 30,
+            "containsVbc": true,
+            "vbcExon": 5,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000860620.2",
+            "start": 95086228,
+            "end": 95148653,
+            "exonCount": 29,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000924636.2",
+            "start": 95086228,
+            "end": 95157571,
+            "exonCount": 28,
+            "containsVbc": true,
+            "vbcExon": 3,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00001133125.1",
+            "start": 95086228,
+            "end": 95157907,
+            "exonCount": 27,
+            "containsVbc": true,
+            "vbcExon": 2,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000696736.2",
+            "start": 95090537,
+            "end": 95157907,
+            "exonCount": 28,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000532939.4",
+            "start": 95095346,
+            "end": 95157907,
+            "exonCount": 25,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000696737.2",
+            "start": 95095367,
+            "end": 95157907,
+            "exonCount": 23,
+            "containsVbc": true,
+            "vbcExon": 2,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00001107657.1",
+            "start": 95119000,
+            "end": 95157907,
+            "exonCount": 8,
+            "containsVbc": true,
+            "vbcExon": 2,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00000696740.2",
+            "start": 95132053,
+            "end": 95157907,
+            "exonCount": 5,
+            "containsVbc": true,
+            "vbcExon": 4,
+            "translationStartsAtVbcCodon": true
+          },
+          {
+            "id": "ENST00001107658.1",
+            "start": 95132064,
+            "end": 95157907,
+            "exonCount": 4,
+            "containsVbc": true,
+            "vbcExon": 3,
+            "translationStartsAtVbcCodon": true
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/DICER1?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:DICER1.alternative-starts": {
+      "type": "DataItem",
+      "id": "svcv4.record:DICER1.alternative-starts",
+      "name": "alternativeStartRecord",
+      "description": "The in-frame ATG codons near the start of the DICER1 MANE Select coding sequence, read from the Ensembl release 116 CDS of ENST00000343455.8 (5,769 nt, 1,922 amino acids). The first coding exon (MANE exon 2) holds codons 1 to 48, so Met11, Met17 and Met24 are in it; the next in-frame ATG is codon 150, in a later exon. The share of the protein lost is (codon − 1) ÷ 1,922.",
+      "value": {
+        "gene": "#/concepts/HGNC:17098",
+        "transcript": "#/concepts/NM_177438.3",
+        "ensembl": "ENST00000343455.8",
+        "proteinLength": 1922,
+        "firstCodingExon": {
+          "number": 2,
+          "codons": "1-48"
+        },
+        "inFrameAtg": [
+          {
+            "codon": 11,
+            "cdsPosition": 31,
+            "proteinFractionLost": 0.0052
+          },
+          {
+            "codon": 17,
+            "cdsPosition": 49,
+            "proteinFractionLost": 0.0083
+          },
+          {
+            "codon": 24,
+            "cdsPosition": 70,
+            "proteinFractionLost": 0.012
+          },
+          {
+            "codon": 150,
+            "cdsPosition": 448,
+            "proteinFractionLost": 0.0775
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST sequence",
+        "description": "sequence/id/ENST00000343455?type=cds, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:DICER1.protein-features": {
+      "type": "DataItem",
+      "id": "svcv4.record:DICER1.protein-features",
+      "name": "proteinFeatureRecord",
+      "description": "UniProtKB Q9UPY3 (DICER1, 1,922 amino acids) feature annotations, from the UniProt REST service, 2026-11-27. No domain, region, motif, site or modified residue is annotated in residues 1 to 23, the segment lost if translation starts at Met24. The first annotated domain is the helicase ATP-binding domain, residues 51 to 227.",
+      "value": {
+        "gene": "#/concepts/HGNC:17098",
+        "protein": "UniProtKB:Q9UPY3",
+        "length": 1922,
+        "segment": {
+          "start": 1,
+          "end": 23,
+          "annotatedFeatures": 0
+        },
+        "firstDomain": {
+          "name": "Helicase ATP-binding",
+          "start": 51,
+          "end": 227
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "UniProt REST",
+        "description": "uniprotkb/Q9UPY3 features",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.uniprot.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:DICER1.clingen-dosage": {
+      "type": "DataItem",
+      "id": "svcv4.record:DICER1.clingen-dosage",
+      "name": "dosageSensitivityRecord",
+      "description": "ClinGen Dosage Sensitivity curation of DICER1, as in ClinGen's gene curation list (GRCh38) of 2026-11-27. Only haploinsufficiency is used here.",
+      "value": {
+        "gene": "#/concepts/HGNC:17098",
+        "condition": "#/concepts/MONDO:0100216",
+        "haploinsufficiency": {
+          "score": 3,
+          "description": "Sufficient evidence for dosage pathogenicity"
+        },
+        "supportingPublications": [
+          "PMID:26925222",
+          "PMID:19556464",
+          "PMID:21266384",
+          "PMID:25118636",
+          "PMID:28624956",
+          "PMID:22180160"
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Dosage Sensitivity curation"
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2022-02-09",
+          "contributor": {
+            "type": "Agent",
+            "name": "ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:17098"
+          ]
+        }
+      ]
+    },
+    "clinvar.submission:SCV002141320.5": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV002141320.5",
+      "description": "This variant has not been reported in the literature in individuals affected with DICER1-related conditions. For these reasons, this variant has been classified as Pathogenic. This variant is not present in population databases (gnomAD no frequency). This sequence change creates a premature translational stop signal (p.Ser3Argfs*37) in the DICER1 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in DICER1 are known to be pathogenic (PMID: 19556464, 21266384).",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV002141320-PATH",
+        "subject": "#/variants/clinvar:1376724",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:13889",
+        "geneContextQualifier": "#/concepts/HGNC:17098"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "criteria provided"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Invitae Variant Classification Sherloc (09022015)",
+        "methodType": "clinical testing",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/28492532"
+          ],
+          "pmid": "28492532"
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2026-02-23",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2022-03-28",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2022-01-12",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/19556464"
+          ],
+          "pmid": "19556464"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/21266384"
+          ],
+          "pmid": "21266384"
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "criteria provided, single submitter"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "CN072455",
+            "xrefs": [
+              {
+                "system": "MedGen",
+                "code": "CN072455"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV005755988.2": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV005755988.2",
+      "description": "This sequence change creates a premature translational stop signal (p.Pro4Leufs*14) in the DICER1 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in DICER1 are known to be pathogenic (PMID: 19556464, 21266384). This variant is not present in population databases (gnomAD no frequency). This variant has not been reported in the literature in individuals affected with DICER1-related conditions. For these reasons, this variant has been classified as Pathogenic.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV005755988-PATH",
+        "subject": "#/variants/clinvar:3653575",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:13889",
+        "geneContextQualifier": "#/concepts/HGNC:17098"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "criteria provided"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Invitae Variant Classification Sherloc (09022015)",
+        "methodType": "clinical testing",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/28492532"
+          ],
+          "pmid": "28492532"
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2026-02-23",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2025-02-25",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2024-11-28",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:500031",
+            "name": "Labcorp Genetics (formerly Invitae), Labcorp"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/19556464"
+          ],
+          "pmid": "19556464"
+        },
+        {
+          "type": "Document",
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/21266384"
+          ],
+          "pmid": "21266384"
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "criteria provided, single submitter"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "CN072455",
+            "xrefs": [
+              {
+                "system": "MedGen",
+                "code": "CN072455"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V15-DICER1": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V15-DICER1",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.FR6HMFdBEqWM8ZjJdM4XWqqwvTZMjWHM",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0100216",
+        "geneContextQualifier": "#/concepts/HGNC:17098",
+        "transcriptQualifier": "#/concepts/NM_177438.3",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by low penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000160"
+          }
+        }
+      },
+      "direction": "neutral",
+      "score": 0.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "VUS-Low",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "vus_low"
+        },
+        "mappings": [
+          {
+            "coding": {
+              "system": "SVCv4",
+              "code": "variant_of_uncertain_significance",
+              "name": "Variant of uncertain significance"
+            },
+            "relation": "broadMatch"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V15-DICER1.proband-1",
+        "#/evidence/svcv4.record:PVS-V15-DICER1.proband-2",
+        "#/evidence/svcv4.record:PVS-V15-DICER1.gnomad",
+        "#/evidence/svcv4.record:DICER1-tumor-predisposition.epidemiology",
+        "#/evidence/svcv4.record:PVS-V15-DICER1.vep",
+        "#/evidence/svcv4.record:PVS-V15-DICER1.spliceai",
+        "#/evidence/svcv4.record:PVS-V15-DICER1.pangolin",
+        "#/evidence/svcv4.record:DICER1.transcripts",
+        "#/evidence/svcv4.record:DICER1.alternative-starts",
+        "#/evidence/svcv4.record:DICER1.protein-features",
+        "#/evidence/svcv4.record:DICER1.clingen-dosage",
+        "#/evidence/clinvar.submission:SCV002141320.5",
+        "#/evidence/clinvar.submission:SCV005755988.2",
+        "[DICER1 gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "neutral",
+          "scoreOfEvidenceProvided": 0.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "faf": 2.92e-06,
+                        "confidenceLevel": 0.95,
+                        "group": "nfe",
+                        "alleleCount": 8,
+                        "alleleNumber": 1612216,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V15-DICER1.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.0004375,
+                        "method": "calculator",
+                        "prevalence": "1 in 800",
+                        "penetrance": 0.1,
+                        "locusHeterogeneity": 1.0,
+                        "allelicHeterogeneity": 0.07,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:DICER1-tumor-predisposition.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_ALT:4.0",
+                        "name": "CLN_AFF_MONO_ALT",
+                        "description": "Monoallelic: a P/LP variant in another gene explains the phenotype",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V15-DICER1.proband-2",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "additionalVariantOfInterest": "P in another gene (BRCA1), explains the phenotype",
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V15-DICER1.proband-2"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_UAF:4.0",
+                    "name": "CLN_UAF",
+                    "description": "Unaffected individuals of an age when the MDE would show",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_UAF_LOW:4.0",
+                        "name": "CLN_UAF_LOW",
+                        "description": "Unaffected: age-matched penetrance under 80%",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "unaffectedIndividualObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V15-DICER1.proband-1",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "ageMatchedPenetrance": "under 80%",
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V15-DICER1.proband-1",
+                              "#/evidence/svcv4.record:DICER1-tumor-predisposition.epidemiology"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_ALT:4.0",
+                    "name": "CLN_ALT",
+                    "description": "Affected individuals with another P/LP variant that explains the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "not applicable",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "NA"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alternativeCauseObservation",
+                      "value": {
+                        "case": "#/evidence/svcv4.record:PVS-V15-DICER1.proband-2",
+                        "alternativeVariant": {
+                          "variant": "[BRCA1 pathogenic variant]",
+                          "gene": {
+                            "type": "MappableConcept",
+                            "conceptType": "Gene",
+                            "name": "BRCA1",
+                            "primaryCoding": {
+                              "system": "HGNC",
+                              "code": "HGNC:1100"
+                            }
+                          },
+                          "geneRelation": "other",
+                          "classification": "P"
+                        },
+                        "notCountedReason": "breast cancer has high genetic heterogeneity, so two genetic causes need not give a more severe phenotype; it is also not the MDE",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V15-DICER1.proband-2"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "no data",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "ND"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "neutral",
+          "scoreOfEvidenceProvided": 0.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_177438.3",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0002012",
+                "changeType": "substitution",
+                "location": "CDS",
+                "met1Affected": true,
+                "extent": "within one exon",
+                "framePreserved": true,
+                "spliceImpactPredicted": false,
+                "entryWorkflows": [
+                  "start lost"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V15-DICER1.vep",
+                  "#/evidence/svcv4.record:PVS-V15-DICER1.spliceai",
+                  "#/evidence/svcv4.record:PVS-V15-DICER1.pangolin"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CDS:4.0",
+                "name": "CDS",
+                "description": "A VBC that alters the coding sequence",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_PRD_FXN:4.0",
+                    "name": "CDS_PRD_FXN",
+                    "description": "Held total of the CDS prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_PRD:4.0",
+                        "name": "CDS_PRD",
+                        "description": "CDS predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:CDS_PRD_INIT:4.0",
+                            "name": "CDS_PRD_INIT",
+                            "description": "Initial points for a start-lost VBC with a potential alternative start",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "neutral",
+                          "scoreOfEvidenceProvided": 0.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "workflowPath": "start lost, potential in-frame alternative start, no robustly classified P/LP PTC variant before it (orange path)",
+                                "alternativeStart": {
+                                  "present": true,
+                                  "experimentalData": false,
+                                  "candidates": [
+                                    {
+                                      "codon": "p.Met11",
+                                      "cdsPosition": 31,
+                                      "aminoAcidsLost": 10
+                                    },
+                                    {
+                                      "codon": "p.Met17",
+                                      "cdsPosition": 49,
+                                      "aminoAcidsLost": 16
+                                    },
+                                    {
+                                      "codon": "p.Met24",
+                                      "cdsPosition": 70,
+                                      "aminoAcidsLost": 23
+                                    }
+                                  ],
+                                  "used": "p.Met24",
+                                  "rescueBlockedByPtc": false,
+                                  "candidateBlockingVariants": [
+                                    {
+                                      "variant": "#/variants/clinvar:1376724",
+                                      "classification": "P",
+                                      "reviewStatus": "1 star",
+                                      "evidenceBasis": "prediction only",
+                                      "eligible": false,
+                                      "sourceRecords": [
+                                        "#/evidence/clinvar.submission:SCV002141320.5"
+                                      ]
+                                    },
+                                    {
+                                      "variant": "#/variants/clinvar:3653575",
+                                      "classification": "P",
+                                      "reviewStatus": "1 star",
+                                      "evidenceBasis": "prediction only",
+                                      "eligible": false,
+                                      "sourceRecords": [
+                                        "#/evidence/clinvar.submission:SCV005755988.2"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "proteinFractionLost": 0.012,
+                                "criticalRegionLost": false,
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V15-DICER1.vep",
+                                  "#/evidence/svcv4.record:DICER1.alternative-starts",
+                                  "#/evidence/svcv4.record:DICER1.protein-features",
+                                  "#/evidence/clinvar.submission:SCV002141320.5",
+                                  "#/evidence/clinvar.submission:SCV005755988.2"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:CDS_PRD_EXON_REL:4.0",
+                            "name": "CDS_PRD_EXON_REL",
+                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": false,
+                                "mechanismClass": "Established",
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:DICER1.transcripts",
+                                  "#/evidence/svcv4.record:DICER1.clingen-dosage",
+                                  "[DICER1 gene-disease validity record]"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CDS_FXN:4.0",
+                        "name": "CDS_FXN",
+                        "description": "Functional assays of the CDS VBC",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CDS_INF:4.0",
+                    "name": "CDS_INF",
+                    "description": "Other classified variants that inform the CDS VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

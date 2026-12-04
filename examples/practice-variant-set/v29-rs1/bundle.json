@@ -1,0 +1,1565 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "clinvar:1048161": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:1048161",
+      "name": "NM_000330.4(RS1):c.53-713_78+266del",
+      "constraints": [
+        {
+          "type": "DefiningLocationConstraint",
+          "location": "#/variants/ga4gh:CX.hKPSIcvx_EZc5v1j4gylFpVuqcf2swpr/location",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            }
+          ],
+          "matchCharacteristic": {
+            "type": "MappableConcept",
+            "primaryCoding": {
+              "system": "ga4gh-gks-term:location-match",
+              "code": "is_within"
+            }
+          }
+        },
+        {
+          "type": "CopyChangeConstraint",
+          "copyChange": "loss"
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:CX.hKPSIcvx_EZc5v1j4gylFpVuqcf2swpr"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "1048161"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA2499226544"
+          },
+          "relation": "closeMatch"
+        }
+      ]
+    },
+    "ga4gh:CX.hKPSIcvx_EZc5v1j4gylFpVuqcf2swpr": {
+      "type": "CopyNumberChange",
+      "id": "ga4gh:CX.hKPSIcvx_EZc5v1j4gylFpVuqcf2swpr",
+      "digest": "hKPSIcvx_EZc5v1j4gylFpVuqcf2swpr",
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.JyRhPwJ4MndPvl7f2RzzwawgS9HNTY5d",
+        "digest": "JyRhPwJ4MndPvl7f2RzzwawgS9HNTY5d",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 18657377,
+        "end": 18658382
+      },
+      "copyChange": "loss"
+    },
+    "clinvar:4279570": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:4279570",
+      "name": "NM_000330.4(RS1):c.61G>T (p.Gly21Ter)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.wgYZpitBE09J_GDj2z3zf5cpnSH8cUCu",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.wgYZpitBE09J_GDj2z3zf5cpnSH8cUCu"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "4279570"
+          },
+          "relation": "exactMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.wgYZpitBE09J_GDj2z3zf5cpnSH8cUCu": {
+      "type": "Allele",
+      "id": "ga4gh:VA.wgYZpitBE09J_GDj2z3zf5cpnSH8cUCu",
+      "name": "NC_000023.11:g.18657657C>A",
+      "digest": "wgYZpitBE09J_GDj2z3zf5cpnSH8cUCu",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000023.11:18657656:C:A"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.18657657C>A"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-18657657-C-A"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.bArA3VtfV5Acf5_DuUaKVw1Cg9ldVVvM",
+        "digest": "bArA3VtfV5Acf5_DuUaKVw1Cg9ldVVvM",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 18657656,
+        "end": 18657657
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "A"
+      }
+    },
+    "clinvar:99020": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:99020",
+      "name": "NM_000330.4(RS1):c.68C>A (p.Ser23Ter)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.IyzmVBnxn_IMry6E86plA-FI5YMjYcML",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.IyzmVBnxn_IMry6E86plA-FI5YMjYcML"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "99020"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA226850"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "62645882"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.IyzmVBnxn_IMry6E86plA-FI5YMjYcML": {
+      "type": "Allele",
+      "id": "ga4gh:VA.IyzmVBnxn_IMry6E86plA-FI5YMjYcML",
+      "name": "NC_000023.11:g.18657650G>T",
+      "digest": "IyzmVBnxn_IMry6E86plA-FI5YMjYcML",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000023.11:18657649:G:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.18657650G>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-18657650-G-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.Cy6Wdrg6kpFrrIQzRxdRm60vUZz3xtlH",
+        "digest": "Cy6Wdrg6kpFrrIQzRxdRm60vUZz3xtlH",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 18657649,
+        "end": 18657650
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    },
+    "clinvar:99021": {
+      "type": "CategoricalVariant",
+      "id": "clinvar:99021",
+      "name": "NM_000330.4(RS1):c.76G>T (p.Glu26Ter)",
+      "constraints": [
+        {
+          "type": "DefiningAlleleConstraint",
+          "allele": "#/variants/ga4gh:VA.uOhZjzXpmKMG2fE9Nmlg-54kOLVHdWTa",
+          "relations": [
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "ga4gh-gks-term:allele-relation",
+                "code": "liftover_to"
+              }
+            },
+            {
+              "type": "MappableConcept",
+              "primaryCoding": {
+                "system": "http://www.sequenceontology.org/",
+                "code": "transcribed_to"
+              }
+            }
+          ]
+        }
+      ],
+      "members": [
+        "#/variants/ga4gh:VA.uOhZjzXpmKMG2fE9Nmlg-54kOLVHdWTa"
+      ],
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/clinvar/",
+            "code": "99021"
+          },
+          "relation": "exactMatch"
+        },
+        {
+          "coding": {
+            "system": "https://reg.clinicalgenome.org/",
+            "code": "CA226853"
+          },
+          "relation": "closeMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/snp/",
+            "code": "140983930"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    },
+    "ga4gh:VA.uOhZjzXpmKMG2fE9Nmlg-54kOLVHdWTa": {
+      "type": "Allele",
+      "id": "ga4gh:VA.uOhZjzXpmKMG2fE9Nmlg-54kOLVHdWTa",
+      "name": "NC_000023.11:g.18657642C>A",
+      "digest": "uOhZjzXpmKMG2fE9Nmlg-54kOLVHdWTa",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000023.11:18657641:C:A"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000023.11:g.18657642C>A"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "X-18657642-C-A"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.N2NwPTxtjSOrw-nwweoCs0KJQKQMAZdk",
+        "digest": "N2NwPTxtjSOrw-nwweoCs0KJQKQMAZdk",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000023.11",
+          "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 18657641,
+        "end": 18657642
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "A"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:10457": {
+      "type": "MappableConcept",
+      "id": "HGNC:10457",
+      "conceptType": "Gene",
+      "name": "RS1",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:10457"
+      }
+    },
+    "MONDO:0010725": {
+      "type": "MappableConcept",
+      "id": "MONDO:0010725",
+      "conceptType": "Disease",
+      "name": "X-linked retinoschisis",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0010725"
+      }
+    },
+    "HP:0001417": {
+      "type": "MappableConcept",
+      "id": "HP:0001417",
+      "name": "X-linked inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0001417"
+      }
+    },
+    "NM_000330.4": {
+      "type": "MappableConcept",
+      "id": "NM_000330.4",
+      "conceptType": "Transcript",
+      "name": "NM_000330.4",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_000330.4"
+      }
+    },
+    "clinvar.trait:6163": {
+      "type": "MappableConcept",
+      "id": "clinvar.trait:6163",
+      "name": "Juvenile retinoschisis",
+      "conceptType": "Disease",
+      "primaryCoding": {
+        "name": "Juvenile retinoschisis",
+        "system": "https://www.ncbi.nlm.nih.gov/medgen/",
+        "code": "C3714753"
+      },
+      "mappings": [
+        {
+          "coding": {
+            "system": "https://mondo.monarchinitiative.org/",
+            "code": "0010725"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.ncbi.nlm.nih.gov/books/",
+            "code": "NBK1222"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.omim.org/",
+            "code": "312700"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.orpha.net/",
+            "code": "792"
+          },
+          "relation": "relatedMatch"
+        },
+        {
+          "coding": {
+            "system": "https://www.snomed.org/",
+            "code": "86923008"
+          },
+          "relation": "relatedMatch"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V29-RS1.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V29-RS1.proband-1",
+      "familyId": "PVS-V29-RS1-FAM-1",
+      "sex": {
+        "type": "MappableConcept",
+        "name": "male-typical",
+        "primaryCoding": {
+          "system": "http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use",
+          "code": "male-typical"
+        }
+      },
+      "age": {
+        "value": 13,
+        "unit": "YEAR",
+        "raw": "diagnosed with retinoschisis by the age of 13"
+      },
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Retinoschisis",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0030502"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Reduced visual acuity",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0007663"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Retinal detachment",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0000541"
+          }
+        }
+      ],
+      "testing": {
+        "method": "exome",
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "hemizygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000134"
+        }
+      },
+      "additionalVariantExists": "FALSE",
+      "reportedIn": [
+        "[case report]"
+      ]
+    },
+    "svcv4.record:PVS-V29-RS1.gnomad-sv": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V29-RS1.gnomad-sv",
+      "name": "gnomAD v4.1 SVs, RS1 exon 2 deletion: absent",
+      "description": "gnomAD v4.1 structural variants (genomes) over RS1, from the gnomAD browser API, 2026-11-27. No deletion matches the VBC's 1,005 bp at X:18,657,378-18,658,382. The nearest local deletion, DEL_chrX_1eb7dd50 (X:18,657,392-18,657,607, 215 bp, filtered OUTLIER_SAMPLE_ENRICHED), lies in intron 2 and leaves exon 2 in place; the deletions that span all of RS1 are megabase or multi-gene calls, most of them UNRESOLVED. The gnomAD v4.1 exome CNV set has no call in RS1. The short-variant callset cannot call a 1 kb deletion; its coverage of exon 2 is under qualityMeasures.",
+      "focus": "#/variants/clinvar:1048161",
+      "focusCount": 0,
+      "locusCount": "[AN at the site]",
+      "alleleFrequency": 0.0,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:sv",
+        "name": "gnomAD v4.1 SV genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD SV",
+        "version": "4.1"
+      },
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/region/X-18657378-18658382?dataset=gnomad_sv_r4"
+      ],
+      "qualityMeasures": {
+        "meanDepth": {
+          "exome": 24.19,
+          "genome": 23.38
+        },
+        "fractionOver20x": {
+          "exome": 0.73,
+          "genome": 0.59
+        }
+      }
+    },
+    "svcv4.record:RS1-X-linked-retinoschisis.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:RS1-X-linked-retinoschisis.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT binning inputs for RS1 and X-linked retinoschisis, as given in the PVS v29 tab. The PVS tab says to use SM 3's binning approach, which sets locus and allelic heterogeneity to 1, and its X-linked dominant or recessive table for males (sex-specific prevalence), at 1 in 5,000 and 80% penetrance. It names no source for either value.",
+      "value": {
+        "gene": "#/concepts/HGNC:10457",
+        "condition": "#/concepts/MONDO:0010725",
+        "modeOfInheritance": "#/concepts/HP:0001417",
+        "prevalence": {
+          "estimate": "1 in 5,000",
+          "value": 0.0002,
+          "population": "males"
+        },
+        "penetrance": 0.8
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "DAFT binning approach",
+        "description": "Lookup of a DAFT by prevalence bin and penetrance bin, with locus and allelic heterogeneity set to 1 (SM 3, November 2026 review version, X-linked dominant or recessive table for males, sex-specific prevalence)"
+      }
+    },
+    "svcv4.record:PVS-V29-RS1.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V29-RS1.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of the RS1 exon 2 deletion on GRCh38, with the consequence on the MANE Select transcript; other genes' transcripts are left out (CDKL5 starts 3.7 kb away). VEP gives no protein change for it. With exon 2 (26 nt) lost, c.52 joins c.79: codon 18 becomes Gly and codon 19 (c.81_83) a stop, in exon 3 of 6, worked from the Ensembl CDS of ENST00000379984.4. That is far more than 50 nt before the last exon junction (c.522/523), so NMD is predicted. VEP's hgvs_offset of −4 says the deletion could be placed 4 bp along without changing the sequence.",
+      "value": {
+        "variant": "#/variants/clinvar:1048161",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000023.11:g.18657378_18658382del",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "deletion",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0000159"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_000330.4",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:10457",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "splice_acceptor_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001574"
+                }
+              },
+              {
+                "type": "MappableConcept",
+                "name": "splice_donor_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001575"
+                }
+              },
+              {
+                "type": "MappableConcept",
+                "name": "splice_donor_5th_base_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001787"
+                }
+              },
+              {
+                "type": "MappableConcept",
+                "name": "coding_sequence_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001580"
+                }
+              },
+              {
+                "type": "MappableConcept",
+                "name": "intron_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001627"
+                }
+              }
+            ],
+            "impact": "HIGH",
+            "exon": "2/6",
+            "intron": "1-2/5",
+            "hgvsc": "NM_000330.4:c.53-713_78+266del",
+            "predictedProtein": "p.(Ala18GlyfsTer2)",
+            "nmd": {
+              "predicted": true,
+              "ptcExon": "3/6",
+              "ptcCodon": 19
+            }
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:RS1.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:RS1.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "RS1 protein-coding transcripts in Ensembl release 116 (GRCh38), whether each holds the deleted exon 2, and whether it also holds exon 3, where the new stop codon falls. RS1 has one: ENST00000379984, which matches the MANE Select RefSeq transcript NM_000330.4 (224 residues). The only other model, ENST00000476595, has no CDS and lacks exons 1 and 2. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:10457",
+        "variant": "#/variants/clinvar:1048161",
+        "transcripts": [
+          {
+            "id": "ENST00000379984.4",
+            "refseq": "#/concepts/NM_000330.4",
+            "maneSelect": true,
+            "start": 18639688,
+            "end": 18672108,
+            "exonCount": 6,
+            "proteinLength": 224,
+            "containsVbc": true,
+            "vbcExon": 2,
+            "containsPtcExon": true
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/RS1?expand=1, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:RS1.protein-features": {
+      "type": "DataItem",
+      "id": "svcv4.record:RS1.protein-features",
+      "name": "proteinFeatureRecord",
+      "description": "UniProtKB O15537 (retinoschisin, 224 amino acids) features, from the UniProt REST service, 2026-11-27, with the in-frame ATG codons of the Ensembl release 116 CDS. The first in-frame ATG after Met1 is codon 148, past the signal peptide (1-23) and inside the F5/8 type C (discoidin) domain (63-219). A protein started there would lack the signal peptide and most of the domain.",
+      "value": {
+        "gene": "#/concepts/HGNC:10457",
+        "protein": "UniProtKB:O15537",
+        "length": 224,
+        "signalPeptide": {
+          "start": 1,
+          "end": 23
+        },
+        "domains": [
+          {
+            "name": "F5/8 type C",
+            "start": 63,
+            "end": 219
+          }
+        ],
+        "inFrameAtg": [
+          148,
+          214
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "UniProt REST",
+        "description": "uniprotkb/O15537 features; Ensembl sequence/id/ENST00000379984?type=cds",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.uniprot.org",
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:RS1.clingen-dosage": {
+      "type": "DataItem",
+      "id": "svcv4.record:RS1.clingen-dosage",
+      "name": "dosageSensitivityRecord",
+      "description": "ClinGen Dosage Sensitivity curation of RS1, as in ClinGen's gene curation list (GRCh38) of 2026-11-27. Only haploinsufficiency is used here.",
+      "value": {
+        "gene": "#/concepts/HGNC:10457",
+        "condition": "#/concepts/MONDO:0010725",
+        "haploinsufficiency": {
+          "score": 3,
+          "description": "Sufficient evidence for dosage pathogenicity"
+        },
+        "supportingPublications": [
+          "PMID:24138048",
+          "PMID:32300273"
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Dosage Sensitivity curation"
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2021-08-02",
+          "contributor": {
+            "type": "Agent",
+            "name": "ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:10457"
+          ]
+        }
+      ]
+    },
+    "clinvar.submission:SCV006555208.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV006555208.1",
+      "description": "NM_000330.4(RS1):c.61G>T (p.Gly21Ter) is a nonsense variant that introduces a premature stop codon within exon 2 of 6, which is predicted to trigger nonsense-mediated decay (PVS1). This variant is absent from hemizygous individuals in gnomAD v4.1.0 (PM2_Supporting). At least one proband harboring this variant exhibits a phenotype including the appearance of schisis, reduced visual acuity before age 13 years, and electroretinogram showing a reduction in the b-wave amplitude, which together are specific for X-linked retinoschisis (PMID: 15932525, PP4). In summary, this variant is classified as pathogenic for X-linked retinoschisis based on the ClinGen X-linked Inherited Retinal Disease Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for RS1 Version 1.0.0: PM2_supporting, PVS1, and PP4.",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV006555208-PATH",
+        "subject": "#/variants/clinvar:4279570",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:6163",
+        "geneContextQualifier": "#/concepts/HGNC:10457",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0001417"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen X LinkedIRD ACMG Specifications RS1 V1.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/dulbwe0w/clingen_x-linkedird_acmg_specifications_rs1_v1.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2025-10-12",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:510006",
+            "name": "ClinGen X-linked Inherited Retinal Disease Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2025-10-12",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:510006",
+            "name": "ClinGen X-linked Inherited Retinal Disease Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2025-09-23",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:510006",
+            "name": "ClinGen X-linked Inherited Retinal Disease Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/fc94a6fb-eb36-4aff-8998-f8cac36cffee"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C3714753",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0010725"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV006081023.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV006081023.1",
+      "description": "The NM_000330.4(RS1):c.68C>A variant is a nonsense variant in amino acid 23, which results in a premature stop codon and causes a truncated protein. This is a nonsense variant that introduces a premature stop codon between amino acids 1-223 that is predicted to either trigger nonsense-mediated decay or to disrupt a critical C-terminal region required for proper multimerization of RS1 (PVS1, PMID: 19849666). This variant is absent from hemizygous individuals in gnomAD v4.1.0 (PM2_Supporting). This variant has been reported in at least 2 probands meeting the PS4 requirement of a male diagnosed with X-linked retinoschisis (PS4_supporting, PMIDs: 9618178, 35456481). In summary, this variant is classified as pathogenic for X-linked retinoschisis based on the ClinGen X-linked Inherited Retinal Disease Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for RS1 Version 1.0.0: PVS1, PS4_supporting, and PM2_supporting (date of approval 01/24/2025).",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV006081023-PATH",
+        "subject": "#/variants/clinvar:99020",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:6163",
+        "geneContextQualifier": "#/concepts/HGNC:10457",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0001417"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Definitive",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "definitive"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen X LinkedIRD ACMG Specifications RS1 V1.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/dulbwe0w/clingen_x-linkedird_acmg_specifications_rs1_v1.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2025-05-25",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:510006",
+            "name": "ClinGen X-linked Inherited Retinal Disease Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2025-05-25",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:510006",
+            "name": "ClinGen X-linked Inherited Retinal Disease Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2025-05-19",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:510006",
+            "name": "ClinGen X-linked Inherited Retinal Disease Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/1d11041f-c842-43cf-aed8-bf2e2e346dc1"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C3714753",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0010725"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clinvar.submission:SCV006080973.1": {
+      "type": "Statement",
+      "id": "clinvar.submission:SCV006080973.1",
+      "description": "The NM_000330.4(RS1):c.76G>T variant is a nonsense variant in amino acid 26, which results in a premature stop codon and causes a truncated protein. This variant is absent from hemizygous individuals in gnomAD v4.1.0 (PM2_Supporting). This is a nonsense variant that introduces a premature stop codon between amino acids 1-223 that is predicted to either trigger nonsense-mediated decay or to disrupt a critical C-terminal region required for proper multimerization of RS1 (PVS1, PMID: 19849666). This variant has been reported in at least 1 proband meeting the PS4 requirement of a male with diagnosis of X-linked retinoschisis (PMIDs: 9618178). However, PS4_Supporting requires at least 2 unrelated probands, so this criterion was not met. In summary, this variant is classified as likely pathogenic for X-linked retinoschisis based on the ClinGen X-linked Inherited Retinal Disease Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for RS1 Version 1.0.0: PVS1 and PM2_supporting (date of approval 01/24/2025).",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "id": "SCV006080973-PATH",
+        "subject": "#/variants/clinvar:99021",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/clinvar.trait:6163",
+        "geneContextQualifier": "#/concepts/HGNC:10457",
+        "modeOfInheritanceQualifier": "#/concepts/HP:0001417"
+      },
+      "direction": "supports",
+      "strength": {
+        "type": "MappableConcept",
+        "name": "Likely",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely"
+        }
+      },
+      "quality": {
+        "type": "MappableConcept",
+        "name": "expert panel"
+      },
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Likely Pathogenic",
+        "primaryCoding": {
+          "system": "ACMG Guidelines, 2015",
+          "code": "likely pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen X LinkedIRD ACMG Specifications RS1 V1.0.0",
+        "methodType": "curation",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://submit.ncbi.nlm.nih.gov/api/2.0/files/dulbwe0w/clingen_x-linkedird_acmg_specifications_rs1_v1.0.0.pdf/?format=attachment"
+          ]
+        }
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "submitted",
+          "date": "2025-05-25",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:510006",
+            "name": "ClinGen X-linked Inherited Retinal Disease Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "created",
+          "date": "2025-05-25",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:510006",
+            "name": "ClinGen X-linked Inherited Retinal Disease Variant Curation Expert Panel"
+          }
+        },
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2025-05-19",
+          "contributor": {
+            "type": "Agent",
+            "id": "clinvar.submitter:510006",
+            "name": "ClinGen X-linked Inherited Retinal Disease Variant Curation Expert Panel"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://erepo.clinicalgenome.org/evrepo/ui/interpretation/8819d4d3-e32b-47e4-8d78-3b6732ffee06"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "clinvarScvReviewStatus",
+          "value": "reviewed by expert panel"
+        },
+        {
+          "name": "submittedCondition",
+          "value": {
+            "medgen_id": "C3714753",
+            "xrefs": [
+              {
+                "system": "MONDO",
+                "code": "MONDO:0010725"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V29-RS1": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V29-RS1",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/clinvar:1048161",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0010725",
+        "geneContextQualifier": "#/concepts/HGNC:10457",
+        "transcriptQualifier": "#/concepts/NM_000330.4",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0001417",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by high penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000158"
+          }
+        }
+      },
+      "direction": "supports",
+      "score": 11.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "Pathogenic",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "pathogenic"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V29-RS1.proband-1",
+        "#/evidence/svcv4.record:PVS-V29-RS1.gnomad-sv",
+        "#/evidence/svcv4.record:RS1-X-linked-retinoschisis.epidemiology",
+        "#/evidence/svcv4.record:PVS-V29-RS1.vep",
+        "#/evidence/svcv4.record:RS1.transcripts",
+        "#/evidence/svcv4.record:RS1.protein-features",
+        "#/evidence/svcv4.record:RS1.clingen-dosage",
+        "#/evidence/clinvar.submission:SCV006555208.1",
+        "#/evidence/clinvar.submission:SCV006081023.1",
+        "#/evidence/clinvar.submission:SCV006080973.1",
+        "[RS1 gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 1.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "alleleCount": 0,
+                        "dataset": "gnomAD SV",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V29-RS1.gnomad-sv"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.00025,
+                        "method": "binning",
+                        "binningTable": "X-linked dominant or recessive, male (sex-specific prevalence)",
+                        "prevalence": "1 in 5,000",
+                        "penetrance": 0.8,
+                        "locusHeterogeneity": 1.0,
+                        "allelicHeterogeneity": 1.0,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:RS1-X-linked-retinoschisis.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 1.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0",
+                        "name": "CLN_AFF_MONO_SPEC_THOR",
+                        "description": "Monoallelic: specific phenotype, thorough testing",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V29-RS1.proband-1",
+                            "phenotypeSpecificity": "SPECIFIC",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "hemizygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000134"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V29-RS1.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "no data",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "ND"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 10.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_000330.4",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001572",
+                "changeType": "deletion",
+                "location": "exon 2 and its flanking introns",
+                "met1Affected": false,
+                "wholeGene": false,
+                "firstCodingExonDeleted": false,
+                "extent": "one whole exon (exon 2 of 6), breakpoints in introns 1 and 2",
+                "framePreserved": false,
+                "entryWorkflows": [
+                  "exon deletion"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V29-RS1.vep",
+                  "#/evidence/svcv4.record:RS1.transcripts"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:NUL:4.0",
+                "name": "NUL",
+                "description": "A null VBC: the protein is lost",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 10.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_PRD_FXN:4.0",
+                    "name": "NUL_PRD_FXN",
+                    "description": "Held total of the NUL prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 6.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_PRD:4.0",
+                        "name": "NUL_PRD",
+                        "description": "NUL predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 6.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_INIT:4.0",
+                            "name": "NUL_PRD_INIT",
+                            "description": "Initial points for a null VBC on a decay or whole-gene path",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 6.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "workflowPath": "subgenic exon deletion, first coding exon kept, NMD predicted (orange path)",
+                                "predictedProtein": "p.(Ala18GlyfsTer2)",
+                                "nmdPredicted": true,
+                                "nonStopDecayPredicted": false,
+                                "ptcExon": "3/6",
+                                "ptcCodon": 19,
+                                "alternativeStart": {
+                                  "present": true,
+                                  "codon": 148,
+                                  "rescuePredicted": false
+                                },
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V29-RS1.vep",
+                                  "#/evidence/svcv4.record:RS1.transcripts",
+                                  "#/evidence/svcv4.record:RS1.protein-features"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_EXON_REL:4.0",
+                            "name": "NUL_PRD_EXON_REL",
+                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "All",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": false,
+                                "establishedPathogenicInExon": true,
+                                "mechanismClass": "Established",
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:RS1.transcripts",
+                                  "#/evidence/svcv4.record:RS1.clingen-dosage",
+                                  "[RS1 gene-disease validity record]",
+                                  "#/evidence/clinvar.submission:SCV006555208.1",
+                                  "#/evidence/clinvar.submission:SCV006081023.1",
+                                  "#/evidence/clinvar.submission:SCV006080973.1"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_FXN:4.0",
+                        "name": "NUL_FXN",
+                        "description": "Functional assays of the NUL VBC",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_INF:4.0",
+                    "name": "NUL_INF",
+                    "description": "Other classified variants that inform the NUL VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 4.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_INF_PLP:4.0",
+                        "name": "NUL_INF_PLP",
+                        "description": "Eligible P/LP variants",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 4.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:4279570",
+                            "classification": "P",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "predictiveEvidenceOnly": false,
+                            "position": "exon 2, codon 21 (p.Gly21Ter)",
+                            "predictedFate": "NMD",
+                            "ptcExon": "2/6",
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV006555208.1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:99020",
+                            "classification": "P",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "predictiveEvidenceOnly": false,
+                            "position": "exon 2, codon 23 (p.Ser23Ter)",
+                            "predictedFate": "NMD",
+                            "ptcExon": "2/6",
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV006081023.1"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "DataItem",
+                          "name": "informativeVariant",
+                          "value": {
+                            "variant": "#/variants/clinvar:99021",
+                            "classification": "LP",
+                            "reviewStatus": "3 stars",
+                            "circularityChecked": true,
+                            "distinctFromVbc": true,
+                            "predictiveEvidenceOnly": true,
+                            "position": "exon 2, codon 26 (p.Glu26Ter)",
+                            "predictedFate": "NMD",
+                            "ptcExon": "2/6",
+                            "countedReason": "the PVS tab says to assume the VCEP's variants had clinical data",
+                            "sourceRecords": [
+                              "#/evidence/clinvar.submission:SCV006080973.1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

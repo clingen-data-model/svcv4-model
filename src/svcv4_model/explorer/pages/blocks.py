@@ -1,7 +1,7 @@
 """Building-block pages, `explore/blocks/<kind>/<name>.md`, and their index (spec §4).
 
 A block is a data item, a record type or a concept type. Its page shows the shape seen in the
-practice bundles (or, before they are published, the fields the registry reads), what uses it, and
+practice bundles (or, with no bundles present, the fields the registry reads), what uses it, and
 where it appears. It shows data shapes only, never point values, thresholds or caps (spec §1.3).
 """
 

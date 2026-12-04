@@ -1,0 +1,969 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r": {
+      "type": "Allele",
+      "id": "ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
+      "name": "NC_000019.10:g.38561213C>T",
+      "digest": "0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000019.10:38561212:C:T"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000019.10:g.38561213C>T"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "19-38561213-C-T"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.WW0cboKRcnTj5pu8o32B7HqizMcSxWer",
+        "digest": "WW0cboKRcnTj5pu8o32B7HqizMcSxWer",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000019.10",
+          "refgetAccession": "SQ.IIB53T8CNeJJdUqzn9V_JnRtQadwWCbl",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 38561212,
+        "end": 38561213
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "T"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:10483": {
+      "type": "MappableConcept",
+      "id": "HGNC:10483",
+      "conceptType": "Gene",
+      "name": "RYR1",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:10483"
+      }
+    },
+    "MONDO:0007783": {
+      "type": "MappableConcept",
+      "id": "MONDO:0007783",
+      "conceptType": "Disease",
+      "name": "malignant hyperthermia, susceptibility to, 1",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0007783"
+      }
+    },
+    "HP:0000006": {
+      "type": "MappableConcept",
+      "id": "HP:0000006",
+      "name": "Autosomal dominant inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000006"
+      }
+    },
+    "NM_000540.3": {
+      "type": "MappableConcept",
+      "id": "NM_000540.3",
+      "conceptType": "Transcript",
+      "name": "NM_000540.3",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_000540.3"
+      }
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V30-RYR1.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V30-RYR1.proband-1",
+      "familyId": "PVS-V30-RYR1-FAM-1",
+      "phenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Malignant hyperthermia",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0002047"
+          }
+        },
+        {
+          "type": "MappableConcept",
+          "name": "Reduced in vitro contracture test threshold",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:6000149"
+          }
+        }
+      ],
+      "testing": {
+        "genesTested": [
+          "#/concepts/HGNC:10483",
+          {
+            "type": "MappableConcept",
+            "conceptType": "Gene",
+            "name": "CACNA1S",
+            "primaryCoding": {
+              "system": "HGNC",
+              "code": "HGNC:1397"
+            }
+          }
+        ],
+        "coversAllGenesRelevantToMde": "TRUE"
+      },
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "FALSE",
+      "reportedIn": {
+        "type": "Document",
+        "pmid": "30236257",
+        "doi": "10.1016/j.bja.2018.06.028",
+        "title": "Genetic epidemiology of malignant hyperthermia in the UK"
+      }
+    },
+    "svcv4.record:PVS-V30-RYR1.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V30-RYR1.gnomad",
+      "name": "gnomAD v4.1, RYR1 c.12383C>T: absent",
+      "description": "gnomAD v4.1 has no call for 19-38561213-C-T, from the gnomAD browser API, 2026-11-27. The site is covered in exomes and genomes. A different change at the same position, 19-38561213-C-G, has one exome allele in an exome allele number of 1,461,832, which is entered as the exome sub-cohort's locusCount; it has no genome call, so the joint allele number is not known.",
+      "focus": "#/variants/ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
+      "focusCount": 0,
+      "locusCount": "[AN at the site]",
+      "alleleFrequency": 0.0,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "subCohortFrequency": [
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
+          "focusCount": 0,
+          "locusCount": 1461832,
+          "alleleFrequency": 0.0,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4:exomes",
+            "name": "gnomAD v4 exomes"
+          }
+        }
+      ],
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/region/19-38561193-38561233?dataset=gnomad_r4"
+      ],
+      "qualityMeasures": {
+        "meanDepth": {
+          "exome": 41.45,
+          "genome": 31.01
+        },
+        "fractionOver20x": {
+          "exome": 1.0,
+          "genome": 0.98
+        }
+      }
+    },
+    "svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for RYR1 and malignant hyperthermia susceptibility 1, autosomal dominant, as given in the PVS v30 tab, which points to the cardiodb calculator. The PVS tab names no source for each value.",
+      "value": {
+        "gene": "#/concepts/HGNC:10483",
+        "condition": "#/concepts/MONDO:0007783",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "prevalence": {
+          "estimate": "1 in 10,000",
+          "value": 0.0001
+        },
+        "penetrance": 0.01,
+        "locusHeterogeneity": 0.76,
+        "allelicHeterogeneity": 0.1
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      }
+    },
+    "svcv4.record:PVS-V30-RYR1.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V30-RYR1.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of RYR1 c.12383C>T on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. All five full-length protein-coding RYR1 models in Ensembl 116 hold the VBC's exon (numbered 88 to 90 by model).",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000019.10:g.38561213C>T",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "SNV",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0001483"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_000540.3",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:10483",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "missense_variant",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001583"
+                }
+              }
+            ],
+            "impact": "MODERATE",
+            "exon": "90/106",
+            "cdsPosition": 12383,
+            "proteinPosition": 4128,
+            "aminoAcids": "A/V",
+            "codons": "gCc/gTc",
+            "hgvsc": "NM_000540.3:c.12383C>T",
+            "hgvsp": "NP_000531.2:p.Ala4128Val"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V30-RYR1.revel": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V30-RYR1.revel",
+      "name": "REVEL, RYR1 c.12383C>T",
+      "description": "REVEL score for RYR1 c.12383C>T, as given in the PVS v30 tab; Ensembl VEP 116 gives the same. It falls in REVEL's band from 0.184 to below 0.291, −1.0 points.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "REVEL",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.ajhg.2016.08.016"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
+      "transcriptVariationContext": "#/concepts/NM_000540.3",
+      "impactScore": 0.248
+    },
+    "svcv4.record:PVS-V30-RYR1.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V30-RYR1.spliceai",
+      "name": "SpliceAI, RYR1 c.12383C>T",
+      "description": "SpliceAI delta scores for RYR1 c.12383C>T, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_000540.3 (ENST00000359596.8). impactScore is the largest delta (acceptor gain). The PVS v30 tab says no splicing impact is predicted.",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
+      "transcriptVariationContext": "#/concepts/NM_000540.3",
+      "impactScore": 0.004,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "unlikely to affect splicing"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.004,
+        "acceptorLoss": 0.0,
+        "donorGain": 0.0,
+        "donorLoss": 0.0
+      }
+    },
+    "svcv4.record:PVS-V30-RYR1.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V30-RYR1.pangolin",
+      "name": "Pangolin, RYR1 c.12383C>T",
+      "description": "Pangolin scores for RYR1 c.12383C>T, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_000540.3 (ENST00000359596.8). impactScore is the largest absolute score (splice gain 0.003).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
+      "transcriptVariationContext": "#/concepts/NM_000540.3",
+      "impactScore": 0.003,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "unlikely to affect splicing"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.003,
+        "spliceLoss": -0.001
+      }
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V30-RYR1": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V30-RYR1",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0007783",
+        "geneContextQualifier": "#/concepts/HGNC:10483",
+        "transcriptQualifier": "#/concepts/NM_000540.3",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000006",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by low penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000160"
+          }
+        }
+      },
+      "direction": "neutral",
+      "score": -0.5,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "VUS-Low",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "vus_low"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V30-RYR1.proband-1",
+        "#/evidence/svcv4.record:PVS-V30-RYR1.gnomad",
+        "#/evidence/svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.epidemiology",
+        "#/evidence/svcv4.record:PVS-V30-RYR1.vep",
+        "#/evidence/svcv4.record:PVS-V30-RYR1.revel",
+        "#/evidence/svcv4.record:PVS-V30-RYR1.spliceai",
+        "#/evidence/svcv4.record:PVS-V30-RYR1.pangolin",
+        "[RYR1 gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "supports",
+          "scoreOfEvidenceProvided": 0.5,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "alleleCount": 0,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V30-RYR1.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.00038,
+                        "method": "calculator",
+                        "inheritance": "monoallelic",
+                        "prevalence": "1 in 10,000",
+                        "penetrance": 0.01,
+                        "locusHeterogeneity": 0.76,
+                        "allelicHeterogeneity": 0.1,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_HMZ:4.0",
+                    "name": "POP_HMZ",
+                    "description": "Homozygotes in a population database",
+                    "methodType": "count_times_points"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "not applicable",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "NA"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "supports",
+              "scoreOfEvidenceProvided": 0.5,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "supports",
+                  "scoreOfEvidenceProvided": 0.5,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_AFF_MONO_CONS_THOR:4.0",
+                        "name": "CLN_AFF_MONO_CONS_THOR",
+                        "description": "Monoallelic: consistent phenotype, thorough testing",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "supports",
+                      "scoreOfEvidenceProvided": 0.5,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "affectedCaseObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V30-RYR1.proband-1",
+                            "phenotypeSpecificity": "CONSISTENT",
+                            "testingExtent": "THOROUGH",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V30-RYR1.proband-1"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "no data",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "ND"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "disputes",
+          "scoreOfEvidenceProvided": -1.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_000540.3",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001583",
+                "changeType": "substitution",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": true,
+                "entryWorkflows": [
+                  "missense"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V30-RYR1.vep"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:MIS:4.0",
+                "name": "MIS",
+                "description": "A missense VBC",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "disputes",
+              "scoreOfEvidenceProvided": -1.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:MIS_PRD_FXN:4.0",
+                    "name": "MIS_PRD_FXN",
+                    "description": "Held total of the missense prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "disputes",
+                  "scoreOfEvidenceProvided": -1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_PRD:4.0",
+                        "name": "MIS_PRD",
+                        "description": "Missense predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "disputes",
+                      "scoreOfEvidenceProvided": -1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
+                            "name": "MIS_PRD_INIT_INSILICO",
+                            "description": "Initial points from one calibrated missense predictor, chosen in advance",
+                            "methodType": "table_range_lookup"
+                          },
+                          "directionOfEvidenceProvided": "disputes",
+                          "scoreOfEvidenceProvided": -1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "inSilicoPrediction",
+                              "value": {
+                                "predictor": "REVEL",
+                                "score": 0.248,
+                                "chosenInAdvance": true,
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V30-RYR1.revel"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:MIS_PRD_EXON_REL:4.0",
+                            "name": "MIS_PRD_EXON_REL",
+                            "description": "How many disease-relevant transcripts contain the VBC's exon",
+                            "methodType": "category_multiplier"
+                          },
+                          "evidenceOutcome": {
+                            "type": "MappableConcept",
+                            "name": "not applicable",
+                            "primaryCoding": {
+                              "system": "SVCv4",
+                              "code": "NA"
+                            }
+                          },
+                          "directionOfEvidenceProvided": "neutral"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:MIS_FXN:4.0",
+                        "name": "MIS_FXN",
+                        "description": "Functional assays of the missense VBC",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:MIS_INF:4.0",
+                    "name": "MIS_INF",
+                    "description": "Other classified variants at the VBC's codon",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": false
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:SPL:4.0",
+                "name": "SPL",
+                "description": "A VBC that acts by altering splicing",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "disputes",
+              "scoreOfEvidenceProvided": -1.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:SPL_PRD_SPA_FXN:4.0",
+                    "name": "SPL_PRD_SPA_FXN",
+                    "description": "Held total of splice prediction, splice assay and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "disputes",
+                  "scoreOfEvidenceProvided": -1.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:SPL_PRD_SPA:4.0",
+                        "name": "SPL_PRD_SPA",
+                        "description": "Held total of splice prediction and splice assay",
+                        "methodType": "sum_with_cap"
+                      },
+                      "directionOfEvidenceProvided": "disputes",
+                      "scoreOfEvidenceProvided": -1.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:SPL_PRD:4.0",
+                            "name": "SPL_PRD",
+                            "description": "Splice predictive evidence after exon relevance",
+                            "methodType": "product"
+                          },
+                          "directionOfEvidenceProvided": "disputes",
+                          "scoreOfEvidenceProvided": -1.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "EvidenceLine",
+                              "specifiedBy": {
+                                "type": "Method",
+                                "id": "svcv4:SPL_PRD_INIT:4.0",
+                                "name": "SPL_PRD_INIT",
+                                "description": "Initial points from the predicted splice outcome",
+                                "methodType": "value_by_path"
+                              },
+                              "directionOfEvidenceProvided": "disputes",
+                              "scoreOfEvidenceProvided": -1.0,
+                              "hasEvidenceItems": [
+                                {
+                                  "type": "DataItem",
+                                  "name": "proteinConsequencePrediction",
+                                  "value": {
+                                    "workflowPath": "missense, splice impact unlikely (lower violet path)",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V30-RYR1.spliceai",
+                                      "#/evidence/svcv4.record:PVS-V30-RYR1.pangolin"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "DataItem",
+                                  "name": "splicePrediction",
+                                  "value": {
+                                    "predictor": "SpliceAI",
+                                    "scores": {
+                                      "acceptorGain": 0.004,
+                                      "acceptorLoss": 0.0,
+                                      "donorGain": 0.0,
+                                      "donorLoss": 0.0
+                                    },
+                                    "predictedOutcome": "unlikely",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V30-RYR1.spliceai"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "DataItem",
+                                  "name": "splicePrediction",
+                                  "value": {
+                                    "predictor": "Pangolin",
+                                    "scores": {
+                                      "spliceGain": 0.003,
+                                      "spliceLoss": -0.001
+                                    },
+                                    "predictedOutcome": "unlikely",
+                                    "sourceRecords": [
+                                      "#/evidence/svcv4.record:PVS-V30-RYR1.pangolin"
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "EvidenceLine",
+                              "specifiedBy": {
+                                "type": "Method",
+                                "id": "svcv4:SPL_PRD_EXON_REL:4.0",
+                                "name": "SPL_PRD_EXON_REL",
+                                "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                                "methodType": "category_multiplier"
+                              },
+                              "evidenceOutcome": {
+                                "type": "MappableConcept",
+                                "name": "not applicable",
+                                "primaryCoding": {
+                                  "system": "SVCv4",
+                                  "code": "NA"
+                                }
+                              },
+                              "directionOfEvidenceProvided": "neutral"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:SPL_SPA:4.0",
+                            "name": "SPL_SPA",
+                            "description": "RNA or minigene assays of the VBC's effect on splicing",
+                            "methodType": "value_by_path"
+                          },
+                          "evidenceOutcome": {
+                            "type": "MappableConcept",
+                            "name": "no data",
+                            "primaryCoding": {
+                              "system": "SVCv4",
+                              "code": "ND"
+                            }
+                          },
+                          "directionOfEvidenceProvided": "neutral"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:SPL_FXN:4.0",
+                        "name": "SPL_FXN",
+                        "description": "Functional assays of the splice VBC's protein",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:SPL_INF:4.0",
+                    "name": "SPL_INF",
+                    "description": "Other classified variants that inform the splice VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -767,7 +767,7 @@ not edit -->`.
 
 ---
 
-## 10. Branches and the embargo — IMPLEMENTED 2026-12-02 — awaiting Larry's review
+## 10. Branches and the embargo — IMPLEMENTED 2026-12-02; bundles cleared 2026-12-03
 
 The November 2026 SVCv4 Supplementary Materials are under an ACMG embargo. The bundles are
 derived from them.
@@ -788,6 +788,14 @@ Rules:
 3. The current four-ways pages stay as they are on `main` until the embargo lifts; the bundle
    pages replace them in one change after that.
 4. Nothing copies SM text into prose; bundle `notes.md` paraphrases and cites the SM by number.
+
+**2026-12-03:** the maintainer cleared the practice-variant bundles for publication; the SM
+documents themselves remain under embargo (no links, no long quotes). The local/public
+two-worktree split above is no longer needed for the bundles: they, `notes.md`, the generated
+variant pages, the catalog and the tours go public on `docs/pvs-bundles`, which also retires
+the older per-variant files (rule 3). Rule 1's marker stays as a fallback for a build with no
+bundles. Rule 2's `pre-push` hook still refuses a push that adds or changes the bundles, so it
+has to be retired or bypassed by hand before that branch is pushed. Rule 4 still holds.
 
 ---
 

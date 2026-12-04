@@ -1,0 +1,1379 @@
+{
+  "bundleFormat": "0.1.0",
+  "variants": {
+    "ga4gh:VA.x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe": {
+      "type": "Allele",
+      "id": "ga4gh:VA.x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe",
+      "name": "NC_000006.12:g.123331888T>A",
+      "digest": "x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000006.12:123331887:T:A"
+        },
+        {
+          "syntax": "hgvs.g",
+          "value": "NC_000006.12:g.123331888T>A"
+        },
+        {
+          "syntax": "gnomad",
+          "value": "6-123331888-T-A"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "id": "ga4gh:SL.iK7xPMQ41NbXwhLGuNTLbDPpo5rZaG3x",
+        "digest": "iK7xPMQ41NbXwhLGuNTLbDPpo5rZaG3x",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "name": "NC_000006.12",
+          "refgetAccession": "SQ.0iKlIQk2oZLoeOG9P1riRU6hvL5Ux8TV",
+          "residueAlphabet": "na",
+          "moleculeType": "genomic"
+        },
+        "start": 123331887,
+        "end": 123331888
+      },
+      "state": {
+        "type": "LiteralSequenceExpression",
+        "sequence": "A"
+      }
+    }
+  },
+  "concepts": {
+    "HGNC:12261": {
+      "type": "MappableConcept",
+      "id": "HGNC:12261",
+      "conceptType": "Gene",
+      "name": "TRDN",
+      "primaryCoding": {
+        "system": "HGNC",
+        "code": "HGNC:12261"
+      }
+    },
+    "MONDO:0017990": {
+      "type": "MappableConcept",
+      "id": "MONDO:0017990",
+      "conceptType": "Disease",
+      "name": "catecholaminergic polymorphic ventricular tachycardia",
+      "primaryCoding": {
+        "system": "MONDO",
+        "code": "MONDO:0017990"
+      }
+    },
+    "HP:0000007": {
+      "type": "MappableConcept",
+      "id": "HP:0000007",
+      "name": "Autosomal recessive inheritance",
+      "primaryCoding": {
+        "system": "HPO",
+        "code": "HP:0000007"
+      }
+    },
+    "NM_006073.4": {
+      "type": "MappableConcept",
+      "id": "NM_006073.4",
+      "conceptType": "Transcript",
+      "name": "NM_006073.4",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_006073.4"
+      }
+    },
+    "NM_001256021.1": {
+      "type": "MappableConcept",
+      "id": "NM_001256021.1",
+      "conceptType": "Transcript",
+      "name": "NM_001256021.1",
+      "primaryCoding": {
+        "system": "RefSeq",
+        "code": "NM_001256021.1"
+      }
+    }
+  },
+  "evidence": {
+    "svcv4.record:PVS-V8-TRDN.proband-1": {
+      "type": "CaseObservation",
+      "id": "svcv4.record:PVS-V8-TRDN.proband-1",
+      "familyId": "PVS-V8-TRDN-FAM-1",
+      "excludedPhenotypes": [
+        {
+          "type": "MappableConcept",
+          "name": "Effort-induced polymorphic ventricular tachycardia",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0004758"
+          }
+        }
+      ],
+      "familyHistory": [
+        {
+          "type": "MappableConcept",
+          "name": "Sudden cardiac death",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:0001645"
+          }
+        }
+      ],
+      "vbcExists": "TRUE",
+      "vbcZygosity": {
+        "type": "MappableConcept",
+        "name": "heterozygous",
+        "primaryCoding": {
+          "system": "GENO",
+          "code": "GENO:0000135"
+        }
+      },
+      "additionalVariantExists": "FALSE",
+      "reportedIn": [
+        "[case report]"
+      ]
+    },
+    "svcv4.record:PVS-V8-TRDN.gnomad": {
+      "type": "CohortAlleleFrequencyStudyResult",
+      "id": "svcv4.record:PVS-V8-TRDN.gnomad",
+      "name": "gnomAD v4.1, TRDN c.1462A>T: two alleles",
+      "description": "gnomAD v4.1 joint (exomes and genomes) frequency of 6-123331888-T-A, from the gnomAD browser API, 2026-11-27. Both alleles are in exomes of South Asian XX individuals; there is no genome call. No homozygotes. The group maximum FAF (95%) is 4.06e−6, in the South Asian group.",
+      "focus": "#/variants/ga4gh:VA.x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe",
+      "focusCount": 2,
+      "locusCount": 1545416,
+      "alleleFrequency": 1.29e-06,
+      "cohort": {
+        "type": "StudyGroup",
+        "id": "gnomad4:joint",
+        "name": "gnomAD v4 exomes and genomes"
+      },
+      "sourceDataSet": {
+        "type": "DataSet",
+        "name": "gnomAD",
+        "version": "4.1"
+      },
+      "subCohortFrequency": [
+        {
+          "type": "CohortAlleleFrequencyStudyResult",
+          "focus": "#/variants/ga4gh:VA.x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe",
+          "focusCount": 2,
+          "locusCount": 81796,
+          "alleleFrequency": 2.445e-05,
+          "cohort": {
+            "type": "StudyGroup",
+            "id": "gnomad4:joint:sas",
+            "name": "South Asian"
+          }
+        }
+      ],
+      "reportedIn": [
+        "https://gnomad.broadinstitute.org/variant/chr6-123331888-T-A?dataset=gnomad_r4"
+      ],
+      "ancillaryResults": {
+        "grpMaxFAF95": 4.06e-06,
+        "homozygotes": 0
+      }
+    },
+    "svcv4.record:TRDN-cpvt.epidemiology": {
+      "type": "DataItem",
+      "id": "svcv4.record:TRDN-cpvt.epidemiology",
+      "name": "epidemiologyRecord",
+      "description": "DAFT calculator inputs for TRDN and catecholaminergic polymorphic ventricular tachycardia, autosomal recessive, as given in the PVS v8 tab, entered with the calculator's biallelic setting. The PVS tab names no source for each value.",
+      "value": {
+        "gene": "#/concepts/HGNC:12261",
+        "condition": "#/concepts/MONDO:0017990",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "prevalence": {
+          "estimate": "1 in 7,000",
+          "value": 0.000142857
+        },
+        "penetrance": 0.75,
+        "locusHeterogeneity": 0.02,
+        "allelicHeterogeneity": 0.2
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "allele frequency calculator",
+        "description": "Maximum credible population allele frequency (Whiffin et al. 2017)",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.cardiodb.org/allelefrequencyapp/"
+          ]
+        }
+      }
+    },
+    "svcv4.record:PVS-V8-TRDN.vep": {
+      "type": "DataItem",
+      "id": "svcv4.record:PVS-V8-TRDN.vep",
+      "name": "variantAnnotationRecord",
+      "description": "Ensembl VEP annotation of TRDN c.1462A>T on GRCh38, with the consequence on the MANE Select transcript; other transcripts are left out. The stop codon is in exon 23 of 41, worked from the Ensembl CDS of ENST00000334268.9; the last exon junction is at c.2050/2051, 588 nt downstream, so NMD is predicted. VEP gives no NMD call.",
+      "value": {
+        "variant": "#/variants/ga4gh:VA.x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe",
+        "assembly": "GRCh38",
+        "hgvsg": "NC_000006.12:g.123331888T>A",
+        "variantClass": {
+          "type": "MappableConcept",
+          "name": "SNV",
+          "primaryCoding": {
+            "system": "SO",
+            "code": "SO:0001483"
+          }
+        },
+        "transcriptConsequences": [
+          {
+            "transcript": "#/concepts/NM_006073.4",
+            "maneSelect": true,
+            "gene": "#/concepts/HGNC:12261",
+            "biotype": "protein_coding",
+            "consequences": [
+              {
+                "type": "MappableConcept",
+                "name": "stop_gained",
+                "primaryCoding": {
+                  "system": "SO",
+                  "code": "SO:0001587"
+                }
+              }
+            ],
+            "impact": "HIGH",
+            "exon": "23/41",
+            "cdsPosition": 1462,
+            "proteinPosition": 488,
+            "aminoAcids": "K/*",
+            "codons": "Aag/Tag",
+            "hgvsc": "NM_006073.4:c.1462A>T",
+            "hgvsp": "NP_006064.2:p.Lys488Ter",
+            "nmd": {
+              "predicted": true,
+              "ptcExon": "23/41"
+            }
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl VEP",
+        "description": "Ensembl Variant Effect Predictor, release 116",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-016-0974-4",
+          "title": "The Ensembl Variant Effect Predictor"
+        }
+      }
+    },
+    "svcv4.record:PVS-V8-TRDN.spliceai": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V8-TRDN.spliceai",
+      "name": "SpliceAI, TRDN c.1462A>T",
+      "description": "SpliceAI delta scores for TRDN c.1462A>T, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_006073.4 (ENST00000334268.9). impactScore is the largest delta (acceptor loss 41 nt upstream).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "SpliceAI",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1016/j.cell.2018.12.015"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe",
+      "transcriptVariationContext": "#/concepts/NM_006073.4",
+      "impactScore": 0.05,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "acceptorGain": 0.0,
+        "acceptorLoss": 0.05,
+        "donorGain": 0.0,
+        "donorLoss": 0.04
+      }
+    },
+    "svcv4.record:PVS-V8-TRDN.pangolin": {
+      "type": "ComputationalVariantFunctionalImpactAnalysisResult",
+      "id": "svcv4.record:PVS-V8-TRDN.pangolin",
+      "name": "Pangolin, TRDN c.1462A>T",
+      "description": "Pangolin scores for TRDN c.1462A>T, from the Broad Institute SpliceAI Lookup (GRCh38, 500 bp, unmasked), 2026-11-27, on NM_006073.4 (ENST00000334268.9). impactScore is the largest absolute score (splice loss −0.039).",
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Pangolin",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1186/s13059-022-02664-4"
+        }
+      },
+      "focus": "#/variants/ga4gh:VA.x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe",
+      "transcriptVariationContext": "#/concepts/NM_006073.4",
+      "impactScore": 0.039,
+      "categoricalImpact": {
+        "type": "MappableConcept",
+        "name": "no splicing impact"
+      },
+      "ancillaryResults": {
+        "spliceGain": 0.003,
+        "spliceLoss": -0.039
+      }
+    },
+    "svcv4.record:TRDN.transcripts": {
+      "type": "DataItem",
+      "id": "svcv4.record:TRDN.transcripts",
+      "name": "transcriptSetRecord",
+      "description": "TRDN protein-coding transcripts in Ensembl release 116 (GRCh38), 63 of them, and whether each contains the VBC's position. Ensembl transcript ENST00000334268 matches the MANE Select RefSeq transcript NM_006073.4, and ENST00000546248 matches NM_001256021 (Ensembl's RefSeq cross-reference, which carries no version). TRDN is on the minus strand, so exons are numbered from the high coordinate. Coordinates are left out to keep the list short. Which transcripts are disease-relevant is judged on transcriptRelevance, not here.",
+      "value": {
+        "gene": "#/concepts/HGNC:12261",
+        "variant": "#/variants/ga4gh:VA.x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe",
+        "transcripts": [
+          {
+            "id": "ENST00000962652.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962653.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962654.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962655.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962656.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962657.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000962658.2",
+            "exonCount": 37,
+            "containsVbc": true,
+            "vbcExon": 21
+          },
+          {
+            "id": "ENST00000962659.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962660.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962661.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962662.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962663.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962664.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962665.2",
+            "exonCount": 39,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000962666.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000962667.2",
+            "exonCount": 38,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000962668.2",
+            "exonCount": 39,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000962669.2",
+            "exonCount": 34,
+            "containsVbc": true,
+            "vbcExon": 16
+          },
+          {
+            "id": "ENST00000962670.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962671.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000962672.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000962673.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000962674.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962675.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962676.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 22
+          },
+          {
+            "id": "ENST00000962677.2",
+            "exonCount": 40,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962678.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962679.2",
+            "exonCount": 39,
+            "containsVbc": true,
+            "vbcExon": 21
+          },
+          {
+            "id": "ENST00000962680.2",
+            "exonCount": 39,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962681.2",
+            "exonCount": 39,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000962682.2",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00001140574.1",
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00000334268.9",
+            "refseq": "#/concepts/NM_006073.4",
+            "maneSelect": true,
+            "exonCount": 41,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00001113953.1",
+            "exonCount": 25,
+            "containsVbc": true,
+            "vbcExon": 23
+          },
+          {
+            "id": "ENST00001012339.1",
+            "exonCount": 20,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000662930.2",
+            "exonCount": 21,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012335.1",
+            "exonCount": 21,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012337.1",
+            "exonCount": 21,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012340.1",
+            "exonCount": 20,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012336.1",
+            "exonCount": 21,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012333.1",
+            "exonCount": 21,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012334.1",
+            "exonCount": 21,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012341.1",
+            "exonCount": 21,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012338.1",
+            "exonCount": 21,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012342.1",
+            "exonCount": 10,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000628709.3",
+            "exonCount": 9,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000361029.9",
+            "exonCount": 9,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012343.1",
+            "exonCount": 9,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001130760.1",
+            "exonCount": 9,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001113954.1",
+            "exonCount": 9,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000714023.1",
+            "exonCount": 9,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000546248.7",
+            "refseq": "#/concepts/NM_001256021.1",
+            "exonCount": 8,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001140575.1",
+            "exonCount": 8,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012346.1",
+            "exonCount": 8,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000714039.1",
+            "exonCount": 8,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000714024.2",
+            "exonCount": 7,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001103327.1",
+            "exonCount": 6,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000422596.2",
+            "exonCount": 6,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000542443.6",
+            "exonCount": 6,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000714040.1",
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00000714025.2",
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001012349.1",
+            "exonCount": 5,
+            "containsVbc": false
+          },
+          {
+            "id": "ENST00001123551.1",
+            "exonCount": 2,
+            "containsVbc": false
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ensembl REST lookup",
+        "description": "lookup/symbol/homo_sapiens/TRDN?expand=1 and xrefs/id, Ensembl release 116",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://rest.ensembl.org"
+          ]
+        }
+      }
+    },
+    "svcv4.record:TRDN.exon-expression": {
+      "type": "DataItem",
+      "id": "svcv4.record:TRDN.exon-expression",
+      "name": "exonExpressionRecord",
+      "description": "Expression of the VBC's exon (MANE exon 23, GRCh38 123331879-123331929) as gnomAD's pext score: the share of the gene's expression, by tissue, from transcripts that include the exon. From the gnomAD browser API (GRCh38), 2026-11-27. MANE exons 9 to 23 share these values. For comparison, the exons shared with the cardiac transcript (MANE exons 1 to 8) have pext 0.89 to 0.95 in heart left ventricle. The GTEx transcript values (TPM) are those gnomAD shows, on GTEx's transcript versions.",
+      "value": {
+        "gene": "#/concepts/HGNC:12261",
+        "exon": {
+          "transcript": "#/concepts/NM_006073.4",
+          "number": 23,
+          "start": 123331879,
+          "end": 123331929
+        },
+        "pext": {
+          "mean": 0.423,
+          "heartLeftVentricle": 0.021,
+          "heartAtrialAppendage": 0.312,
+          "muscleSkeletal": 0.625
+        },
+        "transcriptExpression": [
+          {
+            "transcript": "ENST00000546248.5",
+            "heartLeftVentricle": 87.62,
+            "heartAtrialAppendage": 33.6,
+            "muscleSkeletal": 26.63
+          },
+          {
+            "transcript": "ENST00000334268.9",
+            "heartLeftVentricle": 2.34,
+            "heartAtrialAppendage": 22.93,
+            "muscleSkeletal": 207.14
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "pext",
+        "description": "Proportion expressed across transcripts (Cummings et al. 2020)",
+        "reportedIn": {
+          "type": "Document",
+          "doi": "10.1038/s41586-020-2329-2"
+        }
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://gnomad.broadinstitute.org/gene/ENSG00000186439?dataset=gnomad_r4"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:TRDN.clinvar-lof-variants": {
+      "type": "DataItem",
+      "id": "svcv4.record:TRDN.clinvar-lof-variants",
+      "name": "classifiedVariantSummaryRecord",
+      "description": "Nonsense and frameshift variants on NM_006073.4 with a TRDN classification in ClinVar-GKM 1.2 (release 2026-11-22), 83 in all, counted by where they fall and by their non-flagged submissions. MANE exons 1 to 8 are c.1 to c.793. The highest review status of any TRDN submission is criteria provided, single submitter; no ClinGen VCEP has classified a TRDN variant. This stands in for the ClinVar screenshot in the PVS v8 tab, which is not transcribed.",
+      "value": {
+        "gene": "#/concepts/HGNC:12261",
+        "transcript": "#/concepts/NM_006073.4",
+        "variantTypes": [
+          "nonsense",
+          "frameshift"
+        ],
+        "byRegion": [
+          {
+            "exons": "1-8",
+            "variants": {
+              "P/LP": 34,
+              "VUS": 4
+            }
+          },
+          {
+            "exons": "9-41",
+            "variants": {
+              "P/LP": 2,
+              "P/LP, conflicting": 4,
+              "VUS": 35,
+              "B/LB": 1,
+              "flagged only": 3
+            }
+          }
+        ],
+        "plpOrBlbAfterExon8": [
+          {
+            "variation": "clinvar:4820358",
+            "name": "c.889del (p.Glu297fs)",
+            "aggregate": "B/LB",
+            "submitters": 1
+          },
+          {
+            "variation": "clinvar:4974964",
+            "name": "c.892C>T (p.Gln298Ter)",
+            "aggregate": "P/LP",
+            "submitters": 1
+          },
+          {
+            "variation": "clinvar:1325231",
+            "name": "c.1050del (p.Glu351fs)",
+            "aggregate": "P/LP, conflicting",
+            "submitters": 2
+          },
+          {
+            "variation": "clinvar:532333",
+            "name": "c.1282C>T (p.Arg428Ter)",
+            "aggregate": "P/LP, conflicting",
+            "submitters": 7
+          },
+          {
+            "variation": "clinvar:809988",
+            "name": "c.1292_1293del (p.Glu431fs)",
+            "aggregate": "P/LP, conflicting",
+            "submitters": 3
+          },
+          {
+            "variation": "clinvar:4077705",
+            "name": "c.1393A>T (p.Lys465Ter)",
+            "aggregate": "P/LP",
+            "submitters": 1
+          },
+          {
+            "variation": "clinvar:532317",
+            "name": "c.1806del (p.Gly603fs)",
+            "aggregate": "P/LP, conflicting",
+            "submitters": 2
+          }
+        ],
+        "inVbcExon": [
+          {
+            "variation": "clinvar:3973112",
+            "name": "c.1438G>T (p.Glu480Ter)",
+            "aggregate": "VUS"
+          },
+          {
+            "variation": "clinvar:3810170",
+            "name": "c.1463del (p.Lys488fs)",
+            "aggregate": "VUS"
+          }
+        ],
+        "highestReviewStatus": "criteria provided, single submitter"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinVar-GKM query",
+        "description": "ClinVar-GKM 1.2 parquet, propositions with TRDN (ncbigene:10345) as gene context, DuckDB"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://www.ncbi.nlm.nih.gov/clinvar/?term=TRDN%5Bgene%5D"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:TRDN.clingen-dosage": {
+      "type": "DataItem",
+      "id": "svcv4.record:TRDN.clingen-dosage",
+      "name": "dosageSensitivityRecord",
+      "description": "ClinGen Dosage Sensitivity curation of TRDN, as in ClinGen's gene curation list (GRCh38) of 2026-11-27. Only haploinsufficiency is used here; triplosensitivity is not yet evaluated.",
+      "value": {
+        "gene": "#/concepts/HGNC:12261",
+        "condition": "#/concepts/MONDO:0017990",
+        "haploinsufficiency": {
+          "score": 30,
+          "description": "Gene associated with autosomal recessive phenotype"
+        }
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen Dosage Sensitivity curation"
+      },
+      "contributions": [
+        {
+          "type": "Contribution",
+          "activityType": "evaluated",
+          "date": "2016-08-22",
+          "contributor": {
+            "type": "Agent",
+            "name": "ClinGen"
+          }
+        }
+      ],
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:12261"
+          ]
+        }
+      ]
+    }
+  },
+  "classification": {
+    "svcv4.classification:PVS-V8-TRDN": {
+      "type": "Statement",
+      "id": "svcv4.classification:PVS-V8-TRDN",
+      "proposition": {
+        "type": "VariantPathogenicityProposition",
+        "subject": "#/variants/ga4gh:VA.x1VY-QBNgQNWTqUkHfasIgMCmHJbrQJe",
+        "predicate": "isCausalFor",
+        "object": "#/concepts/MONDO:0017990",
+        "geneContextQualifier": "#/concepts/HGNC:12261",
+        "transcriptQualifier": "#/concepts/NM_006073.4",
+        "alleleOriginQualifier": {
+          "type": "MappableConcept",
+          "name": "germline"
+        },
+        "modeOfInheritanceQualifier": "#/concepts/HP:0000007",
+        "penetranceQualifier": {
+          "type": "MappableConcept",
+          "name": "Typified by moderate penetrance",
+          "primaryCoding": {
+            "system": "HPO",
+            "code": "HP:4000159"
+          }
+        }
+      },
+      "direction": "neutral",
+      "score": 0.0,
+      "classification": {
+        "type": "MappableConcept",
+        "name": "VUS-Low",
+        "primaryCoding": {
+          "system": "SVCv4",
+          "code": "vus_low"
+        },
+        "mappings": [
+          {
+            "coding": {
+              "system": "SVCv4",
+              "code": "variant_of_uncertain_significance",
+              "name": "Variant of uncertain significance"
+            },
+            "relation": "broadMatch"
+          }
+        ]
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "id": "svcv4:SVCV4:4.0",
+        "name": "SVCV4",
+        "description": "The SVCv4 classification of one variant for one MDE",
+        "methodType": "sum_then_classify",
+        "reportedIn": "[specification document]"
+      },
+      "hasEvidence": [
+        "#/evidence/svcv4.record:PVS-V8-TRDN.proband-1",
+        "#/evidence/svcv4.record:PVS-V8-TRDN.gnomad",
+        "#/evidence/svcv4.record:TRDN-cpvt.epidemiology",
+        "#/evidence/svcv4.record:PVS-V8-TRDN.vep",
+        "#/evidence/svcv4.record:PVS-V8-TRDN.spliceai",
+        "#/evidence/svcv4.record:PVS-V8-TRDN.pangolin",
+        "#/evidence/svcv4.record:TRDN.transcripts",
+        "#/evidence/svcv4.record:TRDN.exon-expression",
+        "#/evidence/svcv4.record:TRDN.clinvar-lof-variants",
+        "#/evidence/svcv4.record:TRDN.clingen-dosage",
+        "[TRDN gene-disease validity record]"
+      ],
+      "hasEvidenceLines": [
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:HOD:4.0",
+            "name": "HOD",
+            "description": "Human observational data",
+            "methodType": "sum_with_cap"
+          },
+          "directionOfEvidenceProvided": "neutral",
+          "scoreOfEvidenceProvided": 0.0,
+          "hasEvidenceItems": [
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:POP:4.0",
+                "name": "POP",
+                "description": "Population data",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_FRQ:4.0",
+                    "name": "POP_FRQ",
+                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "methodType": "range_lookup"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "DataItem",
+                      "name": "alleleFrequency",
+                      "value": {
+                        "faf": 4.06e-06,
+                        "confidenceLevel": 0.95,
+                        "group": "sas",
+                        "alleleCount": 2,
+                        "alleleNumber": 1545416,
+                        "dataset": "gnomAD",
+                        "version": "4.1",
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:PVS-V8-TRDN.gnomad"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "DataItem",
+                      "name": "daft",
+                      "value": {
+                        "value": 0.00039,
+                        "method": "calculator",
+                        "inheritance": "biallelic",
+                        "prevalence": "1 in 7,000",
+                        "penetrance": 0.75,
+                        "locusHeterogeneity": 0.02,
+                        "allelicHeterogeneity": 0.2,
+                        "sourceRecords": [
+                          "#/evidence/svcv4.record:TRDN-cpvt.epidemiology"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:POP_HMZ:4.0",
+                    "name": "POP_HMZ",
+                    "description": "Homozygotes in a population database",
+                    "methodType": "count_times_points"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "not applicable",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "NA"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:CLN:4.0",
+                "name": "CLN",
+                "description": "Clinical observations",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_AFF:4.0",
+                    "name": "CLN_AFF",
+                    "description": "Affected probands whose phenotype fits the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:CLN_UAF:4.0",
+                    "name": "CLN_UAF",
+                    "description": "Unaffected individuals of an age when the MDE would show",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:CLN_UAF_NON:4.0",
+                        "name": "CLN_UAF_NON",
+                        "description": "Unaffected: recessive MDE, heterozygous, no P/LP variant confirmed in trans",
+                        "methodType": "count_times_points"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "DataItem",
+                          "name": "unaffectedIndividualObservation",
+                          "value": {
+                            "case": "#/evidence/svcv4.record:PVS-V8-TRDN.proband-1",
+                            "zygosity": {
+                              "type": "MappableConcept",
+                              "name": "heterozygous",
+                              "primaryCoding": {
+                                "system": "GENO",
+                                "code": "GENO:0000135"
+                              }
+                            },
+                            "secondAlleleFound": false,
+                            "ageMatchedPenetrance": "under 80%",
+                            "sourceRecords": [
+                              "#/evidence/svcv4.record:PVS-V8-TRDN.proband-1",
+                              "#/evidence/svcv4.record:TRDN-cpvt.epidemiology"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "EvidenceLine",
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:LOC:4.0",
+                "name": "LOC",
+                "description": "Locus data",
+                "methodType": "sum_with_cap"
+              },
+              "evidenceOutcome": {
+                "type": "MappableConcept",
+                "name": "no data",
+                "primaryCoding": {
+                  "system": "SVCv4",
+                  "code": "ND"
+                }
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_PHE:4.0",
+                    "name": "LOC_PHE",
+                    "description": "How specific the phenotype is to this gene",
+                    "methodType": "range_lookup"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:LOC_SEG:4.0",
+                    "name": "LOC_SEG",
+                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "EvidenceLine",
+          "specifiedBy": {
+            "type": "Method",
+            "id": "svcv4:PFD:4.0",
+            "name": "PFD",
+            "description": "Predictive and functional data",
+            "methodType": "select_one"
+          },
+          "directionOfEvidenceProvided": "neutral",
+          "scoreOfEvidenceProvided": 0.0,
+          "hasEvidenceItems": [
+            {
+              "type": "DataItem",
+              "name": "variantConsequence",
+              "value": {
+                "genesAffected": "one",
+                "geneType": "protein-coding",
+                "transcript": "#/concepts/NM_006073.4",
+                "transcriptStatus": "MANE Select",
+                "molecularConsequence": "SO:0001587",
+                "changeType": "substitution",
+                "location": "CDS",
+                "met1Affected": false,
+                "extent": "within one exon",
+                "framePreserved": true,
+                "spliceImpactPredicted": false,
+                "entryWorkflows": [
+                  "nonsense"
+                ],
+                "sourceRecords": [
+                  "#/evidence/svcv4.record:PVS-V8-TRDN.vep",
+                  "#/evidence/svcv4.record:PVS-V8-TRDN.spliceai",
+                  "#/evidence/svcv4.record:PVS-V8-TRDN.pangolin"
+                ]
+              }
+            },
+            {
+              "type": "EvidenceLine",
+              "extensions": [
+                {
+                  "name": "svcv4Contributing",
+                  "value": true
+                }
+              ],
+              "specifiedBy": {
+                "type": "Method",
+                "id": "svcv4:NUL:4.0",
+                "name": "NUL",
+                "description": "A null VBC: the protein is lost",
+                "methodType": "sum_with_cap"
+              },
+              "directionOfEvidenceProvided": "neutral",
+              "scoreOfEvidenceProvided": 0.0,
+              "hasEvidenceItems": [
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_PRD_FXN:4.0",
+                    "name": "NUL_PRD_FXN",
+                    "description": "Held total of the NUL prediction and functional evidence",
+                    "methodType": "sum_with_cap"
+                  },
+                  "directionOfEvidenceProvided": "neutral",
+                  "scoreOfEvidenceProvided": 0.0,
+                  "hasEvidenceItems": [
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_PRD:4.0",
+                        "name": "NUL_PRD",
+                        "description": "NUL predictive evidence after exon relevance",
+                        "methodType": "product"
+                      },
+                      "directionOfEvidenceProvided": "neutral",
+                      "scoreOfEvidenceProvided": 0.0,
+                      "hasEvidenceItems": [
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_INIT:4.0",
+                            "name": "NUL_PRD_INIT",
+                            "description": "Initial points for a null VBC on a decay or whole-gene path",
+                            "methodType": "value_by_path"
+                          },
+                          "directionOfEvidenceProvided": "supports",
+                          "scoreOfEvidenceProvided": 6.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "proteinConsequencePrediction",
+                              "value": {
+                                "workflowPath": "nonsense, NMD predicted, no alternative start (yellow path)",
+                                "nmdPredicted": true,
+                                "nonStopDecayPredicted": false,
+                                "ptcExon": "23/41",
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:PVS-V8-TRDN.vep",
+                                  "#/evidence/svcv4.record:TRDN.transcripts"
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:NUL_PRD_EXON_REL:4.0",
+                            "name": "NUL_PRD_EXON_REL",
+                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "methodType": "category_multiplier"
+                          },
+                          "directionOfEvidenceProvided": "neutral",
+                          "scoreOfEvidenceProvided": 0.0,
+                          "hasEvidenceItems": [
+                            {
+                              "type": "DataItem",
+                              "name": "transcriptRelevance",
+                              "value": {
+                                "exonRelevanceTier": "Few",
+                                "maneStatus": "MANE Select",
+                                "exonKnownIrrelevant": true,
+                                "establishedPathogenicInExon": false,
+                                "mechanismClass": "Established",
+                                "diseaseRelevantTranscripts": [
+                                  {
+                                    "transcript": "#/concepts/NM_001256021.1",
+                                    "ensembl": "ENST00000546248.7",
+                                    "containsVbc": false,
+                                    "reason": "predominant TRDN transcript in heart; the disease-implicated variants lie in its exons 1-8"
+                                  }
+                                ],
+                                "sourceRecords": [
+                                  "#/evidence/svcv4.record:TRDN.transcripts",
+                                  "#/evidence/svcv4.record:TRDN.exon-expression",
+                                  "#/evidence/svcv4.record:TRDN.clinvar-lof-variants",
+                                  "#/evidence/svcv4.record:TRDN.clingen-dosage",
+                                  "[TRDN gene-disease validity record]"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "EvidenceLine",
+                      "specifiedBy": {
+                        "type": "Method",
+                        "id": "svcv4:NUL_FXN:4.0",
+                        "name": "NUL_FXN",
+                        "description": "Functional assays of the NUL VBC",
+                        "methodType": "classify_and_combine"
+                      },
+                      "evidenceOutcome": {
+                        "type": "MappableConcept",
+                        "name": "no data",
+                        "primaryCoding": {
+                          "system": "SVCv4",
+                          "code": "ND"
+                        }
+                      },
+                      "directionOfEvidenceProvided": "neutral"
+                    }
+                  ]
+                },
+                {
+                  "type": "EvidenceLine",
+                  "specifiedBy": {
+                    "type": "Method",
+                    "id": "svcv4:NUL_INF:4.0",
+                    "name": "NUL_INF",
+                    "description": "Other classified variants that inform the NUL VBC",
+                    "methodType": "sum_with_cap"
+                  },
+                  "evidenceOutcome": {
+                    "type": "MappableConcept",
+                    "name": "no data",
+                    "primaryCoding": {
+                      "system": "SVCv4",
+                      "code": "ND"
+                    }
+                  },
+                  "directionOfEvidenceProvided": "neutral"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

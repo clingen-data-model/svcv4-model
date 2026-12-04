@@ -55,8 +55,7 @@ A code page has these sections:
 - **Outcomes without a score**: when the line can be ND or NA.
 - **In practice**: every practice-variant line specified by this code. Each
   row links to that line on its variant page, and each line there links back
-  to the code page. Until the practice bundles are published, this section
-  says so.
+  to the code page.
 
 ### Building blocks
 

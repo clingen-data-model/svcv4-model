@@ -54,17 +54,16 @@ uv run mkdocs serve
 ## How to add or encode a worked example
 
 Worked examples are the [Practice Variant Set](../examples/practice-variant-set/index.md) —
-one entry per spreadsheet tab under `examples/practice-variant-set/<slug>/`. To
-encode a captured entry:
+one entry per spreadsheet tab under `examples/practice-variant-set/<slug>/`, next
+to the tab's transcription in `source.md`. To encode a captured entry:
 
-1. Add `mapping.md` (which model fields each source value maps to, plus the
-   workflow assignment), a validated `case-<WORKFLOW>.json` for the primary
-   workflow, and a rolled-up `classification.json` conforming to `Statement`.
-2. Validate: `uv run python scripts/validate_examples.py`.
-3. Generate its page: `uv run python scripts/export_example_pages.py` (writes
-   `docs/examples/practice-variant-set/<slug>.md` from the fixtures).
-4. Add the page to the `Examples` nav in `mkdocs.yml` and refresh the catalog
-   status/link in `docs/examples/practice-variant-set/index.md`.
+1. Add its bundle, `bundle.json`, and the notes that walk through it, `notes.md`,
+   in the same folder.
+2. Check it: `uv run python scripts/validate_bundles.py`.
+3. Build the site: `uv run mkdocs build --strict`. The explorer hook generates
+   the page, `docs/examples/practice-variant-set/<slug>.md`, and the catalog,
+   `docs/examples/practice-variant-set/index.md`, from the bundles. Neither is
+   tracked; a new page also needs its entry in the `mkdocs.yml` nav.
 
 The synthetic `examples/classification-example-01.json` scaffold remains only as
 a minimal `Statement` test fixture; new examples come from the pilots.

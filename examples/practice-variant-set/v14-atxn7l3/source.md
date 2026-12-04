@@ -1,8 +1,8 @@
 # V14: ATXN7L3 — source capture
 
 Verbatim transcription of the **v14-atxn7l3** tab of the Practice Variant Set
-spreadsheet. Nothing here is interpreted; interpretation lives in a `mapping.md`
-(added when the entry is encoded).
+spreadsheet. Nothing here is interpreted; the encoded example is
+[`bundle.json`](bundle.json), described in [`notes.md`](notes.md).
 
 - Source tab: [v14-atxn7l3 ↗](https://docs.google.com/spreadsheets/d/1cxgrH3EZKFLBkUvCRbYdm7evP_vSXApB9_UWgeDT6SI/edit?gid=306028402#gid=306028402)
 - PVS id: `PVS-V14-ATXN7L3`
