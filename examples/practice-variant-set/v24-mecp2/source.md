@@ -1,8 +1,8 @@
 # V24: MECP2 — source capture
 
 Verbatim transcription of the **v24-mecp2** tab of the Practice Variant Set
-spreadsheet. Nothing here is interpreted; interpretation lives in a `mapping.md`
-(added when the entry is encoded).
+spreadsheet. Nothing here is interpreted; the encoded example is
+[`bundle.json`](bundle.json), described in [`notes.md`](notes.md).
 
 - Source tab: [v24-mecp2 ↗](https://docs.google.com/spreadsheets/d/1cxgrH3EZKFLBkUvCRbYdm7evP_vSXApB9_UWgeDT6SI/edit?gid=1165317085#gid=1165317085)
 - PVS id: `PVS-V24-MECP2`

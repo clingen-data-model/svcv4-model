@@ -1,8 +1,8 @@
 # V3: FOXG1 — source capture
 
 Verbatim transcription of the **v3-foxg1** tab of the Practice Variant Set
-spreadsheet. Nothing here is interpreted; interpretation lives in a `mapping.md`
-(added when the entry is encoded).
+spreadsheet. Nothing here is interpreted; the encoded example is
+[`bundle.json`](bundle.json), described in [`notes.md`](notes.md).
 
 - Source tab: [v3-foxg1 ↗](https://docs.google.com/spreadsheets/d/1cxgrH3EZKFLBkUvCRbYdm7evP_vSXApB9_UWgeDT6SI/edit?gid=692785807#gid=692785807)
 - PVS id: `PVS-V3-FOXG1`

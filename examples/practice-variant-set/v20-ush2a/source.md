@@ -1,8 +1,8 @@
 # V20: USH2A — source capture
 
 Verbatim transcription of the **v20-ush2a** tab of the Practice Variant Set
-spreadsheet. Nothing here is interpreted; interpretation lives in a `mapping.md`
-(added when the entry is encoded).
+spreadsheet. Nothing here is interpreted; the encoded example is
+[`bundle.json`](bundle.json), described in [`notes.md`](notes.md).
 
 - Source tab: [v20-ush2a ↗](https://docs.google.com/spreadsheets/d/1cxgrH3EZKFLBkUvCRbYdm7evP_vSXApB9_UWgeDT6SI/edit?gid=558949416#gid=558949416)
 - PVS id: `PVS-V20-USH2A`

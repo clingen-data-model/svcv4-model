@@ -1,8 +1,8 @@
 # V28: PTEN — source capture
 
 Verbatim transcription of the **v28-pten** tab of the Practice Variant Set
-spreadsheet. Nothing here is interpreted; interpretation lives in a `mapping.md`
-(added when the entry is encoded).
+spreadsheet. Nothing here is interpreted; the encoded example is
+[`bundle.json`](bundle.json), described in [`notes.md`](notes.md).
 
 - Source tab: [v28-pten ↗](https://docs.google.com/spreadsheets/d/1cxgrH3EZKFLBkUvCRbYdm7evP_vSXApB9_UWgeDT6SI/edit?gid=1850504083#gid=1850504083)
 - PVS id: `PVS-V28-PTEN`

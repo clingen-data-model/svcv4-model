@@ -1,8 +1,8 @@
 # V23: GP1BA — source capture
 
 Verbatim transcription of the **v23-gp1ba** tab of the Practice Variant Set
-spreadsheet. Nothing here is interpreted; interpretation lives in a `mapping.md`
-(added when the entry is encoded).
+spreadsheet. Nothing here is interpreted; the encoded example is
+[`bundle.json`](bundle.json), described in [`notes.md`](notes.md).
 
 - Source tab: [v23-gp1ba ↗](https://docs.google.com/spreadsheets/d/1cxgrH3EZKFLBkUvCRbYdm7evP_vSXApB9_UWgeDT6SI/edit?gid=1698869350#gid=1698869350)
 - PVS id: `PVS-V23-GP1BA`

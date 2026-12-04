@@ -1,8 +1,8 @@
 # V21: ANO5 — source capture
 
 Verbatim transcription of the **v21-ano5** tab of the Practice Variant Set
-spreadsheet. Nothing here is interpreted; interpretation lives in a `mapping.md`
-(added when the entry is encoded).
+spreadsheet. Nothing here is interpreted; the encoded example is
+[`bundle.json`](bundle.json), described in [`notes.md`](notes.md).
 
 - Source tab: [v21-ano5 ↗](https://docs.google.com/spreadsheets/d/1cxgrH3EZKFLBkUvCRbYdm7evP_vSXApB9_UWgeDT6SI/edit?gid=870504889#gid=870504889)
 - PVS id: `PVS-V21-ANO5`

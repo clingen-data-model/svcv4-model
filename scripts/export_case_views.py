@@ -29,7 +29,7 @@ from svcv4_model.case_applicability import load_matrix
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CASE_SCHEMA_DIR = REPO_ROOT / "schemas" / "json" / "case"
-PVS_DIR = REPO_ROOT / "examples" / "practice-variant-set"
+CASE_INPUTS_DIR = REPO_ROOT / "examples" / "case-inputs"
 DOCS_PAGE = REPO_ROOT / "docs" / "reference" / "case-applicability.md"
 GEN_BEGIN = "<!-- BEGIN GENERATED: applicability tables -->"
 GEN_END = "<!-- END GENERATED: applicability tables -->"
@@ -185,9 +185,10 @@ def _param_matrix() -> dict[str, dict]:
     return {p: e for p, e in load_matrix().items() if e.get("model") == "workflow_parameters"}
 
 
-#: Per-workflow source of example values: the PVS entry whose ``case-<WF>.json``
-#: fixture supplies real, validated data for that workflow's JSON example. Keeps
-#: the docs examples grounded in the Practice Variant Set instead of ``MOCK``.
+#: Per-workflow source of example values: the PVS entry whose data fills
+#: ``examples/case-inputs/<WF>.json``, the validated workflow input behind that
+#: workflow's JSON example. Keeps the docs examples grounded in the Practice
+#: Variant Set instead of ``MOCK``.
 WORKFLOW_SOURCE: dict[str, str] = {
     "CLN_AFF": "v5-myh7",
     "CLN_DNV": "v10-scn2a",
@@ -218,7 +219,7 @@ def _flatten_source(obj: Any, prefix: str = "") -> dict[str, object]:
 
 
 def _source_values(workflow: Workflow) -> dict[str, object]:
-    """Load the workflow's PVS fixture and key it by the paths the emitter uses.
+    """Load the workflow's case input and key it by the paths the emitter uses.
 
     Workflow-parameter paths (``vbc.*``/``mde.*``/``moi``/``pop_frq_points``) keep
     their full path; Case fields drop the leading ``case.`` so they match the
@@ -227,7 +228,7 @@ def _source_values(workflow: Workflow) -> dict[str, object]:
     slug = WORKFLOW_SOURCE.get(workflow.value)
     if not slug:
         return {}
-    path = PVS_DIR / slug / f"case-{workflow.value}.json"
+    path = CASE_INPUTS_DIR / f"{workflow.value}.json"
     if not path.exists():
         return {}
     values: dict[str, object] = {}

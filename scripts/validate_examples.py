@@ -9,14 +9,15 @@ file:
 2. Round-trips through ``svcv4_model.Statement.model_validate(...)``.
 3. Validates against ``schemas/json/Statement.schema.json``.
 
-**The Practice Variant Set (``examples/practice-variant-set/``)** — per-entry
-fixtures, recursively:
+**Workflow inputs (``examples/case-inputs/<WORKFLOW>.json``)** — one submission
+per workflow, with values drawn from a Practice Variant Set entry; they fill the
+examples in ``docs/reference/case-applicability.md``. Each file's nested ``case``
+object is validated against ``schemas/json/case/<WORKFLOW>.schema.json`` and the
+Pydantic ``Case`` model; the surrounding ``vbc``/``mde``/``moi``/
+``pop_frq_points`` are validated against ``WorkflowParameters``.
 
-- ``classification.json`` — validated as a ``Statement`` (as above).
-- ``case-<WORKFLOW>.json`` — the workflow submission: its nested ``case`` object
-  is validated against ``schemas/json/case/<WORKFLOW>.schema.json`` and the
-  Pydantic ``Case`` model; the surrounding ``vbc``/``mde``/``moi``/
-  ``pop_frq_points`` are validated against ``WorkflowParameters``.
+The practice-variant bundles (``examples/practice-variant-set/<slug>/bundle.json``)
+are checked by ``scripts/validate_bundles.py``.
 
 Exits non-zero on any failure. Run from the repo root:
 
@@ -35,7 +36,7 @@ from svcv4_model import Case, Statement, WorkflowParameters
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES_DIR = REPO_ROOT / "examples"
-PVS_DIR = EXAMPLES_DIR / "practice-variant-set"
+CASE_INPUTS_DIR = EXAMPLES_DIR / "case-inputs"
 SCHEMA_DIR = REPO_ROOT / "schemas" / "json"
 STATEMENT_SCHEMA_PATH = SCHEMA_DIR / "Statement.schema.json"
 WORKFLOW_PARAMS_SCHEMA_PATH = SCHEMA_DIR / "WorkflowParameters.schema.json"
@@ -73,9 +74,9 @@ def _validate_statement(path: Path, validator: jsonschema.Draft202012Validator) 
 
 
 def _validate_case_submission(path: Path) -> int:
-    """Validate one ``case-<WORKFLOW>.json`` submission. Returns the failure count."""
+    """Validate one ``<WORKFLOW>.json`` submission. Returns the failure count."""
     rel = _rel(path)
-    workflow = path.stem.removeprefix("case-")
+    workflow = path.stem
     case_schema_path = CASE_SCHEMA_DIR / f"{workflow}.schema.json"
     if not case_schema_path.exists():
         print(
@@ -143,9 +144,8 @@ def main() -> int:
 
     # 1) Top-level Statement examples (non-recursive).
     statement_files = sorted(EXAMPLES_DIR.glob("*.json"))
-    # 2) Practice Variant Set fixtures (recursive).
-    pvs_statements = sorted(PVS_DIR.rglob("classification.json"))
-    pvs_cases = sorted(PVS_DIR.rglob("case-*.json"))
+    # 2) Workflow inputs, one per workflow.
+    case_inputs = sorted(CASE_INPUTS_DIR.glob("*.json"))
 
     checked = 0
     failures = 0
@@ -153,10 +153,7 @@ def main() -> int:
     for path in statement_files:
         failures += _validate_statement(path, statement_validator)
         checked += 1
-    for path in pvs_statements:
-        failures += _validate_statement(path, statement_validator)
-        checked += 1
-    for path in pvs_cases:
+    for path in case_inputs:
         failures += _validate_case_submission(path)
         checked += 1
 
