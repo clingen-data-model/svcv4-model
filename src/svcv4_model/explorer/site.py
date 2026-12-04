@@ -54,8 +54,7 @@ def pages_for(ctx: Context) -> dict[str, str]:
     """Every generated Markdown page, by path relative to the docs directory.
 
     Code pages, building-block pages, their indexes and the code map are always written. Variant
-    pages and the catalog are written only when bundles are present; otherwise the tracked,
-    hand-maintained practice-variant pages stay.
+    pages and the catalog are written only when bundles are present.
     """
     out = {
         f"explore/codes/{code}.md": render_code_page(code, ctx)

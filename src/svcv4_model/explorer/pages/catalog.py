@@ -1,6 +1,6 @@
 """The practice-variant catalog, `examples/practice-variant-set/index.md` (spec §6.4).
 
-Written only when bundles are present. On the public branch the hand-maintained index stays.
+Written only when bundles are present.
 """
 
 from __future__ import annotations

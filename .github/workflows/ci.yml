@@ -56,7 +56,7 @@ jobs:
       - name: Check the explorer code tree is current
         run: uv run python scripts/export_explorer.py --check
 
-      - name: Validate practice-variant bundles (none on public branches)
+      - name: Validate practice-variant bundles
         run: uv run python scripts/validate_bundles.py
 
       - name: Validate examples
