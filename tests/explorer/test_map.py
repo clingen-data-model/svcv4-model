@@ -78,7 +78,8 @@ def test_map_data_parses(ctx):
         "variants": 1 if ctx.published else 0,
     }
     assert data["CLN_AFF"]["label"]
-    assert data["CLN_AFF_MONO"]["kind"] == "cell"
+    assert data["CLN_AFF_MONO_SPEC_THOR"]["kind"] == "cell"
+    assert "CLN_AFF_MONO" not in data and "CLN_AFF_BIAL" not in data  # no subtotal layer (Q4)
     assert list(data) == sorted(data)
 
 
@@ -110,8 +111,9 @@ def test_cells_link_to_their_rows(ctx):
     items = _items(render_map(ctx))
     line = next(it for it in items if it[1] == "CLN_AFF_MONO_SPEC_THOR")
     assert line[2] == "codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR"
-    assert _parent_of(items, "CLN_AFF_MONO_SPEC_THOR") == "CLN_AFF_MONO"
-    assert _parent_of(items, "CLN_AFF_MONO") == "CLN_AFF"
+    assert _parent_of(items, "CLN_AFF_MONO_SPEC_THOR") == "CLN_AFF"
+    assert _parent_of(items, "CLN_AFF_BIAL_THOR_HOM") == "CLN_AFF"
+    assert _parent_of(items, "CLN_ALTV_ONE") == "CLN_ALTV"  # CLN_ALT keeps its subtotals
     assert '<span class="xm-badge">cell</span>' in line[3]
 
 

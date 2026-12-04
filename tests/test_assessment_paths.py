@@ -10,7 +10,8 @@ from svcv4_model import (
     ASSESSMENT_TYPES,
     RULESETS,
     SPECIFICATIONS,
-    data_item_path,
+    children,
+    node_data_items,
     register_specification,
     resolve,
     ruleset,
@@ -28,11 +29,7 @@ DATA_ITEMS = [
 ]
 
 #: Every (node, data item) pair: the path each code actually reads.
-EFFECTIVE = [
-    (rs.code, di.key, data_item_path(rs, di))
-    for rs in RULESETS.values()
-    for di in ASSESSMENT_TYPES[rs.method_type].data_items
-]
+EFFECTIVE = [(rs.code, di.key, di.path) for rs in RULESETS.values() for di in node_data_items(rs)]
 
 
 def test_registry_has_data_items():
@@ -60,19 +57,77 @@ def test_path_defaults_to_none():
 
 
 def test_cln_aff_paths_follow_the_spec_example():
+    # the gates stay on CLN_AFF; the phenotype specificity is read by its cells (Q4)
     paths = {
         di.key: di.path for di in ASSESSMENT_TYPES["affected-observation-assessment"].data_items
     }
     assert paths == {
-        "pheno_specificity_for_mde": "affectedCaseObservation.phenotypeSpecificity",
         "moi": "proposition.modeOfInheritanceQualifier",
         "pop_frq_points": "line:POP_FRQ.score",
     }
+    assert _effective("CLN_AFF_BIAL_THOR_HOM")["case_group"] == (
+        "affectedCaseObservation.phenotypeSpecificity"
+    )
+
+
+#: The paths each counting code listed before it became a rollup (Q4, 2026-12-03).
+COUNTING_CODE_PATHS = {
+    "CLN_AFF": {
+        "affectedCaseObservation.phenotypeSpecificity",
+        "proposition.modeOfInheritanceQualifier",
+        "line:POP_FRQ.score",
+    },
+    "CLN_UAF": {
+        "unaffectedIndividualObservation.ageMatchedPenetrance",
+        "unaffectedIndividualObservation.zygosity",
+    },
+    "CLN_ALT": {
+        "alternativeCauseObservation.phenotypeSeverity",
+        "alternativeCauseObservation.alternativeVariant",
+    },
+    "CLN_DNV": {
+        "deNovoCaseObservation.parentageConfirmed",
+        "deNovoCaseObservation.phenotypeSpecificity",
+    },
+    "LOC_SEG": {
+        "segregationObservation.relative",
+        "segregationObservation.case",
+        "proposition.modeOfInheritanceQualifier",
+        "segregationObservation.affectedStatus",
+    },
+}
+
+
+def _cells(rid: str) -> list:
+    return [c for k in children(rid) for c in (_cells(k.id) or [k])]
+
+
+@pytest.mark.parametrize("code", sorted(COUNTING_CODE_PATHS))
+def test_counting_code_paths_are_still_declared(code: str):
+    """Each path is still read: a gate by the counting code, an input by every cell."""
+    node = RULESETS[f"svcv4:{code}:4.0"]
+    own = {di.path for di in node_data_items(node)}
+    for cell in _cells(node.id):
+        read = own | {di.path for di in node_data_items(cell)}
+        assert COUNTING_CODE_PATHS[code] <= read, (cell.code, COUNTING_CODE_PATHS[code] - read)
+
+
+def test_node_data_items_add_to_the_pattern():
+    keys = [di.key for di in node_data_items(RULESETS["svcv4:CLN_UAF_LOW:4.0"])]
+    assert keys == ["case_group", "count", "vbc_zygosity"]
+    with pytest.raises(ValueError, match="data items repeat a key"):
+        ruleset(
+            "TEST_DUP_ITEMS",
+            "dup",
+            "case-count-grouping-assessment",
+            parent="CLN_UAF",
+            data_items=[DataItemSpec(key="count", role="input", path="x.y")],
+        )
+    assert "svcv4:TEST_DUP_ITEMS:4.0" not in RULESETS
 
 
 def _effective(code: str) -> dict[str, str | None]:
-    rs = RULESETS[f"svcv4:{code}:4.0"]
-    return {di.key: data_item_path(rs, di) for di in ASSESSMENT_TYPES[rs.method_type].data_items}
+    return {di.key: di.path for di in node_data_items(RULESETS[f"svcv4:{code}:4.0"])}
 
 
 def test_override_replaces_the_pattern_default():
@@ -127,6 +182,19 @@ def test_derived_copies_keep_the_master_paths(derived) -> None:
         version="1.0",
     )
     assert override.paths == master.paths
+
+
+def test_derived_copies_keep_the_master_data_items(derived) -> None:
+    master = resolve("svcv4:CLN_DNV_SPEC_CONF:4.0")
+    assert master.data_items
+    override = ruleset(
+        "CLN_DNV_SPEC_CONF",
+        "x",
+        "case-count-grouping-assessment",
+        namespace="test-paths-svcv4",
+        version="1.0",
+    )
+    assert override.data_items == master.data_items
 
 
 #: Master nodes whose long descriptions predate the one-line descriptions (Q8).

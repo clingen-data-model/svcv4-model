@@ -78,7 +78,8 @@ class DataItemSpec(BaseModel):
     line's score, or ``evidence:<recordType>.<field>`` for a record field read directly.
     The DataItem and evidence forms may name one nested key as a third part. ``path`` is
     the pattern's default; a code can override it (``Ruleset.paths``, see
-    :func:`data_item_path`).
+    :func:`data_item_path`). A code can also read data items its pattern does not list
+    (``Ruleset.data_items``, see :func:`node_data_items`).
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -189,6 +190,11 @@ class Ruleset(BaseModel):
         description="Per-code data-item paths, keyed by DataItemSpec.key; they replace the "
         "pattern's default path for this node.",
     )
+    data_items: list[DataItemSpec] = Field(
+        default_factory=list,
+        description="Data items this node reads beyond its pattern's, e.g. the fields a "
+        "case-count cell reads in its own family's structure. Keys differ from the pattern's.",
+    )
 
     @field_validator("id")
     @classmethod
@@ -292,6 +298,15 @@ def data_item_path(node: Ruleset, di: DataItemSpec) -> str | None:
     return node.paths.get(di.key, di.path)
 
 
+def node_data_items(node: Ruleset) -> list[DataItemSpec]:
+    """Every data item ``node`` reads: its pattern's, at the path this node reads each
+    one from (:func:`data_item_path`), then its own (``Ruleset.data_items``)."""
+    pattern = ASSESSMENT_TYPES[node.method_type]
+    return [
+        di.model_copy(update={"path": data_item_path(node, di)}) for di in pattern.data_items
+    ] + list(node.data_items)
+
+
 def _di(
     key: str, role: DATA_ROLE, example: str | None = None, path: str | None = None
 ) -> DataItemSpec:
@@ -310,6 +325,7 @@ def ruleset(
     provisional: bool = False,
     description: str | None = None,
     paths: dict[str, str] | None = None,
+    data_items: list[DataItemSpec] | tuple[DataItemSpec, ...] | None = None,
 ) -> Ruleset:
     """Register one ruleset node in a registered specification release.
 
@@ -322,8 +338,9 @@ def ruleset(
     release's version is its own, so it must be given explicitly.
 
     ``paths`` overrides the pattern's default data-item path for this code, keyed by
-    the data item's ``key`` (see :func:`data_item_path`). A derived override keeps the
-    master's ``paths`` unless it gives its own.
+    the data item's ``key`` (see :func:`data_item_path`). ``data_items`` adds data items
+    the pattern does not list (see :func:`node_data_items`). A derived override keeps the
+    master's ``paths`` and ``data_items`` unless it gives its own.
     """
     if version is None:
         if namespace != MASTER_NAMESPACE:
@@ -339,6 +356,10 @@ def ruleset(
     unknown = sorted(set(paths or {}) - keys)
     if unknown:
         raise ValueError(f"{code}: paths for keys its pattern does not have: {unknown}")
+    own = [di.key for di in data_items or ()]
+    clash = sorted((set(own) & keys) | {k for k in own if own.count(k) > 1})
+    if clash:
+        raise ValueError(f"{code}: data items repeat a key: {clash}")
     if rid in RULESETS:
         raise ValueError(f"ruleset id already registered (no reuse): {rid}")
     if spec.base is not None:
@@ -354,6 +375,8 @@ def ruleset(
                 parent = parse_ruleset_id(master.parent)[1]
             if paths is None:
                 paths = master.paths
+            if data_items is None:
+                data_items = master.data_items
     parent_id = make_ruleset_id(namespace, parent, version) if parent else None
     if parent_id is not None:
         try:
@@ -372,6 +395,7 @@ def ruleset(
         provisional=provisional,
         description=description,
         paths=dict(paths or {}),
+        data_items=list(data_items or ()),
     )
     RULESETS[rid] = r
     return r
@@ -545,21 +569,19 @@ _pat(
     ),
 )
 _pat("clinical-observation-assessment", "Clinical observations (CLN)", "rollup", "points")
+# The counting codes CLN_AFF, CLN_UAF, CLN_ALT, CLN_DNV and LOC_SEG are rollups by tree
+# position (Q4, 2026-12-03): each sums its case-type cells under a cap, and the count x
+# points rule sits on the cells (`case-count-grouping-assessment`). The fields each cell
+# reads are on the cells; a counting code keeps only the gates that apply to it as a whole.
 _pat(
     "affected-observation-assessment",
     "Affected proband",
-    "initial",
+    "rollup",
     "points",
     -8.0,
     8.0,
     ("mono_table", "biallelic_table"),
     (
-        _di(
-            "pheno_specificity_for_mde",
-            "input",
-            "SPECIFIC/CONSISTENT/INCONSISTENT",
-            path="affectedCaseObservation.phenotypeSpecificity",
-        ),
         _di(
             "moi",
             "gate",
@@ -572,51 +594,29 @@ _pat(
 _pat(
     "unaffected-observation-assessment",
     "Unaffected carrier",
-    "initial",
+    "rollup",
     "points",
     -8.0,
     0.0,
     ("point_table",),
-    (
-        _di(
-            "age_matched_penetrance",
-            "input",
-            path="unaffectedIndividualObservation.ageMatchedPenetrance",
-        ),
-        _di("vbc_zygosity", "input", path="unaffectedIndividualObservation.zygosity"),
-    ),
 )
 _pat(
     "affected-alternative-observation-assessment",
     "Alternative cause",
-    "initial",
+    "rollup",
     "points",
     -8.0,
     0.0,
     ("point_table",),
-    (
-        _di("pheno_severity", "input", path="alternativeCauseObservation.phenotypeSeverity"),
-        _di("additional_variants", "input", path="alternativeCauseObservation.alternativeVariant"),
-    ),
 )
 _pat(
     "affected-denovo-observation-assessment",
     "De-novo occurrence",
-    "initial",
+    "rollup",
     "points",
     -8.0,
     8.0,
     ("point_table",),
-    (
-        _di(
-            "confirmed_parental_relationship",
-            "input",
-            path="deNovoCaseObservation.parentageConfirmed",
-        ),
-        _di(
-            "pheno_specificity_for_mde", "input", path="deNovoCaseObservation.phenotypeSpecificity"
-        ),
-    ),
 )
 _pat(
     "case-control-observation-assessment",
@@ -657,14 +657,12 @@ _pat(
 _pat(
     "segregation-with-disease-assessment",
     "Co-segregation",
-    "initial",
+    "rollup",
     "points",
     -4.0,
     4.0,
     ("seg_point_tiers", "nonseg_flip"),
     (
-        _di("relatives", "input", path="segregationObservation.relative"),
-        _di("cosegregation_count", "input", path="segregationObservation.case"),
         _di("moi", "gate", path="proposition.modeOfInheritanceQualifier"),
         _di("non_segregation", "gate", path="segregationObservation.affectedStatus"),
     ),
@@ -1000,7 +998,7 @@ _pat(
         _di(
             "case_group",
             "input",
-            "the grouping cell (specificity x testing x ...)",
+            "the field that places a case in its cell",
             path="affectedCaseObservation.phenotypeSpecificity",
         ),
         _di(
@@ -1222,6 +1220,8 @@ ruleset(
 )
 
 # --- HOD sub-assessments: group similar cases -> n x per-case multiplier (SM 3/4/5) ---
+# The case-type cells beneath a counting code. Each cell counts its cases and scores
+# them (count x points); the counting code sums its cells under a cap.
 # Per-code data-item paths for the shared cell patterns: the DataItem a cell reads
 # depends on its family. Families not listed use the pattern default.
 _CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
@@ -1246,20 +1246,29 @@ _CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
         "count": "segregationObservation.case",
     },
 }
-# subtotals (roll up their cells)
+# Fields a family's cells read beyond the group and the count. They were listed on the
+# counting code until it became a rollup (Q4); a field the cells already read as their
+# group or count is not repeated.
+_ALT_CELL_ITEMS: tuple[DataItemSpec, ...] = (
+    _di("pheno_severity", "input", path="alternativeCauseObservation.phenotypeSeverity"),
+    _di("additional_variants", "input", path="alternativeCauseObservation.alternativeVariant"),
+)
+_CASE_COUNT_ITEMS: dict[str, tuple[DataItemSpec, ...]] = {
+    "CLN_DNV": (
+        _di(
+            "confirmed_parental_relationship",
+            "input",
+            path="deNovoCaseObservation.parentageConfirmed",
+        ),
+    ),
+    "CLN_UAF": (_di("vbc_zygosity", "input", path="unaffectedIndividualObservation.zygosity"),),
+    "CLN_ALTV": _ALT_CELL_ITEMS,
+    "CLN_ALTG": _ALT_CELL_ITEMS,
+    "LOC_SEG": (_di("relatives", "input", path="segregationObservation.relative"),),
+}
+# subtotals (roll up their cells). CLN_AFF has none: the mode of inheritance in the
+# Proposition selects its monoallelic or biallelic cells (its `moi` gate and tables).
 for _c, _lab, _p, _d in [
-    (
-        "CLN_AFF_MONO",
-        "Monoallelic subtotal (Table 1)",
-        "CLN_AFF",
-        "Affected probands under monoallelic inheritance, summed across their cells",
-    ),
-    (
-        "CLN_AFF_BIAL",
-        "Biallelic subtotal (Table 2)",
-        "CLN_AFF",
-        "Affected probands under biallelic inheritance, summed across their cells",
-    ),
     (
         "CLN_ALTV",
         "Alternative variant cause",
@@ -1276,83 +1285,83 @@ for _c, _lab, _p, _d in [
     ruleset(_c, _lab, "moi-table-subtotal-assessment", parent=_p, provisional=True, description=_d)
 # case-count grouping cells (n x per-case)
 for _c, _p, _d in [
-    ("CLN_AFF_MONO_SPEC_THOR", "CLN_AFF_MONO", "Monoallelic: specific phenotype, thorough testing"),
-    ("CLN_AFF_MONO_SPEC_LIM", "CLN_AFF_MONO", "Monoallelic: specific phenotype, limited testing"),
+    ("CLN_AFF_MONO_SPEC_THOR", "CLN_AFF", "Monoallelic: specific phenotype, thorough testing"),
+    ("CLN_AFF_MONO_SPEC_LIM", "CLN_AFF", "Monoallelic: specific phenotype, limited testing"),
     (
         "CLN_AFF_MONO_CONS_THOR",
-        "CLN_AFF_MONO",
+        "CLN_AFF",
         "Monoallelic: consistent phenotype, thorough testing",
     ),
-    ("CLN_AFF_MONO_CONS_LIM", "CLN_AFF_MONO", "Monoallelic: consistent phenotype, limited testing"),
+    ("CLN_AFF_MONO_CONS_LIM", "CLN_AFF", "Monoallelic: consistent phenotype, limited testing"),
     (
         "CLN_AFF_MONO_ALT",
-        "CLN_AFF_MONO",
+        "CLN_AFF",
         "Monoallelic: an additional P/LP variant explains the phenotype",
     ),
-    ("CLN_AFF_MONO_UAF", "CLN_AFF_MONO", "Monoallelic: phenotype not consistent with the MDE"),
+    ("CLN_AFF_MONO_UAF", "CLN_AFF", "Monoallelic: phenotype not consistent with the MDE"),
     (
         "CLN_AFF_BIAL_RARE_CTP",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with P/LP",
     ),
     (
         "CLN_AFF_BIAL_RARE_CTV",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with a VUS",
     ),
     (
         "CLN_AFF_BIAL_RARE_ATP",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: thorough testing, rare co-occurrence likelihood, assumed in trans with P/LP",
     ),
     (
         "CLN_AFF_BIAL_INCP_CTP",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: incomplete testing, confirmed in trans with P/LP",
     ),
     (
         "CLN_AFF_BIAL_INCP_CTV",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: incomplete testing, confirmed in trans with a VUS",
     ),
     (
         "CLN_AFF_BIAL_INCP_ATP",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: incomplete testing, assumed in trans with P/LP",
     ),
     (
         "CLN_AFF_BIAL_INCP_HOM",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: homozygous VBC, incomplete testing",
     ),
     (
         "CLN_AFF_BIAL_UNCM_CTP",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: thorough testing, uncommon co-occurrence likelihood, "
         "confirmed in trans with P/LP",
     ),
     (
         "CLN_AFF_BIAL_UNCM_CTV",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: thorough testing, uncommon co-occurrence likelihood, "
         "confirmed in trans with a VUS",
     ),
     (
         "CLN_AFF_BIAL_UNCM_ATP",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: thorough testing, uncommon co-occurrence likelihood, "
         "assumed in trans with P/LP",
     ),
-    ("CLN_AFF_BIAL_THOR_HOM", "CLN_AFF_BIAL", "Biallelic: homozygous VBC, thorough testing"),
+    ("CLN_AFF_BIAL_THOR_HOM", "CLN_AFF", "Biallelic: homozygous VBC, thorough testing"),
     (
         "CLN_AFF_BIAL_ALT",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: a P/LP variant in a different gene explains the phenotype",
     ),
-    ("CLN_AFF_BIAL_UAF", "CLN_AFF_BIAL", "Biallelic: phenotype not consistent with the MDE"),
+    ("CLN_AFF_BIAL_UAF", "CLN_AFF", "Biallelic: phenotype not consistent with the MDE"),
     (
         "CLN_AFF_BIAL_NON",
-        "CLN_AFF_BIAL",
+        "CLN_AFF",
         "Biallelic: heterozygous VBC with no valid in-trans second variant",
     ),
     ("CLN_DNV_SPEC_CONF", "CLN_DNV", "De novo: specific phenotype, confirmed parentage"),
@@ -1431,6 +1440,7 @@ for _c, _p, _d in [
         provisional=True,
         description=_d,
         paths=_CASE_COUNT_PATHS.get(_p),
+        data_items=_CASE_COUNT_ITEMS.get(_p, ()),
     )
 # MIS: MIS = (MIS_PRD + MIS_FXN -> MIS_PRD_FXN) + MIS_INF
 ruleset(

@@ -41,9 +41,10 @@ codes (`CLN_UAF`, `CLN_ALTV`/`CLN_ALTG`) are *not* POP-gated.**
 Evidence Code Cap **≥ 0** (SM 4 Tables 1 & 2). A `CLN_AFF` score is built **per unrelated
 proband**, then **summed** across probands (SM 4 L29/L80).
 
-**Which table(s) apply is set by the MDE's MOI.** `CLN_AFF` = `CLN_AFF_MONO` + `CLN_AFF_BIAL` —
-the **sum of both table subtotals** — where MOI determines which are populated (SM 4
-L28/L77/L80):
+**Which table(s) apply is set by the MDE's MOI.** `CLN_AFF` = monoallelic subtotal + biallelic
+subtotal — the **sum of both table subtotals** — where MOI determines which are populated (SM 4
+L28/L77/L80). The subtotals are steps in the sum, not codes: the cells sit directly under
+`CLN_AFF`.
 
 | MOI | Monoallelic (Table 1) | Biallelic (Table 2) |
 |---|---|---|
@@ -59,9 +60,9 @@ are non-empty changes.
 1. **Combo** — each unique (phenotype × testing × second-variant) **cell** yields a per-case score
    and its own proposed code.
 2. **Aggregation** — for each cell, `n × per-case` summed across the probands of that cell type,
-   rolling into the table **subtotal** (`CLN_AFF_MONO` / `CLN_AFF_BIAL`).
-3. **Roll-up** — `CLN_AFF` = `CLN_AFF_MONO` + `CLN_AFF_BIAL` (MOI sets which are populated;
-   XLR/SD sum both), range **≥ 0**.
+   rolling into the table **subtotal** (monoallelic / biallelic).
+3. **Roll-up** — `CLN_AFF` = monoallelic subtotal + biallelic subtotal (MOI sets which are
+   populated; XLR/SD sum both), range **≥ 0**.
 
 **Cell ids.** `CLN_AFF_<TABLE>_<ROW>_<COL>` — **only `CLN_AFF` is an official SVCv4 code**; the
 suffix is a proposed identifier so every cell/aggregation line has a stable name.
@@ -79,7 +80,7 @@ confirmed-trans VUS · `HOM` homozygous · `NON` none.
 | `CLN_AFF_MONO_CONS_LIM` | Consistent · limited | **+0.25** | `n × +0.25` | ⬦ | consistent; limited |
 | `CLN_AFF_MONO_ALT` | P/LP alt explains phenotype → `CLN_ALT` | **+0.0** | `n × +0.0` | ⬦ | L29: add'l P/LP fully accounts for phenotype |
 | `CLN_AFF_MONO_UAF` | Not consistent / unaffected → `CLN_UAF` | **+0.0** | `n × +0.0` | ⬦ | phenotype not consistent |
-| `CLN_AFF_MONO` | **Monoallelic subtotal** | — | `Σ (n × per-case)` | ⬦ | L29/L80 |
+| *Monoallelic* (no code) | **Monoallelic subtotal** | — | `Σ (n × per-case)` | — | L29/L80 |
 
 ### Biallelic — Table 2 *(when the MDE is biallelic-inherited)*
 
@@ -99,13 +100,13 @@ confirmed-trans VUS · `HOM` homozygous · `NON` none.
 | `CLN_AFF_BIAL_NON` | Any row · none† (het, no valid in-trans 2nd variant) | **+0.0** | `n × +0.0` | ⬦ | col 5 |
 | `CLN_AFF_BIAL_ALT` | P/LP alt (different gene) → `CLN_ALT` | **+0.0** | `n × +0.0` | ⬦ | row C |
 | `CLN_AFF_BIAL_UAF` | Not consistent / unaffected → `CLN_UAF` | **+0.0** | `n × +0.0` | ⬦ | last row |
-| `CLN_AFF_BIAL` | **Biallelic subtotal** | — | `Σ (n × per-case)` | ⬦ | L80 |
+| *Biallelic* (no code) | **Biallelic subtotal** | — | `Σ (n × per-case)` | — | L80 |
 
 ### Roll-up
 
 | Proposed code | Node | Value | Official? | SM 4 |
 |---|---|---|---|---|
-| `CLN_AFF` | **Roll-up** = `CLN_AFF_MONO` + `CLN_AFF_BIAL` (MOI sets which contribute; XLR/SD can sum both) | **≥ 0** | ✅ | L28/L77/L80 |
+| `CLN_AFF` | **Roll-up** = monoallelic subtotal + biallelic subtotal (MOI sets which contribute; XLR/SD can sum both) | **≥ 0** | ✅ | L28/L77/L80 |
 
 † **none** = heterozygous VBC with no 2nd variant, or 2nd variant in *cis*, or unknown phase.
 ‡ **incomplete (`INCP`)** = not all relevant genes tested **or** high number of unexplained cases

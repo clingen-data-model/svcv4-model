@@ -206,9 +206,9 @@ medium changes, so it must be versioned and updatable). The mechanism below is
 
 ### 3.1 One page per code, down to the leaf codes — APPROVED
 
-**Decided (Larry, 2026-12-02; was Q3).** The registry has **95 nodes** in `svcv4:4.0` (depth
-0–6; 28 combining, 67 leaf). 42 of them are provisional HOD nodes beneath a leaf code:
-4 subtotals and 38 case-count cells (e.g. `CLN_AFF_MONO`, `CLN_AFF_MONO_SPEC_THOR`). Under the
+**Decided (Larry, 2026-12-02; was Q3).** The registry has **93 nodes** in `svcv4:4.0` (depth
+0–6; 26 combining, 67 leaf). 40 of them are provisional HOD nodes beneath a leaf code:
+2 subtotals and 38 case-count cells (e.g. `CLN_ALTV`, `CLN_AFF_MONO_SPEC_THOR`). Under the
 leaf-code policy these are the specification's rules beneath the leaf, so they do **not** get
 pages of their own. That leaves **53 code pages**.
 
@@ -219,6 +219,11 @@ cells (9 bands, 4 subtotals, 40 case-count cells); the code-page count did not c
 2026-12-03: `PFD_ROUTER` folded into `PFD` (Q1); the registry went from 96 nodes (depth 0–7,
 29 combining) to 95 (depth 0–6, 28 combining). It had no page, so the code-page count did not
 change.
+
+2026-12-03: the counting codes became rollups and the `CLN_AFF_MONO` / `CLN_AFF_BIAL` subtotal
+layer was removed (Q4); the monoallelic and biallelic cells now sit directly under `CLN_AFF`. The
+registry went from 95 nodes (28 combining) to 93 (26 combining), from 42 cells to 40, and from 58
+provisional nodes to 56. Neither subtotal had a page, so the code-page count did not change.
 
 - Each code page is generated at a flat path, `docs/explore/codes/<CODE>.md` (e.g.
   `codes/CLN_AFF.md`), so a URL does not change if a code moves in the tree. Breadcrumbs carry
@@ -232,7 +237,7 @@ change.
   *not in registry* marker.
 
 **"What it means" text — decided (Larry, 2026-12-02; was Q8): split by length.**
-- **One-line description: in the registry**, for all 95 nodes, cells included. It is seeded
+- **One-line description: in the registry**, for all 93 nodes, cells included. It is seeded
   from the `specifiedBy.description` values the bundles already carry (e.g. "Affected probands
   whose phenotype fits the MDE"), which replaces generated labels such as "Cln Aff Mono Spec
   Thor". The registry is the single source; bundle lines copy it, and a check flags a bundle whose
@@ -265,7 +270,7 @@ Markers, shown as admonitions under the title:
 - *No practice example yet* — the code is in the registry; no bundle has a line for it.
 - *Not in registry* — a bundle uses the code; the registry has no node for it.
 - *Provisional* — the registry flags the node `provisional` (a deeper method-level subcode or
-  a cell beneath a leaf code; 58 of 95 nodes today). The five combination-cap codes lost the
+  a cell beneath a leaf code; 56 of 93 nodes today). The five combination-cap codes lost the
   flag on 2026-12-03 (Q2).
 
 (A *Routing node* marker for `PFD_ROUTER` was dropped on 2026-12-03, when the node was folded
@@ -384,6 +389,9 @@ What follows from the decision:
   - `proposition.modeOfInheritanceQualifier` (gate)
   - `line:POP_FRQ.score`, the score on the `POP_FRQ` line (gate)
 
+  Since Q4 (2026-12-03), `CLN_AFF` lists the two gates and its cells read the phenotype
+  specificity; the `CLN_AFF` page shows all three.
+
   Path forms: `<dataItemName>.<field>`, `proposition.<qualifier>`, `line:<CODE>.score` and
   `evidence:<recordType>.<field>`; the DataItem and evidence forms may name one nested key as a
   third part (`proteinConsequencePrediction.alternativeStart.present`).
@@ -392,7 +400,9 @@ What follows from the decision:
 - **A code can override its pattern's path.** One pattern can serve codes in several families
   (exon relevance under MIS, NUL, CDS and SPL; the case-count cells under CLN and LOC), and
   each family records the input in its own structure. A ruleset's `paths`, keyed by `key`,
-  replaces the pattern default for that code. The code pages show the path each code reads.
+  replaces the pattern default for that code. A ruleset's `data_items` adds inputs its pattern
+  does not list; the case-count cells use it for their family's own fields (Q4). The code pages
+  show the path each code reads.
 - **The code page's "Data items" table (§3.2 row 7) shows the paths.** It groups them by `DataItem`
   structure and links each structure to its building-block page. This shows where the Method
   Model reads from the Classification Model.
@@ -422,7 +432,7 @@ The map reads `docs/_generated/explorer-tree.json`, written by `scripts/export_e
   "treeFormat": "0.1.0",
   "specification": "svcv4:4.0",
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 95,
+  "nodeCount": 93,
   "tree": { "…node…" }
 }
 ```
@@ -443,7 +453,7 @@ Each node:
 | `methodType` | string | the pattern |
 | `patternTitle` | string | the pattern's title |
 | `outputKind` | `points` \| `multiplier` | the pattern's output kind |
-| `dataItems` | list of `{key, role, example}` | the pattern's data items |
+| `dataItems` | list of `{key, path, role, example}` | the pattern's data items, then any of the node's own |
 | `children` | list of nodes | registry order |
 
 Fields added when pages exist (a `0.2.0` bump): `page` (site-relative URL), `inRegistry` (false
@@ -816,10 +826,14 @@ has to be retired or bypassed by hand before that branch is pushed. Rule 4 still
    line of their family.
 3. ~~**Cells beneath leaf codes.**~~ **Decided 2026-12-02:** rows on the leaf's page, 53 code
    pages (§3.1).
-4. **Group vs position.** `CLN_AFF`, `CLN_UAF`, `CLN_ALT`, `CLN_DNV` and `LOC_SEG` use an
-   `initial` pattern but have children in the tree (`POP_FRQ`, `POP_HMZ` and `LOC_PHE` did too,
-   until their band subcodes were removed on 2026-12-03). Show the
-   pattern's group, or derive "combining / leaf" only from position (as the tree JSON does now)?
+4. ~~**Group vs position.**~~ **Decided 2026-12-03: counting codes are rollups (sum with cap) by
+   tree position; count × points sits on the case-type cells; the CLN_AFF_MONO/BIAL subtotal
+   layer is removed.** `CLN_AFF`, `CLN_UAF`, `CLN_ALT`, `CLN_DNV` and `LOC_SEG` keep their
+   `methodType` names (Q16 is open); their patterns' group is now `rollup`. Each keeps only the
+   gates that apply to it as a whole (`CLN_AFF`: MOI and the `POP_FRQ` score; `LOC_SEG`: MOI and
+   non-segregation); the fields the cells read are listed on the cells (`Ruleset.data_items`).
+   The mode of inheritance picks the monoallelic or biallelic cells of `CLN_AFF` (its `moi` gate
+   and `mono_table` / `biallelic_table` params). Every node's group now matches its position.
 5. **Page-minted codes.** Register `NUL_INF_PLP`, `SPL_INF_PLP`, `MIS_INF_PLP_SAME_AA` and the
    like, or keep them as *not in registry* pages?
 6. **Type keys.** Which bundle field names a data item's type (its profile name), and which names
@@ -827,7 +841,7 @@ has to be retired or bypassed by hand before that branch is pushed. Rule 4 still
 7. ~~**Two data-item vocabularies.**~~ **Decided 2026-12-02: the bundle names win**; registry
    inputs become paths into the bundle structure (§4.3).
 8. ~~**"What it means" prose.**~~ **Decided 2026-12-02:** one-line description in the registry
-   for all 95 nodes; teaching prose in sidecars (§3.1).
+   for all 93 nodes; teaching prose in sidecars (§3.1).
 9. ~~**Workflow pages.**~~ **Decided 2026-12-02:** split; capture content into code pages,
    scoring tables to Reference › Rules as documented (§8.3).
 10. **Bundle format start.** Is the 2026-11-26 shape `0.1.0`? Does `transcriptQualifier` (not in
@@ -855,7 +869,7 @@ defaults below so the build can proceed. Each can be changed later; the plan not
 |---|---|---|
 | 1 `PFD_ROUTER` | Superseded 2026-12-03 (decided, §11): folded into `PFD`; the routing data is on `variantConsequence`. Before that it was hidden on the map and given no page. | The shared doc collapsed it into PFD on 2026-11-04. |
 | 2 Combination-cap nodes | Own code pages. Bundles carry these lines (e.g. `NUL_PRD_FXN`, `SPL_PRD_SPA_FXN`). Decided 2026-12-03 (§11): no longer provisional. | They are lines with their own `specifiedBy.id`. |
-| 4 Group vs position | Combining / leaf by position; the pattern's group shown as a small badge. | Position is what a reader sees in a bundle. |
+| 4 Group vs position | Combining / leaf by position; the pattern's group shown as a small badge. Decided 2026-12-03 (§11): the counting codes are rollups, so group and position agree. | Position is what a reader sees in a bundle. |
 | 5 Page-minted codes | Shown as rows (beneath a leaf) or pages with the *not in registry* marker; not added to the registry yet. | Adding codes to the registry is a specification decision. |
 | 6 Type keys | Data-item type = `DataItem.name`. Record type = `type`, or `name` when `type` is `DataItem` (e.g. `epidemiologyRecord`). Concept type = `conceptType`, else `MappableConcept`. | These are what the 32 bundles use. |
 | 10 Bundle format | The 2026-11-26 shape is `0.1.0`. `transcriptQualifier` is set aside by the validator before the upstream Statement check. | `validate_bundles.py`: 32/32 pass. |

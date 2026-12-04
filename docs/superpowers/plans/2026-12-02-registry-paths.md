@@ -52,34 +52,20 @@ not define is marked *unverified-in-registry*.
 
 ## Clinical (CLN)
 
+2026-12-03 (Q4): the counting codes `CLN_AFF`, `CLN_UAF`, `CLN_ALT`, `CLN_DNV` and `LOC_SEG` are
+rollups; each sums its case-type cells under a cap. They keep only the gates that apply to them as
+a whole. The fields their cells read moved to the cells (Shared cell patterns, below):
+`pheno_specificity_for_mde` (`CLN_AFF`, `CLN_DNV`) and `age_matched_penetrance` (`CLN_UAF`) were
+already the cells' `case_group`; `vbc_zygosity`, `pheno_severity`, `additional_variants` and
+`confirmed_parental_relationship` are now the cells' own data items. `CLN_UAF`, `CLN_ALT` and
+`CLN_DNV` list no data items of their own.
+
 **`affected-observation-assessment`** (`CLN_AFF`)
 
 | key | path | seen in bundles | notes |
 |---|---|---|---|
-| `pheno_specificity_for_mde` | `affectedCaseObservation.phenotypeSpecificity` | yes | |
-| `moi` | `proposition.modeOfInheritanceQualifier` | yes | |
+| `moi` | `proposition.modeOfInheritanceQualifier` | yes | picks the monoallelic or biallelic cells |
 | `pop_frq_points` | `line:POP_FRQ.score` | yes | |
-
-**`unaffected-observation-assessment`** (`CLN_UAF`)
-
-| key | path | seen in bundles | notes |
-|---|---|---|---|
-| `age_matched_penetrance` | `unaffectedIndividualObservation.ageMatchedPenetrance` | yes | |
-| `vbc_zygosity` | `unaffectedIndividualObservation.zygosity` | yes | |
-
-**`affected-alternative-observation-assessment`** (`CLN_ALT`)
-
-| key | path | seen in bundles | notes |
-|---|---|---|---|
-| `pheno_severity` | `alternativeCauseObservation.phenotypeSeverity` | yes | |
-| `additional_variants` | `alternativeCauseObservation.alternativeVariant` | yes | |
-
-**`affected-denovo-observation-assessment`** (`CLN_DNV`)
-
-| key | path | seen in bundles | notes |
-|---|---|---|---|
-| `confirmed_parental_relationship` | `deNovoCaseObservation.parentageConfirmed` | yes | |
-| `pheno_specificity_for_mde` | `deNovoCaseObservation.phenotypeSpecificity` | yes | |
 
 **`case-control-observation-assessment`** (`CLN_CCS`)
 
@@ -100,10 +86,11 @@ not define is marked *unverified-in-registry*.
 
 **`segregation-with-disease-assessment`** (`LOC_SEG`)
 
+2026-12-03 (Q4): `relatives` and `cosegregation_count` moved to the `LOC_SEG_*` cells (the
+latter was already their `count`); the gates stay on `LOC_SEG`.
+
 | key | path | seen in bundles | notes |
 |---|---|---|---|
-| `relatives` | `segregationObservation.relative` | yes | also `relationship` |
-| `cosegregation_count` | `segregationObservation.case` | yes | one `segregationObservation` per relative; the count is the number of them |
 | `moi` | `proposition.modeOfInheritanceQualifier` | yes | |
 | `non_segregation` | `segregationObservation.affectedStatus` | yes | read with `genotype`; no non-segregation flag on the line |
 
@@ -227,7 +214,7 @@ These patterns sit beneath leaf codes in several families. The pattern default s
 the other families' cells override it.
 
 **`case-count-grouping-assessment`** (cells under `CLN_AFF`, `CLN_ALTV`, `CLN_ALTG`, `CLN_DNV`,
-`CLN_UAF`, `LOC_SEG`)
+`CLN_UAF`, `LOC_SEG`; since Q4 the `CLN_AFF` cells sit directly under `CLN_AFF`)
 
 | key | path | seen in bundles | notes |
 |---|---|---|---|
@@ -240,7 +227,18 @@ the other families' cells override it.
 | `case_group` | `alternativeCauseObservation.expectedIfBothContribute` | yes | override on the `CLN_ALTV_*` and `CLN_ALTG_*` cells; also `alternativeVariant.geneRelation`, `recessiveDisease` |
 | `count` | `alternativeCauseObservation.case` | yes | override on the `CLN_ALTV_*` and `CLN_ALTG_*` cells |
 | `case_group` | `segregationObservation.affectedStatus` | unverified | override on the `LOC_SEG_*` cells; bundles use other cell codes (`LOC_SEG_AD_AFF_HET`, `LOC_SEG_AR_AFF_BIAL`, unverified-in-registry), where it is seen; also `genotype` |
-| `count` | `segregationObservation.case` | unverified | override on the `LOC_SEG_*` cells; seen on the same unverified-in-registry cells |
+| `count` | `segregationObservation.case` | unverified | override on the `LOC_SEG_*` cells; seen on the same unverified-in-registry cells; one `segregationObservation` per relative, the count is the number of them |
+
+Since Q4 (2026-12-03), some cells also read fields of their own (`ruleset(..., data_items=...)`),
+listed before on their counting code:
+
+| key | path | seen in bundles | notes |
+|---|---|---|---|
+| `vbc_zygosity` | `unaffectedIndividualObservation.zygosity` | yes | on the `CLN_UAF_*` cells |
+| `pheno_severity` | `alternativeCauseObservation.phenotypeSeverity` | yes | on the `CLN_ALTV_*` and `CLN_ALTG_*` cells |
+| `additional_variants` | `alternativeCauseObservation.alternativeVariant` | yes | on the `CLN_ALTV_*` and `CLN_ALTG_*` cells |
+| `confirmed_parental_relationship` | `deNovoCaseObservation.parentageConfirmed` | yes | on the `CLN_DNV_*` cells |
+| `relatives` | `segregationObservation.relative` | unverified | on the `LOC_SEG_*` cells; seen on the unverified-in-registry cells; also `relationship` |
 
 2026-12-03: the band subcodes under `POP_FRQ`, `POP_HMZ` and `LOC_PHE` were removed per the
 leaf-code decision, with the `band-selection-assessment` pattern and the `POP_HMZ` overrides that
@@ -249,8 +247,11 @@ Population and Locus tables above; the bands are rules (Reference › Rules as d
 
 ## Totals
 
-21 patterns with data items: 70 pattern defaults and 12 per-code override rows, 82 rows in all.
-59 `yes`, 0 `no`, 23 `unverified`.
+18 patterns with data items: 61 pattern defaults, 12 per-code override rows and 5 rows of the
+cells' own data items, 78 rows in all. 54 `yes`, 0 `no`, 24 `unverified`.
+
+2026-12-03 (Q4): before the counting codes became rollups, 21 patterns with data items: 70 pattern
+defaults and 12 per-code override rows, 82 rows in all. 59 `yes`, 0 `no`, 23 `unverified`.
 
 (2026-12-03, `PFD_ROUTER` folded into `PFD`: was 57 defaults, 69 rows; 47 `yes`, 0 `no`,
 22 `unverified`.)
