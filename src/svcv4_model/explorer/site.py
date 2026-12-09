@@ -118,6 +118,7 @@ def _tour_window(
         site_rel,
         bundle_parents(ctx.lines, slug),
         record_page=f"{site_rel}{PVS_DIR}/{slug}/",
+        bundle=ctx.bundles[slug],
     )
     if isinstance(value, dict):
         value = stub_children(value)

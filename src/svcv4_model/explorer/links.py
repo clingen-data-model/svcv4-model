@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
+from typing import Any
 
 from svcv4_model.explorer.tree import Nodes
 
@@ -22,6 +23,7 @@ class Linker:
     `bundle_parents` maps a code to its parent line's code in the page's bundle, so page-minted
     codes find their host row; an explicit `bundle_parent` argument overrides it. `record_page`
     is the URL of the page that holds the bundle's record anchors; empty means this page.
+    `bundle` is the page's bundle, so the Compact view can name the records a pointer reaches.
     """
 
     def __init__(
@@ -30,11 +32,13 @@ class Linker:
         site_rel: str,
         bundle_parents: Mapping[str, str] | None = None,
         record_page: str = "",
+        bundle: Mapping[str, Any] | None = None,
     ) -> None:
         self.nodes = nodes
         self.site_rel = site_rel
         self.bundle_parents = bundle_parents or {}
         self.record_page = record_page
+        self.bundle: Mapping[str, Any] = bundle or {}
 
     def record_url(self, key: str) -> str:
         """URL of a record's anchor, on `record_page`."""
