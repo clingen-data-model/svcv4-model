@@ -308,7 +308,6 @@ def test_repeat_cell_lines_get_distinct_link_text(nodes, tmp_path):
     assert row.count("CLN_AFF_MONO_SPEC_THOR-2)") == 1
 
 
-@pytest.mark.xfail(reason="registry examples to reword at the source; the page hides them")
 def test_no_registry_example_is_hidden(nodes):
     hidden = sorted(
         {
