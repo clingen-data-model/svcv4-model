@@ -81,7 +81,7 @@ already the cells' `case_group`; `vbc_zygosity`, `pheno_severity`, `additional_v
 
 | key | path | seen in bundles | notes |
 |---|---|---|---|
-| `gene_specificity_for_phenotypes` | `locusPhenotypeSpecificity.geneSpecificity` | unverified | `LOC_PHE` lines carry no gene-specificity field |
+| `gene_specificity_for_phenotypes` | `locusPhenotypeSpecificity.geneSpecificity` | unverified | `LOC_PHE` lines carry no gene-specificity field and none that stands in for it (their fields: `case`, `diagnosticYield`, `diagnosticYieldBand`, `nonSegregationObserved`, `notCountedReason`); needs a modeling choice |
 | `testing.diagnostic_yield_for_phenotypes` | `locusPhenotypeSpecificity.diagnosticYield` | yes | also `diagnosticYieldBand` |
 
 **`segregation-with-disease-assessment`** (`LOC_SEG`)
@@ -205,7 +205,7 @@ entry type (`PFD`'s `entry_gates` param).
 | `classification` | `informativeVariant.classification` | yes | |
 | `aa` | `informativeVariant.aminoAcid` | yes | seen under `MIS_INF`; also `distinctFromVbc` |
 | `grantham` | `informativeVariant.grantham` | yes | seen under `MIS_INF`; also `granthamDistance`, `vbcGrantham`, `vbcGranthamDistance` |
-| `motif_qualifying` | `criticalRegion.kind` | unverified | VBC-level; seen on `CDS_PRD_INIT`, `SPL_PRD_INIT` (unverified-in-registry), not under `x_INF` |
+| `motif_qualifying` | `criticalRegion.kind` | unverified | VBC-level; seen on `CDS_PRD_INIT`, `SPL_PRD_INIT` (unverified-in-registry), not under `x_INF`; waits on the open motif question |
 | `star_rating` | `informativeVariant.reviewStatus` | yes | |
 
 ## Shared cell patterns
@@ -228,7 +228,7 @@ were removed on 2026-12-03 and the `CLN_ALTV` / `CLN_ALTG` subtotals on 2026-12-
 | `case_group` | `alternativeCauseObservation.expectedIfBothContribute` | yes | override on the `CLN_ALT` cells (`CLN_ALTV_*`, `CLN_ALTG_*`); also `alternativeVariant.geneRelation`, `recessiveDisease` |
 | `count` | `alternativeCauseObservation.case` | yes | override on the `CLN_ALT` cells (`CLN_ALTV_*`, `CLN_ALTG_*`) |
 | `case_group` | `segregationObservation.affectedStatus` | unverified | override on the `LOC_SEG_*` cells; bundles use other cell codes (`LOC_SEG_AD_AFF_HET`, `LOC_SEG_AR_AFF_BIAL`, unverified-in-registry), where it is seen; also `genotype` |
-| `count` | `segregationObservation.case` | unverified | override on the `LOC_SEG_*` cells; seen on the same unverified-in-registry cells; one `segregationObservation` per relative, the count is the number of them |
+| `count` | `segregationObservation.case` | unverified | override on the `LOC_SEG_*` cells; seen on the same unverified-in-registry cells. Both rows wait on the `LOC_SEG` cell names (Q5) |
 
 Since Q4 (2026-12-03), some cells also read fields of their own (`ruleset(..., data_items=...)`),
 listed before on their counting code:
@@ -253,6 +253,25 @@ cells' own data items, 78 rows in all. 54 `yes`, 0 `no`, 24 `unverified`.
 
 2026-12-03 (Q4): before the counting codes became rollups, 21 patterns with data items: 70 pattern
 defaults and 12 per-code override rows, 82 rows in all. 59 `yes`, 0 `no`, 23 `unverified`.
+
+2026-12-09 re-check: each `unverified` row was checked again against the 32 bundles (field names
+only, on lines of the row's codes and the lines beneath them). No row could be marked `yes` and no
+path was changed. The 24 rows fall in four groups:
+
+- **No bundle exercises it (5):** the three `CLN_CCS` rows (no `CLN_CCS` line) and the two
+  `PFD` gates `molecularly_tandem` and `includes_terminal_exon_or_utr` (no exon duplication).
+- **Spectrum codes with no lines (14):** the rows of `protein-impact-spectrum-assessment` (5),
+  `alt-start-impact-spectrum-assessment` (3), `alt-start-rescue-assessment` (2),
+  `molecular-mechanism-spectrum-assessment` (3) and `splice-prediction-assessment` (1). Every
+  field these paths name is present on the `CDS_PRD_INIT`, `NUL_PRD_INIT` or `SPL_PRD_INIT` lines
+  given in the notes (and `molecularMechanismRecord.confidence` on the record), but those codes
+  are not in the registry and the registry's spectrum codes have no lines. Whether the bundles'
+  `x_PRD_INIT` lines stand for the spectrum codes, or the registry gains `x_PRD_INIT`, is a
+  modeling choice.
+- **Field absent, no equivalent (1):** `LOC_PHE` `gene_specificity_for_phenotypes`; a modeling
+  choice.
+- **Waiting on open questions (4):** `motif_qualifying` (the motif value) and the three `LOC_SEG`
+  cell rows (Q5).
 
 (2026-12-03, `PFD_ROUTER` folded into `PFD`: was 57 defaults, 69 rows; 47 `yes`, 0 `no`,
 22 `unverified`.)
