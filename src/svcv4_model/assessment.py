@@ -588,7 +588,7 @@ _pat(
             "selects mono vs biallelic table",
             path="proposition.modeOfInheritanceQualifier",
         ),
-        _di("pop_frq_points", "gate", "NA unless in {0.0,-1.0}", path="line:POP_FRQ.score"),
+        _di("pop_frq_points", "gate", "the POP_FRQ line's score", path="line:POP_FRQ.score"),
     ),
 )
 _pat(
@@ -699,7 +699,7 @@ _pat(
         _di(
             "predictor",
             "input",
-            "selected from configured set",
+            "the tool's name, e.g. REVEL",
             path="inSilicoPrediction.predictor",
         ),
         _di("raw_score", "input", path="inSilicoPrediction.score"),
@@ -853,7 +853,7 @@ _pat(
         _di(
             "mechanism_type",
             "input",
-            "optional — required when a mechanism type is configured",
+            "optional — e.g. loss of function",
             path="evidence:molecularMechanismRecord.mechanism",
         ),
         _di(
@@ -949,7 +949,7 @@ _pat(
         _di(
             "star_rating",
             "gate",
-            "review ranking; must be ≥ min_star_rating (expert panel / 3-star)",
+            "the variant's ClinVar review status, e.g. 3 stars",
             path="informativeVariant.reviewStatus",
         ),
     ),
@@ -1474,10 +1474,10 @@ ruleset(
     description=(
         "Exon relevance (missense) — a multiplier (SM 6, Fig 2 matrix) scaling the initial "
         "predictive points by how many clinically-relevant transcripts contain the exon(s) "
-        "harbouring the VBC: All=1.0, Most=0.5, Few=0.0. MIS_PRD = MIS_PRD_INIT × this "
-        "multiplier. Missense configures NO mechanism type (predictors already capture "
-        "mechanism); only_positive scales positive points only. A specialisation may "
-        "re-weight the tiers."
+        "harbouring the VBC (All, Most or Few). Each tier's multiplier is in tier_multipliers. "
+        "MIS_PRD = MIS_PRD_INIT × this multiplier. Missense configures NO mechanism type "
+        "(predictors already capture mechanism); only_positive scales positive points only. "
+        "A specialisation may re-weight the tiers."
     ),
 )
 ruleset(

@@ -84,6 +84,26 @@
 .md-typeset #explorer-map .xm-controls button:hover {
   border-color: var(--md-primary-fg-color);
 }
+.md-typeset #explorer-map .xm-depth {
+  display: inline-block;
+  margin-left: 0.4rem;
+  white-space: nowrap;
+}
+.md-typeset #explorer-map .xm-depth button {
+  margin-left: 0.2rem;
+}
+.md-typeset #explorer-map #xm-depth-label {
+  font-size: 0.66rem;
+  color: var(--md-default-fg-color--light);
+}
+/* The depth the open branches match: weight, underline and fill, not colour alone. */
+.md-typeset #explorer-map .xm-depth button[aria-pressed="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
 .md-typeset #explorer-map .xm-status {
   margin: 0.2rem 0;
   font-size: 0.7rem;

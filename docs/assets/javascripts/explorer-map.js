@@ -1,13 +1,14 @@
 /* The code map (spec §5): turns the static nested list in #explorer-map into a collapsible
- * ARIA tree with a filter, Expand all / Collapse all, keyboard movement and the selected code
- * kept in the URL hash. Without this script the page is still a plain nested list of links.
+ * ARIA tree with a filter, Expand all / Collapse all, "show to depth N" buttons, keyboard
+ * movement and the selected code kept in the URL hash. Without this script the page is still a
+ * plain nested list of links.
  *
  * Each item is <li><a data-code="CODE" href="…"><code>CODE</code></a>
  * <span class="xm-label">label</span> <span class="xm-badge">…</span>… [<ul>…</ul>]</li>.
  * The full id is computed (svcv4:<CODE>:4.0), so map-data.json is not fetched.
  */
 (function () {
-  const OPEN_DEPTH = 2; // items above this depth start open: SVCV4, HOD / PFD, then families
+  const OPEN_DEPTH = 2; // shown to depth 2 at first: SVCV4 (depth 0), HOD / PFD, then families
   const HASH_DELAY = 150; // ms; arrow keys rewrite the hash once movement pauses
 
   /** The code named by the URL hash; a malformed escape falls back to the raw text. */
@@ -90,17 +91,22 @@
     tree.setAttribute("aria-label", "SVCv4 codes");
 
     let open = new Set();
-    let beforeFilter = null; // the expansion state when the filter was started
+    let depthShown = OPEN_DEPTH; // the depth button the open branches match, or null
+    let beforeFilter = null; // {open, depthShown} when the filter was started
     let query = "";
     let active = items[0];
     let hashTimer = 0;
     signal.addEventListener("abort", () => clearTimeout(hashTimer));
 
-    function openToDepth() {
+    const maxDepth = Math.max(...items.map((it) => it.depth));
+
+    /** Open every branch above `depth`, so codes down to that depth show (SVCV4 is depth 0). */
+    function openToDepth(depth) {
       open.clear();
       items.forEach((it) => {
-        if (it.sub && it.depth < OPEN_DEPTH) open.add(it);
+        if (it.sub && it.depth < depth) open.add(it);
       });
+      depthShown = depth;
     }
 
     function openAncestors(item) {
@@ -119,9 +125,19 @@
     // ── controls ────────────────────────────────────────────────────────────
     const controls = document.createElement("div");
     controls.className = "xm-controls";
+    let depthButtons = "";
+    for (let n = 1; n <= maxDepth; n++) {
+      depthButtons +=
+        ' <button type="button" data-xm-depth="' + n + '" aria-pressed="false"' +
+        ' aria-label="Show codes to depth ' + n + '">' + n + "</button>";
+    }
     controls.innerHTML =
       '<button type="button" data-xm="expand">Expand all</button> ' +
-      '<button type="button" data-xm="collapse">Collapse all</button>';
+      '<button type="button" data-xm="collapse">Collapse all</button>' +
+      (depthButtons
+        ? ' <span class="xm-depth" role="group" aria-labelledby="xm-depth-label">' +
+          '<span id="xm-depth-label">Show to depth:</span>' + depthButtons + "</span>"
+        : "");
     const status = document.createElement("p");
     status.className = "xm-status";
     status.setAttribute("aria-live", "polite");
@@ -129,15 +145,18 @@
     root.insertBefore(controls, status);
 
     controls.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-xm]");
+      const btn = e.target.closest("button[data-xm], button[data-xm-depth]");
       if (!btn) return;
-      open.clear();
-      if (btn.dataset.xm === "expand") {
-        items.forEach((it) => it.sub && open.add(it));
+      if (btn.dataset.xmDepth) {
+        openToDepth(parseInt(btn.dataset.xmDepth, 10));
+      } else if (btn.dataset.xm === "expand") {
+        openToDepth(maxDepth);
       } else {
-        // While filtering, collapse back to the matches: branches without one close.
-        matches().forEach(openAncestors);
+        open.clear();
+        depthShown = null;
       }
+      // While filtering, the matches stay in view: their branches stay open.
+      matches().forEach(openAncestors);
       render();
     });
 
@@ -148,7 +167,7 @@
       if (!query) return;
       if (filter) filter.value = "";
       query = "";
-      if (beforeFilter) open = beforeFilter;
+      if (beforeFilter) ({ open, depthShown } = beforeFilter);
       beforeFilter = null;
     }
 
@@ -156,12 +175,13 @@
       filter.hidden = false;
       filter.addEventListener("input", () => {
         const q = filter.value.trim().toLowerCase();
-        if (q && !query) beforeFilter = new Set(open);
+        if (q && !query) beforeFilter = { open: new Set(open), depthShown };
         if (!q) {
           clearFilter();
         } else {
           query = q;
           open.clear();
+          depthShown = null;
           matches().forEach(openAncestors);
         }
         render();
@@ -211,6 +231,9 @@
           it.toggle.setAttribute("aria-label", (isOpen ? "Close " : "Open ") + it.code);
         }
       });
+      controls.querySelectorAll("button[data-xm-depth]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.xmDepth) === depthShown));
+      });
       const count = match.size;
       status.textContent = query
         ? count === 1 ? "1 code matches." : count + " codes match."
@@ -253,7 +276,9 @@
       const item = byCode.get(hashCode());
       if (!item) return;
       clearFilter();
+      const before = open.size;
       openAncestors(item);
+      if (open.size !== before) depthShown = null;
       render();
       select(item, focus);
       item.li.scrollIntoView({ block: "center" });
@@ -265,6 +290,7 @@
       if (e.target.closest(".xm-toggle") && item.sub) {
         if (open.has(item)) open.delete(item);
         else open.add(item);
+        depthShown = null;
         render();
         select(item, true);
       } else {
@@ -305,6 +331,7 @@
         case "ArrowRight":
           if (item.sub && !open.has(item)) {
             open.add(item);
+            depthShown = null;
             render();
           } else if (item.sub) {
             next = item.kids.find(isShown);
@@ -313,6 +340,7 @@
         case "ArrowLeft":
           if (item.sub && open.has(item)) {
             open.delete(item);
+            depthShown = null;
             render();
           } else {
             next = item.parent;
@@ -334,7 +362,7 @@
 
     window.addEventListener("hashchange", () => showHash(true), { signal });
 
-    openToDepth();
+    openToDepth(OPEN_DEPTH);
     render();
     if (byCode.has(hashCode())) showHash(false); // on load: open, select, scroll; keep focus
   }

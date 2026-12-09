@@ -374,7 +374,7 @@
       "name": "gnomAD v4.1, F8 c.1420G>C: absent",
       "focus": "#/variants/ga4gh:VA.ISCiK-e1sdlY5-IOv2szUSiy7KO1hB5e",
       "focusCount": 0,
-      "locusCount": "[AN at the site]",
+      "locusCount": 1211591,
       "alleleFrequency": 0.0,
       "cohort": {
         "type": "StudyGroup",
@@ -387,7 +387,9 @@
         "version": "4.1"
       },
       "reportedIn": [
-        "https://gnomad.broadinstitute.org/region/X-154965973-154966013?dataset=gnomad_r4"
+        "https://gnomad.broadinstitute.org/region/X-154965973-154966013?dataset=gnomad_r4",
+        "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/tsv/exomes/gnomad.exomes.v4.1.allele_number_all_sites.tsv.bgz",
+        "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/tsv/genomes/gnomad.genomes.v4.1.allele_number_all_sites.tsv.bgz"
       ],
       "qualityMeasures": {
         "meanDepth": {
