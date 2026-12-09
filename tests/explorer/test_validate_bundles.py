@@ -79,6 +79,49 @@ def test_scored_line_has_no_outcome(tmp_path: Path) -> None:
     assert "(NUL): a scored line carries an evidenceOutcome" in result.stdout
 
 
+def test_select_one_needs_outcome(tmp_path: Path) -> None:
+    result = run(with_line(tmp_path, "PFD", lambda x: x.pop("evidenceOutcome")))
+    assert result.returncode == 1
+    assert "(PFD): select_one line has no evidenceOutcome coded in SVCv4" in result.stdout
+
+
+def test_select_one_outcome_names_a_child(tmp_path: Path) -> None:
+    def rename(line: dict) -> None:
+        line["evidenceOutcome"]["name"] = "SPL"
+        line["evidenceOutcome"]["primaryCoding"]["code"] = "SPL"
+
+    result = run(with_line(tmp_path, "PFD", rename))
+    assert result.returncode == 1
+    assert "(PFD): evidenceOutcome 'SPL' names 0 child lines, not one" in result.stdout
+
+
+def test_select_one_score_is_the_selected_child(tmp_path: Path) -> None:
+    def add_family(line: dict) -> None:
+        spl = {
+            "type": "EvidenceLine",
+            "name": "SPL(-1.0)",
+            "specifiedBy": {"type": "Method", "id": "svcv4:SPL:4.0", "name": "SPL"},
+            "directionOfEvidenceProvided": "disputes",
+            "scoreOfEvidenceProvided": -1.0,
+        }
+        line["hasEvidenceItems"].append(spl)
+        line["evidenceOutcome"]["name"] = "SPL"
+        line["evidenceOutcome"]["primaryCoding"]["code"] = "SPL"
+
+    result = run(with_line(tmp_path, "PFD", add_family))
+    assert result.returncode == 1
+    assert "(PFD): score 6.0 is not the selected SPL score -1.0" in result.stdout
+
+
+def test_contributing_extension_is_rejected(tmp_path: Path) -> None:
+    def flag(line: dict) -> None:
+        line["extensions"] = [{"name": "svcv4Contributing", "value": True}]
+
+    result = run(with_line(tmp_path, "NUL", flag))
+    assert result.returncode == 1
+    assert "(NUL): carries a svcv4Contributing extension" in result.stdout
+
+
 def test_unscored_line_needs_coded_outcome(tmp_path: Path) -> None:
     def uncode(line: dict) -> None:
         line["evidenceOutcome"].pop("primaryCoding")

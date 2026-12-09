@@ -51,16 +51,17 @@ for its codes: `POP_FRQ` under `POP`, `CLN_AFF` under `CLN`, and `LOC_PHE` and
 `LOC_SEG` under `LOC`.
 
 Under `PFD` sits [`NUL`](codes/NUL.md), a null variant: the protein is lost.
-Its `svcv4Contributing` extension is `true`, so `PFD` counts it. `NUL` holds
-two lines: `NUL_PRD_FXN` (+6.0), which combines the prediction line `NUL_PRD`
-and the functional line `NUL_FXN`, and `NUL_INF` (+4.0), the informative
-variants.
+It is the only family, and `PFD`'s `evidenceOutcome` names it, coded in
+`SVCv4`: `PFD` selected `NUL`, so the `PFD` score is the `NUL` score. `NUL`
+holds two lines: `NUL_PRD_FXN` (+6.0), which combines the prediction line
+`NUL_PRD` and the functional line `NUL_FXN`, and `NUL_INF` (+4.0), the
+informative variants.
 
 {{ window: v4-hnf4a #/classification/svcv4.classification:PVS-v4-HNF4A/hasEvidenceLines/1/hasEvidenceItems/1 }}
 
 `NUL_FXN` has no score. Its `evidenceOutcome` is coded `ND`: no functional
 data was found. See
-[Results: scored, ND, NA, not contributing](../foundations/evidence/evidence-lines.md#results-scored-nd-na-not-contributing).
+[Results: scored, ND, NA, not selected](../foundations/evidence/evidence-lines.md#results-scored-nd-na-not-selected).
 
 - Codes: [`NUL_PRD_FXN`](codes/NUL_PRD_FXN.md) · [`NUL_PRD`](codes/NUL_PRD.md) ·
   [`NUL_FXN`](codes/NUL_FXN.md) · [`NUL_INF`](codes/NUL_INF.md)

@@ -69,7 +69,7 @@ The PVS tab gives no diagnostic yield and no relatives, so LOC_PHE and LOC_SEG a
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the synonymous change to SPL, the only candidate family. SPL is kept (svcv4Contributing true). Its line is shown in its own section below.
+variantConsequence routes the synonymous change to SPL, the only candidate family. PFD selects SPL, and its evidenceOutcome names it. Its line is shown in its own section below.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 

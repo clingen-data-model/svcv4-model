@@ -6,6 +6,7 @@ Written only when bundles are present.
 from __future__ import annotations
 
 from svcv4_model.explorer.build import GENERATED_HEADER, Context
+from svcv4_model.explorer.bundles import selected_code
 from svcv4_model.explorer.links import Linker
 from svcv4_model.explorer.pages.code_facts import REL, code_link, md_cell
 from svcv4_model.explorer.pages.variant_page import facts, score_text
@@ -27,10 +28,9 @@ FILTER_SCRIPT = filter_script("pvs-filter")
 
 
 def pfd_families(ctx: Context, slug: str) -> list[str]:
-    """Codes of the PFD line's contributing children: scored, not marked not contributing."""
-    lines = [r for r in ctx.lines if r.slug == slug]
-    pfd = {r.anchor for r in lines if r.code == "PFD"}
-    return [r.code for r in lines if r.parent_anchor in pfd and r.status == "scored"]
+    """The family each PFD line selected: the code its ``evidenceOutcome`` names."""
+    lines = [r for r in ctx.lines if r.slug == slug and r.code == "PFD"]
+    return [c for r in lines if (c := selected_code(r.line))]
 
 
 def render_catalog(ctx: Context) -> str:

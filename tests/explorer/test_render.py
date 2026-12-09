@@ -191,6 +191,18 @@ def test_line_head_and_fold():
     assert '<details class="more"><summary>more: method</summary>' in pane
 
 
+def test_select_one_outcome_reads_selected():
+    nodes, bundles, lines = _bundle_setup()
+    pfd = next(r for r in lines if r.code == "PFD")
+    linker = _linker(nodes, lines, bundles, "tiny")
+    pane = _compact(window(stub_children(pfd.line), linker, "pfd", Counter()))
+    tier1 = _tier1(pane)
+    assert "PFD · +6.0 · supports · selected NUL · Predicted functional data" in tier1
+    assert '<a href="../../../explore/codes/NUL/" class="c" title="code page">NUL</a>' in pane
+    assert "outcome: " not in tier1 and "SVCv4" not in tier1
+    assert "selected NUL (SVCv4)" in _text(pane)
+
+
 def test_plain_word_keys_with_json_key_tooltips():
     linker, line = _setup()
     pane = _compact(window(line, linker, "line", Counter()))

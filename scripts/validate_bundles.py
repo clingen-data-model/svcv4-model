@@ -11,11 +11,15 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
    upstream schema (``CaseObservation``, proposed) are reported, not failed.
 4. Scores: the Statement is the sum of its lines and its class matches the
    band; ``sum_with_cap`` lines equal the sum of their scored children or a cap
-   of it (same sign, smaller magnitude); ``product`` lines equal the product;
-   ``select_one`` lines equal the contributing child. A scored line carries no
-   ``evidenceOutcome``; its ``name`` is ``CODE(score)``, the score as its JSON
-   text (``CLN_AFF_MONO_CONS_THOR(0.5)``). A line with no score carries an
-   ``evidenceOutcome`` coded ``ND`` or ``NA`` in ``SVCv4``, and no ``name``.
+   of it (same sign, smaller magnitude); ``product`` lines equal the product.
+   A scored ``select_one`` line (``PFD``) carries an ``evidenceOutcome`` coded in
+   ``SVCv4`` whose code is the ``specifiedBy.name`` of exactly one of its child
+   lines, the family it selected, and its score equals that child's. Every other
+   scored line carries no ``evidenceOutcome``. A scored line's ``name`` is
+   ``CODE(score)``, the score as its JSON text (``CLN_AFF_MONO_CONS_THOR(0.5)``).
+   A line with no score carries an ``evidenceOutcome`` coded ``ND`` or ``NA`` in
+   ``SVCv4``, and no ``name``. No line carries a ``svcv4Contributing`` extension
+   (dropped 2026-12-09; the selection is the ``select_one`` line's outcome).
 5. Routing: each ``variantConsequence`` on a ``PFD`` line carries the core fields and,
    for each of its ``entryWorkflows`` (an entry type of PFD's route map), the gate
    fields that entry type branches on (``PFD_ENTRY_GATES`` in the registry); the
@@ -123,24 +127,44 @@ def line_name(code: str, score: float) -> str:
     return f"{code}({json.dumps(score)})"
 
 
-def contributing(line: dict) -> bool:
-    for ext in line.get("extensions", []):
-        if ext["name"] == "svcv4Contributing":
-            return bool(ext["value"])
-    return True
-
-
 def child_lines(line: dict) -> list[dict]:
     items = line.get("hasEvidenceLines", line.get("hasEvidenceItems", []))
     return [i for i in items if isinstance(i, dict) and i.get("type") == "EvidenceLine"]
+
+
+def check_selection(line: dict, kids: list[dict], path: str, errors: list[str]) -> None:
+    """A scored ``select_one`` line names one child line as its outcome and has its score."""
+    code, s = line["specifiedBy"]["name"], score_of(line)
+    coding = line.get("evidenceOutcome", {}).get("primaryCoding", {})
+    picked = coding.get("code")
+    if coding.get("system") != "SVCv4" or not picked:
+        errors.append(f"{path} ({code}): select_one line has no evidenceOutcome coded in SVCv4")
+        return
+    if line["evidenceOutcome"].get("name") != picked:
+        errors.append(f"{path} ({code}): evidenceOutcome name is not its code {picked!r}")
+    named = [k for k in kids if k["specifiedBy"]["name"] == picked]
+    if len(named) != 1:
+        errors.append(
+            f"{path} ({code}): evidenceOutcome {picked!r} names {len(named)} child lines, not one"
+        )
+        return
+    got = score_of(named[0])
+    if got is None or not math.isclose(s, got, abs_tol=TOLERANCE):
+        errors.append(f"{path} ({code}): score {s} is not the selected {picked} score {got}")
 
 
 def check_scores(line: dict, path: str, errors: list[str], notes: list[str]) -> None:
     code = line["specifiedBy"]["name"]
     method = line["specifiedBy"].get("methodType")
     s, oc = score_of(line), outcome(line)
+    selects = method == "select_one" and s is not None
+    if any(e.get("name") == "svcv4Contributing" for e in line.get("extensions", [])):
+        errors.append(
+            f"{path} ({code}): carries a svcv4Contributing extension (dropped; the "
+            "select_one line's evidenceOutcome names the selected family)"
+        )
     if line.get("type") == "EvidenceLine" and s is not None:
-        if "evidenceOutcome" in line:
+        if "evidenceOutcome" in line and not selects:
             errors.append(f"{path} ({code}): a scored line carries an evidenceOutcome")
         if (name := line.get("name")) != (want := line_name(code, s)):
             errors.append(f"{path} ({code}): name {name!r}, expected {want!r}")
@@ -151,9 +175,11 @@ def check_scores(line: dict, path: str, errors: list[str], notes: list[str]) -> 
         if "name" in line:
             errors.append(f"{path} ({code}): a line with no score carries a name")
     kids = child_lines(line)
-    scored = [k for k in kids if score_of(k) is not None and not outcome(k)]
-    if s is not None and scored:
-        vals = [score_of(k) for k in scored if contributing(k)]
+    scored = [k for k in kids if score_of(k) is not None]
+    if selects:
+        check_selection(line, kids, path, errors)
+    elif s is not None and scored:
+        vals = [score_of(k) for k in scored]
         if method in ("sum_then_classify",):
             exp = sum(vals)
             if not math.isclose(s, exp, abs_tol=TOLERANCE):
@@ -169,12 +195,6 @@ def check_scores(line: dict, path: str, errors: list[str], notes: list[str]) -> 
             exp = math.prod(vals)
             if not math.isclose(s, exp, abs_tol=TOLERANCE):
                 errors.append(f"{path} ({code}): score {s} != product {exp}")
-        elif method == "select_one":
-            chosen = [score_of(k) for k in scored if contributing(k)]
-            if len(chosen) != 1 or not math.isclose(s, chosen[0], abs_tol=TOLERANCE):
-                errors.append(
-                    f"{path} ({code}): score {s} is not the one contributing child {chosen}"
-                )
     for k in kids:
         key = "hasEvidenceLines" if "hasEvidenceLines" in line else "hasEvidenceItems"
         idx = line[key].index(k)

@@ -89,11 +89,15 @@ def test_repeat_anchor_gets_suffix():
     assert anchors[0].endswith("THOR") and anchors[1].endswith("THOR-2")
 
 
-def test_not_contributing_status():
+def test_not_selected_status():
     bundles = copy.deepcopy(load_bundles(ROOT))
-    nul = _line(_statement(bundles["tiny"]), "NUL")
-    nul["extensions"] = [{"name": "svcv4Contributing", "value": False}]
-    assert _find(index_lines(bundles), "NUL").status == "not contributing"
+    pfd = _line(_statement(bundles["tiny"]), "PFD")
+    assert pfd["evidenceOutcome"]["primaryCoding"]["code"] == "NUL"
+    assert _find(index_lines(bundles), "NUL").status == "scored"
+    pfd["evidenceOutcome"]["primaryCoding"]["code"] = "SPL"
+    lines = index_lines(bundles)
+    assert _find(lines, "NUL").status == "not selected"
+    assert _find(lines, "PFD").status == "scored"
 
 
 def test_bad_outcome_and_extra_statement_raise():

@@ -876,6 +876,14 @@
             "description": "Predictive and functional data",
             "methodType": "select_one"
           },
+          "evidenceOutcome": {
+            "type": "MappableConcept",
+            "name": "NUL",
+            "primaryCoding": {
+              "system": "SVCv4",
+              "code": "NUL"
+            }
+          },
           "directionOfEvidenceProvided": "supports",
           "scoreOfEvidenceProvided": 1.5,
           "hasEvidenceItems": [
@@ -911,12 +919,6 @@
             {
               "type": "EvidenceLine",
               "name": "NUL(1.5)",
-              "extensions": [
-                {
-                  "name": "svcv4Contributing",
-                  "value": true
-                }
-              ],
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:NUL:4.0",

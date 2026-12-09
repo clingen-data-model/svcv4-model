@@ -69,7 +69,7 @@ The PVS tab gives no diagnostic yield and no relatives, so LOC_PHE and LOC_SEG a
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the in-frame deletion to SM 10, so CDS is the only candidate. SpliceAI and Pangolin predict no splice effect on the MANE transcripts, so there is no SPL candidate; the two predictions sit beside variantConsequence. CDS is kept (svcv4Contributing true).
+variantConsequence routes the in-frame deletion to SM 10, so CDS is the only candidate. SpliceAI and Pangolin predict no splice effect on the MANE transcripts, so there is no SPL candidate; the two predictions sit beside variantConsequence. PFD selects CDS, and its evidenceOutcome names it.
 
 ### CDS: An in-frame VBC that alters the coding sequence {#l-CDS}
 

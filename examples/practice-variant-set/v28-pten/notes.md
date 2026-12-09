@@ -71,7 +71,7 @@ No diagnostic yield in the PVS tab and no genotyped relatives: LOC_PHE and LOC_S
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the intronic change, three bases before exon 8, to SM 12. SPL is the only candidate family and is kept (svcv4Contributing true). Its line is shown in its own section below.
+variantConsequence routes the intronic change, three bases before exon 8, to SM 12. SPL is the only candidate family; PFD selects it, and its evidenceOutcome names it. Its line is shown in its own section below.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 

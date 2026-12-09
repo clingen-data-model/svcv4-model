@@ -77,7 +77,7 @@ LOC_PHE +4.0: the PVS tab puts Phe above 120 μmol/l with BH4 deficiency exclude
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the missense change to both MIS and SPL. Both are scored; MIS is kept (svcv4Contributing true) and SPL is not (false), because SM 6 keeps the amino acid score when the splice score is negative.
+variantConsequence routes the missense change to both MIS and SPL. Both are scored; PFD selects MIS, and its evidenceOutcome names it; SPL is not selected, because SM 6 keeps the amino acid score when the splice score is negative.
 
 ### MIS: A missense VBC {#l-MIS}
 

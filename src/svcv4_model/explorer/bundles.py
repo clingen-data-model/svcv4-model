@@ -19,7 +19,7 @@ class LineRef:
     pointer: str
     parent_code: str | None
     parent_anchor: str | None
-    status: str  # scored | ND | NA | not contributing
+    status: str  # scored | ND | NA | not selected
     score: float | None
     n_child_lines: int
     data_items: tuple[dict, ...]
@@ -43,15 +43,27 @@ def load_bundles(root: Path) -> dict[str, dict]:
     return out
 
 
-def _status(slug: str, line: dict) -> str:
-    if "evidenceOutcome" in line:
+def selected_code(line: dict) -> str | None:
+    """The code of the child line a scored ``select_one`` line selected (its outcome)."""
+    if line.get("specifiedBy", {}).get("methodType") != "select_one":
+        return None
+    if "scoreOfEvidenceProvided" not in line:
+        return None
+    return line.get("evidenceOutcome", {}).get("primaryCoding", {}).get("code")
+
+
+def _status(slug: str, line: dict, parent: dict | None) -> str:
+    """``ND`` / ``NA`` for an unscored line with that coded outcome; ``not selected`` for a
+    family line whose ``select_one`` parent selected another child; else ``scored``."""
+    score = line.get("scoreOfEvidenceProvided", line.get("score"))
+    if score is None and "evidenceOutcome" in line:
         code = line["evidenceOutcome"]["primaryCoding"]["code"]
         if code not in ("ND", "NA"):
             raise ValueError(f"{slug}: unexpected evidenceOutcome code {code!r}")
         return code
-    for ext in line.get("extensions", []):
-        if ext.get("name") == "svcv4Contributing" and ext.get("value") is False:
-            return "not contributing"
+    picked = selected_code(parent) if parent else None
+    if picked is not None and picked != line["specifiedBy"]["name"]:
+        return "not selected"
     return "scored"
 
 
@@ -94,7 +106,7 @@ def index_lines(bundles: dict[str, dict]) -> list[LineRef]:
             pointer=pointer,
             parent_code=parent.code if parent else None,
             parent_anchor=parent.anchor if parent else None,
-            status=_status(slug, line),
+            status=_status(slug, line, parent.line if parent else None),
             score=score,
             n_child_lines=sum(1 for i in items if i.get("type") == "EvidenceLine"),
             data_items=tuple(i for i in items if i.get("type") == "DataItem"),

@@ -79,7 +79,7 @@ LOC_PHE +2.0 for proband 2's ectopia lentis (yield about 60%); proband 1's TAAD 
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the missense change to both MIS and SPL. Both are scored; MIS is kept (svcv4Contributing true) and SPL is not (false), because SM 6 keeps the amino acid score when the splice score is negative.
+variantConsequence routes the missense change to both MIS and SPL. Both are scored; PFD selects MIS, and its evidenceOutcome names it; SPL is not selected, because SM 6 keeps the amino acid score when the splice score is negative.
 
 ### MIS: A missense VBC {#l-MIS}
 
@@ -230,7 +230,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **Two candidate families (new shape).** PFD holds both MIS and SPL, each flagged with svcv4Contributing (true for MIS, false for SPL). PFD's score is MIS's, never a sum. This is the Evidence Code Mapping tab's proposal; is it the shape to keep?
+- **Two candidate families (new shape).** PFD holds both MIS and SPL, and its evidenceOutcome names the one it selected (MIS). PFD's score is MIS's, never a sum. This is the Evidence Code Mapping tab's proposal; is it the shape to keep?
 - ND and NA lines inside a product (affects the build check).\*\* SPL_PRD is the product of SPL_PRD_INIT −1.0 and SPL_PRD_EXON_REL, which is NA because exon relevance scales positive points only. The NA line has no score, so the product takes SPL_PRD_INIT alone. The build check now skips ND, NA and non-contributing lines in sums and products; HNF4A and LDLR come out the same.
 - SPL_PRD floor (affects the registry).\*\* The registry caps SPL_PRD at 0 to +6, which would turn this −1.0 into 0.0. SM 24 applies SPL_PRD −1.0, so the floor should be at most −1, like CDS_PRD's.
 - MIS_FXN and MIS_INF: ND or NA.\*\* SM 24 §3.4 first says MIS_FXN_NA and MIS_INF_NA, then sums them as MIS_FXN_ND and MIS_INF_ND. No assay and no classified codon variant is no data, so this page uses ND.

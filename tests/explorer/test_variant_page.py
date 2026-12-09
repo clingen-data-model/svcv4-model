@@ -111,7 +111,7 @@ def test_catalog_row_and_filter(nodes, tmp_path):
     row = next(line for line in cat.splitlines() if "(tiny.md)" in line)
     assert "TESTG" in row and "test disease" in row and "Autosomal dominant" in row
     assert "Likely Pathogenic" in row and "+7.0" in row
-    assert "NUL" in row  # the contributing PFD family
+    assert "NUL" in row  # the PFD family it selected
 
 
 def test_no_bundles_writes_no_variant_pages(nodes, tmp_path):

@@ -1261,6 +1261,14 @@
             "description": "Predictive and functional data",
             "methodType": "select_one"
           },
+          "evidenceOutcome": {
+            "type": "MappableConcept",
+            "name": "MIS",
+            "primaryCoding": {
+              "system": "SVCv4",
+              "code": "MIS"
+            }
+          },
           "directionOfEvidenceProvided": "disputes",
           "scoreOfEvidenceProvided": -1.0,
           "hasEvidenceItems": [
@@ -1292,12 +1300,6 @@
             {
               "type": "EvidenceLine",
               "name": "MIS(-1.0)",
-              "extensions": [
-                {
-                  "name": "svcv4Contributing",
-                  "value": true
-                }
-              ],
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:MIS:4.0",
@@ -1427,12 +1429,6 @@
             {
               "type": "EvidenceLine",
               "name": "SPL(-1.0)",
-              "extensions": [
-                {
-                  "name": "svcv4Contributing",
-                  "value": false
-                }
-              ],
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:SPL:4.0",

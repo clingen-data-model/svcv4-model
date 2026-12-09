@@ -1138,6 +1138,14 @@
             "description": "Predictive and functional data",
             "methodType": "select_one"
           },
+          "evidenceOutcome": {
+            "type": "MappableConcept",
+            "name": "CDS",
+            "primaryCoding": {
+              "system": "SVCv4",
+              "code": "CDS"
+            }
+          },
           "directionOfEvidenceProvided": "disputes",
           "scoreOfEvidenceProvided": -4.0,
           "hasEvidenceItems": [
@@ -1198,12 +1206,6 @@
             {
               "type": "EvidenceLine",
               "name": "CDS(-4.0)",
-              "extensions": [
-                {
-                  "name": "svcv4Contributing",
-                  "value": true
-                }
-              ],
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:CDS:4.0",
