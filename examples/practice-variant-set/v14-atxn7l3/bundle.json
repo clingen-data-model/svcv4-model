@@ -630,6 +630,7 @@
       "hasEvidenceLines": [
         {
           "type": "EvidenceLine",
+          "name": "HOD(4.5)",
           "specifiedBy": {
             "type": "Method",
             "id": "svcv4:HOD:4.0",
@@ -642,6 +643,7 @@
           "hasEvidenceItems": [
             {
               "type": "EvidenceLine",
+              "name": "POP(0.0)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:POP:4.0",
@@ -654,6 +656,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_FRQ(0.0)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_FRQ:4.0",
@@ -697,6 +700,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "CLN(4.5)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:CLN:4.0",
@@ -709,6 +713,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_AFF(0.5)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_AFF:4.0",
@@ -721,6 +726,7 @@
                   "hasEvidenceItems": [
                     {
                       "type": "EvidenceLine",
+                      "name": "CLN_AFF_MONO_CONS_THOR(0.5)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:CLN_AFF_MONO_CONS_THOR:4.0",
@@ -757,6 +763,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_DNV(4.0)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_DNV:4.0",
@@ -769,6 +776,7 @@
                   "hasEvidenceItems": [
                     {
                       "type": "EvidenceLine",
+                      "name": "CLN_DNV_CONS_CONF(4.0)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:CLN_DNV_CONS_CONF:4.0",
@@ -860,6 +868,7 @@
         },
         {
           "type": "EvidenceLine",
+          "name": "PFD(1.5)",
           "specifiedBy": {
             "type": "Method",
             "id": "svcv4:PFD:4.0",
@@ -901,6 +910,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "NUL(1.5)",
               "extensions": [
                 {
                   "name": "svcv4Contributing",
@@ -919,6 +929,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "NUL_PRD_FXN(1.5)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:NUL_PRD_FXN:4.0",
@@ -931,6 +942,7 @@
                   "hasEvidenceItems": [
                     {
                       "type": "EvidenceLine",
+                      "name": "NUL_PRD(1.5)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:NUL_PRD:4.0",
@@ -943,6 +955,7 @@
                       "hasEvidenceItems": [
                         {
                           "type": "EvidenceLine",
+                          "name": "NUL_PRD_INIT(6.0)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:NUL_PRD_INIT:4.0",
@@ -971,6 +984,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "NUL_PRD_EXON_REL(0.25)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:NUL_PRD_EXON_REL:4.0",

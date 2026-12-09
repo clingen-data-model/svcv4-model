@@ -48,7 +48,7 @@ Method Model and is not restated here.
 
 | Status | What the line carries |
 |---|---|
-| **scored** | `directionOfEvidenceProvided` and `scoreOfEvidenceProvided`, and no `evidenceOutcome`. The score and direction carry the result. |
+| **scored** | `directionOfEvidenceProvided` and `scoreOfEvidenceProvided`, and no `evidenceOutcome`. Its `name` is its code with its score, such as `CLN_AFF_MONO_CONS_THOR(0.5)`; it is a label, and the score and direction carry the result. |
 | **ND** (no data) | no score; an `evidenceOutcome` coded `ND` in the `SVCv4` system: no evidence was found for the code. |
 | **NA** (not applicable) | no score; an `evidenceOutcome` coded `NA` in the `SVCv4` system: the code does not apply to this variant. |
 | **not contributing** | a score, plus the extension `svcv4Contributing` set to `false`: the line was assessed, but its parent does not count it. |
@@ -62,6 +62,7 @@ brackets):
 ```json
 {
   "type": "EvidenceLine",
+  "name": "POP_FRQ(<number>)",
   "specifiedBy": {
     "type": "Method",
     "id": "svcv4:POP_FRQ:4.0",
