@@ -524,9 +524,34 @@ hand-authored `v5-myh7.md` exemplar is no longer skipped; it is generated like t
 - Each JSON block has a **Compact | JSON** switch, built with the pure-CSS checkbox pattern
   already used by `export_case_views.py` (two pre-rendered views, no JavaScript needed). A small
   script adds a page-level "switch all".
-- Compact format, as in the draft pages: `value (attribute), … - Type (type)`; nested objects
-  indented; pointers shown as `→ id` and linked to the block that holds the target; VRS digest ids
-  shortened with the full id on hover.
+- Compact is the default tab. It shows the object in two tiers (`render_compact.py`); the
+  JSON tab is unchanged.
+  - **Tier 1** holds what a reader needs, one field per row as `key: value`. Keys are in plain
+    words (`phenotype specificity`), with the JSON key as the tooltip. Flags (`TRUE`, `FALSE`,
+    `UNKNOWN`, `true`, `false`) read yes / no / unknown; uppercase enumerations such as
+    `SPECIFIC` stay as they are. Text over about 200 characters is cut, with the full text in
+    the fold.
+  - **Tier 2** is a native `<details>` fold on each node, named by what it holds (`more:
+    method, codes, source records`). It holds ids; a method's full id, `methodType` and
+    `reportedIn`; concept codes and systems; the provenance labels; VRS and mapping detail
+    (`expressions`, `location`, `state`, `mappings`, `constraints`, `digest`); `version`,
+    `familyId`, `sourceDataSet`, `ancillaryResults`; every extension but `svcv4Contributing`;
+    and the types of nested objects.
+  - **Heads.** The window's root shows its type once, as a badge. An evidence line's head is
+    `CODE · score · direction · [contributing] · [outcome] · description`. The Statement's head
+    is `classification · score points · direction`, then the proposition as `variant`,
+    `condition` (with inheritance), `gene` (with transcript) and `qualifiers`. A concept's head
+    is `conceptType name`. A data item shows its name, then the fields of its value.
+  - **Labels.** A master method id shows its code, linked to its code page; an id in another
+    namespace shows in full. A pointer to an evidence record shows the record's short key
+    (`proband-1`, `HNF4A.clingen-dosage`); a pointer to a concept or variant shows its name.
+    Both link to the record's block, with the full key as the tooltip, and a name's key is in
+    the fold. A concept shows its name; its code is in the fold. Provenance (`sourceRecords`,
+    `hasEvidence`, `reportedIn`, `contributions`) shows a count in tier 1 and the labels in the
+    fold. Child lines cut short on the page show as `lines below: CODE, CODE`.
+  - **Nothing is dropped.** Every scalar leaf of the object appears in tier 1 or tier 2, so the
+    two tabs hold the same content. A test checks this for every window rendered from the test
+    bundle and from the practice-variant bundles.
 - Evidence-line blocks use the code-path anchors and the `specifiedBy.id` links of §3.4.
 - Record, concept and variant blocks take their anchor from their key, e.g.
   `#evidence-svcv4.record-pvs-v4-hnf4a.epidemiology`.

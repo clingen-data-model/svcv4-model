@@ -91,8 +91,10 @@ practice; the values are illustrative.
 ## Reading the JSON
 
 - **Compact | JSON.** Where a block has this switch, *Compact* shows the same
-  object as short indented lines (`value (attribute)`, pointers as `→ id`) and
-  *JSON* shows the exact text. Both views hold the same content.
+  object as short indented rows and *JSON* shows the exact text. Compact keys
+  are in plain words; hover a key to see its JSON name. Ids, codes, sources and
+  other technical fields sit in a fold on each row, marked **more**. Open it
+  to see them. Both views hold the same content.
 - **Placeholders.** In a line-shape skeleton, values in angle brackets, such as
   `<number>`, stand for real values.
 - **Pointers.** A bundle keeps each variant, concept and record once, keyed by
