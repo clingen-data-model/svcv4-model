@@ -2816,7 +2816,7 @@
           }
         ],
         "depth": 1,
-        "description": "Predictive and functional data. The VBC's variantConsequence routes it to one or more families, each is assessed, and the contributing family line supplies the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher total applies; a negative splice total or a tie keeps MIS.",
+        "description": "Predictive and functional data. The VBC's variantConsequence routes it to one or more families, each is assessed, and the selected family line supplies the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher total applies; a negative splice total or a tie keeps MIS.",
         "group": "rollup",
         "id": "svcv4:PFD:4.0",
         "kind": "combining",

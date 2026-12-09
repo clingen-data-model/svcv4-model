@@ -64,8 +64,6 @@ PROVENANCE = {
 }
 #: Flag values shown as words.
 FLAGS = {"TRUE": "yes", "FALSE": "no", "UNKNOWN": "unknown"}
-#: The extension that stays in tier 1; every other extension goes in the fold.
-CONTRIBUTING = "svcv4Contributing"
 
 _ALIAS = {
     "directionOfEvidenceProvided": "direction",
@@ -81,7 +79,6 @@ _ALIAS = {
     "penetranceQualifier": "penetrance",
     "specifiedBy": "method",
     "evidenceOutcome": "outcome",
-    CONTRIBUTING: "contributing",
 }
 _ACRONYMS = {
     "af": "AF",
@@ -492,7 +489,7 @@ class _Builder:
             if k == "type" and isinstance(v, str):
                 fold.type(v, None, p)
             elif k == "extensions" and _is_extensions(v):
-                rows += self.extensions(v, p, fold)
+                self.extensions(v, p, fold)
             elif k in PROVENANCE:
                 n = len(v) if isinstance(v, list) else 1
                 noun = PROVENANCE[k] + ("" if n == 1 else "s")
@@ -555,22 +552,53 @@ class _Builder:
                 return [Seg(clean(v), "b", leaves=(_p(path, k),))], {k}
         return [], set()
 
-    def extensions(self, v: list[dict], path: str, fold: _Fold) -> list[Row]:
-        """`svcv4Contributing` as a tier-1 row; every other extension as a fold row."""
-        rows: list[Row] = []
+    def extensions(self, v: list[dict], path: str, fold: _Fold) -> None:
+        """Each extension as a fold row."""
         for i, e in enumerate(v):
             ep = _p(path, i)
             label = Seg(f"{words(e['name'])}: ", "k", title=e["name"], leaves=(_p(ep, "name"),))
             if "value" not in e:
                 fold.rows.append(Row([label], name=words(e["name"])))
                 continue
-            if e["name"] == CONTRIBUTING:
-                rows.append(Row([label, self.scalar(e["value"], _p(ep, "value"))]))
-                continue
             row = self.full_row(e["name"], e["value"], _p(ep, "value"))
             row.segs[0] = label
             fold.rows.append(row)
-        return rows
+
+    def selection(self, obj: dict, path: str, fold: _Fold) -> list[Seg] | None:
+        """A scored `select_one` line's outcome as `selected MIS`, the code linked to its code
+        page; its type and coding system go in the fold. None when it is not that shape."""
+        m = obj.get("specifiedBy")
+        if not (isinstance(m, dict) and m.get("methodType") == "select_one"):
+            return None
+        if "scoreOfEvidenceProvided" not in obj:
+            return None
+        oc = obj.get("evidenceOutcome")
+        if not (_is_concept(oc) and set(oc) <= {"type", "name", "primaryCoding"}):
+            return None
+        pc = oc.get("primaryCoding")
+        if not (isinstance(pc, dict) and set(pc) == {"system", "code"}):
+            return None
+        code = pc["code"]
+        if not (isinstance(code, str) and oc.get("name", code) == code):
+            return None
+        op = _p(path, "evidenceOutcome")
+        cp = _p(op, "primaryCoding")
+        leaves = (_p(cp, "code"), *((_p(op, "name"),) if "name" in oc else ()))
+        fold.type(oc["type"], "outcome", _p(op, "type"))
+        fold.codes.append(
+            [
+                Seg("selected "),
+                Seg(code, "c"),
+                Seg(" ("),
+                self.scalar(pc["system"], _p(cp, "system")),
+                Seg(")"),
+            ]
+        )
+        href = self.linker.code_url(code, m.get("name"))
+        return [
+            Seg("selected ", "k", title="evidenceOutcome"),
+            Seg(code, "c", href=href, title="code page", leaves=leaves),
+        ]
 
     def provenance(self, k: str, v: object, path: str) -> Row:
         """The fold row of a provenance field: its items as linked labels."""
@@ -677,8 +705,8 @@ class _Builder:
         return rows, used
 
     def line(self, obj: dict, path: str, root: bool) -> Row:
-        """An evidence line: a head `CODE  score  direction  [contributing]  [outcome]
-        description`, then its data items and child lines."""
+        """An evidence line: a head `CODE  score  direction  [outcome]  description`, then its
+        data items and child lines. A `select_one` line's outcome reads `selected MIS`."""
         fold = _Fold()
         head = self.badge(obj, path) if root else []
         used = {"type"} if root else set()
@@ -703,12 +731,10 @@ class _Builder:
             if k in obj and (segs := self.inline(obj[k], _p(path, k), words(k), fold)) is not None:
                 parts.append(segs)
                 used.add(k)
-        ext = obj.get("extensions")
-        if _is_extensions(ext):
-            for r in self.extensions(ext, _p(path, "extensions"), fold):
-                parts.append(r.segs)
-            used.add("extensions")
-        if "evidenceOutcome" in obj:
+        if "evidenceOutcome" in obj and (sel := self.selection(obj, path, fold)) is not None:
+            parts.append(sel)
+            used.add("evidenceOutcome")
+        elif "evidenceOutcome" in obj:
             out = self.inline(obj["evidenceOutcome"], _p(path, "evidenceOutcome"), "outcome", fold)
             if out is not None:
                 parts.append([_key("evidenceOutcome"), *out])

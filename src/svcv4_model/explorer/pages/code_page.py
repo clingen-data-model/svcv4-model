@@ -34,7 +34,7 @@ from svcv4_model.explorer.pages.code_shape import data_items_section, line_shape
 #: Codes with a "Rules as documented" page, `reference/rules/<code>.md`; the first one on a
 #: code's trail names its page.
 RULE_FAMILIES = ("POP", "CLN", "LOC", "PFD")
-STATUSES = ("scored", "ND", "NA", "not contributing")
+STATUSES = ("scored", "ND", "NA", "not selected")
 
 
 def _backref_links(ctx: Context, code: str) -> str:
@@ -162,14 +162,24 @@ def _specification(ctx: Context, info: CodeInfo) -> list[str]:
     return out
 
 
-def _outcomes(ctx: Context, code: str) -> list[str]:
+def _outcomes(ctx: Context, info: CodeInfo) -> list[str]:
+    code = info.code
+    if info.pattern == "select_one":
+        scored = (
+            f"A scored `{code}` line's `evidenceOutcome` names the family it selected, coded in "
+            f"`SVCv4` (for example `MIS`); its `name` is `{code}(<score>)`."
+        )
+    else:
+        scored = (
+            f"A scored line has no `evidenceOutcome`; its `name` is `{code}(<score>)`, "
+            "such as `CLN_AFF_MONO_CONS_THOR(0.5)`."
+        )
     out = [
         "## Outcomes without a score",
         "",
         f"A `{code}` line carries no score when it is **ND** (no data) or **NA** (not applicable). "
         "Each is a coded `evidenceOutcome` in the `SVCv4` system, with code `ND` or `NA`. "
-        f"A scored line has no `evidenceOutcome`; its `name` is `{code}(<score>)`, "
-        "such as `CLN_AFF_MONO_CONS_THOR(0.5)`.",
+        + scored,
         "",
     ]
     if ctx.published:
@@ -365,7 +375,7 @@ def render_code_page(code: str, ctx: Context) -> str:
         out += _cells_section(ctx, linker, code, rows)
     out += _records_section(ctx, [code, *rows])
     out += _specification(ctx, info)
-    out += _outcomes(ctx, code)
+    out += _outcomes(ctx, info)
     out += _in_practice(ctx, code, bool(rows))
     out += _rules(ctx, code)
     return "\n".join(out).rstrip("\n") + "\n"

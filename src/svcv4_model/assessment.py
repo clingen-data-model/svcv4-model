@@ -1123,7 +1123,7 @@ ruleset(
     params={"route_map": PFD_ROUTE_MAP, "entry_gates": PFD_ENTRY_GATES},
     description=(
         "Predictive and functional data. The VBC's variantConsequence routes it to one "
-        "or more families, each is assessed, and the contributing family line supplies "
+        "or more families, each is assessed, and the selected family line supplies "
         "the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher "
         "total applies; a negative splice total or a tie keeps MIS."
     ),
