@@ -157,6 +157,7 @@ def _item_stubs(ctx: Context, codes: list[str]) -> list[dict]:
 def _line_stub(code: str, items: list) -> dict:
     return {
         "type": "EvidenceLine",
+        "name": f"{code}(<number>)",
         "specifiedBy": {
             "type": "Method",
             "id": master_id(code),

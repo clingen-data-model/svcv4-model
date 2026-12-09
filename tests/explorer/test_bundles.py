@@ -38,7 +38,9 @@ def test_status_and_score():
     _, lines = _lines()
     loc = _find(lines, "LOC_PHE")
     assert loc.status == "ND" and loc.score is None
-    assert _find(lines, "NUL").status == "scored"
+    nul = _find(lines, "NUL")
+    assert nul.status == "scored"
+    assert nul.line["name"] == "NUL(6.0)" and "evidenceOutcome" not in nul.line
     assert _find(lines, "CLN_AFF").parent_code == "CLN"
 
 
@@ -172,3 +174,12 @@ def test_notes():
     assert sections[0].heading == "TINY TESTG c.1A>G"
     assert sections[0].body.startswith("A synthetic variant")
     assert sections[1].heading == "HOD: human observational data"
+
+
+def test_practice_variants_status_follows_score():
+    """In the practice bundles, a line is ND / NA exactly when it has no score."""
+    pvs = Path(__file__).resolve().parents[2] / "examples" / "practice-variant-set"
+    lines = [x for x in index_lines(load_bundles(pvs)) if x.parent_code]
+    assert lines
+    for x in lines:
+        assert (x.status in ("ND", "NA")) == (x.score is None), (x.slug, x.anchor)

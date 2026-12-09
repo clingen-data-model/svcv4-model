@@ -12,8 +12,10 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
 4. Scores: the Statement is the sum of its lines and its class matches the
    band; ``sum_with_cap`` lines equal the sum of their scored children or a cap
    of it (same sign, smaller magnitude); ``product`` lines equal the product;
-   ``select_one`` lines equal the contributing child. ND / NA lines carry no
-   score; scored lines carry no ``evidenceOutcome``.
+   ``select_one`` lines equal the contributing child. A scored line carries no
+   ``evidenceOutcome``; its ``name`` is ``CODE(score)``, the score as its JSON
+   text (``CLN_AFF_MONO_CONS_THOR(0.5)``). A line with no score carries an
+   ``evidenceOutcome`` coded ``ND`` or ``NA`` in ``SVCv4``, and no ``name``.
 5. Routing: each ``variantConsequence`` on a ``PFD`` line carries the core fields and,
    for each of its ``entryWorkflows`` (an entry type of PFD's route map), the gate
    fields that entry type branches on (``PFD_ENTRY_GATES`` in the registry); the
@@ -113,7 +115,12 @@ def score_of(line: dict) -> float | None:
 
 def outcome(line: dict) -> str | None:
     oc = line.get("evidenceOutcome")
-    return oc["primaryCoding"]["code"] if oc else None
+    return oc.get("primaryCoding", {}).get("code") if oc else None
+
+
+def line_name(code: str, score: float) -> str:
+    """A scored line's name: the code, then the score as JSON writes it."""
+    return f"{code}({json.dumps(score)})"
 
 
 def contributing(line: dict) -> bool:
@@ -132,10 +139,17 @@ def check_scores(line: dict, path: str, errors: list[str], notes: list[str]) -> 
     code = line["specifiedBy"]["name"]
     method = line["specifiedBy"].get("methodType")
     s, oc = score_of(line), outcome(line)
-    if oc and s is not None:
-        errors.append(f"{path} ({code}): {oc} line carries a score")
-    if not oc and s is None:
-        errors.append(f"{path} ({code}): no score and no evidenceOutcome")
+    if line.get("type") == "EvidenceLine" and s is not None:
+        if "evidenceOutcome" in line:
+            errors.append(f"{path} ({code}): a scored line carries an evidenceOutcome")
+        if (name := line.get("name")) != (want := line_name(code, s)):
+            errors.append(f"{path} ({code}): name {name!r}, expected {want!r}")
+    if s is None:
+        coding = line.get("evidenceOutcome", {}).get("primaryCoding", {})
+        if coding.get("system") != "SVCv4" or oc not in ("ND", "NA"):
+            errors.append(f"{path} ({code}): no score and no evidenceOutcome coded ND or NA")
+        if "name" in line:
+            errors.append(f"{path} ({code}): a line with no score carries a name")
     kids = child_lines(line)
     scored = [k for k in kids if score_of(k) is not None and not outcome(k)]
     if s is not None and scored:

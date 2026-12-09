@@ -146,6 +146,7 @@ def _add_line(bundles: dict, parent: str, code: str, description: str, items: li
     _find_line(bundles, parent)["hasEvidenceItems"].append(
         {
             "type": "EvidenceLine",
+            "name": f"{code}(1.0)",
             "specifiedBy": {
                 "type": "Method",
                 "id": f"svcv4:{code}:4.0",
@@ -221,6 +222,7 @@ def test_line_shape_uses_registry_cells_only(nodes, tmp_path):
     cln_aff = render_code_page("CLN_AFF", ctx).split("## Line shape")[1].split("## ")[0]
     assert '"id": "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0"' in cln_aff
     assert '"<number>"' in cln_aff
+    assert '"name": "CLN_AFF_MONO_SPEC_THOR(<number>)"' in cln_aff
 
 
 def test_read_by_counts_many_cells(nodes, tmp_path):

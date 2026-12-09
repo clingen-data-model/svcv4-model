@@ -1,4 +1,4 @@
-"""The bundle validator accepts the tiny fixture and rejects a wrong sum."""
+"""The bundle validator accepts the tiny fixture and rejects wrong scores, outcomes and routes."""
 
 from __future__ import annotations
 
@@ -35,6 +35,66 @@ def test_wrong_statement_score_fails(tmp_path: Path) -> None:
     result = run(tmp_path)
     assert result.returncode == 1
     assert "!= sum" in result.stdout
+
+
+def with_line(tmp_path: Path, code: str, change) -> Path:
+    """The tiny bundle with ``change`` applied to its first ``code`` line."""
+    bundle = json.loads((FIXTURES / "tiny" / "bundle.json").read_text())
+    stack = [bundle["classification"]["svcv4.classification:TINY"]]
+    while stack:
+        line = stack.pop()
+        if line.get("specifiedBy", {}).get("name") == code:
+            change(line)
+            break
+        items = line.get("hasEvidenceLines", line.get("hasEvidenceItems", []))
+        stack += [i for i in items if i.get("type") == "EvidenceLine"]
+    else:
+        raise KeyError(code)
+    (tmp_path / "tiny").mkdir()
+    (tmp_path / "tiny" / "bundle.json").write_text(json.dumps(bundle))
+    return tmp_path
+
+
+def test_scored_line_needs_its_name(tmp_path: Path) -> None:
+    result = run(with_line(tmp_path, "NUL", lambda x: x.pop("name")))
+    assert result.returncode == 1
+    assert "(NUL): name None, expected 'NUL(6.0)'" in result.stdout
+
+
+def test_scored_line_name_matches_score(tmp_path: Path) -> None:
+    def rename(line: dict) -> None:
+        line["name"] = "NUL(+1)"
+
+    result = run(with_line(tmp_path, "NUL", rename))
+    assert result.returncode == 1
+    assert "(NUL): name 'NUL(+1)', expected 'NUL(6.0)'" in result.stdout
+
+
+def test_scored_line_has_no_outcome(tmp_path: Path) -> None:
+    def add_outcome(line: dict) -> None:
+        line["evidenceOutcome"] = {"type": "MappableConcept", "name": "NUL(6.0)"}
+
+    result = run(with_line(tmp_path, "NUL", add_outcome))
+    assert result.returncode == 1
+    assert "(NUL): a scored line carries an evidenceOutcome" in result.stdout
+
+
+def test_unscored_line_needs_coded_outcome(tmp_path: Path) -> None:
+    def uncode(line: dict) -> None:
+        line["evidenceOutcome"].pop("primaryCoding")
+
+    result = run(with_line(tmp_path, "LOC_PHE", uncode))
+    assert result.returncode == 1
+    assert "(LOC_PHE): no score and no evidenceOutcome coded ND or NA" in result.stdout
+
+
+def test_unscored_line_has_no_name(tmp_path: Path) -> None:
+    def name(line: dict) -> None:
+        line["name"] = "LOC_PHE(ND)"
+
+    result = run(with_line(tmp_path, "LOC_PHE", name))
+    assert result.returncode == 1
+    assert "(LOC_PHE): a line with no score carries a name" in result.stdout
 
 
 #: A nonsense variantConsequence with every core field; NMD predicted, so rescue is asked.

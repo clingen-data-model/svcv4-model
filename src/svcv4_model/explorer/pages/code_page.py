@@ -167,7 +167,9 @@ def _outcomes(ctx: Context, code: str) -> list[str]:
         "## Outcomes without a score",
         "",
         f"A `{code}` line carries no score when it is **ND** (no data) or **NA** (not applicable). "
-        "Each is a coded `evidenceOutcome` in the `SVCv4` system, with code `ND` or `NA`.",
+        "Each is a coded `evidenceOutcome` in the `SVCv4` system, with code `ND` or `NA`. "
+        f"A scored line has no `evidenceOutcome`; its `name` is `{code}(<score>)`, "
+        "such as `CLN_AFF_MONO_CONS_THOR(0.5)`.",
         "",
     ]
     if ctx.published:
