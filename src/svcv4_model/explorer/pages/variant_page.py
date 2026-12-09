@@ -397,7 +397,7 @@ def render_variant_page(slug: str, ctx: Context) -> str:
     check_record_anchors(slug, bundle)
     statement = next(iter(bundle["classification"].values()))
     lines = [r for r in ctx.lines if r.slug == slug]
-    linker = Linker(ctx.nodes, SITE_REL, bundle_parents(ctx.lines, slug))
+    linker = Linker(ctx.nodes, SITE_REL, bundle_parents(ctx.lines, slug), bundle=bundle)
     counter = Counter()
     notes = notes_of(ctx, slug)
     # claim the notes with a fixed place first, so none of them also lands under Notes

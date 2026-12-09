@@ -17,23 +17,128 @@
   max-height: 32rem;
   overflow: auto;
 }
+/* On a phone Material runs a top-level tab set's labels to the screen edges; a
+   window has its own border, so its labels stay inside it. */
+@media screen and (max-width: 44.984375em) {
+  [dir] .md-content__inner > .win.tabbed-set .tabbed-labels {
+    margin: 0;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
 
-/* ─── Compact pane ───────────────────────────────────────────────────────── */
+/* ─── Compact pane (spec §6.3): tier-1 rows, a <details> fold per node ──── */
+/* `.win .compact` outranks Material's `[dir=ltr] .md-typeset ul li …` list
+   rules and its admonition styling of `.md-typeset details` / `summary`. */
 .md-typeset .compact {
   max-height: 32rem;
   overflow: auto;
+  padding: 0.3rem 0 0.4rem;
   font-size: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
-.md-typeset .compact ul {
+.md-typeset .win .compact ul {
   margin: 0 0 0 1rem;
   padding: 0;
   list-style: none;
 }
-.md-typeset .compact li {
-  margin: 0.1rem 0;
+.md-typeset .win .compact > ul {
+  margin-left: 0;
 }
-.md-typeset .compact .k {
+.md-typeset .win .compact ul li {
+  margin: 0.05rem 0;
+}
+/* key, muted text, bold head parts, codes */
+.md-typeset .compact .k,
+.md-typeset .compact .m {
   color: var(--md-default-fg-color--light);
+}
+.md-typeset .compact .b {
+  font-weight: 700;
+}
+.md-typeset .compact .c {
+  font-family: var(--md-code-font-family);
+  font-size: 0.95em;
+}
+/* the window's type, once, on its root row */
+.md-typeset .compact .t {
+  display: inline-block;
+  margin-right: 0.2rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+  vertical-align: 0.05rem;
+}
+/* the fold: plain text with a marker, not an admonition */
+.md-typeset .win .compact details {
+  display: block;
+  margin: 0.05rem 0 0.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  overflow: visible;
+}
+.md-typeset .win .compact details:focus-within {
+  box-shadow: none;
+}
+.md-typeset .win .compact summary {
+  display: inline-block;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0 0.85rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+  position: relative;
+  list-style: none;
+}
+.md-typeset .win .compact summary::-webkit-details-marker {
+  display: none;
+}
+.md-typeset .win .compact summary::before {
+  content: "▸";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform: none;
+  color: inherit;
+}
+.md-typeset .win .compact details[open] > summary::before {
+  content: "▾";
+}
+.md-typeset .win .compact summary::after {
+  content: none;
+  display: none;
+}
+.md-typeset .win .compact summary:hover {
+  color: var(--md-default-fg-color);
+}
+.md-typeset .win .compact summary:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 1px;
+}
+.md-typeset .win .compact details > ul {
+  margin: 0.1rem 0 0.2rem 0.25rem;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--md-default-fg-color--lightest);
 }
 
 /* ─── Cell rows: highlight the row a #CELL link lands on ─────────────────── */
