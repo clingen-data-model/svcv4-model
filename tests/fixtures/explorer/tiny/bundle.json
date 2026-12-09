@@ -289,6 +289,14 @@
             "description": "Predicted functional data",
             "methodType": "select_one"
           },
+          "evidenceOutcome": {
+            "type": "MappableConcept",
+            "name": "NUL",
+            "primaryCoding": {
+              "system": "SVCv4",
+              "code": "NUL"
+            }
+          },
           "directionOfEvidenceProvided": "supports",
           "scoreOfEvidenceProvided": 6.0,
           "hasEvidenceItems": [
@@ -304,12 +312,6 @@
               },
               "directionOfEvidenceProvided": "supports",
               "scoreOfEvidenceProvided": 6.0,
-              "extensions": [
-                {
-                  "name": "svcv4Contributing",
-                  "value": true
-                }
-              ],
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",

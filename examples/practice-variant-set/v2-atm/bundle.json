@@ -1177,6 +1177,14 @@
             "description": "Predictive and functional data",
             "methodType": "select_one"
           },
+          "evidenceOutcome": {
+            "type": "MappableConcept",
+            "name": "SPL",
+            "primaryCoding": {
+              "system": "SVCv4",
+              "code": "SPL"
+            }
+          },
           "directionOfEvidenceProvided": "supports",
           "scoreOfEvidenceProvided": 5.0,
           "hasEvidenceItems": [
@@ -1209,12 +1217,6 @@
             {
               "type": "EvidenceLine",
               "name": "SPL(5.0)",
-              "extensions": [
-                {
-                  "name": "svcv4Contributing",
-                  "value": true
-                }
-              ],
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:SPL:4.0",
