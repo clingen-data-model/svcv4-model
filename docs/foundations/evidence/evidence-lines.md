@@ -44,14 +44,14 @@ names are not yet settled; each code page shows both the registry's pattern
 name and the `methodType` the bundles use. The rule itself belongs to the
 Method Model and is not restated here.
 
-## Results: scored, ND, NA, not contributing
+## Results: scored, ND, NA, not selected
 
 | Status | What the line carries |
 |---|---|
-| **scored** | `directionOfEvidenceProvided` and `scoreOfEvidenceProvided`, and no `evidenceOutcome`. Its `name` is its code with its score, such as `CLN_AFF_MONO_CONS_THOR(0.5)`; it is a label, and the score and direction carry the result. |
+| **scored** | `directionOfEvidenceProvided` and `scoreOfEvidenceProvided`, and no `evidenceOutcome` (except on `PFD`, below). Its `name` is its code with its score, such as `CLN_AFF_MONO_CONS_THOR(0.5)`; it is a label, and the score and direction carry the result. |
 | **ND** (no data) | no score; an `evidenceOutcome` coded `ND` in the `SVCv4` system: no evidence was found for the code. |
 | **NA** (not applicable) | no score; an `evidenceOutcome` coded `NA` in the `SVCv4` system: the code does not apply to this variant. |
-| **not contributing** | a score, plus the extension `svcv4Contributing` set to `false`: the line was assessed, but its parent does not count it. |
+| **not selected** | a score, under a `PFD` line whose `evidenceOutcome` names a different family: the line was assessed, but `PFD` did not select it. |
 
 The **direction** is `supports` (towards pathogenic), `disputes` (towards
 benign) or `neutral`.
@@ -101,10 +101,35 @@ An ND line from the same bundle:
 }
 ```
 
-A line that is not counted carries this extension:
+`PFD`'s `evidenceOutcome` names the family it selected, coded in `SVCv4`
+(for example `MIS`). A family line it did not select is still shown, with its
+own score, so the comparison stays visible. The `PFD` line of the FBN1
+practice variant, which selects `MIS` (+2.0) over `SPL` (−1.0):
 
 ```json
-"extensions": [ { "name": "svcv4Contributing", "value": false } ]
+{
+  "type": "EvidenceLine",
+  "name": "PFD(2.0)",
+  "specifiedBy": {
+    "type": "Method",
+    "id": "svcv4:PFD:4.0",
+    "name": "PFD",
+    "description": "Predictive and functional data",
+    "methodType": "select_one"
+  },
+  "evidenceOutcome": {
+    "type": "MappableConcept",
+    "name": "MIS",
+    "primaryCoding": { "system": "SVCv4", "code": "MIS" }
+  },
+  "directionOfEvidenceProvided": "supports",
+  "scoreOfEvidenceProvided": 2.0,
+  "hasEvidenceItems": [
+    { "type": "DataItem", "name": "variantConsequence", "value": { "…": "…" } },
+    { "type": "EvidenceLine", "name": "MIS(2.0)", "…": "…" },
+    { "type": "EvidenceLine", "name": "SPL(-1.0)", "…": "…" }
+  ]
+}
 ```
 
 ## Lines and code pages link both ways

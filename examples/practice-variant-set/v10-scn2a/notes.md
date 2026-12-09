@@ -78,7 +78,7 @@ LOC_PHE 0.0: SCN2A explains about 1% of epileptic encephalopathy, in SM 5's \<33
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the missense change to both MIS and SPL. Both are scored; MIS is kept (svcv4Contributing true) and SPL is not (false), because SM 6 uses the amino acid path when the splice score is negative.
+variantConsequence routes the missense change to both MIS and SPL. Both are scored; PFD selects MIS, and its evidenceOutcome names it; SPL is not selected, because SM 6 uses the amino acid path when the splice score is negative.
 
 ### MIS: A missense VBC {#l-MIS}
 

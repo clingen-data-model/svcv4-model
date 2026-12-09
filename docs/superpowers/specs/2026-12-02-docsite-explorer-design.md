@@ -124,6 +124,8 @@ Rules:
   bare code, `description` = its readable name, `methodType` = the pattern.
 - **Scored lines carry no `evidenceOutcome`.** The score and direction carry the result.
   Changed 2026-12-09: scored lines carry no `evidenceOutcome`; the line's `name` is `CODE(score)`.
+  Changed 2026-12-09: PFD's `evidenceOutcome` names the selected family; `svcv4Contributing` dropped. A scored `select_one` line (`PFD`) is the one
+  exception: its `evidenceOutcome` names the family it selected, coded in `SVCv4`.
 - **ND / NA are coded outcomes** (system `SVCv4`) on lines that have no score.
 - **Leaf lines carry `DataItem`s** whose `sourceRecords` point into `evidence`.
 - Records name variants and concepts by pointer; records never point into `classification`.
@@ -162,7 +164,7 @@ Skeleton (structure only; `…` marks values):
 
 | Key | Lists | Each entry gives |
 |---|---|---|
-| `lines` | lines by `specifiedBy.id` | `specifiedBy.id`, bare code, variant slug, pointer to the line, anchor on the bundle page (§3.4), parent line's code and anchor, status (scored / ND / NA / not contributing), number of child lines or data items |
+| `lines` | lines by `specifiedBy.id` | `specifiedBy.id`, bare code, variant slug, pointer to the line, anchor on the bundle page (§3.4), parent line's code and anchor, status (scored / ND / NA / not selected; Changed 2026-12-09: PFD's `evidenceOutcome` names the selected family; `svcv4Contributing` dropped.), number of child lines or data items |
 | `dataItems` | data items by type | variant, pointer, the fields seen |
 | `records` | records by type | variant, pointer |
 | `concepts` | concepts by type | variant, pointer |
@@ -333,7 +335,7 @@ built from `pvs-index.json` `lines`. It has one row per line, not per variant:
 | Variant | PVS id and gene + HGVS, linked to the bundle page |
 | Line | link to the line's anchor on that bundle page |
 | Parent | the parent line's code, linked to that parent's anchor |
-| Status | scored / ND / NA / not contributing |
+| Status | scored / ND / NA / not selected. Changed 2026-12-09: PFD's `evidenceOutcome` names the selected family; `svcv4Contributing` dropped. |
 | Score | the line's score. Embargo branch only (§10). |
 | Contents | number of child lines (combining) or data items (leaf) |
 
@@ -535,10 +537,11 @@ hand-authored `v5-myh7.md` exemplar is no longer skipped; it is generated like t
     method, codes, source records`). It holds ids; a method's full id, `methodType` and
     `reportedIn`; concept codes and systems; the provenance labels; VRS and mapping detail
     (`expressions`, `location`, `state`, `mappings`, `constraints`, `digest`); `version`,
-    `familyId`, `sourceDataSet`, `ancillaryResults`; every extension but `svcv4Contributing`;
-    and the types of nested objects.
+    `familyId`, `sourceDataSet`, `ancillaryResults`; every extension; and the types of nested
+    objects. Changed 2026-12-09: PFD's `evidenceOutcome` names the selected family; `svcv4Contributing` dropped.
   - **Heads.** The window's root shows its type once, as a badge. An evidence line's head is
-    `CODE · score · direction · [contributing] · [outcome] · description`. The Statement's head
+    `CODE · score · direction · [outcome] · description`; a `select_one` line's outcome
+    reads `selected MIS`, the code linked to its code page. Changed 2026-12-09: PFD's `evidenceOutcome` names the selected family; `svcv4Contributing` dropped. The Statement's head
     is `classification · score points · direction`, then the proposition as `variant`,
     `condition` (with inheritance), `gene` (with transcript) and `qualifiers`. A concept's head
     is `conceptType name`. A data item shows its name, then the fields of its value.

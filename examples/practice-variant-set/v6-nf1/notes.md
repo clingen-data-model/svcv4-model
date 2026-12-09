@@ -80,7 +80,7 @@ LOC_PHE +4.0: the PVS tab puts a clinical NF1 diagnosis (proband 1) in the \>82%
 
 ## PFD: predictive and functional data {#l-PFD}
 
-variantConsequence routes the missense change to both MIS and SPL. Both are scored; SPL is kept (svcv4Contributing true) and MIS is not (false), because SM 6 keeps the higher score when the splice score is positive.
+variantConsequence routes the missense change to both MIS and SPL. Both are scored; PFD selects SPL, and its evidenceOutcome names it; MIS is not selected, because SM 6 keeps the higher score when the splice score is positive.
 
 ### MIS: A missense VBC {#l-MIS}
 

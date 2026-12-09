@@ -3,7 +3,7 @@
 This tour follows FBN1 NM_000138.5:c.7003C>T (p.Arg2335Trp), a practice
 variant classified for Marfan syndrome, from its classification down to its
 records. It looks most closely at `PFD`: a missense variant is scored under two
-families, and only one of them counts. On the way it shows de novo evidence,
+families, and `PFD` selects one of them. On the way it shows de novo evidence,
 predictor results and a line that does not apply.
 
 As in the [main tour](tour.md), each section is one rung, with a small excerpt
@@ -35,9 +35,9 @@ family lines, and both are scored.
 
 {{ window: example-fbn1 #/classification/svcv4.classification:PVS-EXAMPLE-FBN1/hasEvidenceLines/1 }}
 
-`PFD` counts one family. Each family line says whether it is counted in its
-`svcv4Contributing` extension: `true` on `MIS` (+2.0), `false` on `SPL`
-(−1.0). The `PFD` score is the `MIS` score. The
+`PFD` selects one family. Its `evidenceOutcome` names the family it
+selected, coded in `SVCv4`: here `MIS` (+2.0), over `SPL` (−1.0). The `PFD`
+score is the `MIS` score. The
 [missense pathway](pathways/missense.md#selecting-the-final-code-mis_-vs-spl_)
 sets out how one path is selected.
 
@@ -55,13 +55,14 @@ confirmed. Its de novo cell,
 [`CLN_DNV_SPEC_CONF`](codes/CLN_DNV.md#CLN_DNV_SPEC_CONF), scores +7.0. Under
 [`LOC`](codes/LOC.md), `LOC_SEG` is coded `ND`: there were no segregation data.
 
-Under `PFD`, the `SPL` line is assessed in full but not counted. It disputes
-the Proposition at −1.0 and carries `svcv4Contributing` set to `false`.
+Under `PFD`, the `SPL` line is assessed in full but not selected. It disputes
+the Proposition at −1.0. It is still shown, with its own score, so the
+comparison stays visible.
 
 {{ window: example-fbn1 #/classification/svcv4.classification:PVS-EXAMPLE-FBN1/hasEvidenceLines/1/hasEvidenceItems/2 }}
 
 - Codes: [`MIS`](codes/MIS.md) · [`SPL`](codes/SPL.md)
-- Foundations: [Results: scored, ND, NA, not contributing](../foundations/evidence/evidence-lines.md#results-scored-nd-na-not-contributing)
+- Foundations: [Results: scored, ND, NA, not selected](../foundations/evidence/evidence-lines.md#results-scored-nd-na-not-selected)
 
 ## 4. Leaf lines
 

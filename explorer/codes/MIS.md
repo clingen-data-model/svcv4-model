@@ -7,4 +7,4 @@ It holds two child lines:
 
 The rule adds the two and sets the cap on the total.
 
-A missense VBC is also assessed for an effect on splicing, under `SPL`. Both assessments are kept, and the higher of the two totals is applied; when the splice total is negative, or the two are equal, the amino-acid path (`MIS`) applies. When reading a missense bundle, check which of `MIS` and `SPL` the `PFD` line counts. A line that was assessed but is not counted by its parent carries the `svcv4Contributing` extension set to `false`.
+A missense VBC is also assessed for an effect on splicing, under `SPL`. Both assessments are kept, and the higher of the two totals is applied; when the splice total is negative, or the two are equal, the amino-acid path (`MIS`) applies. When reading a missense bundle, check which of `MIS` and `SPL` the `PFD` line selected: its `evidenceOutcome` names that family, coded in `SVCv4`. The family it did not select is still shown, with its own score.
