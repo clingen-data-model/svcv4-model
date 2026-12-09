@@ -140,10 +140,10 @@
       "type": "CohortAlleleFrequencyStudyResult",
       "id": "svcv4.record:PVS-V30-RYR1.gnomad",
       "name": "gnomAD v4.1, RYR1 c.12383C>T: absent",
-      "description": "gnomAD v4.1 has no call for 19-38561213-C-T, from the gnomAD browser API, 2026-11-27. The site is covered in exomes and genomes. A different change at the same position, 19-38561213-C-G, has one exome allele in an exome allele number of 1,461,832, which is entered as the exome sub-cohort's locusCount; it has no genome call, so the joint allele number is not known.",
+      "description": "gnomAD v4.1 has no call for 19-38561213-C-T, from the gnomAD browser API, 2026-11-27. The site is covered in exomes and genomes. locusCount is the site's allele number from gnomAD v4.1's all-sites allele number files, 2026-12-09: 1,461,832 in exomes, entered as the exome sub-cohort's locusCount, and 152,328 in genomes. A different change at the same position, 19-38561213-C-G, has one exome allele and the same exome allele number, and a joint allele number of 1,614,160.",
       "focus": "#/variants/ga4gh:VA.0GB7_V6kFKKLBxihxQB8pie4IqecAy8r",
       "focusCount": 0,
-      "locusCount": "[AN at the site]",
+      "locusCount": 1614160,
       "alleleFrequency": 0.0,
       "cohort": {
         "type": "StudyGroup",
@@ -170,7 +170,9 @@
         }
       ],
       "reportedIn": [
-        "https://gnomad.broadinstitute.org/region/19-38561193-38561233?dataset=gnomad_r4"
+        "https://gnomad.broadinstitute.org/region/19-38561193-38561233?dataset=gnomad_r4",
+        "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/tsv/exomes/gnomad.exomes.v4.1.allele_number_all_sites.tsv.bgz",
+        "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/tsv/genomes/gnomad.genomes.v4.1.allele_number_all_sites.tsv.bgz"
       ],
       "qualityMeasures": {
         "meanDepth": {
