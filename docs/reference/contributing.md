@@ -68,6 +68,35 @@ to the tab's transcription in `source.md`. To encode a captured entry:
 The synthetic `examples/classification-example-01.json` scaffold remains only as
 a minimal `Statement` test fixture; new examples come from the pilots.
 
+## How to regenerate the practice-variant artifact pages
+
+The practice variants are also kept as a private set of HTML pages (a claude.ai
+artifact): a register, `index.html`, and one `<slug>.html` per variant. The repo
+is the source for them. Each page lays out the variant's `notes.md` sections in
+order, with the bundle's JSON windows placed in them; each window has the doc
+site's Compact view and the JSON. Method codes link to their code pages on the
+live doc site. The register reads gene, variant, MDE, MOI and the tab link from
+each `source.md`, and the source line and open questions from `notes.md`.
+
+Both scripts need [pandoc](https://pandoc.org) on the PATH.
+
+```sh
+# Write the pages (build/ is not tracked)
+uv run python scripts/export_pv_artifact.py build/pv-artifact
+
+# Check that the pages give back the repo files: each page is written to a
+# temporary folder and read back, and must match bundle.json byte for byte
+# and notes.md exactly. Nothing in the repo is written.
+uv run python scripts/export_pv_artifact.py --check
+```
+
+Publishing the pages is a manual step. An edit made on a published page can be
+brought back with `scripts/recover_pvs_bundles.py <dir-of-pages>`, which writes
+each `bundle.json` and `notes.md` (use `--root` to write somewhere else first and
+compare). In the evidence section, a record's prose is one paragraph plus any
+**Note:** or **Check:** paragraphs after it; another paragraph starts the next
+record's prose, so add prose there in the repo rather than on the page.
+
 ## Style
 
 - Ruff is configured in `pyproject.toml` (line length 100, target
