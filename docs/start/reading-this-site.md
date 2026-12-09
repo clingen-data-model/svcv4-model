@@ -47,7 +47,7 @@ A code page has these sections:
   line holds child lines; a leaf code's line holds data items.
 - **Data items** (leaf codes): the inputs the code's rule reads, as paths into
   the bundle, each linked to its building block.
-- **Cells** (some leaf codes): bands, subtotals and cells beneath the leaf.
+- **Cells** (some leaf codes): the case-type cells beneath the leaf.
   These are rows on the leaf's page, each with an anchor, not pages of their
   own.
 - **Specification**: the method id and the pattern its rule follows. The rule
@@ -83,7 +83,7 @@ practice; the values are illustrative.
 |---|---|
 | combining | The code's line holds child lines and combines their scores. |
 | leaf | The code's line holds data items. |
-| cell | A band, subtotal or cell beneath a leaf code; a row on the leaf's page. |
+| cell | A case-type cell beneath a leaf code; a row on the leaf's page. |
 | provisional | The registry flags the node as provisional, for example a deeper method-level subcode. |
 | *No practice example yet* | The code is in the registry, but no practice variant has a line for it. |
 | *Not in registry* | A practice variant uses the code, but the registry has no node for it. |

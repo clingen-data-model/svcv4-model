@@ -292,8 +292,11 @@ def test_hod_count_grouping_cells() -> None:
     assert "CLN_AFF_MONO_CONS_THOR" in cells and "CLN_AFF_BIAL_THOR_HOM" in cells
     assert cells.index("CLN_AFF_MONO_UAF") < cells.index("CLN_AFF_BIAL_RARE_CTP")
     assert len(cells) == 20
-    for gone in ("CLN_AFF_MONO", "CLN_AFF_BIAL"):
+    alt = [c.code for c in children("svcv4:CLN_ALT:4.0")]
+    assert alt == ["CLN_ALTV_ONE", "CLN_ALTV_BOTH", "CLN_ALTV_REC", "CLN_ALTG_ONE", "CLN_ALTG_BOTH"]
+    for gone in ("CLN_AFF_MONO", "CLN_AFF_BIAL", "CLN_ALTV", "CLN_ALTG"):
         assert f"svcv4:{gone}:4.0" not in RULESETS
+    assert "moi-table-subtotal-assessment" not in ASSESSMENT_TYPES
     assert resolve("svcv4:CLN_AFF_MONO_CONS_THOR:4.0").method_type == (
         "case-count-grouping-assessment"
     )
@@ -393,4 +396,4 @@ def test_combination_caps_are_not_provisional() -> None:
     for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA", "SPL_PRD_SPA_FXN"):
         assert not resolve(f"svcv4:{code}:4.0").provisional, code
     master = [r for r in RULESETS.values() if r.namespace == MASTER_NAMESPACE]
-    assert sum(r.provisional for r in master) == 56
+    assert sum(r.provisional for r in master) == 54

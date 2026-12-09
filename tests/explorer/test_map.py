@@ -113,7 +113,8 @@ def test_cells_link_to_their_rows(ctx):
     assert line[2] == "codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR"
     assert _parent_of(items, "CLN_AFF_MONO_SPEC_THOR") == "CLN_AFF"
     assert _parent_of(items, "CLN_AFF_BIAL_THOR_HOM") == "CLN_AFF"
-    assert _parent_of(items, "CLN_ALTV_ONE") == "CLN_ALTV"  # CLN_ALT keeps its subtotals
+    assert _parent_of(items, "CLN_ALTV_ONE") == "CLN_ALT"  # no subtotal layer (Q4)
+    assert _parent_of(items, "CLN_ALTG_ONE") == "CLN_ALT"
     assert '<span class="xm-badge">cell</span>' in line[3]
 
 

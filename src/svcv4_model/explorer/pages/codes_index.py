@@ -59,8 +59,8 @@ def render_codes_index(ctx: Context) -> str:
         "",
         "# Code index",
         "",
-        "Every method code, in tree order: the codes with a page of their own, and the cells, "
-        "bands and subtotals shown as rows on their leaf's page. Type in the box to show only the "
+        "Every method code, in tree order: the codes with a page of their own, and the cells "
+        "shown as rows on their leaf's page. Type in the box to show only the "
         "rows that contain that text.",
         "",
     ]

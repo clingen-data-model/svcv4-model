@@ -6,7 +6,8 @@
 >
 > 2026-12-03 (Q4): the `CLN_AFF_MONO` / `CLN_AFF_BIAL` subtotal layer below is no longer a
 > registry node. The cells sit directly under `CLN_AFF`, as in the bundles, and the mode of
-> inheritance picks which cells apply. The examples are kept as written.
+> inheritance picks which cells apply. On 2026-12-09 the `CLN_ALTV` / `CLN_ALTG` subtotals went
+> the same way: their cells sit directly under `CLN_ALT`. The examples are kept as written.
 
 Several CLN codes **count cases**: each unique case signature is a **cell** with its own
 `method.code`, and when **multiple cases share a cell** they **multiply** that cell's per-case

@@ -1009,7 +1009,6 @@ _pat(
         ),
     ),
 )
-_pat("moi-table-subtotal-assessment", "MOI/config subtotal roll-up", "rollup", "points")
 
 
 # --------------------------------------------------------------------------- #
@@ -1233,11 +1232,7 @@ _CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
         "case_group": "unaffectedIndividualObservation.ageMatchedPenetrance",
         "count": "unaffectedIndividualObservation.case",
     },
-    "CLN_ALTV": {
-        "case_group": "alternativeCauseObservation.expectedIfBothContribute",
-        "count": "alternativeCauseObservation.case",
-    },
-    "CLN_ALTG": {
+    "CLN_ALT": {
         "case_group": "alternativeCauseObservation.expectedIfBothContribute",
         "count": "alternativeCauseObservation.case",
     },
@@ -1249,10 +1244,6 @@ _CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
 # Fields a family's cells read beyond the group and the count. They were listed on the
 # counting code until it became a rollup (Q4); a field the cells already read as their
 # group or count is not repeated.
-_ALT_CELL_ITEMS: tuple[DataItemSpec, ...] = (
-    _di("pheno_severity", "input", path="alternativeCauseObservation.phenotypeSeverity"),
-    _di("additional_variants", "input", path="alternativeCauseObservation.alternativeVariant"),
-)
 _CASE_COUNT_ITEMS: dict[str, tuple[DataItemSpec, ...]] = {
     "CLN_DNV": (
         _di(
@@ -1262,27 +1253,16 @@ _CASE_COUNT_ITEMS: dict[str, tuple[DataItemSpec, ...]] = {
         ),
     ),
     "CLN_UAF": (_di("vbc_zygosity", "input", path="unaffectedIndividualObservation.zygosity"),),
-    "CLN_ALTV": _ALT_CELL_ITEMS,
-    "CLN_ALTG": _ALT_CELL_ITEMS,
+    "CLN_ALT": (
+        _di("pheno_severity", "input", path="alternativeCauseObservation.phenotypeSeverity"),
+        _di("additional_variants", "input", path="alternativeCauseObservation.alternativeVariant"),
+    ),
     "LOC_SEG": (_di("relatives", "input", path="segregationObservation.relative"),),
 }
-# subtotals (roll up their cells). CLN_AFF has none: the mode of inheritance in the
-# Proposition selects its monoallelic or biallelic cells (its `moi` gate and tables).
-for _c, _lab, _p, _d in [
-    (
-        "CLN_ALTV",
-        "Alternative variant cause",
-        "CLN_ALT",
-        "A different P/LP variant in the same gene explains the phenotype",
-    ),
-    (
-        "CLN_ALTG",
-        "Alternative gene cause",
-        "CLN_ALT",
-        "A P/LP variant in a different gene explains the phenotype",
-    ),
-]:
-    ruleset(_c, _lab, "moi-table-subtotal-assessment", parent=_p, provisional=True, description=_d)
+# No subtotal nodes (Q4): each counting code's cells sit directly under it. The mode of
+# inheritance in the Proposition picks CLN_AFF's monoallelic or biallelic cells (its `moi`
+# gate and tables). CLN_ALT's cells split by where the alternate variant lies, same gene
+# or another gene, which each cell reads (`additional_variants`).
 # case-count grouping cells (n x per-case)
 for _c, _p, _d in [
     ("CLN_AFF_MONO_SPEC_THOR", "CLN_AFF", "Monoallelic: specific phenotype, thorough testing"),
@@ -1389,30 +1369,30 @@ for _c, _p, _d in [
     ),
     (
         "CLN_ALTV_ONE",
-        "CLN_ALTV",
-        "Alternative cause in the same gene; phenotype not more severe than expected",
+        "CLN_ALT",
+        "Same gene: alternative cause; phenotype not more severe than expected",
     ),
     (
         "CLN_ALTV_BOTH",
-        "CLN_ALTV",
-        "Alternative cause in the same gene; "
+        "CLN_ALT",
+        "Same gene: alternative cause; "
         "phenotype more severe than expected (both alleles contribute)",
     ),
     (
         "CLN_ALTV_REC",
-        "CLN_ALTV",
-        "Alternative cause in the same gene; "
+        "CLN_ALT",
+        "Same gene: alternative cause; "
         "recessive phenotype not observed despite the VBC and the alternate variant in trans",
     ),
     (
         "CLN_ALTG_ONE",
-        "CLN_ALTG",
-        "Alternative cause in a different gene; phenotype not more severe than expected",
+        "CLN_ALT",
+        "Other gene: alternative cause; phenotype not more severe than expected",
     ),
     (
         "CLN_ALTG_BOTH",
-        "CLN_ALTG",
-        "Alternative cause in a different gene; "
+        "CLN_ALT",
+        "Other gene: alternative cause; "
         "phenotype more severe than expected (both alleles contribute)",
     ),
     ("LOC_SEG_AFF", "LOC_SEG", "Co-segregation: affected relatives who carry the VBC"),

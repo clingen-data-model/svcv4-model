@@ -213,8 +213,9 @@ entry type (`PFD`'s `entry_gates` param).
 These patterns sit beneath leaf codes in several families. The pattern default serves one family;
 the other families' cells override it.
 
-**`case-count-grouping-assessment`** (cells under `CLN_AFF`, `CLN_ALTV`, `CLN_ALTG`, `CLN_DNV`,
-`CLN_UAF`, `LOC_SEG`; since Q4 the `CLN_AFF` cells sit directly under `CLN_AFF`)
+**`case-count-grouping-assessment`** (cells under `CLN_AFF`, `CLN_ALT`, `CLN_DNV`, `CLN_UAF`,
+`LOC_SEG`; since Q4 the cells sit directly under their counting code: the `CLN_AFF` subtotals
+were removed on 2026-12-03 and the `CLN_ALTV` / `CLN_ALTG` subtotals on 2026-12-09)
 
 | key | path | seen in bundles | notes |
 |---|---|---|---|
@@ -224,8 +225,8 @@ the other families' cells override it.
 | `count` | `deNovoCaseObservation.case` | yes | override on the `CLN_DNV_*` cells |
 | `case_group` | `unaffectedIndividualObservation.ageMatchedPenetrance` | yes | override on the `CLN_UAF_*` cells; also `zygosity`, `secondAlleleFound` |
 | `count` | `unaffectedIndividualObservation.case` | yes | override on the `CLN_UAF_*` cells |
-| `case_group` | `alternativeCauseObservation.expectedIfBothContribute` | yes | override on the `CLN_ALTV_*` and `CLN_ALTG_*` cells; also `alternativeVariant.geneRelation`, `recessiveDisease` |
-| `count` | `alternativeCauseObservation.case` | yes | override on the `CLN_ALTV_*` and `CLN_ALTG_*` cells |
+| `case_group` | `alternativeCauseObservation.expectedIfBothContribute` | yes | override on the `CLN_ALT` cells (`CLN_ALTV_*`, `CLN_ALTG_*`); also `alternativeVariant.geneRelation`, `recessiveDisease` |
+| `count` | `alternativeCauseObservation.case` | yes | override on the `CLN_ALT` cells (`CLN_ALTV_*`, `CLN_ALTG_*`) |
 | `case_group` | `segregationObservation.affectedStatus` | unverified | override on the `LOC_SEG_*` cells; bundles use other cell codes (`LOC_SEG_AD_AFF_HET`, `LOC_SEG_AR_AFF_BIAL`, unverified-in-registry), where it is seen; also `genotype` |
 | `count` | `segregationObservation.case` | unverified | override on the `LOC_SEG_*` cells; seen on the same unverified-in-registry cells; one `segregationObservation` per relative, the count is the number of them |
 
@@ -235,8 +236,8 @@ listed before on their counting code:
 | key | path | seen in bundles | notes |
 |---|---|---|---|
 | `vbc_zygosity` | `unaffectedIndividualObservation.zygosity` | yes | on the `CLN_UAF_*` cells |
-| `pheno_severity` | `alternativeCauseObservation.phenotypeSeverity` | yes | on the `CLN_ALTV_*` and `CLN_ALTG_*` cells |
-| `additional_variants` | `alternativeCauseObservation.alternativeVariant` | yes | on the `CLN_ALTV_*` and `CLN_ALTG_*` cells |
+| `pheno_severity` | `alternativeCauseObservation.phenotypeSeverity` | yes | on the `CLN_ALT` cells (`CLN_ALTV_*`, `CLN_ALTG_*`) |
+| `additional_variants` | `alternativeCauseObservation.alternativeVariant` | yes | on the `CLN_ALT` cells (`CLN_ALTV_*`, `CLN_ALTG_*`) |
 | `confirmed_parental_relationship` | `deNovoCaseObservation.parentageConfirmed` | yes | on the `CLN_DNV_*` cells |
 | `relatives` | `segregationObservation.relative` | unverified | on the `LOC_SEG_*` cells; seen on the unverified-in-registry cells; also `relationship` |
 

@@ -206,9 +206,9 @@ medium changes, so it must be versioned and updatable). The mechanism below is
 
 ### 3.1 One page per code, down to the leaf codes — APPROVED
 
-**Decided (Larry, 2026-12-02; was Q3).** The registry has **93 nodes** in `svcv4:4.0` (depth
-0–6; 26 combining, 67 leaf). 40 of them are provisional HOD nodes beneath a leaf code:
-2 subtotals and 38 case-count cells (e.g. `CLN_ALTV`, `CLN_AFF_MONO_SPEC_THOR`). Under the
+**Decided (Larry, 2026-12-02; was Q3).** The registry has **91 nodes** in `svcv4:4.0` (depth
+0–6; 24 combining, 67 leaf). 38 of them are provisional HOD nodes beneath a leaf code: the
+case-count cells (e.g. `CLN_AFF_MONO_SPEC_THOR`, `CLN_ALTV_ONE`). Under the
 leaf-code policy these are the specification's rules beneath the leaf, so they do **not** get
 pages of their own. That leaves **53 code pages**.
 
@@ -225,6 +225,13 @@ layer was removed (Q4); the monoallelic and biallelic cells now sit directly und
 registry went from 95 nodes (28 combining) to 93 (26 combining), from 42 cells to 40, and from 58
 provisional nodes to 56. Neither subtotal had a page, so the code-page count did not change.
 
+2026-12-09: the `CLN_ALTV` / `CLN_ALTG` subtotal layer was removed the same way; the same-gene
+and other-gene cells now sit directly under `CLN_ALT`, as in the bundles, and each cell's
+description starts with "Same gene:" or "Other gene:". The registry went from 93 nodes
+(26 combining) to 91 (24 combining), from 40 cells to 38, and from 56 provisional nodes to 54.
+The `moi-table-subtotal-assessment` pattern, now unused, was removed. The code-page count did not
+change.
+
 - Each code page is generated at a flat path, `docs/explore/codes/<CODE>.md` (e.g.
   `codes/CLN_AFF.md`), so a URL does not change if a code moves in the tree. Breadcrumbs carry
   the tree position.
@@ -237,7 +244,7 @@ provisional nodes to 56. Neither subtotal had a page, so the code-page count did
   *not in registry* marker.
 
 **"What it means" text — decided (Larry, 2026-12-02; was Q8): split by length.**
-- **One-line description: in the registry**, for all 93 nodes, cells included. It is seeded
+- **One-line description: in the registry**, for all 91 nodes, cells included. It is seeded
   from the `specifiedBy.description` values the bundles already carry (e.g. "Affected probands
   whose phenotype fits the MDE"), which replaces generated labels such as "Cln Aff Mono Spec
   Thor". The registry is the single source; bundle lines copy it, and a check flags a bundle whose
@@ -270,7 +277,7 @@ Markers, shown as admonitions under the title:
 - *No practice example yet* — the code is in the registry; no bundle has a line for it.
 - *Not in registry* — a bundle uses the code; the registry has no node for it.
 - *Provisional* — the registry flags the node `provisional` (a deeper method-level subcode or
-  a cell beneath a leaf code; 56 of 93 nodes today). The five combination-cap codes lost the
+  a cell beneath a leaf code; 54 of 91 nodes today). The five combination-cap codes lost the
   flag on 2026-12-03 (Q2).
 
 (A *Routing node* marker for `PFD_ROUTER` was dropped on 2026-12-03, when the node was folded
@@ -432,7 +439,7 @@ The map reads `docs/_generated/explorer-tree.json`, written by `scripts/export_e
   "treeFormat": "0.1.0",
   "specification": "svcv4:4.0",
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 93,
+  "nodeCount": 91,
   "tree": { "…node…" }
 }
 ```
@@ -675,7 +682,7 @@ set to Explore › Variant-type pathways, as below.
 | CLN — `workflows/hod/cln/index.md` | Merge | code page `CLN` | One page per code. |
 | CLN_AFF — `workflows/hod/cln/cln-aff.md` | Merge | code page `CLN_AFF` | Same. |
 | CLN_DNV — `workflows/hod/cln/cln-dnv.md` | Merge | code page `CLN_DNV` | Same. |
-| CLN_ALT — `workflows/hod/cln/cln-alt.md` | Merge | code pages `CLN_ALT`, `CLN_ALTV`, `CLN_ALTG` | The registry splits ALTV / ALTG into their own nodes; as implemented they are cell rows on the `CLN_ALT` page, not pages. |
+| CLN_ALT — `workflows/hod/cln/cln-alt.md` | Merge | code page `CLN_ALT` | The same-gene and other-gene cells are rows on the `CLN_ALT` page. (The registry's `CLN_ALTV` / `CLN_ALTG` subtotals were removed on 2026-12-09, Q4.) |
 | CLN_UAF — `workflows/hod/cln/cln-uaf.md` | Merge | code page `CLN_UAF` | Same. |
 | LOC — `workflows/hod/loc/index.md` | Merge | code page `LOC` | Same. |
 | LOC_PHE — `workflows/hod/loc/loc-phe.md` | Merge | code page `LOC_PHE`; record-type page `locusPhenotypeRecord` | Gene-level fields now live on the record. |
@@ -834,6 +841,9 @@ has to be retired or bypassed by hand before that branch is pushed. Rule 4 still
    non-segregation); the fields the cells read are listed on the cells (`Ruleset.data_items`).
    The mode of inheritance picks the monoallelic or biallelic cells of `CLN_AFF` (its `moi` gate
    and `mono_table` / `biallelic_table` params). Every node's group now matches its position.
+   2026-12-09: the `CLN_ALTV` / `CLN_ALTG` subtotal layer was removed too; `CLN_ALT`'s cells
+   split by where the alternate variant lies (same gene or other gene), stated in each cell's
+   description. No subtotal nodes remain.
 5. **Page-minted codes.** Register `NUL_INF_PLP`, `SPL_INF_PLP`, `MIS_INF_PLP_SAME_AA` and the
    like, or keep them as *not in registry* pages?
 6. **Type keys.** Which bundle field names a data item's type (its profile name), and which names
@@ -841,7 +851,7 @@ has to be retired or bypassed by hand before that branch is pushed. Rule 4 still
 7. ~~**Two data-item vocabularies.**~~ **Decided 2026-12-02: the bundle names win**; registry
    inputs become paths into the bundle structure (§4.3).
 8. ~~**"What it means" prose.**~~ **Decided 2026-12-02:** one-line description in the registry
-   for all 93 nodes; teaching prose in sidecars (§3.1).
+   for all 91 nodes; teaching prose in sidecars (§3.1).
 9. ~~**Workflow pages.**~~ **Decided 2026-12-02:** split; capture content into code pages,
    scoring tables to Reference › Rules as documented (§8.3).
 10. **Bundle format start.** Is the 2026-11-26 shape `0.1.0`? Does `transcriptQualifier` (not in

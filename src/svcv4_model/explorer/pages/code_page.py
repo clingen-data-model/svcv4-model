@@ -51,7 +51,7 @@ def _backref_links(ctx: Context, code: str) -> str:
 def _cells_section(ctx: Context, linker: Linker, code: str, rows: list[str]) -> list[str]:
     if any(ctx.nodes.in_registry(c) for c in rows):
         intro = (
-            f"Bands, subtotals and cells beneath `{code}`. They are part of the specification's "
+            f"The case-type cells beneath `{code}`. They are part of the specification's "
             f"rule for `{code}`, so they are rows here, not pages. A line whose `specifiedBy.id` "
             "names a cell links to its row."
         )

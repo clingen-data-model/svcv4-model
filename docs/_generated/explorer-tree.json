@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 93,
+  "nodeCount": 91,
   "specification": "svcv4:4.0",
   "tree": {
     "children": [
@@ -865,242 +865,208 @@
               {
                 "children": [
                   {
-                    "children": [
+                    "children": [],
+                    "code": "CLN_ALTV_ONE",
+                    "dataItems": [
                       {
-                        "children": [],
-                        "code": "CLN_ALTV_ONE",
-                        "dataItems": [
-                          {
-                            "example": "the field that places a case in its cell",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "pheno_severity",
-                            "path": "alternativeCauseObservation.phenotypeSeverity",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "additional_variants",
-                            "path": "alternativeCauseObservation.alternativeVariant",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in the same gene; phenotype not more severe than expected",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTV_ONE:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altv One",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTV",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
                       },
                       {
-                        "children": [],
-                        "code": "CLN_ALTV_BOTH",
-                        "dataItems": [
-                          {
-                            "example": "the field that places a case in its cell",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "pheno_severity",
-                            "path": "alternativeCauseObservation.phenotypeSeverity",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "additional_variants",
-                            "path": "alternativeCauseObservation.alternativeVariant",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in the same gene; phenotype more severe than expected (both alleles contribute)",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTV_BOTH:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altv Both",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTV",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
                       },
                       {
-                        "children": [],
-                        "code": "CLN_ALTV_REC",
-                        "dataItems": [
-                          {
-                            "example": "the field that places a case in its cell",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "pheno_severity",
-                            "path": "alternativeCauseObservation.phenotypeSeverity",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "additional_variants",
-                            "path": "alternativeCauseObservation.alternativeVariant",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in the same gene; recessive phenotype not observed despite the VBC and the alternate variant in trans",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTV_REC:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altv Rec",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTV",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
                       }
                     ],
-                    "code": "CLN_ALTV",
-                    "dataItems": [],
                     "depth": 4,
-                    "description": "A different P/LP variant in the same gene explains the phenotype",
-                    "group": "rollup",
-                    "id": "svcv4:CLN_ALTV:4.0",
-                    "kind": "combining",
-                    "label": "Alternative variant cause",
-                    "methodType": "moi-table-subtotal-assessment",
+                    "description": "Same gene: alternative cause; phenotype not more severe than expected",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTV_ONE:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altv One",
+                    "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
-                    "patternTitle": "MOI/config subtotal roll-up",
+                    "patternTitle": "Case-count grouping (n x per-case)",
                     "provisional": true
                   },
                   {
-                    "children": [
+                    "children": [],
+                    "code": "CLN_ALTV_BOTH",
+                    "dataItems": [
                       {
-                        "children": [],
-                        "code": "CLN_ALTG_ONE",
-                        "dataItems": [
-                          {
-                            "example": "the field that places a case in its cell",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "pheno_severity",
-                            "path": "alternativeCauseObservation.phenotypeSeverity",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "additional_variants",
-                            "path": "alternativeCauseObservation.alternativeVariant",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in a different gene; phenotype not more severe than expected",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTG_ONE:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altg One",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTG",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
                       },
                       {
-                        "children": [],
-                        "code": "CLN_ALTG_BOTH",
-                        "dataItems": [
-                          {
-                            "example": "the field that places a case in its cell",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "pheno_severity",
-                            "path": "alternativeCauseObservation.phenotypeSeverity",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "additional_variants",
-                            "path": "alternativeCauseObservation.alternativeVariant",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in a different gene; phenotype more severe than expected (both alleles contribute)",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTG_BOTH:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altg Both",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTG",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
                       }
                     ],
-                    "code": "CLN_ALTG",
-                    "dataItems": [],
                     "depth": 4,
-                    "description": "A P/LP variant in a different gene explains the phenotype",
-                    "group": "rollup",
-                    "id": "svcv4:CLN_ALTG:4.0",
-                    "kind": "combining",
-                    "label": "Alternative gene cause",
-                    "methodType": "moi-table-subtotal-assessment",
+                    "description": "Same gene: alternative cause; phenotype more severe than expected (both alleles contribute)",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTV_BOTH:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altv Both",
+                    "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
-                    "patternTitle": "MOI/config subtotal roll-up",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_ALTV_REC",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Same gene: alternative cause; recessive phenotype not observed despite the VBC and the alternate variant in trans",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTV_REC:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altv Rec",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_ALT",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_ALTG_ONE",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Other gene: alternative cause; phenotype not more severe than expected",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTG_ONE:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altg One",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_ALT",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_ALTG_BOTH",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Other gene: alternative cause; phenotype more severe than expected (both alleles contribute)",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTG_BOTH:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altg Both",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_ALT",
+                    "patternTitle": "Case-count grouping (n x per-case)",
                     "provisional": true
                   }
                 ],
