@@ -2,8 +2,8 @@ An `alternativeCauseObservation` records an affected individual who carries
 the VBC and also carries another pathogenic or likely pathogenic variant that
 explains their disease. Such a case counts against the VBC: if the other
 variant accounts for the phenotype, the VBC need not be the cause. The other
-variant may be in the same gene (`CLN_ALTV`) or in a different gene
-(`CLN_ALTG`).
+variant may be in the same gene or in a different gene; the `CLN_ALT` cells
+are split that way.
 
 - `case` — a pointer to the individual's `CaseObservation` record.
 - `alternativeVariant` — the other variant: its `geneRelation` (same gene as

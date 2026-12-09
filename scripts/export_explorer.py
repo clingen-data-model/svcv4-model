@@ -4,8 +4,8 @@ This is the spine of the explorer: it walks the master assessment registry
 (``svcv4_model.assessment``, specification ``svcv4:4.0``) from its root through
 every child and writes one nested tree. Each node carries its code, ruleset id,
 parent code, label and description, the group and ``methodType`` of the pattern
-it instantiates, that pattern's data items (key, role, example, and the path this
-node reads each one from) and its output kind.
+it instantiates, the data items it reads (the pattern's, then any of its own: key,
+role, example, and the path this node reads each one from) and its output kind.
 
 Only structure is exported. Practice-variant bundles, per-code pages and nav are
 later steps (see ``docs/superpowers/specs/2026-12-02-docsite-explorer-design.md``).
@@ -33,8 +33,8 @@ from svcv4_model.assessment import (
     MASTER_VERSION,
     Ruleset,
     children,
-    data_item_path,
     make_spec_id,
+    node_data_items,
     resolve,
     roots,
 )
@@ -69,11 +69,11 @@ def _node(rs: Ruleset, depth: int, seen: set[str]) -> dict[str, Any]:
         "dataItems": [
             {
                 "key": di.key,
-                "path": data_item_path(rs, di),
+                "path": di.path,
                 "role": di.role,
                 "example": di.example,
             }
-            for di in pattern.data_items
+            for di in node_data_items(rs)
         ],
         "children": kids,
     }

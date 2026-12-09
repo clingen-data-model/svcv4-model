@@ -7,7 +7,7 @@
 
 The scoring tables for the Clinical Observations (CLN) codes —
 [`CLN_AFF`](../../explore/codes/CLN_AFF.md), [`CLN_DNV`](../../explore/codes/CLN_DNV.md),
-[`CLN_ALT`](../../explore/codes/CLN_ALT.md) (`CLN_ALTV` / `CLN_ALTG`),
+[`CLN_ALT`](../../explore/codes/CLN_ALT.md) (same gene / other gene),
 [`CLN_UAF`](../../explore/codes/CLN_UAF.md) and [`CLN_CCS`](../../explore/codes/CLN_CCS.md) — as
 written in SVCv4 Supplementary Material 4. The code pages say what each line records and which
 data items it holds; this page says how the drafts score it. When the rules are published in
@@ -19,31 +19,32 @@ fields of the [case applicability matrix](../case-applicability.md).
 
 ## `CLN` — category roll-up
 
-`CLN` is a **grouping label** (⬦ not an official SVCv4 code) collecting six codes — pathogenic
-**`CLN_AFF`**, **`CLN_DNV`**, **`CLN_CCS`** and benign **`CLN_ALTV`**, **`CLN_ALTG`**,
+`CLN` is a **grouping label** (⬦ not an official SVCv4 code) collecting the codes — pathogenic
+**`CLN_AFF`**, **`CLN_DNV`**, **`CLN_CCS`** and benign **`CLN_ALT`** (same gene and other gene),
 **`CLN_UAF`**. The category total is the **sum of the sub-codes that survive two cross-code
 override rules**.
 
 Both rules are *removals*, applied to the summed CLN sub-codes (order-independent):
 
 **1 — `CLN_CCS` exclusivity** (SM 4). When a `CLN_CCS` code is present — *regardless of its value,
-even 0.0* — mark **`CLN_AFF`, `CLN_ALTV`/`CLN_ALTG`, `CLN_UAF` as NA**; keep only **`CLN_CCS` +
+even 0.0* — mark **`CLN_AFF`, `CLN_ALT`, `CLN_UAF` as NA**; keep only **`CLN_CCS` +
 `CLN_DNV`**. A robust case-control study supersedes individual proband counting.
 
 **2 — `POP_FRQ` gate** (SM 4 Fig 1 / L27). The pathogenic **counting** codes **`CLN_AFF` +
 `CLN_DNV`** are awarded **only when the VBC is rare** — its `POP_FRQ` score is `0.0` or `−1.0`. If
 the VBC is common enough to earn `−3.0` or `−6.0` from `POP_FRQ`, **`CLN_AFF` and `CLN_DNV` are NA
 (zeroed)**: a common variant's presence in affected probands is not pathogenic evidence. **Benign
-codes (`CLN_UAF`, `CLN_ALTV`/`CLN_ALTG`) are *not* POP-gated.**
+codes (`CLN_UAF`, `CLN_ALT`) are *not* POP-gated.**
 
 ## `CLN_AFF` — affected observations
 
 Evidence Code Cap **≥ 0** (SM 4 Tables 1 & 2). A `CLN_AFF` score is built **per unrelated
 proband**, then **summed** across probands (SM 4 L29/L80).
 
-**Which table(s) apply is set by the MDE's MOI.** `CLN_AFF` = `CLN_AFF_MONO` + `CLN_AFF_BIAL` —
-the **sum of both table subtotals** — where MOI determines which are populated (SM 4
-L28/L77/L80):
+**Which table(s) apply is set by the MDE's MOI.** `CLN_AFF` = monoallelic subtotal + biallelic
+subtotal — the **sum of both table subtotals** — where MOI determines which are populated (SM 4
+L28/L77/L80). The subtotals are steps in the sum, not codes: the cells sit directly under
+`CLN_AFF`.
 
 | MOI | Monoallelic (Table 1) | Biallelic (Table 2) |
 |---|---|---|
@@ -59,9 +60,9 @@ are non-empty changes.
 1. **Combo** — each unique (phenotype × testing × second-variant) **cell** yields a per-case score
    and its own proposed code.
 2. **Aggregation** — for each cell, `n × per-case` summed across the probands of that cell type,
-   rolling into the table **subtotal** (`CLN_AFF_MONO` / `CLN_AFF_BIAL`).
-3. **Roll-up** — `CLN_AFF` = `CLN_AFF_MONO` + `CLN_AFF_BIAL` (MOI sets which are populated;
-   XLR/SD sum both), range **≥ 0**.
+   rolling into the table **subtotal** (monoallelic / biallelic).
+3. **Roll-up** — `CLN_AFF` = monoallelic subtotal + biallelic subtotal (MOI sets which are
+   populated; XLR/SD sum both), range **≥ 0**.
 
 **Cell ids.** `CLN_AFF_<TABLE>_<ROW>_<COL>` — **only `CLN_AFF` is an official SVCv4 code**; the
 suffix is a proposed identifier so every cell/aggregation line has a stable name.
@@ -79,7 +80,7 @@ confirmed-trans VUS · `HOM` homozygous · `NON` none.
 | `CLN_AFF_MONO_CONS_LIM` | Consistent · limited | **+0.25** | `n × +0.25` | ⬦ | consistent; limited |
 | `CLN_AFF_MONO_ALT` | P/LP alt explains phenotype → `CLN_ALT` | **+0.0** | `n × +0.0` | ⬦ | L29: add'l P/LP fully accounts for phenotype |
 | `CLN_AFF_MONO_UAF` | Not consistent / unaffected → `CLN_UAF` | **+0.0** | `n × +0.0` | ⬦ | phenotype not consistent |
-| `CLN_AFF_MONO` | **Monoallelic subtotal** | — | `Σ (n × per-case)` | ⬦ | L29/L80 |
+| *Monoallelic* (no code) | **Monoallelic subtotal** | — | `Σ (n × per-case)` | — | L29/L80 |
 
 ### Biallelic — Table 2 *(when the MDE is biallelic-inherited)*
 
@@ -99,13 +100,13 @@ confirmed-trans VUS · `HOM` homozygous · `NON` none.
 | `CLN_AFF_BIAL_NON` | Any row · none† (het, no valid in-trans 2nd variant) | **+0.0** | `n × +0.0` | ⬦ | col 5 |
 | `CLN_AFF_BIAL_ALT` | P/LP alt (different gene) → `CLN_ALT` | **+0.0** | `n × +0.0` | ⬦ | row C |
 | `CLN_AFF_BIAL_UAF` | Not consistent / unaffected → `CLN_UAF` | **+0.0** | `n × +0.0` | ⬦ | last row |
-| `CLN_AFF_BIAL` | **Biallelic subtotal** | — | `Σ (n × per-case)` | ⬦ | L80 |
+| *Biallelic* (no code) | **Biallelic subtotal** | — | `Σ (n × per-case)` | — | L80 |
 
 ### Roll-up
 
 | Proposed code | Node | Value | Official? | SM 4 |
 |---|---|---|---|---|
-| `CLN_AFF` | **Roll-up** = `CLN_AFF_MONO` + `CLN_AFF_BIAL` (MOI sets which contribute; XLR/SD can sum both) | **≥ 0** | ✅ | L28/L77/L80 |
+| `CLN_AFF` | **Roll-up** = monoallelic subtotal + biallelic subtotal (MOI sets which contribute; XLR/SD can sum both) | **≥ 0** | ✅ | L28/L77/L80 |
 
 † **none** = heterozygous VBC with no 2nd variant, or 2nd variant in *cis*, or unknown phase.
 ‡ **incomplete (`INCP`)** = not all relevant genes tested **or** high number of unexplained cases
@@ -272,14 +273,15 @@ resolves to the same cells, not new codes.
 
 † includes biallelic probands whose `pheno_specificity_for_mde` is `SPECIFIC` (folded).
 
-## `CLN_ALTV` / `CLN_ALTG` — alternative cause
+## `CLN_ALT` — alternative cause
 
 **Benignity-only (≤ 0)** (SM 4 Table 4). The VBC is seen in an **affected** individual whose
 phenotype is already explained by a **P/LP alternate cause**. Scored **per individual**, summed.
-Two codes by *where* the alternate variant sits:
+The cells split by *where* the alternate variant sits; the split is part of the rule, not a code:
 
-- **`CLN_ALTV`** — the alternate P/LP is in the **same gene** as the VBC.
-- **`CLN_ALTG`** — the alternate P/LP is in a **different gene** associated with the phenotype.
+- ***Same gene*** (`CLN_ALTV_*` cells) — the alternate P/LP is in the **same gene** as the VBC.
+- ***Other gene*** (`CLN_ALTG_*` cells) — the alternate P/LP is in a **different gene** associated
+  with the phenotype.
 
 Not applicable to AR MDEs or MDEs with multiple genetic contributions — except the semidominant
 `_REC` case below (SM 4's BRCA2 / Fanconi example: a P variant confirmed in trans that would give a
@@ -287,7 +289,7 @@ severe biallelic phenotype, which is *not* observed).
 
 1. **Cell** — the phenotype-severity row selects a per-individual score.
 2. **Aggregation** — `n × per-case` summed across the individuals of that cell.
-3. **Roll-up** — `CLN_ALTV` / `CLN_ALTG` = Σ their cells, **benignity-only (≤ 0)**.
+3. **Roll-up** — `CLN_ALT` = Σ its same-gene and other-gene cells, **benignity-only (≤ 0)**.
 
 | Proposed code | phenotype severity vs expectation | per-case |
 |---|---|---|
@@ -295,7 +297,7 @@ severe biallelic phenotype, which is *not* observed).
 | `CLN_ALTV_ONE` / `CLN_ALTG_ONE`   | **not** more severe (only the alternate allele contributes) | **−0.5** |
 | `CLN_ALTV_REC`                    | recessive/biallelic phenotype **not** observed despite VBC + alt in trans, penetrance >80% (**same gene only**) | **−1.0** |
 
-`CLN_ALTG` has **no `_REC` cell** — the `−1.0` row is same-gene only (Table 4).
+The other-gene cells have **no `_REC` cell** — the `−1.0` row is same-gene only (Table 4).
 
 | Code | alt-variant location | `pheno_severity` | penetrance |
 |---|---|---|---|

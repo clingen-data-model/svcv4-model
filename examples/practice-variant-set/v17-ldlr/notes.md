@@ -240,7 +240,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **CLN_AFF tree shape (affects HNF4A).** LDLR is the first page with monoallelic and biallelic probands together. Following the Evidence Code Mapping tab, CLN_AFF holds the case types directly, as on HNF4A. The assessment registry instead puts the CLN_AFF_MONO and CLN_AFF_BIAL subtotals (SM 4 Tables 1 and 2) between CLN_AFF and the case types. If the registry is right, both pages gain a subtotal line: HNF4A one, LDLR two.
+- **CLN_AFF tree shape (affects HNF4A).** LDLR is the first page with monoallelic and biallelic probands together. Following the Evidence Code Mapping tab, CLN_AFF holds the case types directly, as on HNF4A. Settled: the cells sit directly under CLN_AFF, and the monoallelic or biallelic split (SM 4 Tables 1 and 2) is part of the rule, not a code, so neither page gains a subtotal line.
 - faf for an absent or singleton variant (affects HNF4A).\*\* At AC 1 gnomAD gives no FAF, so LDLR's alleleFrequency has no faf. HNF4A's absent variant has faf 0.0, which gnomAD does not report either. Leave faf out on HNF4A too?
 - Testing coverage (affects HNF4A).\*\* The LDLR cases record coversAllGenesRelevantToMde TRUE, which is what backs testingExtent THOROUGH. The HNF4A case has only the panel name. Add the field there?
 - establishedPathogenicInExon (affects HNF4A).\*\* HNF4A's transcriptRelevance sets it true from the VCEP's exon 4 variants. SM 24 does not use it for LDLR, so it is left out here, although the FH VCEP has P and LP missense variants at codon 406 in exon 9. Is the field an input to the exon-relevance matrix when the tier is All, or only when it is Most or Few?

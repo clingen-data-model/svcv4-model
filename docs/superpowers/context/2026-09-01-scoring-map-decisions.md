@@ -51,6 +51,9 @@ auditable, reproducible classification. Hierarchy mirrors the Summary Table:
 
 ## `CLN_AFF` model (the worked template)
 
+*2026-12-03 (Q4): the `CLN_AFF_MONO` / `CLN_AFF_BIAL` subtotals below are no longer registry
+nodes; the cells sit directly under `CLN_AFF`, and the mode of inheritance picks which apply.*
+
 - **Roll-up:** `CLN_AFF` = `CLN_AFF_MONO` + `CLN_AFF_BIAL` (a sum of both table subtotals). MOI
   sets which are populated: AD/XLD → mono only; AR → biallelic only; **XLR** → mono (affected
   males) + biallelic (affected females); **semidominant** → mono (hets) + biallelic. Range **≥ 0**

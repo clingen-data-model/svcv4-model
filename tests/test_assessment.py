@@ -16,6 +16,7 @@ from svcv4_model import (
     Statement,
     children,
     make_ruleset_id,
+    node_data_items,
     parse_ruleset_id,
     register_specification,
     resolve,
@@ -286,14 +287,44 @@ def test_two_statements_same_methodtype_different_specifiedby() -> None:
 
 def test_hod_count_grouping_cells() -> None:
     """HOD codes group similar cases into cells (n x per-case) under the code."""
-    mono = {c.code for c in children("svcv4:CLN_AFF_MONO:4.0")}
-    assert "CLN_AFF_MONO_CONS_THOR" in mono
+    cells = [c.code for c in children("svcv4:CLN_AFF:4.0")]
+    # no subtotal layer (Q4): monoallelic then biallelic cells, straight under CLN_AFF
+    assert "CLN_AFF_MONO_CONS_THOR" in cells and "CLN_AFF_BIAL_THOR_HOM" in cells
+    assert cells.index("CLN_AFF_MONO_UAF") < cells.index("CLN_AFF_BIAL_RARE_CTP")
+    assert len(cells) == 20
+    alt = [c.code for c in children("svcv4:CLN_ALT:4.0")]
+    assert alt == ["CLN_ALTV_ONE", "CLN_ALTV_BOTH", "CLN_ALTV_REC", "CLN_ALTG_ONE", "CLN_ALTG_BOTH"]
+    for gone in ("CLN_AFF_MONO", "CLN_AFF_BIAL", "CLN_ALTV", "CLN_ALTG"):
+        assert f"svcv4:{gone}:4.0" not in RULESETS
+    assert "moi-table-subtotal-assessment" not in ASSESSMENT_TYPES
     assert resolve("svcv4:CLN_AFF_MONO_CONS_THOR:4.0").method_type == (
         "case-count-grouping-assessment"
     )
     # POP_FRQ, POP_HMZ and LOC_PHE are plain leaves: their bands are rules, not codes
     for leaf in ("POP_FRQ", "POP_HMZ", "LOC_PHE"):
         assert children(f"svcv4:{leaf}:4.0") == []
+
+
+COUNTING_CODES = ("CLN_AFF", "CLN_UAF", "CLN_ALT", "CLN_DNV", "LOC_SEG")
+
+
+def _leaf_cells(rid: str) -> list[Ruleset]:
+    kids = children(rid)
+    return [c for k in kids for c in (_leaf_cells(k.id) or [k])]
+
+
+@pytest.mark.parametrize("code", COUNTING_CODES)
+def test_counting_codes_are_rollups(code: str) -> None:
+    """Q4 (2026-12-03): a counting code sums its case-type cells under a cap; the count x
+    points rule is on the cells. The code keeps only the gates that apply to it as a whole."""
+    node = resolve(f"svcv4:{code}:4.0")
+    assert ASSESSMENT_TYPES[node.method_type].group == "rollup"
+    assert all(di.role == "gate" for di in node_data_items(node))
+    cells = _leaf_cells(node.id)
+    assert cells
+    for cell in cells:
+        assert cell.method_type == "case-count-grouping-assessment", cell.code
+        assert ASSESSMENT_TYPES[cell.method_type].group == "initial"
 
 
 def test_pfd_routes_by_variant_consequence() -> None:
@@ -365,4 +396,4 @@ def test_combination_caps_are_not_provisional() -> None:
     for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA", "SPL_PRD_SPA_FXN"):
         assert not resolve(f"svcv4:{code}:4.0").provisional, code
     master = [r for r in RULESETS.values() if r.namespace == MASTER_NAMESPACE]
-    assert sum(r.provisional for r in master) == 58
+    assert sum(r.provisional for r in master) == 54

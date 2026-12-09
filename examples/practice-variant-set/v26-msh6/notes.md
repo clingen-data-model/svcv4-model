@@ -234,7 +234,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 |----|----|----|
 | Class and total | VUS (illustrative), 0.0 | Likely benign, −2.0 |
 | [POP_FRQ](#l-POP) | 0 (prevalence 1/14, penetrance 0.16) | 0.0: grpmax FAF 1.45e−4 (sas) is 0.65 times the DAFT of 2.23e−4 from the PVS tab's inputs (SM 3); POP_HMZ NA |
-| CLN_ALTV | −1.0, with pheno_severity MONO_EQ_EXPECTED | −1.0: CLN_ALTV_REC, phenotypeSeverity BIALLELIC_LT_EXPECTED, no CMMRD with a P variant in trans (SM 4 Table 4, third row). MONO_EQ_EXPECTED would be the −0.5 row |
+| CLN_ALT, same gene | −1.0, with pheno_severity MONO_EQ_EXPECTED | −1.0: CLN_ALTV_REC, phenotypeSeverity BIALLELIC_LT_EXPECTED, no CMMRD with a P variant in trans (SM 4 Table 4, third row). MONO_EQ_EXPECTED would be the −0.5 row |
 | [CLN_AFF](#l-CLN) | Not encoded | 0.0: CLN_AFF_MONO_ALT, cancer consistent with the MDE and a P variant in trans (SM 4 Table 1) |
 | [MIS](#l-MIS) | BayesDel −0.20 captured, MIS_PRD 0 | −1.0: BayesDel −0.20 is in the −0.359 to −0.179 band; exon relevance NA; MIS_FXN and MIS_INF ND |
 | [SPL](#l-SPL) | "Splice impact none" noted under MIS | −1.0 (violet path), scored and not kept |

@@ -15,7 +15,7 @@ instead.
 | Page | Codes | Source |
 |---|---|---|
 | [POP](pop.md) | `POP_FRQ`, `POP_HMZ` | SM 3 |
-| [CLN](cln.md) | `CLN_AFF`, `CLN_DNV`, `CLN_ALTV` / `CLN_ALTG`, `CLN_UAF`, `CLN_CCS` | SM 4 |
+| [CLN](cln.md) | `CLN_AFF`, `CLN_DNV`, `CLN_ALT`, `CLN_UAF`, `CLN_CCS` | SM 4 |
 | [LOC](loc.md) | `LOC_PHE`, `LOC_SEG` | SM 5 |
 | [PFD](pfd.md) | `NUL`, `CDS`, `SPL`, `MIS` and their sub-codes | SM 6–16, SM 7, 18, 19, 20 |
 

@@ -163,7 +163,8 @@ def test_long_examples_are_cut(nodes, tmp_path):
 def test_unpublished_data_item_shape(unpub):
     page = unpub.block("data-items", "affectedCaseObservation")
     shape = _section(page, "Shape")
-    assert "| `phenotypeSpecificity` | input | SPECIFIC/CONSISTENT/INCONSISTENT |" in shape
+    # read by the CLN_AFF cells (Q4)
+    assert "| `phenotypeSpecificity` | input | the field that places a case in its cell |" in shape
     # an example that restates a rule (the POP_FRQ gate on CLN_AFF) or is absent shows a dash
     for kind, names in block_names(unpub.ctx).items():
         for name in names:

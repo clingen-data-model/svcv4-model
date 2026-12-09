@@ -1,4 +1,68 @@
 {
+  "$defs": {
+    "DataItemSpec": {
+      "additionalProperties": false,
+      "description": "One evidence data item a pattern consumes.\n\n``key`` is the data item's stable id. ``path`` says where the input lives in the\nbundle structure (spec \u00a74.3), in one of four forms: ``<dataItemName>.<field>`` for a\nDataItem on the line, ``proposition.<qualifier>``, ``line:<CODE>.score`` for another\nline's score, or ``evidence:<recordType>.<field>`` for a record field read directly.\nThe DataItem and evidence forms may name one nested key as a third part. ``path`` is\nthe pattern's default; a code can override it (``Ruleset.paths``, see\n:func:`data_item_path`). A code can also read data items its pattern does not list\n(``Ruleset.data_items``, see :func:`node_data_items`).",
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "example": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Example"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "role": {
+          "enum": [
+            "input",
+            "gate",
+            "router",
+            "provenance"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "role"
+      ],
+      "title": "DataItemSpec",
+      "type": "object"
+    }
+  },
   "additionalProperties": false,
   "description": "A specific registered ruleset \u2014 one node of a pathway. Its id is never reused.",
   "properties": {
@@ -6,6 +70,14 @@
       "description": "The SVCv4 code this node produces, e.g. `MIS_PRD_EXON_REL`.",
       "title": "Code",
       "type": "string"
+    },
+    "data_items": {
+      "description": "Data items this node reads beyond its pattern's, e.g. the fields a case-count cell reads in its own family's structure. Keys differ from the pattern's.",
+      "items": {
+        "$ref": "#/$defs/DataItemSpec"
+      },
+      "title": "Data Items",
+      "type": "array"
     },
     "description": {
       "anyOf": [

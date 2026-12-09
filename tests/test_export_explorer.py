@@ -59,11 +59,12 @@ def test_node_fields_come_from_the_pattern(tree: dict) -> None:
         pattern = ASSESSMENT_TYPES[node["methodType"]]
         assert node["group"] == pattern.group
         assert node["outputKind"] == pattern.output_kind
-        assert [d["key"] for d in node["dataItems"]] == [d.key for d in pattern.data_items]
         rs = RULESETS[node["id"]]
+        keys = [d.key for d in pattern.data_items] + [d.key for d in rs.data_items]
+        assert [d["key"] for d in node["dataItems"]] == keys
         assert [d["path"] for d in node["dataItems"]] == [
             data_item_path(rs, d) for d in pattern.data_items
-        ]
+        ] + [d.path for d in rs.data_items]
         assert node["kind"] == ("combining" if node["children"] else "leaf")
 
 

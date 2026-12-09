@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 95,
+  "nodeCount": 91,
   "specification": "svcv4:4.0",
   "tree": {
     "children": [
@@ -98,628 +98,588 @@
               {
                 "children": [
                   {
-                    "children": [
+                    "children": [],
+                    "code": "CLN_AFF_MONO_SPEC_THOR",
+                    "dataItems": [
                       {
-                        "children": [],
-                        "code": "CLN_AFF_MONO_SPEC_THOR",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Monoallelic: specific phenotype, thorough testing",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Mono Spec Thor",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_MONO",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
                       },
                       {
-                        "children": [],
-                        "code": "CLN_AFF_MONO_SPEC_LIM",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Monoallelic: specific phenotype, limited testing",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_MONO_SPEC_LIM:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Mono Spec Lim",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_MONO",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_MONO_CONS_THOR",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Monoallelic: consistent phenotype, thorough testing",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_MONO_CONS_THOR:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Mono Cons Thor",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_MONO",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_MONO_CONS_LIM",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Monoallelic: consistent phenotype, limited testing",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_MONO_CONS_LIM:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Mono Cons Lim",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_MONO",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_MONO_ALT",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Monoallelic: an additional P/LP variant explains the phenotype",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_MONO_ALT:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Mono Alt",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_MONO",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_MONO_UAF",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Monoallelic: phenotype not consistent with the MDE",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_MONO_UAF:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Mono Uaf",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_MONO",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
                       }
                     ],
-                    "code": "CLN_AFF_MONO",
-                    "dataItems": [],
                     "depth": 4,
-                    "description": "Affected probands under monoallelic inheritance, summed across their cells",
-                    "group": "rollup",
-                    "id": "svcv4:CLN_AFF_MONO:4.0",
-                    "kind": "combining",
-                    "label": "Monoallelic subtotal (Table 1)",
-                    "methodType": "moi-table-subtotal-assessment",
+                    "description": "Monoallelic: specific phenotype, thorough testing",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Mono Spec Thor",
+                    "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
-                    "patternTitle": "MOI/config subtotal roll-up",
+                    "patternTitle": "Case-count grouping (n x per-case)",
                     "provisional": true
                   },
                   {
-                    "children": [
+                    "children": [],
+                    "code": "CLN_AFF_MONO_SPEC_LIM",
+                    "dataItems": [
                       {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_RARE_CTP",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with P/LP",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_RARE_CTP:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Rare Ctp",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
                       },
                       {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_RARE_CTV",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with a VUS",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_RARE_CTV:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Rare Ctv",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_RARE_ATP",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: thorough testing, rare co-occurrence likelihood, assumed in trans with P/LP",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_RARE_ATP:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Rare Atp",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_INCP_CTP",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: incomplete testing, confirmed in trans with P/LP",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_INCP_CTP:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Incp Ctp",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_INCP_CTV",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: incomplete testing, confirmed in trans with a VUS",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_INCP_CTV:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Incp Ctv",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_INCP_ATP",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: incomplete testing, assumed in trans with P/LP",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_INCP_ATP:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Incp Atp",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_INCP_HOM",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: homozygous VBC, incomplete testing",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_INCP_HOM:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Incp Hom",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_UNCM_CTP",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: thorough testing, uncommon co-occurrence likelihood, confirmed in trans with P/LP",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_UNCM_CTP:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Uncm Ctp",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_UNCM_CTV",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: thorough testing, uncommon co-occurrence likelihood, confirmed in trans with a VUS",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_UNCM_CTV:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Uncm Ctv",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_UNCM_ATP",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: thorough testing, uncommon co-occurrence likelihood, assumed in trans with P/LP",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_UNCM_ATP:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Uncm Atp",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_THOR_HOM",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: homozygous VBC, thorough testing",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_THOR_HOM:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Thor Hom",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_ALT",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: a P/LP variant in a different gene explains the phenotype",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_ALT:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Alt",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_UAF",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: phenotype not consistent with the MDE",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_UAF:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Uaf",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CLN_AFF_BIAL_NON",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "affectedCaseObservation.phenotypeSpecificity",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "affectedCaseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Biallelic: heterozygous VBC with no valid in-trans second variant",
-                        "group": "initial",
-                        "id": "svcv4:CLN_AFF_BIAL_NON:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Aff Bial Non",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_AFF_BIAL",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
                       }
                     ],
-                    "code": "CLN_AFF_BIAL",
-                    "dataItems": [],
                     "depth": 4,
-                    "description": "Affected probands under biallelic inheritance, summed across their cells",
-                    "group": "rollup",
-                    "id": "svcv4:CLN_AFF_BIAL:4.0",
-                    "kind": "combining",
-                    "label": "Biallelic subtotal (Table 2)",
-                    "methodType": "moi-table-subtotal-assessment",
+                    "description": "Monoallelic: specific phenotype, limited testing",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_MONO_SPEC_LIM:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Mono Spec Lim",
+                    "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
-                    "patternTitle": "MOI/config subtotal roll-up",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_MONO_CONS_THOR",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Monoallelic: consistent phenotype, thorough testing",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_MONO_CONS_THOR:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Mono Cons Thor",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_MONO_CONS_LIM",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Monoallelic: consistent phenotype, limited testing",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_MONO_CONS_LIM:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Mono Cons Lim",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_MONO_ALT",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Monoallelic: an additional P/LP variant explains the phenotype",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_MONO_ALT:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Mono Alt",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_MONO_UAF",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Monoallelic: phenotype not consistent with the MDE",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_MONO_UAF:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Mono Uaf",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_RARE_CTP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with P/LP",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_RARE_CTP:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Rare Ctp",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_RARE_CTV",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with a VUS",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_RARE_CTV:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Rare Ctv",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_RARE_ATP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: thorough testing, rare co-occurrence likelihood, assumed in trans with P/LP",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_RARE_ATP:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Rare Atp",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_INCP_CTP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: incomplete testing, confirmed in trans with P/LP",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_INCP_CTP:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Incp Ctp",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_INCP_CTV",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: incomplete testing, confirmed in trans with a VUS",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_INCP_CTV:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Incp Ctv",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_INCP_ATP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: incomplete testing, assumed in trans with P/LP",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_INCP_ATP:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Incp Atp",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_INCP_HOM",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: homozygous VBC, incomplete testing",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_INCP_HOM:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Incp Hom",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_UNCM_CTP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: thorough testing, uncommon co-occurrence likelihood, confirmed in trans with P/LP",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_UNCM_CTP:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Uncm Ctp",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_UNCM_CTV",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: thorough testing, uncommon co-occurrence likelihood, confirmed in trans with a VUS",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_UNCM_CTV:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Uncm Ctv",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_UNCM_ATP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: thorough testing, uncommon co-occurrence likelihood, assumed in trans with P/LP",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_UNCM_ATP:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Uncm Atp",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_THOR_HOM",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: homozygous VBC, thorough testing",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_THOR_HOM:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Thor Hom",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_ALT",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: a P/LP variant in a different gene explains the phenotype",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_ALT:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Alt",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_UAF",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: phenotype not consistent with the MDE",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_UAF:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Uaf",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_NON",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: heterozygous VBC with no valid in-trans second variant",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_NON:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Aff Bial Non",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
                     "provisional": true
                   }
                 ],
                 "code": "CLN_AFF",
                 "dataItems": [
-                  {
-                    "example": "SPECIFIC/CONSISTENT/INCONSISTENT",
-                    "key": "pheno_specificity_for_mde",
-                    "path": "affectedCaseObservation.phenotypeSpecificity",
-                    "role": "input"
-                  },
                   {
                     "example": "selects mono vs biallelic table",
                     "key": "moi",
@@ -735,7 +695,7 @@
                 ],
                 "depth": 3,
                 "description": "Affected individuals carrying the VBC",
-                "group": "initial",
+                "group": "rollup",
                 "id": "svcv4:CLN_AFF:4.0",
                 "kind": "combining",
                 "label": "Affected proband",
@@ -752,7 +712,7 @@
                     "code": "CLN_UAF_FULL_HIGH",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
                         "role": "input"
@@ -761,6 +721,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
                       }
                     ],
@@ -781,7 +747,7 @@
                     "code": "CLN_UAF_FULL_NEAR",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
                         "role": "input"
@@ -790,6 +756,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
                       }
                     ],
@@ -810,7 +782,7 @@
                     "code": "CLN_UAF_LOW",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
                         "role": "input"
@@ -819,6 +791,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
                       }
                     ],
@@ -839,7 +817,7 @@
                     "code": "CLN_UAF_NON",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
                         "role": "input"
@@ -848,6 +826,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
                       }
                     ],
@@ -865,23 +849,10 @@
                   }
                 ],
                 "code": "CLN_UAF",
-                "dataItems": [
-                  {
-                    "example": null,
-                    "key": "age_matched_penetrance",
-                    "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
-                    "role": "input"
-                  },
-                  {
-                    "example": null,
-                    "key": "vbc_zygosity",
-                    "path": "unaffectedIndividualObservation.zygosity",
-                    "role": "input"
-                  }
-                ],
+                "dataItems": [],
                 "depth": 3,
                 "description": "Unaffected individuals carrying the VBC, within the age range of the penetrance estimate",
-                "group": "initial",
+                "group": "rollup",
                 "id": "svcv4:CLN_UAF:4.0",
                 "kind": "combining",
                 "label": "Unaffected carrier",
@@ -894,203 +865,216 @@
               {
                 "children": [
                   {
-                    "children": [
+                    "children": [],
+                    "code": "CLN_ALTV_ONE",
+                    "dataItems": [
                       {
-                        "children": [],
-                        "code": "CLN_ALTV_ONE",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in the same gene; phenotype not more severe than expected",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTV_ONE:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altv One",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTV",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
                       },
                       {
-                        "children": [],
-                        "code": "CLN_ALTV_BOTH",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in the same gene; phenotype more severe than expected (both alleles contribute)",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTV_BOTH:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altv Both",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTV",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
                       },
                       {
-                        "children": [],
-                        "code": "CLN_ALTV_REC",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in the same gene; recessive phenotype not observed despite the VBC and the alternate variant in trans",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTV_REC:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altv Rec",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTV",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
                       }
                     ],
-                    "code": "CLN_ALTV",
-                    "dataItems": [],
                     "depth": 4,
-                    "description": "A different P/LP variant in the same gene explains the phenotype",
-                    "group": "rollup",
-                    "id": "svcv4:CLN_ALTV:4.0",
-                    "kind": "combining",
-                    "label": "Alternative variant cause",
-                    "methodType": "moi-table-subtotal-assessment",
+                    "description": "Same gene: alternative cause; phenotype not more severe than expected",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTV_ONE:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altv One",
+                    "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
-                    "patternTitle": "MOI/config subtotal roll-up",
+                    "patternTitle": "Case-count grouping (n x per-case)",
                     "provisional": true
                   },
                   {
-                    "children": [
+                    "children": [],
+                    "code": "CLN_ALTV_BOTH",
+                    "dataItems": [
                       {
-                        "children": [],
-                        "code": "CLN_ALTG_ONE",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in a different gene; phenotype not more severe than expected",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTG_ONE:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altg One",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTG",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
                       },
                       {
-                        "children": [],
-                        "code": "CLN_ALTG_BOTH",
-                        "dataItems": [
-                          {
-                            "example": "the grouping cell (specificity x testing x ...)",
-                            "key": "case_group",
-                            "path": "alternativeCauseObservation.expectedIfBothContribute",
-                            "role": "input"
-                          },
-                          {
-                            "example": "n unrelated cases/observations in this group",
-                            "key": "count",
-                            "path": "alternativeCauseObservation.case",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Alternative cause in a different gene; phenotype more severe than expected (both alleles contribute)",
-                        "group": "initial",
-                        "id": "svcv4:CLN_ALTG_BOTH:4.0",
-                        "kind": "leaf",
-                        "label": "Cln Altg Both",
-                        "methodType": "case-count-grouping-assessment",
-                        "outputKind": "points",
-                        "parent": "CLN_ALTG",
-                        "patternTitle": "Case-count grouping (n x per-case)",
-                        "provisional": true
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
                       }
                     ],
-                    "code": "CLN_ALTG",
-                    "dataItems": [],
                     "depth": 4,
-                    "description": "A P/LP variant in a different gene explains the phenotype",
-                    "group": "rollup",
-                    "id": "svcv4:CLN_ALTG:4.0",
-                    "kind": "combining",
-                    "label": "Alternative gene cause",
-                    "methodType": "moi-table-subtotal-assessment",
+                    "description": "Same gene: alternative cause; phenotype more severe than expected (both alleles contribute)",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTV_BOTH:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altv Both",
+                    "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
-                    "patternTitle": "MOI/config subtotal roll-up",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_ALTV_REC",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Same gene: alternative cause; recessive phenotype not observed despite the VBC and the alternate variant in trans",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTV_REC:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altv Rec",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_ALT",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_ALTG_ONE",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Other gene: alternative cause; phenotype not more severe than expected",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTG_ONE:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altg One",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_ALT",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_ALTG_BOTH",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "alternativeCauseObservation.expectedIfBothContribute",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "alternativeCauseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "pheno_severity",
+                        "path": "alternativeCauseObservation.phenotypeSeverity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "additional_variants",
+                        "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Other gene: alternative cause; phenotype more severe than expected (both alleles contribute)",
+                    "group": "initial",
+                    "id": "svcv4:CLN_ALTG_BOTH:4.0",
+                    "kind": "leaf",
+                    "label": "Cln Altg Both",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_ALT",
+                    "patternTitle": "Case-count grouping (n x per-case)",
                     "provisional": true
                   }
                 ],
                 "code": "CLN_ALT",
-                "dataItems": [
-                  {
-                    "example": null,
-                    "key": "pheno_severity",
-                    "path": "alternativeCauseObservation.phenotypeSeverity",
-                    "role": "input"
-                  },
-                  {
-                    "example": null,
-                    "key": "additional_variants",
-                    "path": "alternativeCauseObservation.alternativeVariant",
-                    "role": "input"
-                  }
-                ],
+                "dataItems": [],
                 "depth": 3,
                 "description": "An alternate explanation for the proband's disease: another P/LP variant",
-                "group": "initial",
+                "group": "rollup",
                 "id": "svcv4:CLN_ALT:4.0",
                 "kind": "combining",
                 "label": "Alternative cause",
@@ -1107,7 +1091,7 @@
                     "code": "CLN_DNV_SPEC_CONF",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
@@ -1116,6 +1100,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
                       }
                     ],
@@ -1136,7 +1126,7 @@
                     "code": "CLN_DNV_SPEC_UNCONF",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
@@ -1145,6 +1135,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
                       }
                     ],
@@ -1165,7 +1161,7 @@
                     "code": "CLN_DNV_CONS_CONF",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
@@ -1174,6 +1170,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
                       }
                     ],
@@ -1194,7 +1196,7 @@
                     "code": "CLN_DNV_CONS_UNCONF",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
@@ -1203,6 +1205,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
                       }
                     ],
@@ -1223,7 +1231,7 @@
                     "code": "CLN_DNV_INCON",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "deNovoCaseObservation.phenotypeSpecificity",
                         "role": "input"
@@ -1232,6 +1240,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
                       }
                     ],
@@ -1249,23 +1263,10 @@
                   }
                 ],
                 "code": "CLN_DNV",
-                "dataItems": [
-                  {
-                    "example": null,
-                    "key": "confirmed_parental_relationship",
-                    "path": "deNovoCaseObservation.parentageConfirmed",
-                    "role": "input"
-                  },
-                  {
-                    "example": null,
-                    "key": "pheno_specificity_for_mde",
-                    "path": "deNovoCaseObservation.phenotypeSpecificity",
-                    "role": "input"
-                  }
-                ],
+                "dataItems": [],
                 "depth": 3,
                 "description": "Affected individuals in whom the VBC occurred de novo",
-                "group": "initial",
+                "group": "rollup",
                 "id": "svcv4:CLN_DNV:4.0",
                 "kind": "combining",
                 "label": "De-novo occurrence",
@@ -1363,7 +1364,7 @@
                     "code": "LOC_SEG_AFF",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "segregationObservation.affectedStatus",
                         "role": "input"
@@ -1372,6 +1373,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
                         "role": "input"
                       }
                     ],
@@ -1392,7 +1399,7 @@
                     "code": "LOC_SEG_UAF",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "segregationObservation.affectedStatus",
                         "role": "input"
@@ -1401,6 +1408,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
                         "role": "input"
                       }
                     ],
@@ -1421,7 +1434,7 @@
                     "code": "LOC_SEG_UAF_AR",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "segregationObservation.affectedStatus",
                         "role": "input"
@@ -1430,6 +1443,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
                         "role": "input"
                       }
                     ],
@@ -1450,7 +1469,7 @@
                     "code": "LOC_SEG_NONSEG",
                     "dataItems": [
                       {
-                        "example": "the grouping cell (specificity x testing x ...)",
+                        "example": "the field that places a case in its cell",
                         "key": "case_group",
                         "path": "segregationObservation.affectedStatus",
                         "role": "input"
@@ -1459,6 +1478,12 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
                         "role": "input"
                       }
                     ],
@@ -1479,18 +1504,6 @@
                 "dataItems": [
                   {
                     "example": null,
-                    "key": "relatives",
-                    "path": "segregationObservation.relative",
-                    "role": "input"
-                  },
-                  {
-                    "example": null,
-                    "key": "cosegregation_count",
-                    "path": "segregationObservation.case",
-                    "role": "input"
-                  },
-                  {
-                    "example": null,
                     "key": "moi",
                     "path": "proposition.modeOfInheritanceQualifier",
                     "role": "gate"
@@ -1504,7 +1517,7 @@
                 ],
                 "depth": 3,
                 "description": "Whether the VBC co-segregates with the MDE across a family",
-                "group": "initial",
+                "group": "rollup",
                 "id": "svcv4:LOC_SEG:4.0",
                 "kind": "combining",
                 "label": "Co-segregation",

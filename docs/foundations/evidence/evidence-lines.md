@@ -18,7 +18,7 @@ following the code tree from `HOD` and `PFD` down to the leaf codes.
 | **combining** | child evidence lines, whose results it combines | `HOD`, `POP`, `CLN`, `NUL` |
 | **leaf** | `DataItem`s: the curated values the code's rule reads (see [Data items](data-items.md)) | `POP_FRQ`, `CLN_UAF` |
 
-Some leaf codes have **cells** beneath them: bands, subtotals and cells, each
+Some leaf codes have **cells** beneath them, one per case type, each
 with its own method id, such as `svcv4:CLN_AFF_MONO_SPEC_THOR:4.0`. The leaf
 line then holds cell lines, and the cell lines hold the data items. A code whose
 children are all cells is shown as a leaf, and its cells appear as anchored rows
