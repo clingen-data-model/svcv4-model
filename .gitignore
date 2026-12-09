@@ -33,3 +33,6 @@ docs/_generated/pvs-index.json
 docs/_generated/explorer-manifest.json
 docs/examples/practice-variant-set/*.bundle.json
 docs/examples/practice-variant-set/*.md
+
+# Practice-variant artifact pages written by scripts/export_pv_artifact.py (published by hand).
+build/

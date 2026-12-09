@@ -34,6 +34,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --group dev --group docs --frozen || uv sync --group dev --group docs
 
+      - name: Install pandoc
+        run: sudo apt-get update -q && sudo apt-get install -y -q pandoc
+
       - name: Ruff lint
         run: uv run ruff check .
 
@@ -61,3 +64,6 @@ jobs:
 
       - name: Validate examples
         run: uv run python scripts/validate_examples.py
+
+      - name: Check the practice-variant artifact pages round-trip
+        run: uv run python scripts/export_pv_artifact.py --check
