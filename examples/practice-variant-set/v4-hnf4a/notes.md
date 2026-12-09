@@ -263,7 +263,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | [NUL_INF](#l-NUL) | Not scored | +4.0 for 3 P variants in exon 4 |
 | Line shape | Codes as outcomes, flat lines | Codes on specifiedBy, HOD and PFD on the Statement, full tree to the leaves |
 | Variants and concepts | Written in full wherever used | Written once in the variants and concepts sections; every use points to them |
-| evidenceOutcome | On every line, replaying its score | Only on a line with no score, coded (NUL_FXN: ND) |
+| evidenceOutcome | On every line, replaying its score | Only on a line with no score, coded (NUL_FXN: ND); a scored line has none, and its name is its code with its score (NUL_PRD(6.0)) |
 
 </div>
 

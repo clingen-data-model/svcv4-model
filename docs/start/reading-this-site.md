@@ -101,7 +101,10 @@ practice; the values are illustrative.
   `sourceRecords` lists the records its value came from.
 - **ND and NA.** A line with no score is coded instead: **ND** means no data
   was found for the code; **NA** means the code does not apply to this
-  variant. Each is an `evidenceOutcome` in the `SVCv4` coding system.
+  variant. Each is an `evidenceOutcome` in the `SVCv4` coding system. A
+  scored line carries no `evidenceOutcome`. Its `name` is its code with its
+  score, such as `CLN_AFF_MONO_CONS_THOR(0.5)`; it is a label, and the score
+  and direction carry the result.
 - **Omitted attributes.** An attribute left out means it was not reported.
   The model does not use placeholders such as "not reported".
 

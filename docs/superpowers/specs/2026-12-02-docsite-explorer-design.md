@@ -123,6 +123,7 @@ Rules:
 - **Every line's `specifiedBy`**: `id` = `svcv4:<CODE>:4.0`, `name` = the
   bare code, `description` = its readable name, `methodType` = the pattern.
 - **Scored lines carry no `evidenceOutcome`.** The score and direction carry the result.
+  Changed 2026-12-09: scored lines carry no `evidenceOutcome`; the line's `name` is `CODE(score)`.
 - **ND / NA are coded outcomes** (system `SVCv4`) on lines that have no score.
 - **Leaf lines carry `DataItem`s** whose `sourceRecords` point into `evidence`.
 - Records name variants and concepts by pointer; records never point into `classification`.
@@ -774,7 +775,7 @@ index and breadcrumbs (MkDocs reports them as "not in nav", which is not a stric
 | Anchor links | add `validation: {anchors: warn}` to `mkdocs.yml` | a link to a missing heading or block anchor (strict turns the warning into a failure) |
 | Tree drift | `ci.yml`: `uv run python scripts/export_explorer.py --check` (**added on this branch**) and `tests/test_export_explorer.py` | `docs/_generated/explorer-tree.json` differs from the registry |
 | Page drift | the same `--check`, extended to every generated page and `pvs-index.json` | a committed generated file differs from a fresh run |
-| Bundle validation | `scripts/validate_bundles.py`, run in CI on the embargo branch only | unknown `bundleFormat`; envelope schema fails; a key ≠ `id`; a key contains `/` or `~`; a pointer does not resolve; a `Statement` fails upstream VA-Spec 1.1.0; a `specifiedBy.id` neither resolves in the registry nor is on the page-minted list; a scored line has an `evidenceOutcome`; an ND / NA line has a score; sums, caps or class disagree with the reference scorer |
+| Bundle validation | `scripts/validate_bundles.py`, run in CI on the embargo branch only | unknown `bundleFormat`; envelope schema fails; a key ≠ `id`; a key contains `/` or `~`; a pointer does not resolve; a `Statement` fails upstream VA-Spec 1.1.0; a `specifiedBy.id` neither resolves in the registry nor is on the page-minted list; a scored line has an `evidenceOutcome` or a `name` other than `CODE(score)`; an ND / NA line has a score or a `name`; sums, caps or class disagree with the reference scorer |
 | Code links, forward | `validate_bundles.py` and the generator | a `specifiedBy.id` in a bundle has no code page to link to |
 | Code links, back | generator unit test, plus `--check` on the embargo branch | a code page's "In practice" rows are not exactly the `pvs-index.json` lines with that id; one is missing, one extra, or one duplicated |
 | Line anchors | strict build with `validation: {anchors: warn}` | a back reference points at a line anchor that is not on the bundle page |
