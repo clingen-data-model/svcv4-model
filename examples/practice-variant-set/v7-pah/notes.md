@@ -175,7 +175,8 @@ The gene, the MDE, the mode of inheritance and the transcript, plus ClinVar's Ph
 <tr>
 <td><a href="#r-HGNC-8582">HGNC:8582</a></td>
 <td><a href="#r-svcv4.record-PAH-phenylketonuria.epidemiology">svcv4.record:PAH-phenylketonuria.epidemiology/value/gene</a><br />
-<a href="#r-svcv4.record-PAH.gnomad-cooccurrence">svcv4.record:PAH.gnomad-cooccurrence/value/gene</a><br />
+<a href="#r-svcv4.record-PAH.gnomad-cooccurrence.plof-strong-missense">svcv4.record:PAH.gnomad-cooccurrence.plof-strong-missense/value/gene</a><br />
+<a href="#r-svcv4.record-PAH.gnomad-cooccurrence.strong-missense-strong-missense">svcv4.record:PAH.gnomad-cooccurrence.strong-missense-strong-missense/value/gene</a><br />
 <a href="#r-svcv4.record-PAH-hyperphenylalaninemia.diagnostic-yield">svcv4.record:PAH-hyperphenylalaninemia.diagnostic-yield/value/gene</a><br />
 <a href="#r-svcv4.record-PVS-V7-PAH.vep">svcv4.record:PVS-V7-PAH.vep/value/transcriptConsequences/0/gene</a><br />
 <a href="#r-svcv4.record-PAH.transcripts">svcv4.record:PAH.transcripts/value/gene</a><br />
@@ -226,7 +227,7 @@ The gene, the MDE, the mode of inheritance and the transcript, plus ClinVar's Ph
 
 ## The evidence section {#s-the-evidence-section}
 
-Proband 1: classic PKU (Phe above 120 μmol/l, BH4 deficiency excluded) and c.814G\>T p.Gly272Ter confirmed in trans. The case model has no field for a lab value, so the Phe level is a free-text phenotype; the BH4 exclusion is under testing as excludedDiagnoses. reportedIn cites PMID 27121329, inferred from the PAH VCEP's summary of the VBC. The record holds facts only; phenotype specificity, testing extent and the second allele's classification are judged on the line's data item. An attribute left out means the curator did not find or report it: the PVS tab gives no sex, age, testing method, gene coverage or relatives, and does not say whether another variant was found.
+Proband 1: classic PKU (Phe above 120 μmol/l, BH4 deficiency excluded) and c.814G\>T p.Gly272Ter confirmed in trans. The case model has no field for a lab value, so the Phe level is a free-text phenotype; the BH4 exclusion is in excludedDiagnoses, beside clinicalDiagnosis. reportedIn cites PMID 27121329, inferred from the PAH VCEP's summary of the VBC. The record holds facts only; phenotype specificity, testing extent and the second allele's classification are judged on the line's data item. An attribute left out means the curator did not find or report it: the PVS tab gives no sex, age, testing method, gene coverage or relatives, and does not say whether another variant was found.
 
 **Note:** CaseObservation is **not a VA-Spec 1.1.0 class**. It is presumed to be added as a new InformationEntity class in a VA-Spec version after 1.1.0.
 
@@ -236,7 +237,7 @@ The gnomAD v4.1 result: one allele in 1,613,916, from the genomes, in the Admixe
 
 The DAFT calculator inputs, a gene–disease record every PAH classification can cite. The biallelic DAFT, √(0.0002 × 0.9 ÷ 0.8) × 0.12 = 0.0018, stays on POP_FRQ's daft data item.
 
-The gnomAD v2.1 co-occurrence counts behind both probands' genotype likelihood, one row per pair of consequences. It is a gene record, not a case one, so each secondAllele's item points to its row.
+The gnomAD v2.1 co-occurrence counts behind both probands' genotype likelihood: two records, one per pair of consequences (pLoF + strong missense or worse, and strong missense or worse twice), each the exact pairing. They are gene records, not case ones, so each secondAllele's item points to the row it used.
 
 The diagnostic yield behind LOC_PHE. The PVS tab gives the band only, with no study behind it, so the record has no reportedIn.
 
@@ -298,7 +299,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Phenotype specificity on biallelic items (affects LDLR).\*\* SM 4 says Table 2 uses one phenotype category, CONSISTENT, so both items carry CONSISTENT. LDLR's biallelic proband carries SPECIFIC. Should LDLR change, or should biallelic items leave the field out?
 - testingExtent LIMITED.\*\* The data item enum is THOROUGH or LIMITED. LIMITED here means "not shown to be thorough", not "known to be limited". The registry names the row INCP (incomplete). Is LIMITED the right value, or should the enum follow the registry?
 - The probands' phenotype.\*\* The PVS tab says classic PKU with Phe above 120 μmol/l. 120 μmol/l is the threshold for hyperphenylalaninemia; classic PKU is usually above 1,200 μmol/l. The PAH VCEP's summary of c.463C\>T says its proband had mild HPA. This page takes the PVS tab as stipulated: clinicalDiagnosis points to the MDE, with Hyperphenylalaninemia (HP:0004923) and the Phe level as a free-text phenotype.
-- BH4 exclusion in the case record.\*\* It is recorded as testing.excludedDiagnoses, a new field, holding MONDO:0016543 (hyperphenylalaninemia due to tetrahydrobiopterin deficiency). NF1 added clinicalDiagnosis the same way. Keep both, or fold them into the case model?
+- BH4 exclusion in the case record.\*\* It is recorded as excludedDiagnoses, holding MONDO:0016543 (hyperphenylalaninemia due to tetrahydrobiopterin deficiency), beside clinicalDiagnosis and suspectedDiagnosis. Ruling BH4 deficiency out is part of meeting the PKU diagnostic criteria, which SM 4 Table 1's "specific" asks for. (Decided 2026-12-12; it was first entered under testing.)
 - Case citations.\*\* Both probands' reportedIn is PMID 27121329 (Aldámiz-Echevarría et al. 2016), inferred from the PAH VCEP's PM3 for the VBC, which cites two patients with p.Gly272\* and p.Arg155Cys. The PVS tab cites no case reports. This follows LDLR's proband 3.
 - Biallelic DAFT (new).\*\* SM 3 sends AR MDEs to the calculator's biallelic setting: the square root of prevalence × locus heterogeneity ÷ penetrance, times allelic heterogeneity (Whiffin et al. 2017). That gives √(0.0002 × 0.9 ÷ 0.8) × 0.12 = 0.0018, so 1.5 × DAFT is 0.0027. SM 3 Table 2's binned AR value at 1/5,000 and 80% is 0.0158, which matches the formula with both heterogeneities at 1. The daft data item gains an inheritance field; the earlier pages, all monoallelic, have none. Add "monoallelic" to them?
 - POP_FRQ at AC 1 (affects LDLR).\*\* gnomAD v4.1 has one allele (genomes, Admixed American, 1 in 59,992), no FAF and no homozygotes. SM 3 says to score AC 1 as 0.0; the group frequency, 1.67e−5, is also far below 1.5 × DAFT. LDLR compared the group frequency with the DAFT for the same case. This page records both and scores 0.0, which keeps the CLN gate open. POP_HMZ is not run: there are no homozygotes.

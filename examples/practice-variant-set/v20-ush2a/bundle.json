@@ -659,33 +659,54 @@
         }
       }
     },
-    "svcv4.record:USH2A.gnomad-cooccurrence": {
+    "svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense": {
       "type": "DataItem",
-      "id": "svcv4.record:USH2A.gnomad-cooccurrence",
+      "id": "svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense",
       "name": "variantCooccurrenceRecord",
-      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for USH2A, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%). gnomAD has no category for an exon deletion. The VBC is read as moderate missense or worse, the category whose predictive weight matches the VBC's +2.0 on CDS_PRD. c.11241C>A is a pLoF; c.1000C>G is a missense with REVEL 0.316 (Ensembl VEP 116), below gnomAD's REVEL tiers, so plain missense or worse. One row per proband's pair. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
+      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for USH2A, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%): the row for the VBC with c.11241C>A, a pLoF. gnomAD has no category for an exon deletion, so the VBC is read as moderate missense or worse, the category whose predictive weight matches the VBC's +2.0 on CDS_PRD; SM 4 says to use the next most permissive combination when the exact one is missing. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
       "value": {
         "gene": "#/concepts/HGNC:12601",
         "dataset": "gnomAD",
         "version": "2.1",
         "individuals": 125748,
         "alleleFrequencyCutoff": 0.005,
-        "combinations": [
-          {
-            "consequenceCombination": "pLoF + moderate missense or worse",
-            "inCis": 9,
-            "inTrans": 0,
-            "unphased": 4,
-            "likelihood": 3.18e-05
-          },
-          {
-            "consequenceCombination": "moderate missense or worse + missense or worse",
-            "inCis": 360,
-            "inTrans": 0,
-            "unphased": 19,
-            "likelihood": 0.000151
-          }
-        ]
+        "consequenceCombination": "pLoF + moderate missense or worse",
+        "combinationMatch": "next most permissive",
+        "inCis": 9,
+        "inTrans": 0,
+        "unphased": 4,
+        "likelihood": 3.18e-05
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "gnomAD variant co-occurrence"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://gnomad.broadinstitute.org/gene/ENSG00000042781?dataset=gnomad_r2_1"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense": {
+      "type": "DataItem",
+      "id": "svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense",
+      "name": "variantCooccurrenceRecord",
+      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for USH2A, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%): the row for the VBC with c.1000C>G, a missense with REVEL 0.316 (Ensembl VEP 116), below gnomAD's REVEL tiers, so plain missense or worse. gnomAD has no category for an exon deletion, so the VBC is read as moderate missense or worse, as on the pLoF row. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
+      "value": {
+        "gene": "#/concepts/HGNC:12601",
+        "dataset": "gnomAD",
+        "version": "2.1",
+        "individuals": 125748,
+        "alleleFrequencyCutoff": 0.005,
+        "consequenceCombination": "moderate missense or worse + missense or worse",
+        "combinationMatch": "next most permissive",
+        "inCis": 360,
+        "inTrans": 0,
+        "unphased": 19,
+        "likelihood": 0.000151
       },
       "specifiedBy": {
         "type": "Method",
@@ -1180,7 +1201,8 @@
         "#/evidence/svcv4.record:PVS-V20-USH2A.proband-3",
         "#/evidence/svcv4.record:PVS-V20-USH2A.gnomad-sv",
         "#/evidence/svcv4.record:USH2A-usher-syndrome.epidemiology",
-        "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence",
+        "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense",
+        "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense",
         "#/evidence/svcv4.record:USH2A-usher-syndrome.diagnostic-yield",
         "#/evidence/svcv4.record:PVS-V20-USH2A.vep",
         "#/evidence/svcv4.record:USH2A.transcripts",
@@ -1365,7 +1387,7 @@
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V20-USH2A.proband-2",
-                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence/value/combinations/1",
+                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense",
                               "#/evidence/clinvar.submission:SCV000065359.6"
                             ]
                           }
@@ -1410,7 +1432,7 @@
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V20-USH2A.proband-3",
-                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence/value/combinations/0",
+                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense",
                               "#/evidence/clinvar.submission:SCV000840528.4"
                             ]
                           }

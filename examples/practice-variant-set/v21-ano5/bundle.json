@@ -311,7 +311,7 @@
       "type": "CaseObservation",
       "id": "svcv4.record:PVS-V21-ANO5.proband-1",
       "familyId": "PVS-V21-ANO5-FAM-1",
-      "clinicalSuspicion": {
+      "suspectedDiagnosis": {
         "type": "MappableConcept",
         "name": "limb-girdle muscular dystrophy",
         "primaryCoding": {
@@ -337,7 +337,7 @@
       "type": "CaseObservation",
       "id": "svcv4.record:PVS-V21-ANO5.proband-2",
       "familyId": "PVS-V21-ANO5-FAM-2",
-      "clinicalSuspicion": {
+      "suspectedDiagnosis": {
         "type": "MappableConcept",
         "name": "limb-girdle muscular dystrophy",
         "primaryCoding": {

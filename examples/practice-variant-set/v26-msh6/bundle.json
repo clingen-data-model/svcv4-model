@@ -459,7 +459,7 @@
           }
         }
       ],
-      "excludedPhenotypes": [
+      "excludedDiagnoses": [
         {
           "type": "MappableConcept",
           "conceptType": "Disease",

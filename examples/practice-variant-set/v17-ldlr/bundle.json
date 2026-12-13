@@ -453,10 +453,13 @@
       "description": "gnomAD variant co-occurrence counts for LDLR, as given in SM 24 section 4 (November 2026 review version), Figure 18. gnomAD has no row for pLoF + high splice-scoring synonymous, so the SM 24 authors used pLoF + weak missense or worse. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
       "value": {
         "gene": "#/concepts/HGNC:6547",
+        "dataset": "gnomAD",
+        "version": "2.1",
+        "individuals": 125748,
         "consequenceCombination": "pLoF + weak missense or worse",
+        "combinationMatch": "next most permissive",
         "inTrans": 0,
         "unphased": 2,
-        "individuals": 125748,
         "likelihood": 1.6e-05
       },
       "specifiedBy": {

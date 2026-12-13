@@ -157,7 +157,8 @@ The gene, the MDE, the mode of inheritance and the transcript, plus ClinVar's Us
 <tr>
 <td><a href="#r-HGNC-12601">HGNC:12601</a></td>
 <td><a href="#r-svcv4.record-USH2A-usher-syndrome.epidemiology">svcv4.record:USH2A-usher-syndrome.epidemiology/value/gene</a><br />
-<a href="#r-svcv4.record-USH2A.gnomad-cooccurrence">svcv4.record:USH2A.gnomad-cooccurrence/value/gene</a><br />
+<a href="#r-svcv4.record-USH2A.gnomad-cooccurrence.plof-moderate-missense">svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense/value/gene</a><br />
+<a href="#r-svcv4.record-USH2A.gnomad-cooccurrence.moderate-missense-missense">svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense/value/gene</a><br />
 <a href="#r-svcv4.record-USH2A-usher-syndrome.diagnostic-yield">svcv4.record:USH2A-usher-syndrome.diagnostic-yield/value/gene</a><br />
 <a href="#r-svcv4.record-PVS-V20-USH2A.vep">svcv4.record:PVS-V20-USH2A.vep/value/transcriptConsequences/0/gene</a><br />
 <a href="#r-svcv4.record-USH2A.transcripts">svcv4.record:USH2A.transcripts/value/gene</a><br />
@@ -210,7 +211,7 @@ The gnomAD SV result: 10 alleles in 126,058, 9 of them in the African/African Am
 
 The DAFT calculator inputs, a gene–disease record every USH2A classification for Usher syndrome can cite. The biallelic DAFT, √(0.0000333 × 0.3 ÷ 0.8) × 0.2 = 0.000707, stays on POP_FRQ's daft data item.
 
-The gnomAD v2.1 co-occurrence counts behind probands 2 and 3's genotype likelihoods, one row per pair of consequences. It is a gene record, not a case one, so each secondAllele's item points to its row.
+The gnomAD v2.1 co-occurrence counts behind probands 2 and 3's genotype likelihoods: two records, one per pair of consequences. Both are the next most permissive pairing, since gnomAD has no category for an exon deletion. They are gene records, not case ones, so each secondAllele's item points to the row it used.
 
 The diagnostic yield behind LOC_PHE. The PVS tab gives ~60% with no study behind it, so the record has no reportedIn.
 

@@ -24,6 +24,11 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
    for each of its ``entryWorkflows`` (an entry type of PFD's route map), the gate
    fields that entry type branches on (``PFD_ENTRY_GATES`` in the registry); the
    ``PFD`` line's family lines are among the families its entry types route to.
+6. Record shapes: no retired field names (``RETIRED_FIELDS``); a case record's
+   ``excludedPhenotypes`` holds features (HPO), and diseases ruled out go in
+   ``excludedDiagnoses``; a ``variantCooccurrenceRecord`` holds the one gnomAD row a
+   line used, with ``combinationMatch`` saying whether it is the exact pairing or the
+   next most permissive one (SM 4).
 
 Upstream schemas are read from ``$GKS_SCHEMA_DIR`` (default: the vendored copy in
 ``schemas/vendor/gks``, va-spec tag 1.1.0).
@@ -272,6 +277,52 @@ def check_routing(
                 errors.append(f"{PENDING_GATES} lists {entry} gate {field}, matching no item")
 
 
+# Field names replaced by the record-shape decisions of 2026-12-12: {type or DataItem
+# name: {dotted path: what to use instead}}
+RETIRED_FIELDS = {
+    "CaseObservation": {
+        "clinicalSuspicion": "suspectedDiagnosis",
+        "testing.excludedDiagnoses": "excludedDiagnoses",
+    },
+    "variantCooccurrenceRecord": {
+        "value.combinations": "one record per gnomAD row, with the row's fields on value",
+    },
+}
+COMBINATION_MATCH = {"exact", "next most permissive"}
+
+
+def _has_path(rec: dict, dotted: str) -> bool:
+    cur: object = rec
+    for part in dotted.split("."):
+        if not isinstance(cur, dict) or part not in cur:
+            return False
+        cur = cur[part]
+    return True
+
+
+def check_record_shapes(bundle: dict, errors: list[str]) -> None:
+    for key, rec in bundle["evidence"].items():
+        at = f"#/evidence/{key}"
+        kind = rec.get("name") if rec.get("type") == "DataItem" else rec.get("type")
+        for dotted, use in RETIRED_FIELDS.get(kind, {}).items():
+            if _has_path(rec, dotted):
+                errors.append(f"{at}: {dotted} is retired; use {use}")
+        if rec.get("type") == "CaseObservation":
+            for person in [rec, *rec.get("members", [])]:
+                for c in person.get("excludedPhenotypes", []):
+                    c = resolve(bundle, c) if isinstance(c, str) else c
+                    system = (c.get("primaryCoding") or {}).get("system")
+                    if system and system != "HPO":
+                        errors.append(
+                            f"{at}: excludedPhenotypes holds a {system} term; "
+                            "a disease ruled out goes in excludedDiagnoses"
+                        )
+        if kind == "variantCooccurrenceRecord":
+            match = (rec.get("value") or {}).get("combinationMatch")
+            if match not in COMBINATION_MATCH:
+                errors.append(f"{at}: combinationMatch {match!r} not in {sorted(COMBINATION_MATCH)}")
+
+
 def validate(
     slug: str, registry: Registry, by_name: dict[str, str], root: Path = PVS
 ) -> tuple[list[str], list[str], list[str]]:
@@ -321,6 +372,7 @@ def validate(
     for sec in ("variants", "concepts", "evidence"):
         for key, rec in bundle[sec].items():
             schema_check(rec, f"#/{sec}/{key}")
+    check_record_shapes(bundle, errors)
     for sid, st in bundle["classification"].items():
         st2 = copy.deepcopy(st)
         st2["proposition"].pop("transcriptQualifier", None)

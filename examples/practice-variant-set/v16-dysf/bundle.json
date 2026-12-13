@@ -477,15 +477,12 @@
         "version": "2.1",
         "individuals": 125748,
         "alleleFrequencyCutoff": 0.005,
-        "combinations": [
-          {
-            "consequenceCombination": "pLoF + moderate missense or worse",
-            "inCis": 6,
-            "inTrans": 0,
-            "unphased": 1,
-            "likelihood": 7.95e-06
-          }
-        ]
+        "consequenceCombination": "pLoF + moderate missense or worse",
+        "combinationMatch": "exact",
+        "inCis": 6,
+        "inTrans": 0,
+        "unphased": 1,
+        "likelihood": 7.95e-06
       },
       "specifiedBy": {
         "type": "Method",
@@ -1259,7 +1256,7 @@
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V16-DYSF.proband-1",
-                              "#/evidence/svcv4.record:DYSF.gnomad-cooccurrence/value/combinations/0"
+                              "#/evidence/svcv4.record:DYSF.gnomad-cooccurrence"
                             ]
                           }
                         }
@@ -1303,7 +1300,7 @@
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V16-DYSF.proband-2",
-                              "#/evidence/svcv4.record:DYSF.gnomad-cooccurrence/value/combinations/0"
+                              "#/evidence/svcv4.record:DYSF.gnomad-cooccurrence"
                             ]
                           }
                         }

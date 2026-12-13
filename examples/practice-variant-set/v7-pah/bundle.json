@@ -457,18 +457,16 @@
         }
       ],
       "clinicalDiagnosis": "#/concepts/MONDO:0009861",
-      "testing": {
-        "excludedDiagnoses": [
-          {
-            "type": "MappableConcept",
-            "name": "hyperphenylalaninemia due to tetrahydrobiopterin deficiency",
-            "primaryCoding": {
-              "system": "MONDO",
-              "code": "MONDO:0016543"
-            }
+      "excludedDiagnoses": [
+        {
+          "type": "MappableConcept",
+          "name": "hyperphenylalaninemia due to tetrahydrobiopterin deficiency",
+          "primaryCoding": {
+            "system": "MONDO",
+            "code": "MONDO:0016543"
           }
-        ]
-      },
+        }
+      ],
       "vbcExists": "TRUE",
       "vbcZygosity": {
         "type": "MappableConcept",
@@ -509,18 +507,16 @@
         }
       ],
       "clinicalDiagnosis": "#/concepts/MONDO:0009861",
-      "testing": {
-        "excludedDiagnoses": [
-          {
-            "type": "MappableConcept",
-            "name": "hyperphenylalaninemia due to tetrahydrobiopterin deficiency",
-            "primaryCoding": {
-              "system": "MONDO",
-              "code": "MONDO:0016543"
-            }
+      "excludedDiagnoses": [
+        {
+          "type": "MappableConcept",
+          "name": "hyperphenylalaninemia due to tetrahydrobiopterin deficiency",
+          "primaryCoding": {
+            "system": "MONDO",
+            "code": "MONDO:0016543"
           }
-        ]
-      },
+        }
+      ],
       "vbcExists": "TRUE",
       "vbcZygosity": {
         "type": "MappableConcept",
@@ -611,33 +607,54 @@
         }
       }
     },
-    "svcv4.record:PAH.gnomad-cooccurrence": {
+    "svcv4.record:PAH.gnomad-cooccurrence.plof-strong-missense": {
       "type": "DataItem",
-      "id": "svcv4.record:PAH.gnomad-cooccurrence",
+      "id": "svcv4.record:PAH.gnomad-cooccurrence.plof-strong-missense",
       "name": "variantCooccurrenceRecord",
-      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for PAH, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%), which covers the VBC and both second alleles. One row per proband's pair of consequences: the VBC is a strong missense (REVEL 0.98), c.814G>T is a pLoF and c.463C>T is a strong missense (REVEL 0.952, Ensembl VEP 116). The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
+      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for PAH, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%): the row for the VBC, a strong missense (REVEL 0.98), with c.814G>T, a pLoF. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
       "value": {
         "gene": "#/concepts/HGNC:8582",
         "dataset": "gnomAD",
         "version": "2.1",
         "individuals": 125748,
         "alleleFrequencyCutoff": 0.005,
-        "combinations": [
-          {
-            "consequenceCombination": "pLoF + strong missense or worse",
-            "inCis": 1,
-            "inTrans": 0,
-            "unphased": 0,
-            "likelihood": 0.0
-          },
-          {
-            "consequenceCombination": "strong missense or worse + strong missense or worse",
-            "inCis": 4,
-            "inTrans": 0,
-            "unphased": 0,
-            "likelihood": 0.0
-          }
-        ]
+        "consequenceCombination": "pLoF + strong missense or worse",
+        "combinationMatch": "exact",
+        "inCis": 1,
+        "inTrans": 0,
+        "unphased": 0,
+        "likelihood": 0.0
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "gnomAD variant co-occurrence"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://gnomad.broadinstitute.org/gene/ENSG00000171759?dataset=gnomad_r2_1"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:PAH.gnomad-cooccurrence.strong-missense-strong-missense": {
+      "type": "DataItem",
+      "id": "svcv4.record:PAH.gnomad-cooccurrence.strong-missense-strong-missense",
+      "name": "variantCooccurrenceRecord",
+      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for PAH, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%): the row for the VBC, a strong missense (REVEL 0.98), with c.463C>T, a strong missense (REVEL 0.952, Ensembl VEP 116). The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
+      "value": {
+        "gene": "#/concepts/HGNC:8582",
+        "dataset": "gnomAD",
+        "version": "2.1",
+        "individuals": 125748,
+        "alleleFrequencyCutoff": 0.005,
+        "consequenceCombination": "strong missense or worse + strong missense or worse",
+        "combinationMatch": "exact",
+        "inCis": 4,
+        "inTrans": 0,
+        "unphased": 0,
+        "likelihood": 0.0
       },
       "specifiedBy": {
         "type": "Method",
@@ -1380,7 +1397,8 @@
         "#/evidence/svcv4.record:PVS-V7-PAH.proband-2",
         "#/evidence/svcv4.record:PVS-V7-PAH.gnomad",
         "#/evidence/svcv4.record:PAH-phenylketonuria.epidemiology",
-        "#/evidence/svcv4.record:PAH.gnomad-cooccurrence",
+        "#/evidence/svcv4.record:PAH.gnomad-cooccurrence.plof-strong-missense",
+        "#/evidence/svcv4.record:PAH.gnomad-cooccurrence.strong-missense-strong-missense",
         "#/evidence/svcv4.record:PAH-hyperphenylalaninemia.diagnostic-yield",
         "#/evidence/svcv4.record:PVS-V7-PAH.vep",
         "#/evidence/svcv4.record:PVS-V7-PAH.revel",
@@ -1537,7 +1555,7 @@
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V7-PAH.proband-1",
-                              "#/evidence/svcv4.record:PAH.gnomad-cooccurrence/value/combinations/0",
+                              "#/evidence/svcv4.record:PAH.gnomad-cooccurrence.plof-strong-missense",
                               "#/evidence/clinvar.submission:SCV000852120.4"
                             ]
                           }
@@ -1567,7 +1585,7 @@
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V7-PAH.proband-2",
-                              "#/evidence/svcv4.record:PAH.gnomad-cooccurrence/value/combinations/1",
+                              "#/evidence/svcv4.record:PAH.gnomad-cooccurrence.strong-missense-strong-missense",
                               "#/evidence/clinvar.submission:SCV001448615.1"
                             ]
                           }

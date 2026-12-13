@@ -3,7 +3,7 @@ One individual as a curator found them in the evidence: a proband or a relative,
 `CaseObservation` is proposed for VA-Spec and has no upstream schema yet. The record keeps what was observed about the person. It does not hold the curator's judgements; those are made on the data items that point to it, on each code's own leaf line. Its fields, grouped:
 
 - **the person** — `subject`, a pointer to the variant in the bundle's `variants` section, usually the VBC; `age`, `sex`, `cohort`, and `reportedIn`, the publication or source;
-- **phenotype** — `phenotypes`, `excludedPhenotypes`, `clinicalDiagnosis`, `suspectedDiagnosis`, `clinicalSuspicion`;
+- **phenotype** — `phenotypes`, the features found (HPO), and `excludedPhenotypes`, features looked for and found absent; `clinicalDiagnosis`, a diagnosis given, `suspectedDiagnosis`, one suspected but not established, and `excludedDiagnoses`, conditions ruled out (MONDO). SM 4 Table 1 turns on whether the proband meets the diagnostic criteria (specific) or only has features that fit (consistent);
 - **family** — `familyId`, `members`, `familyHistory`, `consanguinityReported`, `confirmedParentalRelationship`;
 - **testing** — `testing`, what testing was done;
 - **genotype** — `vbcZygosity`, `compoundHetVariant`, `additionalVariantExists`, `additionalVariants`.

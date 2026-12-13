@@ -325,12 +325,15 @@
       "description": "gnomAD v2 variant co-occurrence counts for ATM, from the gnomAD browser API (gnomad_r2_1, heterozygous_variant_cooccurrence_counts), 2026-11-27. The VBC is a canonical splice donor change, which gnomAD counts as pLoF, and the second allele is a LoF variant, so the row is pLoF + pLoF at allele frequency below 0.5%. The counts are the same at every frequency cutoff. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
       "value": {
         "gene": "#/concepts/HGNC:795",
+        "dataset": "gnomAD",
+        "version": "2.1",
+        "individuals": 125748,
+        "alleleFrequencyCutoff": 0.005,
         "consequenceCombination": "pLoF + pLoF",
-        "alleleFrequencyCutoff": "<0.5%",
+        "combinationMatch": "exact",
         "inCis": 4,
         "inTrans": 0,
         "unphased": 1,
-        "individuals": 125748,
         "likelihood": 8e-06
       },
       "specifiedBy": {
