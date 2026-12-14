@@ -14,23 +14,27 @@ whether affected observations can count at all.
 - `phenotypeSpecificity` — how closely the phenotype matches what is expected
   for the MDE: `SPECIFIC`, `CONSISTENT` or `INCONSISTENT`.
 - `testingExtent` — whether the testing that found the VBC covered the genes
-  relevant to the MDE: thorough or limited. With `nonGeneticCauseExcluded`
-  and `additionalVariantOfInterest`, it decides whether other causes are
-  excluded (the `EXCL` case types) or another cause is still possible
-  (`OPEN`).
+  relevant to the MDE: thorough or limited. With `nonGeneticCauseExcluded`,
+  it decides whether other causes are excluded (the `EXCL` case types) or
+  another cause is still possible (`OPEN`).
 - `nonGeneticCauseExcluded` — whether a non-genetic cause of the phenotype was
   ruled out.
 - `zygosity` — how the proband carries the VBC.
 - `secondAllele`, `secondAlleleFound` — under biallelic inheritance, whether a
   second variant was found, whether it is confirmed or assumed to be in trans
   with the VBC, and how it is classified.
-- `additionalVariantOfInterest` — another variant that may bear on the
-  phenotype.
 - `notCountedReason` — why the observation does not count, when it does not.
   A case the curator recorded but did not count keeps its reason rather than
   being dropped, so a reader can see what was set aside and why.
 - `sourceRecords` — the case record and, where a variant's classification was
   taken from another group, that `Statement` record.
+
+Nothing records yet whether another variant could explain the phenotype. SM 4
+Tables 1 and 2 use it: a candidate VUS puts the proband on an `OPEN` case type,
+and a P/LP variant that explains the phenotype sends the case to `CLN_ALT`. The
+`CLN_ALT` route is recorded there, on an `alternativeCauseObservation`; the VUS
+route has no field. A field for these variants, `additionalVariants`, is
+proposed (see [Known gaps](../../../reference/known-gaps.md)).
 
 Cases are curated from published reports and clinical laboratory data. The
 case record holds the individual as collected; the data item holds the

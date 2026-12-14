@@ -42,6 +42,7 @@ is registered.
 |---|---|---|
 | DataItem `value` shapes have no model | Practice set | The 143 DataItem shapes in the bundles were written per variant; there is no model for them in `src/`. About 50 attributes are one-offs (keys shaped for one example, or a second name for something held elsewhere), e.g. tissue names inside pext keys. |
 | Two splice-prediction shapes | Practice set | `splicePredictionRecord` items and SpliceAI prediction results hold the same facts in different shapes. |
+| Other variants of interest | CLN | `affectedCaseObservation` has no field for another variant that could explain the phenotype. SM 4 Tables 1 and 2 put a proband with a candidate VUS on an `OPEN` case type; with no field, `OPEN` can only come from limited testing or a non-genetic cause not excluded. A P/LP variant that explains the phenotype is recorded under `CLN_ALT`. Proposed: `additionalVariants`, listing each variant, its classification and whether it could explain the phenotype. No practice variant needs the VUS route yet. |
 | Cancer hotspot record | CLN | The hotspot rows need a record of the tumour-sample count and significance (proposed `cancerHotspotRecord`); none exists. |
 | Pending lookups | Practice set | 9 bundle values are placeholders awaiting lookup (allele number at the site). |
 | Reasons missing on ND and NA lines | Practice set | Many ND and NA lines have no reason (e.g. all 14 POP_HMZ NA lines, 21 LOC_PHE ND lines, SPL NA lines), so "not eligible" can't be told from "nothing found". |
