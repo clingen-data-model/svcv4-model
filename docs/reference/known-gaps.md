@@ -12,6 +12,43 @@ roadmap with dates.
 
 ## Model gaps
 
+*Reviewed 2026-12-12 against the November 2026 SM review versions, the registry
+(`src/svcv4_model/assessment.py`) and the practice variant set.*
+
+### Code names
+
+Settled 2026-12-14: the registry and the practice-set bundles use the review notebook's
+names (for example `CLN_AFF_MONO_SPEC_EXCL`, `CLN_ALT_SAME_ONE`, `CLN_UAF_DOM_LOW`, one
+`NUL_PRD_INIT` per family), and `validate_bundles.py` checks that every code a bundle uses
+is registered.
+
+| Gap | Area | Notes |
+|---|---|---|
+| Names the sources still differ on | Source material | The manuscript's summary table calls the CLN_ALT rows "Alt Cause (Variant)" and "(Gene)", where SM 4 Table 4 and the codes say same gene and other gene. The SMs write informative points as amounts on `NUL_INF`, `CDS_INF` and `SPL_INF`, with no PLP, VUS and BLB classes, and give the held prediction-plus-function totals and `SPL_PRD_INIT` no code. |
+| `x_INF` class points | PFD | The `x_INF` classes are registered as case types; `NUL_INF`, `CDS_INF` and `SPL_INF` still carry placeholder group parameters rather than per-class points. |
+
+### REG and NCG
+
+| Gap | Area | Notes |
+|---|---|---|
+| REG and NCG families are provisional | PFD | The fourteen codes (`REG`, `REG_PRD_FXN`, `REG_PRD`, `REG_PRD_INIT`, `REG_PRD_EXON_REL`, `REG_FXN`, `REG_INF`, and the same for NCG) are in the registry, all provisional. The manuscript names eight of them; `_PRD_INIT`, `_PRD_EXON_REL` and `_PRD_FXN` are proposed. No practice variant is in a promoter, UTR or RNA gene. |
+| REG and NCG routing | PFD | `PFD_ROUTE_MAP` has no regulatory or non-coding-gene entry, and `PFD_ENTRY_GATES` none of SM 17's gates (region, gene type, coding overlap, splice effect, one gene only, distal-element link). A whole non-coding RNA gene deletion routes to NUL, with no relevance axis. A variant that reaches the coding sequence is scored on its coding path **and** REG, and the higher kept. |
+| REG and NCG data items | PFD | Proposed `regulatoryImpactPrediction` (REG initial points) and `criticalRegion` (NCG initial points) have no model. |
+| REG / NCG held cap | PFD | SM 17 gives the held prediction-plus-function cap as +9.0 in one place and +10.0 in another; its text writes `NUL_PRD_` where the figures say `REG_PRD` / `NCG_PRD`. Raise with the authors. |
+
+### Data shapes
+
+| Gap | Area | Notes |
+|---|---|---|
+| DataItem `value` shapes have no model | Practice set | The 143 DataItem shapes in the bundles were written per variant; there is no model for them in `src/`. About 50 attributes are one-offs (keys shaped for one example, or a second name for something held elsewhere), e.g. tissue names inside pext keys. |
+| Two splice-prediction shapes | Practice set | `splicePredictionRecord` items and SpliceAI prediction results hold the same facts in different shapes. |
+| Cancer hotspot record | CLN | The hotspot rows need a record of the tumour-sample count and significance (proposed `cancerHotspotRecord`); none exists. |
+| Pending lookups | Practice set | 9 bundle values are placeholders awaiting lookup (allele number at the site). |
+| Reasons missing on ND and NA lines | Practice set | Many ND and NA lines have no reason (e.g. all 14 POP_HMZ NA lines, 21 LOC_PHE ND lines, SPL NA lines), so "not eligible" can't be told from "nothing found". |
+| Practice lines to recheck | Practice set | ACVRL1 `MIS_PRD_EXON_REL` scores 0 × 1.0 where the multiplier should be skipped (NA); DYSF `MIS_INF` scores 0.0 on a variant that doesn't qualify (ND); PKP2 is intronic but scored on NUL as well as SPL; RS1 `NUL_INF` counts stops in another exon. |
+
+### Case model
+
 | Gap | Area | Notes |
 |---|---|---|
 | Rule enforcement (`validate_case`) | Case model | Applicability-matrix rules are stored/documented, not enforced at validation time. Deferred since the Case model's initial design (PR #17). |
@@ -30,10 +67,9 @@ roadmap with dates.
 | Gap | Area | Notes |
 |---|---|---|
 | POP scoring computation | POP | POP_FRQ/POP_HMZ evidence *inputs* are now modeled (`PopulationEvidence`); what remains is the point computation (FAF-vs-DAFT fold-change and the POP_HMZ tally — deferred with the other rule/method enforcement) plus the DAFT binning lookup grids and pathogenic-variants list, not yet modeled structurally. See [Rules as documented: POP](rules/pop.md). |
-| Full PFD modeling | PFD | The four shared sub-modules (SM 7/18/19/20), the variant-agnostic scaffold (`PfdCodeAssessment`), the **complete Missense workflow** (`MissenseAminoAcidAssessment`, `MissenseSpliceAssessment`, `MissenseAssessment`), the **Nonsense workflow** (`NonsenseAssessment`, three branches), the **Frameshift workflow** (`FrameshiftAssessment`, five branches → `NUL_`/`CDS_`), the **In-Frame InDel workflow** (`InframeIndelAssessment`, two branches → `CDS_`), the **Canonical Splice workflow** (`CanonicalSpliceAssessment`, five color paths → `SPL_`), the **Intronic & Synonymous workflow** (`IntronicSynonymousAssessment`, five splice paths → `SPL_`, reusing the shared `Splice*` vocabulary), the **Exon Deletion workflow** (`ExonDeletionAssessment`, six branches → `NUL_`/`CDS_`), the **Exon Duplication/Gain workflow** (`ExonDuplicationAssessment`, six scored branches + whole-gene NA → `NUL_`/`CDS_`), the **Start-Lost workflow** (`StartLostAssessment`, three branches → `NUL_`/`CDS_`), and the **Stop-Lost workflow** (`StopLostAssessment`, two branches → `NUL_`/`CDS_`) are now modeled (inputs only). This completes every variant-type workflow the Working Group has released (Non-Coding, SM 17, is not yet released). What remains: the multiplier/scoring computation. See [Rules as documented: PFD](rules/pfd.md) and the [variant-type pathways](../explore/pathways/index.md). |
+| Full PFD modeling | PFD | The four shared sub-modules (SM 7/18/19/20), the variant-agnostic scaffold (`PfdCodeAssessment`), the **complete Missense workflow** (`MissenseAminoAcidAssessment`, `MissenseSpliceAssessment`, `MissenseAssessment`), the **Nonsense workflow** (`NonsenseAssessment`, three branches), the **Frameshift workflow** (`FrameshiftAssessment`, five branches → `NUL_`/`CDS_`), the **In-Frame InDel workflow** (`InframeIndelAssessment`, two branches → `CDS_`), the **Canonical Splice workflow** (`CanonicalSpliceAssessment`, five color paths → `SPL_`), the **Intronic & Synonymous workflow** (`IntronicSynonymousAssessment`, five splice paths → `SPL_`, reusing the shared `Splice*` vocabulary), the **Exon Deletion workflow** (`ExonDeletionAssessment`, six branches → `NUL_`/`CDS_`), the **Exon Duplication/Gain workflow** (`ExonDuplicationAssessment`, six scored branches + whole-gene NA → `NUL_`/`CDS_`), the **Start-Lost workflow** (`StartLostAssessment`, three branches → `NUL_`/`CDS_`), and the **Stop-Lost workflow** (`StopLostAssessment`, two branches → `NUL_`/`CDS_`) are now modeled (inputs only). SM 17 (non-coding variants: REG and NCG) arrived with the November 2026 review versions and is not yet modeled; see Model gaps. What remains: the multiplier/scoring computation. See [Rules as documented: PFD](rules/pfd.md) and the [variant-type pathways](../explore/pathways/index.md). |
 | Workflow decision-tree diagrams | Documentation assets | The official "Workflow Images" Drive folder (linked from the SVCv4 Pilot Launch announcement) is currently empty. Dozens of named figures are referenced throughout the supplements (missense/nonsense/frameshift/splice flow diagrams, the DAFT derivation diagrams, etc.) — need to follow up with the SVCv4 Working Group (Alicia Byrne / Steven Harrison) for official, releasable versions before embedding any. |
 | Practice-variant targets differ from cell scores | Practice Variant Set | For some practice variants, the illustrative target scores in the source material differ from the cell scores the documented rules give. The notes that reconciled the two lived on the scoring-map pages and were retired with them. Open. |
-| SM 17 (Non-Coding Variants) not yet released | Source material | The 20 currently-available SVCv4 Supplementary Materials (SM 1–16, 18–21) have been read into this project's working understanding and are linked from [Spec coverage](spec-alignment.md). SM 17 (Non-Coding Variants) is the one not yet released — the Working Group has deferred it; the manuscript flags that section as an unwritten placeholder. |
 
 ## Working Group follow-ups (suspected source issues)
 

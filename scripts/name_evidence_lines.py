@@ -2,7 +2,7 @@
 
 Each line with a ``scoreOfEvidenceProvided`` gets (or has refreshed) a ``name``:
 the method code followed by the score in parentheses, e.g.
-``CLN_AFF_MONO_CONS_THOR(0.5)``. The code is ``specifiedBy.name``; the score is
+``CLN_AFF_MONO_CONS_EXCL(0.5)``. The code is ``specifiedBy.name``; the score is
 the number's own JSON text (``4.0``, ``-1.0``). The name is a label; the score
 and direction carry the result. It sits right after ``"type": "EvidenceLine"``.
 A scored line carries no ``evidenceOutcome``, so any is removed. ND / NA lines

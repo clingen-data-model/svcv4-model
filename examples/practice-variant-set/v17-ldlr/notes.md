@@ -28,7 +28,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_FRQ](#l-POP) | [POP](#l-POP) | range_lookup | 0.0 points | alleleFrequency, daft |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +5.0 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +5.0 points |  |
-| [CLN_AFF_MONO_SPEC_THOR](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +2.0 points | affectedCaseObservation ×2 |
+| [CLN_AFF_MONO_SPEC_EXCL](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +2.0 points | affectedCaseObservation ×2 |
 | [CLN_AFF_BIAL_RARE_CTP](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +3.0 points | affectedCaseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | +2.0 points |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | +2.0 points | locusPhenotypeSpecificity |
@@ -230,7 +230,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | What | Older fixture | This draft |
 |----|----|----|
 | Class and total | Pathogenic (illustrative), no total | Pathogenic, +13.0 |
-| [CLN_AFF](#l-CLN) | Probands 1 and 2, monoallelic | +5.0: probands 1 and 2 at +1.0 each (CLN_AFF_MONO_SPEC_THOR), proband 3 at +3.0 (CLN_AFF_BIAL_RARE_CTP) |
+| [CLN_AFF](#l-CLN) | Probands 1 and 2, monoallelic | +5.0: probands 1 and 2 at +1.0 each (CLN_AFF_MONO_SPEC_EXCL), proband 3 at +3.0 (CLN_AFF_BIAL_RARE_CTP) |
 | LOC_PHE, LOC_SEG | Not encoded | +2.0 for a yield of about 60%; LOC_SEG ND |
 | [SPL](#l-SPL) | SPL as one line | +6.0: SPL_PRD +3.0 (initial +3.0 × 1.0) and SPL_SPA +3.0; SPL_FXN and SPL_INF ND |
 | DAFT inputs | Allelic 0.05, locus 0.80 (PVS tab) | Allelic 0.06, locus 0.60 (SM 24); POP_FRQ 0.0 either way |
@@ -240,11 +240,11 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **CLN_AFF tree shape (affects HNF4A).** LDLR is the first page with monoallelic and biallelic probands together. Following the Evidence Code Mapping tab, CLN_AFF holds the case types directly, as on HNF4A. Settled: the cells sit directly under CLN_AFF, and the monoallelic or biallelic split (SM 4 Tables 1 and 2) is part of the rule, not a code, so neither page gains a subtotal line.
+- **CLN_AFF tree shape (affects HNF4A).** LDLR is the first page with monoallelic and biallelic probands together. Following the Evidence Code Mapping tab, CLN_AFF holds the case types directly, as on HNF4A. The assessment registry does the same.
 - faf for an absent or singleton variant (affects HNF4A).\*\* At AC 1 gnomAD gives no FAF, so LDLR's alleleFrequency has no faf. HNF4A's absent variant has faf 0.0, which gnomAD does not report either. Leave faf out on HNF4A too?
 - Testing coverage (affects HNF4A).\*\* The LDLR cases record coversAllGenesRelevantToMde TRUE, which is what backs testingExtent THOROUGH. The HNF4A case has only the panel name. Add the field there?
 - establishedPathogenicInExon (affects HNF4A).\*\* HNF4A's transcriptRelevance sets it true from the VCEP's exon 4 variants. SM 24 does not use it for LDLR, so it is left out here, although the FH VCEP has P and LP missense variants at codon 406 in exon 9. Is the field an input to the exon-relevance matrix when the tier is All, or only when it is Most or Few?
-- Leaf codes.\*\* The registry names the SPL initial-points spectra SPL_PRD_INIT_SPLICE and SPL_PRD_INIT_MECH_IMP, as it names NUL_PRD_INIT_PROT_IMP for NUL. Both pages follow the mapping tab, which uses SPL_PRD_INIT and NUL_PRD_INIT. Which is the leaf code?
+- Leaf codes.\*\* Both pages follow the mapping tab, which uses SPL_PRD_INIT and NUL_PRD_INIT, the leaf codes the registry also uses.
 - Circularity of the VBC's own VCEP classification.\*\* The FH VCEP classified the VBC Likely Pathogenic (SCV001960923.1, evaluated 2021-10-08), applying PM3 for a compound heterozygote with c.760C\>T and LDLc 18.21 mmol/l, which is 704 mg/dl: proband 3, from Du et al. 2016 (PMID 28028493). Its PS3_Moderate reads PMID 19371225 as patient lymphocyte RNA with 25-45% mutant mRNA. The SCV is left out of the evidence, as on HNF4A.
 - Case citations.\*\* Proband 3's reportedIn is PMID 28028493, inferred from the match with Du et al. 2016's patient F3; SM 24 and the PVS tab cite no case reports. Probands 1 and 2 keep the \[case report\] placeholder: the VCEP's PP4 and PS4 count 2 index cases, one from the PathWest Cardiovascular Genetics Laboratory (unpublished) and one in PMID 28028493 (perhaps F3 again), so neither maps to a paper. Leave them as placeholders, drop reportedIn, or treat SM 24's probands 1 and 2 as stipulated for the exercise?
 - Second allele circularity.\*\* The VCEP's Pathogenic classification of c.760C\>T (SCV002568017.1) also applies PM3 from the same proband, with the VBC as the other allele. Without PM3 it still has PVS1, PM2 and PP4, which make it Pathogenic, so circularityChecked would hold. secondAllele has no circularityChecked field; should it have one, as informativeVariant does?

@@ -28,7 +28,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_FRQ](#l-POP) | [POP](#l-POP) | range_lookup | 0.0 points | alleleFrequency, daft |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +4.5 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +0.5 points |  |
-| [CLN_AFF_MONO_CONS_THOR](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
+| [CLN_AFF_MONO_CONS_EXCL](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
 | [CLN_DNV](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +4.0 points |  |
 | [CLN_DNV_CONS_CONF](#l-CLN) | [CLN_DNV](#l-CLN) | count_times_points | +4.0 points | deNovoCaseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | no data |  |
@@ -206,7 +206,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: NUL_PRD_EXON_REL × 0.25 (SM 18), CLN_DNV_CONS_CONF +4.0 (SM 4 Table 3), CLN_AFF_MONO_CONS_THOR +0.5 (SM 4 Table 1) and the binned DAFT (SM 3). The total is exactly +6.0, the Likely pathogenic threshold, so a quarter point down on any line makes it VUS-High.
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: NUL_PRD_EXON_REL × 0.25 (SM 18), CLN_DNV_CONS_CONF +4.0 (SM 4 Table 3), CLN_AFF_MONO_CONS_EXCL +0.5 (SM 4 Table 1) and the binned DAFT (SM 3). The total is exactly +6.0, the Likely pathogenic threshold, so a quarter point down on any line makes it VUS-High.
 - Suspected × All (affects ACTC1).\*\* SM 18 keeps a quarter of the initial points when LoF is Suspected, and its text gives Suspected with the exon in all transcripts as its example of × 0.25. The repo's config and apply_sm18_multiplier agree (0.25 × 1.0). So NUL_PRD is +6.0 × 0.25 = +1.5. This is the reading ACTC1's question offered as an alternative to × 0.0. If the mechanism were Uncertain, NUL would be 0.0 and the total +4.5 (VUS-High); if Likely, +3.0 and +7.5 (Likely pathogenic).
 - Suspected × Most (affects every later page).\*\* Not used here, but the repo has moved: apply_sm18_multiplier now takes the plain product for Suspected × Most (0.125), citing the October 2026 draft, where the earlier project note assumed 0.25. Which does the November review version's Figure 1 show? The figure is an image, so it could not be checked here.
 - Does a Suspected mechanism reduce the de novo points?\*\* SM 4 limits de novo points, in general, to variants that could well cause the MDE and that sit in exons of relevant transcripts. It asks for a reduction by the SM 18 table only for exons without evidence that they are needed, and Table 3's header reduces points only for an exon in Most transcripts. Exon 4 is in All, so this page gives the full +4.0. If the SM 18 Suspected fraction were applied to CLN_DNV as well, it would be +1.0 and the total +3.0 (VUS-Mid). SM 4 Table 1 has no mechanism caveat at all, so CLN_AFF keeps +0.5 either way.

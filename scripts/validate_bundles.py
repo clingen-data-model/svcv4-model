@@ -16,7 +16,7 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
    ``SVCv4`` whose code is the ``specifiedBy.name`` of exactly one of its child
    lines, the family it selected, and its score equals that child's. Every other
    scored line carries no ``evidenceOutcome``. A scored line's ``name`` is
-   ``CODE(score)``, the score as its JSON text (``CLN_AFF_MONO_CONS_THOR(0.5)``).
+   ``CODE(score)``, the score as its JSON text (``CLN_AFF_MONO_CONS_EXCL(0.5)``).
    A line with no score carries an ``evidenceOutcome`` coded ``ND`` or ``NA`` in
    ``SVCv4``, and no ``name``. No line carries a ``svcv4Contributing`` extension
    (dropped 2026-12-09; the selection is the ``select_one`` line's outcome).
@@ -29,6 +29,8 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
    ``excludedDiagnoses``; a ``variantCooccurrenceRecord`` holds the one gnomAD row a
    line used, with ``combinationMatch`` saying whether it is the exact pairing or the
    next most permissive one (SM 4).
+7. Codes: every ``specifiedBy`` on a line is a registered code (``RULESETS``), and
+   its ``name`` is that code.
 
 Upstream schemas are read from ``$GKS_SCHEMA_DIR`` (default: the vendored copy in
 ``schemas/vendor/gks``, va-spec tag 1.1.0).
@@ -62,6 +64,7 @@ from referencing import Registry, Resource
 
 from svcv4_model.assessment import (
     PFD_ROUTE_MAP,
+    RULESETS,
     VARIANT_CONSEQUENCE_CORE_FIELDS,
     required_gates,
 )
@@ -320,7 +323,21 @@ def check_record_shapes(bundle: dict, errors: list[str]) -> None:
         if kind == "variantCooccurrenceRecord":
             match = (rec.get("value") or {}).get("combinationMatch")
             if match not in COMBINATION_MATCH:
-                errors.append(f"{at}: combinationMatch {match!r} not in {sorted(COMBINATION_MATCH)}")
+                errors.append(
+                    f"{at}: combinationMatch {match!r} not in {sorted(COMBINATION_MATCH)}"
+                )
+
+
+def check_codes(line: dict, path: str, errors: list[str]) -> None:
+    sb = line.get("specifiedBy") or {}
+    rid = sb.get("id")
+    if rid not in RULESETS:
+        errors.append(f"{path}: specifiedBy {rid!r} is not a registered code")
+    elif sb.get("name") != RULESETS[rid].code:
+        errors.append(f"{path}: specifiedBy name {sb.get('name')!r} != code {RULESETS[rid].code!r}")
+    for i, item in enumerate(line.get("hasEvidenceItems", [])):
+        if isinstance(item, dict) and item.get("type") == "EvidenceLine":
+            check_codes(item, f"{path}/hasEvidenceItems/{i}", errors)
 
 
 def validate(
@@ -378,6 +395,7 @@ def validate(
         st2["proposition"].pop("transcriptQualifier", None)
         schema_check(st2, f"#/classification/{sid}", "Statement")
         check_scores(st, f"#/classification/{sid}", errors, notes)
+        check_codes(st, f"#/classification/{sid}", errors)
         check_routing(
             st,
             f"#/classification/{sid}",

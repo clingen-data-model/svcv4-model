@@ -56,7 +56,7 @@ lines. For example:
 
 - [`proteinConsequencePrediction`](../../explore/blocks/data-items/proteinConsequencePrediction.md),
   the predicted effect on the protein, read by codes such as
-  [`NUL_PRD_INIT_PROT_IMP`](../../explore/codes/NUL_PRD_INIT_PROT_IMP.md);
+  [`NUL_PRD_INIT`](../../explore/codes/NUL_PRD_INIT.md);
 - [`transcriptRelevance`](../../explore/blocks/data-items/transcriptRelevance.md),
   whether the affected exon is relevant to the disease, read by codes such as
   [`NUL_PRD_EXON_REL`](../../explore/codes/NUL_PRD_EXON_REL.md).

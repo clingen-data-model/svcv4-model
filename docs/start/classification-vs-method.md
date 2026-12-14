@@ -33,7 +33,7 @@ Every evidence line, and the `Statement` at the top, carries a `specifiedBy`
 |---|---|---|
 | `id` | the method id, `svcv4:<CODE>:4.0` | `svcv4:CLN_AFF:4.0` |
 | `name` | the code | `CLN_AFF` |
-| `description` | a readable name | Affected proband |
+| `description` | a readable name | Affected, Unrelated Observations |
 | `methodType` | the pattern the rule follows (the names are not yet settled) | shown on each code page |
 
 The Classification Model **names** a method; the Method Model **defines** what
@@ -45,7 +45,7 @@ documented.
 A line that carries no score is coded instead: **ND** (no data) or **NA** (not
 applicable), as an `evidenceOutcome` in the `SVCv4` coding system. A scored
 line carries no `evidenceOutcome`. Its `name` is its code with its score, such
-as `CLN_AFF_MONO_CONS_THOR(0.5)`; it is a label, and the score and direction
+as `CLN_AFF_MONO_CONS_EXCL(0.5)`; it is a label, and the score and direction
 carry the result.
 
 ## The data flow

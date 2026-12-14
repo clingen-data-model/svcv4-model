@@ -16,9 +16,8 @@ is recorded once for the VBC and read by more than one code:
 - `functionalRoleEstablished` — whether the region's role in the protein's
   function is well established, not only inferred from conservation.
 - `mechanismEvidence` — the evidence that altering this region fits the
-  disease's molecular mechanism, read by the molecular mechanism codes
-  (`NUL_PRD_INIT_MECH_IMP`, `CDS_PRD_INIT_MECH_IMP`,
-  `SPL_PRD_INIT_MECH_IMP`).
+  disease's molecular mechanism, read with the initial points
+  (`CDS_PRD_INIT`, `SPL_PRD_INIT`) when a critical region sets them.
 - `sourceRecords` — the `Statement` records of pathogenic variants in the
   region that support the determination.
 

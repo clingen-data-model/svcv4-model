@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 91,
+  "nodeCount": 135,
   "specification": "svcv4:4.0",
   "tree": {
     "children": [
@@ -30,7 +30,7 @@
                 "group": "initial",
                 "id": "svcv4:POP_FRQ:4.0",
                 "kind": "leaf",
-                "label": "Population allele frequency",
+                "label": "Population Frequency",
                 "methodType": "population-frequency-assessment",
                 "outputKind": "points",
                 "parent": "POP",
@@ -71,7 +71,7 @@
                 "group": "initial",
                 "id": "svcv4:POP_HMZ:4.0",
                 "kind": "leaf",
-                "label": "Homozygote/hemizygote burden",
+                "label": "Population Observations of Homozygotes/Hemizygotes",
                 "methodType": "population-observation-homo-hemizygote-assessment",
                 "outputKind": "points",
                 "parent": "POP",
@@ -99,7 +99,7 @@
                 "children": [
                   {
                     "children": [],
-                    "code": "CLN_AFF_MONO_SPEC_THOR",
+                    "code": "CLN_AFF_MONO_SPEC_EXCL",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -115,11 +115,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Monoallelic: specific phenotype, thorough testing",
+                    "description": "Monoallelic: specific phenotype, other causes excluded",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0",
+                    "id": "svcv4:CLN_AFF_MONO_SPEC_EXCL:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Mono Spec Thor",
+                    "label": "Monoallelic: specific phenotype, other causes excluded",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -128,7 +128,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_MONO_SPEC_LIM",
+                    "code": "CLN_AFF_MONO_SPEC_OPEN",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -144,11 +144,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Monoallelic: specific phenotype, limited testing",
+                    "description": "Monoallelic: specific phenotype, another cause still possible",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_MONO_SPEC_LIM:4.0",
+                    "id": "svcv4:CLN_AFF_MONO_SPEC_OPEN:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Mono Spec Lim",
+                    "label": "Monoallelic: specific phenotype, another cause still possible",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -157,7 +157,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_MONO_CONS_THOR",
+                    "code": "CLN_AFF_MONO_CONS_EXCL",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -173,11 +173,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Monoallelic: consistent phenotype, thorough testing",
+                    "description": "Monoallelic: consistent phenotype, other causes excluded",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_MONO_CONS_THOR:4.0",
+                    "id": "svcv4:CLN_AFF_MONO_CONS_EXCL:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Mono Cons Thor",
+                    "label": "Monoallelic: consistent phenotype, other causes excluded",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -186,7 +186,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_MONO_CONS_LIM",
+                    "code": "CLN_AFF_MONO_CONS_OPEN",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -202,11 +202,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Monoallelic: consistent phenotype, limited testing",
+                    "description": "Monoallelic: consistent phenotype, another cause still possible",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_MONO_CONS_LIM:4.0",
+                    "id": "svcv4:CLN_AFF_MONO_CONS_OPEN:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Mono Cons Lim",
+                    "label": "Monoallelic: consistent phenotype, another cause still possible",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -215,7 +215,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_MONO_ALT",
+                    "code": "CLN_AFF_MONO_HOT_MANY",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -231,11 +231,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Monoallelic: an additional P/LP variant explains the phenotype",
+                    "description": "Monoallelic: cancer hotspot, reported many times",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_MONO_ALT:4.0",
+                    "id": "svcv4:CLN_AFF_MONO_HOT_MANY:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Mono Alt",
+                    "label": "Monoallelic: cancer hotspot, reported 10 or more times",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -244,7 +244,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_MONO_UAF",
+                    "code": "CLN_AFF_MONO_HOT_FEW",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -260,11 +260,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Monoallelic: phenotype not consistent with the MDE",
+                    "description": "Monoallelic: cancer hotspot, reported a few times",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_MONO_UAF:4.0",
+                    "id": "svcv4:CLN_AFF_MONO_HOT_FEW:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Mono Uaf",
+                    "label": "Monoallelic: cancer hotspot, reported 2 to 9 times",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -289,40 +289,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with P/LP",
+                    "description": "Biallelic: other causes excluded, rare genotype, confirmed in trans with P/LP",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_RARE_CTP:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Bial Rare Ctp",
-                    "methodType": "case-count-grouping-assessment",
-                    "outputKind": "points",
-                    "parent": "CLN_AFF",
-                    "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "CLN_AFF_BIAL_RARE_CTV",
-                    "dataItems": [
-                      {
-                        "example": "the field that places a case in its cell",
-                        "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
-                        "role": "input"
-                      },
-                      {
-                        "example": "n unrelated cases/observations in this group",
-                        "key": "count",
-                        "path": "affectedCaseObservation.case",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Biallelic: thorough testing, rare co-occurrence likelihood, confirmed in trans with a VUS",
-                    "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_RARE_CTV:4.0",
-                    "kind": "leaf",
-                    "label": "Cln Aff Bial Rare Ctv",
+                    "label": "Biallelic: other causes excluded, genotype likelihood 0.0001 or less, confirmed in trans with P/LP",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -347,11 +318,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: thorough testing, rare co-occurrence likelihood, assumed in trans with P/LP",
+                    "description": "Biallelic: other causes excluded, rare genotype, assumed in trans with P/LP",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_RARE_ATP:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Bial Rare Atp",
+                    "label": "Biallelic: other causes excluded, genotype likelihood 0.0001 or less, assumed in trans with P/LP",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -360,7 +331,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_BIAL_INCP_CTP",
+                    "code": "CLN_AFF_BIAL_RARE_CTV",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -376,98 +347,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: incomplete testing, confirmed in trans with P/LP",
+                    "description": "Biallelic: other causes excluded, rare genotype, confirmed in trans with a VUS",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_INCP_CTP:4.0",
+                    "id": "svcv4:CLN_AFF_BIAL_RARE_CTV:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Bial Incp Ctp",
-                    "methodType": "case-count-grouping-assessment",
-                    "outputKind": "points",
-                    "parent": "CLN_AFF",
-                    "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "CLN_AFF_BIAL_INCP_CTV",
-                    "dataItems": [
-                      {
-                        "example": "the field that places a case in its cell",
-                        "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
-                        "role": "input"
-                      },
-                      {
-                        "example": "n unrelated cases/observations in this group",
-                        "key": "count",
-                        "path": "affectedCaseObservation.case",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Biallelic: incomplete testing, confirmed in trans with a VUS",
-                    "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_INCP_CTV:4.0",
-                    "kind": "leaf",
-                    "label": "Cln Aff Bial Incp Ctv",
-                    "methodType": "case-count-grouping-assessment",
-                    "outputKind": "points",
-                    "parent": "CLN_AFF",
-                    "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "CLN_AFF_BIAL_INCP_ATP",
-                    "dataItems": [
-                      {
-                        "example": "the field that places a case in its cell",
-                        "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
-                        "role": "input"
-                      },
-                      {
-                        "example": "n unrelated cases/observations in this group",
-                        "key": "count",
-                        "path": "affectedCaseObservation.case",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Biallelic: incomplete testing, assumed in trans with P/LP",
-                    "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_INCP_ATP:4.0",
-                    "kind": "leaf",
-                    "label": "Cln Aff Bial Incp Atp",
-                    "methodType": "case-count-grouping-assessment",
-                    "outputKind": "points",
-                    "parent": "CLN_AFF",
-                    "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "CLN_AFF_BIAL_INCP_HOM",
-                    "dataItems": [
-                      {
-                        "example": "the field that places a case in its cell",
-                        "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
-                        "role": "input"
-                      },
-                      {
-                        "example": "n unrelated cases/observations in this group",
-                        "key": "count",
-                        "path": "affectedCaseObservation.case",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Biallelic: homozygous VBC, incomplete testing",
-                    "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_INCP_HOM:4.0",
-                    "kind": "leaf",
-                    "label": "Cln Aff Bial Incp Hom",
+                    "label": "Biallelic: other causes excluded, genotype likelihood 0.0001 or less, confirmed in trans with a VUS",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -492,40 +376,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: thorough testing, uncommon co-occurrence likelihood, confirmed in trans with P/LP",
+                    "description": "Biallelic: other causes excluded, uncommon genotype, confirmed in trans with P/LP",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_UNCM_CTP:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Bial Uncm Ctp",
-                    "methodType": "case-count-grouping-assessment",
-                    "outputKind": "points",
-                    "parent": "CLN_AFF",
-                    "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
-                  },
-                  {
-                    "children": [],
-                    "code": "CLN_AFF_BIAL_UNCM_CTV",
-                    "dataItems": [
-                      {
-                        "example": "the field that places a case in its cell",
-                        "key": "case_group",
-                        "path": "affectedCaseObservation.phenotypeSpecificity",
-                        "role": "input"
-                      },
-                      {
-                        "example": "n unrelated cases/observations in this group",
-                        "key": "count",
-                        "path": "affectedCaseObservation.case",
-                        "role": "input"
-                      }
-                    ],
-                    "depth": 4,
-                    "description": "Biallelic: thorough testing, uncommon co-occurrence likelihood, confirmed in trans with a VUS",
-                    "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_UNCM_CTV:4.0",
-                    "kind": "leaf",
-                    "label": "Cln Aff Bial Uncm Ctv",
+                    "label": "Biallelic: other causes excluded, genotype likelihood above 0.0001 to 0.01, confirmed in trans with P/LP",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -550,11 +405,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: thorough testing, uncommon co-occurrence likelihood, assumed in trans with P/LP",
+                    "description": "Biallelic: other causes excluded, uncommon genotype, assumed in trans with P/LP",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_UNCM_ATP:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Bial Uncm Atp",
+                    "label": "Biallelic: other causes excluded, genotype likelihood above 0.0001 to 0.01, assumed in trans with P/LP",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -563,7 +418,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_BIAL_THOR_HOM",
+                    "code": "CLN_AFF_BIAL_UNCM_CTV",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -579,11 +434,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: homozygous VBC, thorough testing",
+                    "description": "Biallelic: other causes excluded, uncommon genotype, confirmed in trans with a VUS",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_THOR_HOM:4.0",
+                    "id": "svcv4:CLN_AFF_BIAL_UNCM_CTV:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Bial Thor Hom",
+                    "label": "Biallelic: other causes excluded, genotype likelihood above 0.0001 to 0.01, confirmed in trans with a VUS",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -592,7 +447,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_BIAL_ALT",
+                    "code": "CLN_AFF_BIAL_OPEN_CTP",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -608,11 +463,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: a P/LP variant in a different gene explains the phenotype",
+                    "description": "Biallelic: another cause still possible, confirmed in trans with P/LP",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_ALT:4.0",
+                    "id": "svcv4:CLN_AFF_BIAL_OPEN_CTP:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Bial Alt",
+                    "label": "Biallelic: another cause still possible, confirmed in trans with P/LP",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -621,7 +476,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_BIAL_UAF",
+                    "code": "CLN_AFF_BIAL_OPEN_ATP",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -637,11 +492,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: phenotype not consistent with the MDE",
+                    "description": "Biallelic: another cause still possible, assumed in trans with P/LP",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_UAF:4.0",
+                    "id": "svcv4:CLN_AFF_BIAL_OPEN_ATP:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Bial Uaf",
+                    "label": "Biallelic: another cause still possible, assumed in trans with P/LP",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -650,7 +505,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_AFF_BIAL_NON",
+                    "code": "CLN_AFF_BIAL_OPEN_CTV",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -666,11 +521,127 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: heterozygous VBC with no valid in-trans second variant",
+                    "description": "Biallelic: another cause still possible, confirmed in trans with a VUS",
                     "group": "initial",
-                    "id": "svcv4:CLN_AFF_BIAL_NON:4.0",
+                    "id": "svcv4:CLN_AFF_BIAL_OPEN_CTV:4.0",
                     "kind": "leaf",
-                    "label": "Cln Aff Bial Non",
+                    "label": "Biallelic: another cause still possible, confirmed in trans with a VUS",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_EXCL_HOM",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: other causes excluded, homozygous",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_EXCL_HOM:4.0",
+                    "kind": "leaf",
+                    "label": "Biallelic: other causes excluded, homozygous",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_OPEN_HOM",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: another cause still possible, homozygous",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_OPEN_HOM:4.0",
+                    "kind": "leaf",
+                    "label": "Biallelic: another cause still possible, homozygous",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_EXCL_NON",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: other causes excluded, no second variant counted",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_EXCL_NON:4.0",
+                    "kind": "leaf",
+                    "label": "Biallelic: other causes excluded, no second variant counted",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_AFF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_AFF_BIAL_OPEN_NON",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "affectedCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Biallelic: another cause still possible, no second variant counted",
+                    "group": "initial",
+                    "id": "svcv4:CLN_AFF_BIAL_OPEN_NON:4.0",
+                    "kind": "leaf",
+                    "label": "Biallelic: another cause still possible, no second variant counted",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_AFF",
@@ -698,7 +669,7 @@
                 "group": "rollup",
                 "id": "svcv4:CLN_AFF:4.0",
                 "kind": "combining",
-                "label": "Affected proband",
+                "label": "Affected, Unrelated Observations",
                 "methodType": "affected-observation-assessment",
                 "outputKind": "points",
                 "parent": "CLN",
@@ -709,7 +680,7 @@
                 "children": [
                   {
                     "children": [],
-                    "code": "CLN_UAF_FULL_HIGH",
+                    "code": "CLN_UAF_DOM_NEAR",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -731,11 +702,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: high age-matched penetrance; dominant, homozygous or hemizygous, or in trans with P",
+                    "description": "Unaffected: dominant, heterozygous, near-complete age-matched penetrance",
                     "group": "initial",
-                    "id": "svcv4:CLN_UAF_FULL_HIGH:4.0",
+                    "id": "svcv4:CLN_UAF_DOM_NEAR:4.0",
                     "kind": "leaf",
-                    "label": "Cln Uaf Full High",
+                    "label": "Unaffected: dominant, heterozygous, near 100% age-matched penetrance",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -744,7 +715,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_UAF_FULL_NEAR",
+                    "code": "CLN_UAF_DOM_HIGH",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -766,11 +737,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: near-complete age-matched penetrance; dominant, homozygous or hemizygous, or in trans with P",
+                    "description": "Unaffected: dominant, heterozygous, high age-matched penetrance",
                     "group": "initial",
-                    "id": "svcv4:CLN_UAF_FULL_NEAR:4.0",
+                    "id": "svcv4:CLN_UAF_DOM_HIGH:4.0",
                     "kind": "leaf",
-                    "label": "Cln Uaf Full Near",
+                    "label": "Unaffected: dominant, heterozygous, 80 to 100% age-matched penetrance",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -779,7 +750,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_UAF_LOW",
+                    "code": "CLN_UAF_DOM_LOW",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -801,11 +772,326 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: low or unknown age-matched penetrance",
+                    "description": "Unaffected: dominant, heterozygous, low age-matched penetrance",
                     "group": "initial",
-                    "id": "svcv4:CLN_UAF_LOW:4.0",
+                    "id": "svcv4:CLN_UAF_DOM_LOW:4.0",
                     "kind": "leaf",
-                    "label": "Cln Uaf Low",
+                    "label": "Unaffected: dominant, heterozygous, under 80% age-matched penetrance",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_UAF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_UAF_HOM_NEAR",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Unaffected: recessive or X-linked, homozygous or hemizygous, near-complete age-matched penetrance",
+                    "group": "initial",
+                    "id": "svcv4:CLN_UAF_HOM_NEAR:4.0",
+                    "kind": "leaf",
+                    "label": "Unaffected: recessive or X-linked, homozygous or hemizygous, near 100% age-matched penetrance",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_UAF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_UAF_HOM_HIGH",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Unaffected: recessive or X-linked, homozygous or hemizygous, high age-matched penetrance",
+                    "group": "initial",
+                    "id": "svcv4:CLN_UAF_HOM_HIGH:4.0",
+                    "kind": "leaf",
+                    "label": "Unaffected: recessive or X-linked, homozygous or hemizygous, 80 to 100% age-matched penetrance",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_UAF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_UAF_HOM_LOW",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Unaffected: recessive or X-linked, homozygous or hemizygous, low age-matched penetrance",
+                    "group": "initial",
+                    "id": "svcv4:CLN_UAF_HOM_LOW:4.0",
+                    "kind": "leaf",
+                    "label": "Unaffected: recessive or X-linked, homozygous or hemizygous, under 80% age-matched penetrance",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_UAF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_UAF_TRANSP_NEAR",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, near-complete age-matched penetrance",
+                    "group": "initial",
+                    "id": "svcv4:CLN_UAF_TRANSP_NEAR:4.0",
+                    "kind": "leaf",
+                    "label": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, near 100% age-matched penetrance",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_UAF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_UAF_TRANSP_HIGH",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, high age-matched penetrance",
+                    "group": "initial",
+                    "id": "svcv4:CLN_UAF_TRANSP_HIGH:4.0",
+                    "kind": "leaf",
+                    "label": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, 80 to 100% age-matched penetrance",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_UAF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_UAF_TRANSP_LOW",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, low age-matched penetrance",
+                    "group": "initial",
+                    "id": "svcv4:CLN_UAF_TRANSP_LOW:4.0",
+                    "kind": "leaf",
+                    "label": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, under 80% age-matched penetrance",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_UAF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_UAF_TRANSLP_NEAR",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, near-complete age-matched penetrance",
+                    "group": "initial",
+                    "id": "svcv4:CLN_UAF_TRANSLP_NEAR:4.0",
+                    "kind": "leaf",
+                    "label": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, near 100% age-matched penetrance",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_UAF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_UAF_TRANSLP_HIGH",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, high age-matched penetrance",
+                    "group": "initial",
+                    "id": "svcv4:CLN_UAF_TRANSLP_HIGH:4.0",
+                    "kind": "leaf",
+                    "label": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, 80 to 100% age-matched penetrance",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_UAF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_UAF_TRANSLP_LOW",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "unaffectedIndividualObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "unaffectedIndividualObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, low age-matched penetrance",
+                    "group": "initial",
+                    "id": "svcv4:CLN_UAF_TRANSLP_LOW:4.0",
+                    "kind": "leaf",
+                    "label": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, under 80% age-matched penetrance",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -836,11 +1122,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: recessive or X-linked, heterozygous, no confirmed-trans P/LP variant",
+                    "description": "Unaffected: recessive or X-linked, heterozygous, no P/LP confirmed in trans",
                     "group": "initial",
                     "id": "svcv4:CLN_UAF_NON:4.0",
                     "kind": "leaf",
-                    "label": "Cln Uaf Non",
+                    "label": "Unaffected: recessive or X-linked, heterozygous, no P/LP confirmed in trans",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -855,7 +1141,7 @@
                 "group": "rollup",
                 "id": "svcv4:CLN_UAF:4.0",
                 "kind": "combining",
-                "label": "Unaffected carrier",
+                "label": "Unaffected Observations",
                 "methodType": "unaffected-observation-assessment",
                 "outputKind": "points",
                 "parent": "CLN",
@@ -866,7 +1152,7 @@
                 "children": [
                   {
                     "children": [],
-                    "code": "CLN_ALTV_ONE",
+                    "code": "CLN_ALT_SAME_BOTH",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -894,11 +1180,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Same gene: alternative cause; phenotype not more severe than expected",
+                    "description": "Alternate cause in the same gene; both variants contribute",
                     "group": "initial",
-                    "id": "svcv4:CLN_ALTV_ONE:4.0",
+                    "id": "svcv4:CLN_ALT_SAME_BOTH:4.0",
                     "kind": "leaf",
-                    "label": "Cln Altv One",
+                    "label": "Alternate cause in the same gene; both variants contribute",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
@@ -907,7 +1193,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_ALTV_BOTH",
+                    "code": "CLN_ALT_SAME_ONE",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -935,11 +1221,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Same gene: alternative cause; phenotype more severe than expected (both alleles contribute)",
+                    "description": "Alternate cause in the same gene; only one variant contributes",
                     "group": "initial",
-                    "id": "svcv4:CLN_ALTV_BOTH:4.0",
+                    "id": "svcv4:CLN_ALT_SAME_ONE:4.0",
                     "kind": "leaf",
-                    "label": "Cln Altv Both",
+                    "label": "Alternate cause in the same gene; only one variant contributes",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
@@ -948,7 +1234,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_ALTV_REC",
+                    "code": "CLN_ALT_SAME_REC",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -976,11 +1262,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Same gene: alternative cause; recessive phenotype not observed despite the VBC and the alternate variant in trans",
+                    "description": "Alternate cause in the same gene; the recessive disease is absent despite a P/LP confirmed in trans",
                     "group": "initial",
-                    "id": "svcv4:CLN_ALTV_REC:4.0",
+                    "id": "svcv4:CLN_ALT_SAME_REC:4.0",
                     "kind": "leaf",
-                    "label": "Cln Altv Rec",
+                    "label": "Alternate cause in the same gene; the recessive disease is absent despite a P/LP confirmed in trans",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
@@ -989,7 +1275,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_ALTG_ONE",
+                    "code": "CLN_ALT_OTHER_BOTH",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -1017,11 +1303,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Other gene: alternative cause; phenotype not more severe than expected",
+                    "description": "Alternate cause in another gene; both variants contribute",
                     "group": "initial",
-                    "id": "svcv4:CLN_ALTG_ONE:4.0",
+                    "id": "svcv4:CLN_ALT_OTHER_BOTH:4.0",
                     "kind": "leaf",
-                    "label": "Cln Altg One",
+                    "label": "Alternate cause in another gene; both variants contribute",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
@@ -1030,7 +1316,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_ALTG_BOTH",
+                    "code": "CLN_ALT_OTHER_ONE",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -1058,11 +1344,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Other gene: alternative cause; phenotype more severe than expected (both alleles contribute)",
+                    "description": "Alternate cause in another gene; only one variant contributes",
                     "group": "initial",
-                    "id": "svcv4:CLN_ALTG_BOTH:4.0",
+                    "id": "svcv4:CLN_ALT_OTHER_ONE:4.0",
                     "kind": "leaf",
-                    "label": "Cln Altg Both",
+                    "label": "Alternate cause in another gene; only one variant contributes",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
@@ -1077,7 +1363,7 @@
                 "group": "rollup",
                 "id": "svcv4:CLN_ALT:4.0",
                 "kind": "combining",
-                "label": "Alternative cause",
+                "label": "Affected Observations with Alternate Cause of Disease",
                 "methodType": "affected-alternative-observation-assessment",
                 "outputKind": "points",
                 "parent": "CLN",
@@ -1110,11 +1396,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "De novo: specific phenotype, confirmed parentage",
+                    "description": "De novo: specific phenotype, parentage confirmed",
                     "group": "initial",
                     "id": "svcv4:CLN_DNV_SPEC_CONF:4.0",
                     "kind": "leaf",
-                    "label": "Cln Dnv Spec Conf",
+                    "label": "De novo: specific phenotype, parentage confirmed",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_DNV",
@@ -1123,7 +1409,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_DNV_SPEC_UNCONF",
+                    "code": "CLN_DNV_SPEC_UNCONF_HIGH",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -1145,11 +1431,116 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "De novo: specific phenotype, unconfirmed parentage",
+                    "description": "De novo: specific phenotype, not confirmed, high de novo rate",
                     "group": "initial",
-                    "id": "svcv4:CLN_DNV_SPEC_UNCONF:4.0",
+                    "id": "svcv4:CLN_DNV_SPEC_UNCONF_HIGH:4.0",
                     "kind": "leaf",
-                    "label": "Cln Dnv Spec Unconf",
+                    "label": "De novo: specific phenotype, not confirmed, de novo rate 50% or more",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_DNV",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_DNV_SPEC_UNCONF_MID",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "De novo: specific phenotype, not confirmed, moderate de novo rate",
+                    "group": "initial",
+                    "id": "svcv4:CLN_DNV_SPEC_UNCONF_MID:4.0",
+                    "kind": "leaf",
+                    "label": "De novo: specific phenotype, not confirmed, rate 10 to 49%",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_DNV",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_DNV_SPEC_UNCONF_LOW",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "De novo: specific phenotype, not confirmed, low de novo rate",
+                    "group": "initial",
+                    "id": "svcv4:CLN_DNV_SPEC_UNCONF_LOW:4.0",
+                    "kind": "leaf",
+                    "label": "De novo: specific phenotype, not confirmed, rate 5 to 9%",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_DNV",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_DNV_SPEC_UNCONF_NONE",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "De novo: specific phenotype, not confirmed, very low or unknown de novo rate",
+                    "group": "initial",
+                    "id": "svcv4:CLN_DNV_SPEC_UNCONF_NONE:4.0",
+                    "kind": "leaf",
+                    "label": "De novo: specific phenotype, not confirmed, rate under 5% or unknown",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_DNV",
@@ -1180,11 +1571,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "De novo: consistent phenotype, confirmed parentage",
+                    "description": "De novo: consistent phenotype, parentage confirmed",
                     "group": "initial",
                     "id": "svcv4:CLN_DNV_CONS_CONF:4.0",
                     "kind": "leaf",
-                    "label": "Cln Dnv Cons Conf",
+                    "label": "De novo: consistent phenotype, parentage confirmed",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_DNV",
@@ -1193,7 +1584,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_DNV_CONS_UNCONF",
+                    "code": "CLN_DNV_CONS_UNCONF_HIGH",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -1215,11 +1606,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "De novo: consistent phenotype, unconfirmed parentage",
+                    "description": "De novo: consistent phenotype, not confirmed, high de novo rate",
                     "group": "initial",
-                    "id": "svcv4:CLN_DNV_CONS_UNCONF:4.0",
+                    "id": "svcv4:CLN_DNV_CONS_UNCONF_HIGH:4.0",
                     "kind": "leaf",
-                    "label": "Cln Dnv Cons Unconf",
+                    "label": "De novo: consistent phenotype, not confirmed, rate 50% or more",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_DNV",
@@ -1228,7 +1619,7 @@
                   },
                   {
                     "children": [],
-                    "code": "CLN_DNV_INCON",
+                    "code": "CLN_DNV_CONS_UNCONF_MID",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -1250,11 +1641,116 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "De novo: phenotype not consistent with the MDE",
+                    "description": "De novo: consistent phenotype, not confirmed, moderate de novo rate",
                     "group": "initial",
-                    "id": "svcv4:CLN_DNV_INCON:4.0",
+                    "id": "svcv4:CLN_DNV_CONS_UNCONF_MID:4.0",
                     "kind": "leaf",
-                    "label": "Cln Dnv Incon",
+                    "label": "De novo: consistent phenotype, not confirmed, rate 10 to 49%",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_DNV",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_DNV_CONS_UNCONF_NONE",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "De novo: consistent phenotype, not confirmed, low or unknown de novo rate",
+                    "group": "initial",
+                    "id": "svcv4:CLN_DNV_CONS_UNCONF_NONE:4.0",
+                    "kind": "leaf",
+                    "label": "De novo: consistent phenotype, not confirmed, rate 9% or less or unknown",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_DNV",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_DNV_NONCOD_CONF",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "De novo: variant outside coding and adjacent intronic regions, parentage confirmed",
+                    "group": "initial",
+                    "id": "svcv4:CLN_DNV_NONCOD_CONF:4.0",
+                    "kind": "leaf",
+                    "label": "De novo: variant outside coding and adjacent intronic regions, parentage confirmed",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CLN_DNV",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CLN_DNV_NONCOD_UNCONF",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "deNovoCaseObservation.phenotypeSpecificity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "deNovoCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "confirmed_parental_relationship",
+                        "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "De novo: variant outside coding and adjacent intronic regions, not confirmed",
+                    "group": "initial",
+                    "id": "svcv4:CLN_DNV_NONCOD_UNCONF:4.0",
+                    "kind": "leaf",
+                    "label": "De novo: variant outside coding and adjacent intronic regions, not confirmed",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_DNV",
@@ -1269,7 +1765,7 @@
                 "group": "rollup",
                 "id": "svcv4:CLN_DNV:4.0",
                 "kind": "combining",
-                "label": "De-novo occurrence",
+                "label": "Affected Observations with De Novo Variant Occurrence",
                 "methodType": "affected-denovo-observation-assessment",
                 "outputKind": "points",
                 "parent": "CLN",
@@ -1304,7 +1800,7 @@
                 "group": "initial",
                 "id": "svcv4:CLN_CCS:4.0",
                 "kind": "leaf",
-                "label": "Case-control study",
+                "label": "Case-Control Studies",
                 "methodType": "case-control-observation-assessment",
                 "outputKind": "points",
                 "parent": "CLN",
@@ -1350,7 +1846,7 @@
                 "group": "initial",
                 "id": "svcv4:LOC_PHE:4.0",
                 "kind": "leaf",
-                "label": "Phenotype specificity",
+                "label": "Observation of Specific Phenotype",
                 "methodType": "specific-phenotype-assessment",
                 "outputKind": "points",
                 "parent": "LOC",
@@ -1361,7 +1857,7 @@
                 "children": [
                   {
                     "children": [],
-                    "code": "LOC_SEG_AFF",
+                    "code": "LOC_SEG_AD_AFF_HET",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -1383,11 +1879,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Co-segregation: affected relatives who carry the VBC",
+                    "description": "Dominant: affected relative, heterozygous",
                     "group": "initial",
-                    "id": "svcv4:LOC_SEG_AFF:4.0",
+                    "id": "svcv4:LOC_SEG_AD_AFF_HET:4.0",
                     "kind": "leaf",
-                    "label": "Loc Seg Aff",
+                    "label": "Dominant: affected relative, heterozygous",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "LOC_SEG",
@@ -1396,7 +1892,7 @@
                   },
                   {
                     "children": [],
-                    "code": "LOC_SEG_UAF",
+                    "code": "LOC_SEG_AD_UNAFF_WT",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -1418,11 +1914,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Co-segregation: unaffected relatives without the VBC, where penetrance is near complete",
+                    "description": "Dominant: unaffected relative, wild type",
                     "group": "initial",
-                    "id": "svcv4:LOC_SEG_UAF:4.0",
+                    "id": "svcv4:LOC_SEG_AD_UNAFF_WT:4.0",
                     "kind": "leaf",
-                    "label": "Loc Seg Uaf",
+                    "label": "Dominant: unaffected relative, wild type",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "LOC_SEG",
@@ -1431,7 +1927,7 @@
                   },
                   {
                     "children": [],
-                    "code": "LOC_SEG_UAF_AR",
+                    "code": "LOC_SEG_AR_AFF_BIAL",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -1453,11 +1949,11 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Co-segregation: unaffected relatives who carry the VBC, recessive MDE",
+                    "description": "Recessive: affected relative, homozygous or compound heterozygous",
                     "group": "initial",
-                    "id": "svcv4:LOC_SEG_UAF_AR:4.0",
+                    "id": "svcv4:LOC_SEG_AR_AFF_BIAL:4.0",
                     "kind": "leaf",
-                    "label": "Loc Seg Uaf Ar",
+                    "label": "Recessive: affected relative, homozygous or compound heterozygous",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "LOC_SEG",
@@ -1466,7 +1962,7 @@
                   },
                   {
                     "children": [],
-                    "code": "LOC_SEG_NONSEG",
+                    "code": "LOC_SEG_AR_UNAFF_NONBIAL",
                     "dataItems": [
                       {
                         "example": "the field that places a case in its cell",
@@ -1488,11 +1984,326 @@
                       }
                     ],
                     "depth": 4,
-                    "description": "Non-segregation: a relative whose genotype and status do not fit the VBC causing the MDE",
+                    "description": "Recessive: unaffected relative, heterozygous or wild type",
                     "group": "initial",
-                    "id": "svcv4:LOC_SEG_NONSEG:4.0",
+                    "id": "svcv4:LOC_SEG_AR_UNAFF_NONBIAL:4.0",
                     "kind": "leaf",
-                    "label": "Loc Seg Nonseg",
+                    "label": "Recessive: unaffected relative, heterozygous or wild type",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "LOC_SEG",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "LOC_SEG_SD_SEVERE_BIAL",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "segregationObservation.affectedStatus",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Semidominant: severely affected relative, homozygous or compound heterozygous",
+                    "group": "initial",
+                    "id": "svcv4:LOC_SEG_SD_SEVERE_BIAL:4.0",
+                    "kind": "leaf",
+                    "label": "Semidominant: severely affected relative, homozygous or compound heterozygous",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "LOC_SEG",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "LOC_SEG_SD_AFF_HET",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "segregationObservation.affectedStatus",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Semidominant: affected relative, heterozygous",
+                    "group": "initial",
+                    "id": "svcv4:LOC_SEG_SD_AFF_HET:4.0",
+                    "kind": "leaf",
+                    "label": "Semidominant: affected relative, heterozygous",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "LOC_SEG",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "LOC_SEG_SD_UNAFF_WT",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "segregationObservation.affectedStatus",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Semidominant: unaffected relative, wild type",
+                    "group": "initial",
+                    "id": "svcv4:LOC_SEG_SD_UNAFF_WT:4.0",
+                    "kind": "leaf",
+                    "label": "Semidominant: unaffected relative, wild type",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "LOC_SEG",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "LOC_SEG_XL_SEVERE_MALE_HEMI",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "segregationObservation.affectedStatus",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "X-linked: severely affected male, hemizygous",
+                    "group": "initial",
+                    "id": "svcv4:LOC_SEG_XL_SEVERE_MALE_HEMI:4.0",
+                    "kind": "leaf",
+                    "label": "X-linked: severely affected male, hemizygous",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "LOC_SEG",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "LOC_SEG_XL_SEVERE_FEMALE_BIAL",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "segregationObservation.affectedStatus",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "X-linked: severely affected female, homozygous or compound heterozygous",
+                    "group": "initial",
+                    "id": "svcv4:LOC_SEG_XL_SEVERE_FEMALE_BIAL:4.0",
+                    "kind": "leaf",
+                    "label": "X-linked: severely affected female, homozygous or compound heterozygous",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "LOC_SEG",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "LOC_SEG_XL_AFF_FEMALE_HET",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "segregationObservation.affectedStatus",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "X-linked: affected female, heterozygous",
+                    "group": "initial",
+                    "id": "svcv4:LOC_SEG_XL_AFF_FEMALE_HET:4.0",
+                    "kind": "leaf",
+                    "label": "X-linked: affected female, heterozygous",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "LOC_SEG",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "LOC_SEG_XL_UNAFF_MALE_WT",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "segregationObservation.affectedStatus",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "X-linked: unaffected male, wild type",
+                    "group": "initial",
+                    "id": "svcv4:LOC_SEG_XL_UNAFF_MALE_WT:4.0",
+                    "kind": "leaf",
+                    "label": "X-linked: unaffected male, wild type",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "LOC_SEG",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "LOC_SEG_NONSEG_AFF",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "segregationObservation.affectedStatus",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Non-segregation: affected relative without the variant",
+                    "group": "initial",
+                    "id": "svcv4:LOC_SEG_NONSEG_AFF:4.0",
+                    "kind": "leaf",
+                    "label": "Non-segregation: affected relative without the variant",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "LOC_SEG",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "LOC_SEG_NONSEG_UNAFF",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "segregationObservation.affectedStatus",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "segregationObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "relatives",
+                        "path": "segregationObservation.relative",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Non-segregation: unaffected relative with the variant, penetrance near complete",
+                    "group": "initial",
+                    "id": "svcv4:LOC_SEG_NONSEG_UNAFF:4.0",
+                    "kind": "leaf",
+                    "label": "Non-segregation: unaffected relative with the variant, penetrance near 100%",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "LOC_SEG",
@@ -1520,7 +2331,7 @@
                 "group": "rollup",
                 "id": "svcv4:LOC_SEG:4.0",
                 "kind": "combining",
-                "label": "Co-segregation",
+                "label": "Segregation of variant with disease",
                 "methodType": "segregation-with-disease-assessment",
                 "outputKind": "points",
                 "parent": "LOC",
@@ -1550,7 +2361,7 @@
         "group": "rollup",
         "id": "svcv4:HOD:4.0",
         "kind": "combining",
-        "label": "Human Observational Data",
+        "label": "Human observational data",
         "methodType": "human-observational-data-assessment",
         "outputKind": "points",
         "parent": "SVCV4",
@@ -1587,7 +2398,7 @@
                         "group": "initial",
                         "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
                         "kind": "leaf",
-                        "label": "In-silico predictor initial points",
+                        "label": "Initial Evidence Points from In Silico Prediction (missense)",
                         "methodType": "insilico-predictor-assessment",
                         "outputKind": "points",
                         "parent": "MIS_PRD",
@@ -1634,7 +2445,7 @@
                         "group": "adjuster",
                         "id": "svcv4:MIS_PRD_EXON_REL:4.0",
                         "kind": "leaf",
-                        "label": "Exon relevance (missense)",
+                        "label": "Molecular Mechanism and Exon Relevance, missense",
                         "methodType": "exon-relevance-assessment",
                         "outputKind": "multiplier",
                         "parent": "MIS_PRD",
@@ -1678,7 +2489,7 @@
                     "group": "module",
                     "id": "svcv4:MIS_FXN:4.0",
                     "kind": "leaf",
-                    "label": "Missense functional assay",
+                    "label": "Functional Assessment, missense",
                     "methodType": "functional-assay-assessment",
                     "outputKind": "points",
                     "parent": "MIS_PRD_FXN",
@@ -1701,7 +2512,182 @@
                 "provisional": false
               },
               {
-                "children": [],
+                "children": [
+                  {
+                    "children": [],
+                    "code": "MIS_INF_PLP_SAME_AA",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "P/LP, same amino acid change",
+                    "group": "initial",
+                    "id": "svcv4:MIS_INF_PLP_SAME_AA:4.0",
+                    "kind": "leaf",
+                    "label": "P/LP, same amino acid change",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "MIS_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "P/LP, distinct amino acid, Grantham distance no greater than the VBC's",
+                    "group": "initial",
+                    "id": "svcv4:MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE:4.0",
+                    "kind": "leaf",
+                    "label": "P/LP, distinct amino acid, Grantham distance no greater than the VBC's",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "MIS_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "MIS_INF_BLB_DISTINCT_AA_GRANTHAM_GE",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "B/LB, distinct amino acid, Grantham distance no less than the VBC's",
+                    "group": "initial",
+                    "id": "svcv4:MIS_INF_BLB_DISTINCT_AA_GRANTHAM_GE:4.0",
+                    "kind": "leaf",
+                    "label": "B/LB, distinct amino acid, Grantham distance no less than the VBC's",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "MIS_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "MIS_INF_BLB_SAME_AA",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "B/LB, same amino acid change",
+                    "group": "initial",
+                    "id": "svcv4:MIS_INF_BLB_SAME_AA:4.0",
+                    "kind": "leaf",
+                    "label": "B/LB, same amino acid change",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "MIS_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "MIS_INF_OTHER",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Classified, but meets none of the four rows; no points",
+                    "group": "initial",
+                    "id": "svcv4:MIS_INF_OTHER:4.0",
+                    "kind": "leaf",
+                    "label": "Classified, but meets none of the four rows; no points",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "MIS_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "MIS_INF_MOTIF",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "criticalRegion.kind",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "The VBC is in a robust deleterious motif; once, only with no P/LP or B/LB",
+                    "group": "initial",
+                    "id": "svcv4:MIS_INF_MOTIF:4.0",
+                    "kind": "leaf",
+                    "label": "The VBC is in a robust deleterious motif; once, only with no P/LP or B/LB",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "MIS_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  }
+                ],
                 "code": "MIS_INF",
                 "dataItems": [
                   {
@@ -1742,11 +2728,11 @@
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for a missense VBC (SM 19). A distinct ranked variant at the SAME codon (different nucleotide, ≥ 3-star / expert panel) joins one of five groups by clinical significance, same/distinct AA, and the Grantham difference (VBC−INF): (a) clin-sig same-AA +2 (b) clin-sig distinct-AA, VBC−INF≥0 +1 (c) not-sig distinct-AA, VBC−INF≤0 −1 (d) not-sig same-AA −2 (e) other 0. Each group scores count×points, +an equal 'definitive' bonus if it holds a Path (or Benign) call; sums add, cap ±8. A VBC in a robust deleterious motif (SM 7, motif_qualifying) awards +2 once as a virtual group-b P — only when there are no P/LP and no benign informative variants. No qualifying variants (and no motif) → MIS_INF_ND.",
+                "description": "Informative variants for a missense VBC (SM 19): distinct ranked variants at the same codon, counted by case type. MIS_INF_PLP_SAME_AA and MIS_INF_BLB_SAME_AA hold P/LP and B/LB variants with the same amino acid change; MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE and MIS_INF_BLB_DISTINCT_AA_GRANTHAM_GE hold those with a different amino acid that pass the Grantham test; MIS_INF_OTHER holds classified variants that fail it (no points); MIS_INF_MOTIF scores a VBC in a robust deleterious motif, once, only when no P/LP or B/LB variant counts. The params keep the group points (a to e) and motif_points the case types use.",
                 "group": "module",
                 "id": "svcv4:MIS_INF:4.0",
-                "kind": "leaf",
-                "label": "Missense informative variants",
+                "kind": "combining",
+                "label": "Informative variants for single amino acid change",
                 "methodType": "informative-variants-assessment",
                 "outputKind": "points",
                 "parent": "MIS",
@@ -1761,7 +2747,7 @@
             "group": "rollup",
             "id": "svcv4:MIS:4.0",
             "kind": "combining",
-            "label": "Missense variant",
+            "label": "Missense",
             "methodType": "missense-variant-assessment",
             "outputKind": "points",
             "parent": "PFD",
@@ -1776,148 +2762,25 @@
                     "children": [
                       {
                         "children": [],
-                        "code": "NUL_PRD_INIT_PROT_IMP",
+                        "code": "NUL_PRD_INIT",
                         "dataItems": [
                           {
-                            "example": "nmd | non_stop_decay | no_nmd | extension",
-                            "key": "decay_pathway",
+                            "example": "the path through the variant-type workflow",
+                            "key": "workflow_path",
                             "path": "proteinConsequencePrediction.workflowPath",
                             "role": "input"
-                          },
-                          {
-                            "example": "1.0 ⇒ 100% removed (truncation axis)",
-                            "key": "protein_fraction_lost",
-                            "path": "proteinConsequencePrediction.proteinFractionLost",
-                            "role": "input"
-                          },
-                          {
-                            "example": "non-native C-terminal extension",
-                            "key": "extension_length_aa",
-                            "path": "proteinConsequencePrediction.extensionBeyondNativeStop",
-                            "role": "input"
-                          },
-                          {
-                            "example": "routes NMD → with/without rescue",
-                            "key": "alt_met_rescue",
-                            "path": "proteinConsequencePrediction.alternativeStart.rescuePredicted",
-                            "role": "input"
-                          },
-                          {
-                            "example": "SM7 alternative axis (deferred)",
-                            "key": "critical_domain_loss",
-                            "path": "proteinConsequencePrediction.criticalDomainAffected",
-                            "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Predicted effect of the null VBC on the protein, by decay pathway",
+                        "description": "Initial points for a null VBC, from its path's table (first row that applies)",
                         "group": "initial",
-                        "id": "svcv4:NUL_PRD_INIT_PROT_IMP:4.0",
+                        "id": "svcv4:NUL_PRD_INIT:4.0",
                         "kind": "leaf",
-                        "label": "Protein-impact spectrum (null)",
-                        "methodType": "protein-impact-spectrum-assessment",
+                        "label": "Initial evidence points (null)",
+                        "methodType": "initial-points-by-path-assessment",
                         "outputKind": "points",
                         "parent": "NUL_PRD",
-                        "patternTitle": "VBC protein-impact spectrum (_PROT_IMP) — SM9 frameshift-initial common pattern",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "NUL_PRD_INIT_ALT_START_IMP",
-                        "dataItems": [
-                          {
-                            "example": null,
-                            "key": "alt_start_present",
-                            "path": "proteinConsequencePrediction.alternativeStart.present",
-                            "role": "input"
-                          },
-                          {
-                            "example": "proven | unproven",
-                            "key": "alt_start_proven",
-                            "path": "proteinConsequencePrediction.alternativeStart.experimentalData",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "position_downstream_of_vbc",
-                            "path": "proteinConsequencePrediction.alternativeStart.candidates",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Whether a downstream alternate start codon could rescue the null VBC",
-                        "group": "initial",
-                        "id": "svcv4:NUL_PRD_INIT_ALT_START_IMP:4.0",
-                        "kind": "leaf",
-                        "label": "Alternate start-codon impact (null)",
-                        "methodType": "alt-start-impact-spectrum-assessment",
-                        "outputKind": "points",
-                        "parent": "NUL_PRD",
-                        "patternTitle": "Alternate start-codon impact spectrum (_ALT_START_IMP)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "NUL_PRD_INIT_ALT_START_FXN",
-                        "dataItems": [
-                          {
-                            "example": "retains function vs full length",
-                            "key": "alt_met_functional_rescue",
-                            "path": "proteinConsequencePrediction.alternativeStart.functional",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "no_plp_between_starts",
-                            "path": "proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Functional data that protein from a downstream in-frame start still works (null)",
-                        "group": "initial",
-                        "id": "svcv4:NUL_PRD_INIT_ALT_START_FXN:4.0",
-                        "kind": "leaf",
-                        "label": "Alt in-frame-start functional rescue (null)",
-                        "methodType": "alt-start-rescue-assessment",
-                        "outputKind": "points",
-                        "parent": "NUL_PRD",
-                        "patternTitle": "Alternate in-frame-start functional rescue (_ALT_START_FXN)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "NUL_PRD_INIT_MECH_IMP",
-                        "dataItems": [
-                          {
-                            "example": "Established/Likely/Suspected/Uncertain",
-                            "key": "gencc_mechanism",
-                            "path": "evidence:molecularMechanismRecord.confidence",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "region_alteration",
-                            "path": "proteinConsequencePrediction.regionWithSomeEvidenceAffected",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "mechanism_match",
-                            "path": "criticalRegion.mechanismEvidence",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "How the region the null VBC alters relates to the disease mechanism",
-                        "group": "initial",
-                        "id": "svcv4:NUL_PRD_INIT_MECH_IMP:4.0",
-                        "kind": "leaf",
-                        "label": "Molecular-mechanism impact spectrum (null)",
-                        "methodType": "molecular-mechanism-spectrum-assessment",
-                        "outputKind": "points",
-                        "parent": "NUL_PRD",
-                        "patternTitle": "Region alteration on molecular mechanism spectrum (_MECH_IMP)",
+                        "patternTitle": "Initial points by path (the first table row that applies)",
                         "provisional": true
                       },
                       {
@@ -1960,7 +2823,7 @@
                         "group": "adjuster",
                         "id": "svcv4:NUL_PRD_EXON_REL:4.0",
                         "kind": "leaf",
-                        "label": "Exon relevance (null)",
+                        "label": "Molecular Mechanism and Exon Relevance, null",
                         "methodType": "exon-relevance-assessment",
                         "outputKind": "multiplier",
                         "parent": "NUL_PRD",
@@ -2004,7 +2867,7 @@
                     "group": "module",
                     "id": "svcv4:NUL_FXN:4.0",
                     "kind": "leaf",
-                    "label": "Null functional assay",
+                    "label": "Functional Assessment, null",
                     "methodType": "functional-assay-assessment",
                     "outputKind": "points",
                     "parent": "NUL_PRD_FXN",
@@ -2027,7 +2890,95 @@
                 "provisional": false
               },
               {
-                "children": [],
+                "children": [
+                  {
+                    "children": [],
+                    "code": "NUL_INF_PLP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible P and LP variants",
+                    "group": "initial",
+                    "id": "svcv4:NUL_INF_PLP:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible P and LP variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "NUL_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "NUL_INF_VUS",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible VUS",
+                    "group": "initial",
+                    "id": "svcv4:NUL_INF_VUS:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible VUS",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "NUL_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "NUL_INF_BLB",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible B and LB variants",
+                    "group": "initial",
+                    "id": "svcv4:NUL_INF_BLB:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible B and LB variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "NUL_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  }
+                ],
                 "code": "NUL_INF",
                 "dataItems": [
                   {
@@ -2068,11 +3019,11 @@
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for a null VBC (SM 19). Provisional: a clinically-significant group (+2/variant, +2 definitive) and a not-significant group (−2/−2), cap ±8 — the null pathway's own groups (per its branches) replace these placeholders.",
+                "description": "Informative variants for a null VBC (SM 19), counted by case type: NUL_INF_PLP (eligible P and LP variants), NUL_INF_VUS (eligible VUS, no points) and NUL_INF_BLB (eligible B and LB variants). Which variants are eligible depends on the path. The params hold provisional clinically-significant and not-significant group points.",
                 "group": "module",
                 "id": "svcv4:NUL_INF:4.0",
-                "kind": "leaf",
-                "label": "Null informative variants",
+                "kind": "combining",
+                "label": "Informative variants for absent protein",
                 "methodType": "informative-variants-assessment",
                 "outputKind": "points",
                 "parent": "NUL",
@@ -2087,7 +3038,7 @@
             "group": "rollup",
             "id": "svcv4:NUL:4.0",
             "kind": "combining",
-            "label": "Null / nonsense variant",
+            "label": "Null",
             "methodType": "null-variant-assessment",
             "outputKind": "points",
             "parent": "PFD",
@@ -2102,177 +3053,25 @@
                     "children": [
                       {
                         "children": [],
-                        "code": "CDS_PRD_INIT_INSILICO",
+                        "code": "CDS_PRD_INIT",
                         "dataItems": [
                           {
-                            "example": "the tool's name, e.g. REVEL",
-                            "key": "predictor",
-                            "path": "inSilicoPrediction.predictor",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "raw_score",
-                            "path": "inSilicoPrediction.score",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Initial points from one calibrated in-frame indel predictor, chosen in advance",
-                        "group": "initial",
-                        "id": "svcv4:CDS_PRD_INIT_INSILICO:4.0",
-                        "kind": "leaf",
-                        "label": "In-silico indel predictor initial points (CDS)",
-                        "methodType": "insilico-predictor-assessment",
-                        "outputKind": "points",
-                        "parent": "CDS_PRD",
-                        "patternTitle": "In-silico predictor spectrum (tool-agnostic)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CDS_PRD_INIT_PROT_IMP",
-                        "dataItems": [
-                          {
-                            "example": "nmd | non_stop_decay | no_nmd | extension",
-                            "key": "decay_pathway",
+                            "example": "the path through the variant-type workflow",
+                            "key": "workflow_path",
                             "path": "proteinConsequencePrediction.workflowPath",
                             "role": "input"
-                          },
-                          {
-                            "example": "1.0 ⇒ 100% removed (truncation axis)",
-                            "key": "protein_fraction_lost",
-                            "path": "proteinConsequencePrediction.proteinFractionLost",
-                            "role": "input"
-                          },
-                          {
-                            "example": "non-native C-terminal extension",
-                            "key": "extension_length_aa",
-                            "path": "proteinConsequencePrediction.extensionBeyondNativeStop",
-                            "role": "input"
-                          },
-                          {
-                            "example": "routes NMD → with/without rescue",
-                            "key": "alt_met_rescue",
-                            "path": "proteinConsequencePrediction.alternativeStart.rescuePredicted",
-                            "role": "input"
-                          },
-                          {
-                            "example": "SM7 alternative axis (deferred)",
-                            "key": "critical_domain_loss",
-                            "path": "proteinConsequencePrediction.criticalDomainAffected",
-                            "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Predicted effect of the CDS VBC on the protein, by decay pathway or extension",
+                        "description": "Initial points for a coding-sequence VBC, from its path's table (first row that applies)",
                         "group": "initial",
-                        "id": "svcv4:CDS_PRD_INIT_PROT_IMP:4.0",
+                        "id": "svcv4:CDS_PRD_INIT:4.0",
                         "kind": "leaf",
-                        "label": "Protein-impact spectrum (CDS)",
-                        "methodType": "protein-impact-spectrum-assessment",
+                        "label": "Initial evidence points (coding sequence)",
+                        "methodType": "initial-points-by-path-assessment",
                         "outputKind": "points",
                         "parent": "CDS_PRD",
-                        "patternTitle": "VBC protein-impact spectrum (_PROT_IMP) — SM9 frameshift-initial common pattern",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CDS_PRD_INIT_ALT_START_IMP",
-                        "dataItems": [
-                          {
-                            "example": null,
-                            "key": "alt_start_present",
-                            "path": "proteinConsequencePrediction.alternativeStart.present",
-                            "role": "input"
-                          },
-                          {
-                            "example": "proven | unproven",
-                            "key": "alt_start_proven",
-                            "path": "proteinConsequencePrediction.alternativeStart.experimentalData",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "position_downstream_of_vbc",
-                            "path": "proteinConsequencePrediction.alternativeStart.candidates",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Whether a downstream alternate start codon could rescue the CDS VBC",
-                        "group": "initial",
-                        "id": "svcv4:CDS_PRD_INIT_ALT_START_IMP:4.0",
-                        "kind": "leaf",
-                        "label": "Alternate start-codon impact (CDS)",
-                        "methodType": "alt-start-impact-spectrum-assessment",
-                        "outputKind": "points",
-                        "parent": "CDS_PRD",
-                        "patternTitle": "Alternate start-codon impact spectrum (_ALT_START_IMP)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CDS_PRD_INIT_ALT_START_FXN",
-                        "dataItems": [
-                          {
-                            "example": "retains function vs full length",
-                            "key": "alt_met_functional_rescue",
-                            "path": "proteinConsequencePrediction.alternativeStart.functional",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "no_plp_between_starts",
-                            "path": "proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Functional data that protein from a downstream in-frame start still works (CDS)",
-                        "group": "initial",
-                        "id": "svcv4:CDS_PRD_INIT_ALT_START_FXN:4.0",
-                        "kind": "leaf",
-                        "label": "Alt in-frame-start functional rescue (CDS)",
-                        "methodType": "alt-start-rescue-assessment",
-                        "outputKind": "points",
-                        "parent": "CDS_PRD",
-                        "patternTitle": "Alternate in-frame-start functional rescue (_ALT_START_FXN)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CDS_PRD_INIT_MECH_IMP",
-                        "dataItems": [
-                          {
-                            "example": "Established/Likely/Suspected/Uncertain",
-                            "key": "gencc_mechanism",
-                            "path": "evidence:molecularMechanismRecord.confidence",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "region_alteration",
-                            "path": "proteinConsequencePrediction.regionWithSomeEvidenceAffected",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "mechanism_match",
-                            "path": "criticalRegion.mechanismEvidence",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "How the region the CDS VBC alters relates to the disease mechanism",
-                        "group": "initial",
-                        "id": "svcv4:CDS_PRD_INIT_MECH_IMP:4.0",
-                        "kind": "leaf",
-                        "label": "Molecular-mechanism impact spectrum (CDS)",
-                        "methodType": "molecular-mechanism-spectrum-assessment",
-                        "outputKind": "points",
-                        "parent": "CDS_PRD",
-                        "patternTitle": "Region alteration on molecular mechanism spectrum (_MECH_IMP)",
+                        "patternTitle": "Initial points by path (the first table row that applies)",
                         "provisional": true
                       },
                       {
@@ -2315,7 +3114,7 @@
                         "group": "adjuster",
                         "id": "svcv4:CDS_PRD_EXON_REL:4.0",
                         "kind": "leaf",
-                        "label": "Exon relevance (CDS)",
+                        "label": "Molecular Mechanism and Exon Relevance, coding sequence",
                         "methodType": "exon-relevance-assessment",
                         "outputKind": "multiplier",
                         "parent": "CDS_PRD",
@@ -2359,7 +3158,7 @@
                     "group": "module",
                     "id": "svcv4:CDS_FXN:4.0",
                     "kind": "leaf",
-                    "label": "CDS functional assay",
+                    "label": "Functional Assessment, coding sequence",
                     "methodType": "functional-assay-assessment",
                     "outputKind": "points",
                     "parent": "CDS_PRD_FXN",
@@ -2382,7 +3181,95 @@
                 "provisional": false
               },
               {
-                "children": [],
+                "children": [
+                  {
+                    "children": [],
+                    "code": "CDS_INF_PLP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible P and LP variants",
+                    "group": "initial",
+                    "id": "svcv4:CDS_INF_PLP:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible P and LP variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CDS_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CDS_INF_VUS",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible VUS",
+                    "group": "initial",
+                    "id": "svcv4:CDS_INF_VUS:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible VUS",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CDS_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "CDS_INF_BLB",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible B and LB variants",
+                    "group": "initial",
+                    "id": "svcv4:CDS_INF_BLB:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible B and LB variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "CDS_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  }
+                ],
                 "code": "CDS_INF",
                 "dataItems": [
                   {
@@ -2423,11 +3310,11 @@
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for a coding-sequence VBC (SM 19). Provisional clinically-significant (+2/+2) and not-significant (−2/−2) groups, cap ±8 — CDS is multi-origin, so its real groups are branch-scoped (see the variant-impact pathways reference).",
+                "description": "Informative variants for a coding-sequence VBC (SM 19), counted by case type: CDS_INF_PLP (eligible P and LP variants), CDS_INF_VUS (eligible VUS, no points) and CDS_INF_BLB (eligible B and LB variants). Which variants are eligible depends on the path. The params hold provisional clinically-significant and not-significant group points.",
                 "group": "module",
                 "id": "svcv4:CDS_INF:4.0",
-                "kind": "leaf",
-                "label": "CDS informative variants",
+                "kind": "combining",
+                "label": "Informative variants for altered RNA sequence",
                 "methodType": "informative-variants-assessment",
                 "outputKind": "points",
                 "parent": "CDS",
@@ -2442,7 +3329,7 @@
             "group": "rollup",
             "id": "svcv4:CDS:4.0",
             "kind": "combining",
-            "label": "Coding-sequence variant",
+            "label": "Coding sequence",
             "methodType": "coding-sequence-variant-assessment",
             "outputKind": "points",
             "parent": "PFD",
@@ -2459,7 +3346,7 @@
                         "children": [
                           {
                             "children": [],
-                            "code": "SPL_PRD_INIT_SPLICE",
+                            "code": "SPL_PRD_INIT",
                             "dataItems": [
                               {
                                 "example": "SpliceAI Δ 0.82",
@@ -2469,50 +3356,15 @@
                               }
                             ],
                             "depth": 6,
-                            "description": "A calibrated splice predictor's estimate of the VBC's effect on splicing",
+                            "description": "Initial points from the predicted splice outcome and the region it alters",
                             "group": "initial",
-                            "id": "svcv4:SPL_PRD_INIT_SPLICE:4.0",
+                            "id": "svcv4:SPL_PRD_INIT:4.0",
                             "kind": "leaf",
-                            "label": "Splice-prediction spectrum",
+                            "label": "Prediction for alteration to splicing",
                             "methodType": "splice-prediction-assessment",
                             "outputKind": "points",
                             "parent": "SPL_PRD",
                             "patternTitle": "Splice prediction",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "SPL_PRD_INIT_MECH_IMP",
-                            "dataItems": [
-                              {
-                                "example": "Established/Likely/Suspected/Uncertain",
-                                "key": "gencc_mechanism",
-                                "path": "evidence:molecularMechanismRecord.confidence",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "region_alteration",
-                                "path": "proteinConsequencePrediction.regionWithSomeEvidenceAffected",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "mechanism_match",
-                                "path": "criticalRegion.mechanismEvidence",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "How the region the splice VBC alters relates to the disease mechanism",
-                            "group": "initial",
-                            "id": "svcv4:SPL_PRD_INIT_MECH_IMP:4.0",
-                            "kind": "leaf",
-                            "label": "Molecular-mechanism impact spectrum (splice)",
-                            "methodType": "molecular-mechanism-spectrum-assessment",
-                            "outputKind": "points",
-                            "parent": "SPL_PRD",
-                            "patternTitle": "Region alteration on molecular mechanism spectrum (_MECH_IMP)",
                             "provisional": true
                           },
                           {
@@ -2555,7 +3407,7 @@
                             "group": "adjuster",
                             "id": "svcv4:SPL_PRD_EXON_REL:4.0",
                             "kind": "leaf",
-                            "label": "Exon relevance (splice)",
+                            "label": "Molecular Mechanism and Exon Relevance, splice",
                             "methodType": "exon-relevance-assessment",
                             "outputKind": "multiplier",
                             "parent": "SPL_PRD",
@@ -2593,7 +3445,7 @@
                         "group": "module",
                         "id": "svcv4:SPL_SPA:4.0",
                         "kind": "leaf",
-                        "label": "Splice assay",
+                        "label": "Observation of alteration to splicing",
                         "methodType": "splice-assay-assessment",
                         "outputKind": "points",
                         "parent": "SPL_PRD_SPA",
@@ -2637,7 +3489,7 @@
                     "group": "module",
                     "id": "svcv4:SPL_FXN:4.0",
                     "kind": "leaf",
-                    "label": "Splice functional assay",
+                    "label": "Functional Assessment, splice",
                     "methodType": "functional-assay-assessment",
                     "outputKind": "points",
                     "parent": "SPL_PRD_SPA_FXN",
@@ -2660,7 +3512,95 @@
                 "provisional": false
               },
               {
-                "children": [],
+                "children": [
+                  {
+                    "children": [],
+                    "code": "SPL_INF_PLP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible P and LP variants",
+                    "group": "initial",
+                    "id": "svcv4:SPL_INF_PLP:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible P and LP variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "SPL_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "SPL_INF_VUS",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible VUS",
+                    "group": "initial",
+                    "id": "svcv4:SPL_INF_VUS:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible VUS",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "SPL_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "SPL_INF_BLB",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible B and LB variants",
+                    "group": "initial",
+                    "id": "svcv4:SPL_INF_BLB:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible B and LB variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "SPL_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true
+                  }
+                ],
                 "code": "SPL_INF",
                 "dataItems": [
                   {
@@ -2701,11 +3641,11 @@
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for a splice VBC (SM 19). Provisional clinically-significant (+2/+2) and not-significant (−2/−2) groups, cap ±8 — the splice pathway's own rules (e.g. c.123+1G>A informs a c.123+2T>A VBC) replace these placeholders.",
+                "description": "Informative variants for a splice VBC (SM 19), counted by case type: SPL_INF_PLP (eligible P and LP variants), SPL_INF_VUS (eligible VUS, no points) and SPL_INF_BLB (eligible B and LB variants). Which variants are eligible depends on the path. The params hold provisional clinically-significant and not-significant group points.",
                 "group": "module",
                 "id": "svcv4:SPL_INF:4.0",
-                "kind": "leaf",
-                "label": "Splice informative variants",
+                "kind": "combining",
+                "label": "Informative variants for alteration to splicing",
                 "methodType": "informative-variants-assessment",
                 "outputKind": "points",
                 "parent": "SPL",
@@ -2720,12 +3660,418 @@
             "group": "rollup",
             "id": "svcv4:SPL:4.0",
             "kind": "combining",
-            "label": "Splice variant",
+            "label": "Splice",
             "methodType": "splice-variant-assessment",
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Splice variant (SPL)",
             "provisional": false
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "code": "REG_PRD_INIT",
+                        "dataItems": [
+                          {
+                            "example": "the path through the variant-type workflow",
+                            "key": "workflow_path",
+                            "path": "proteinConsequencePrediction.workflowPath",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Initial points for the change in gene regulation, from the first row that applies",
+                        "group": "initial",
+                        "id": "svcv4:REG_PRD_INIT:4.0",
+                        "kind": "leaf",
+                        "label": "Initial evidence points, change in gene regulation",
+                        "methodType": "initial-points-by-path-assessment",
+                        "outputKind": "points",
+                        "parent": "REG_PRD",
+                        "patternTitle": "Initial points by path (the first table row that applies)",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "REG_PRD_EXON_REL",
+                        "dataItems": [
+                          {
+                            "example": "the points being scaled",
+                            "key": "initial_points",
+                            "path": "line:REG_PRD_INIT.score",
+                            "role": "input"
+                          },
+                          {
+                            "example": "All/Most/Few",
+                            "key": "exon_relevance",
+                            "path": "transcriptRelevance.exonRelevanceTier",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "mane_status",
+                            "path": "transcriptRelevance.maneStatus",
+                            "role": "gate"
+                          },
+                          {
+                            "example": "optional — e.g. loss of function",
+                            "key": "mechanism_type",
+                            "path": "evidence:molecularMechanismRecord.mechanism",
+                            "role": "input"
+                          },
+                          {
+                            "example": "optional — the classification value for that type",
+                            "key": "mechanism_class",
+                            "path": "transcriptRelevance.mechanismClass",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "The fraction of the initial points carried forward, positive points only",
+                        "group": "adjuster",
+                        "id": "svcv4:REG_PRD_EXON_REL:4.0",
+                        "kind": "leaf",
+                        "label": "Mechanism and relevance matrix, change in gene regulation",
+                        "methodType": "exon-relevance-assessment",
+                        "outputKind": "multiplier",
+                        "parent": "REG_PRD",
+                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
+                        "provisional": true
+                      }
+                    ],
+                    "code": "REG_PRD",
+                    "dataItems": [],
+                    "depth": 4,
+                    "description": "Initial points scaled by the mechanism and relevance matrix",
+                    "group": "rollup",
+                    "id": "svcv4:REG_PRD:4.0",
+                    "kind": "combining",
+                    "label": "Prediction, change in gene regulation",
+                    "methodType": "regulatory-prediction-assessment",
+                    "outputKind": "points",
+                    "parent": "REG_PRD_FXN",
+                    "patternTitle": "Regulatory prediction roll-up (REG_PRD)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "REG_FXN",
+                    "dataItems": [
+                      {
+                        "example": null,
+                        "key": "assay_result",
+                        "path": "functionalAssayResult.result",
+                        "role": "input"
+                      },
+                      {
+                        "example": "OddsPath/MaveDB",
+                        "key": "calibrated_weight",
+                        "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Functional assays of the VBC's effect (change in gene regulation)",
+                    "group": "module",
+                    "id": "svcv4:REG_FXN:4.0",
+                    "kind": "leaf",
+                    "label": "Functional assessment, change in gene regulation",
+                    "methodType": "functional-assay-assessment",
+                    "outputKind": "points",
+                    "parent": "REG_PRD_FXN",
+                    "patternTitle": "Functional assay (generic)",
+                    "provisional": true
+                  }
+                ],
+                "code": "REG_PRD_FXN",
+                "dataItems": [],
+                "depth": 3,
+                "description": "REG predictive + functional evidence, under a combination cap",
+                "group": "rollup",
+                "id": "svcv4:REG_PRD_FXN:4.0",
+                "kind": "combining",
+                "label": "REG predictive + functional (combination cap)",
+                "methodType": "predictive-functional-combination-assessment",
+                "outputKind": "points",
+                "parent": "REG",
+                "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
+                "provisional": true
+              },
+              {
+                "children": [],
+                "code": "REG_INF",
+                "dataItems": [
+                  {
+                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "key": "informative_variant",
+                    "path": "informativeVariant.variant",
+                    "role": "input"
+                  },
+                  {
+                    "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
+                    "key": "classification",
+                    "path": "informativeVariant.classification",
+                    "role": "input"
+                  },
+                  {
+                    "example": "same | distinct amino-acid change vs the VBC",
+                    "key": "aa",
+                    "path": "informativeVariant.aminoAcid",
+                    "role": "router"
+                  },
+                  {
+                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
+                    "key": "grantham",
+                    "path": "informativeVariant.grantham",
+                    "role": "input"
+                  },
+                  {
+                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
+                    "key": "motif_qualifying",
+                    "path": "criticalRegion.kind",
+                    "role": "input"
+                  },
+                  {
+                    "example": "the variant's ClinVar review status, e.g. 3 stars",
+                    "key": "star_rating",
+                    "path": "informativeVariant.reviewStatus",
+                    "role": "gate"
+                  }
+                ],
+                "depth": 3,
+                "description": "Informative variants for the same effect, counted by classification",
+                "group": "module",
+                "id": "svcv4:REG_INF:4.0",
+                "kind": "leaf",
+                "label": "Informative variants, change in gene regulation",
+                "methodType": "informative-variants-assessment",
+                "outputKind": "points",
+                "parent": "REG",
+                "patternTitle": "Informative variants (generic)",
+                "provisional": true
+              }
+            ],
+            "code": "REG",
+            "dataItems": [],
+            "depth": 2,
+            "description": "A VBC with a predicted change in gene regulation",
+            "group": "rollup",
+            "id": "svcv4:REG:4.0",
+            "kind": "combining",
+            "label": "Regulatory change",
+            "methodType": "regulatory-variant-assessment",
+            "outputKind": "points",
+            "parent": "PFD",
+            "patternTitle": "Regulatory change (REG)",
+            "provisional": true
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [],
+                        "code": "NCG_PRD_INIT",
+                        "dataItems": [
+                          {
+                            "example": "the path through the variant-type workflow",
+                            "key": "workflow_path",
+                            "path": "proteinConsequencePrediction.workflowPath",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "Initial points for the impact to a non-coding RNA gene, from the first row that applies",
+                        "group": "initial",
+                        "id": "svcv4:NCG_PRD_INIT:4.0",
+                        "kind": "leaf",
+                        "label": "Initial evidence points, impact to a non-coding RNA gene",
+                        "methodType": "initial-points-by-path-assessment",
+                        "outputKind": "points",
+                        "parent": "NCG_PRD",
+                        "patternTitle": "Initial points by path (the first table row that applies)",
+                        "provisional": true
+                      },
+                      {
+                        "children": [],
+                        "code": "NCG_PRD_EXON_REL",
+                        "dataItems": [
+                          {
+                            "example": "the points being scaled",
+                            "key": "initial_points",
+                            "path": "line:NCG_PRD_INIT.score",
+                            "role": "input"
+                          },
+                          {
+                            "example": "All/Most/Few",
+                            "key": "exon_relevance",
+                            "path": "transcriptRelevance.exonRelevanceTier",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "mane_status",
+                            "path": "transcriptRelevance.maneStatus",
+                            "role": "gate"
+                          },
+                          {
+                            "example": "optional — e.g. loss of function",
+                            "key": "mechanism_type",
+                            "path": "evidence:molecularMechanismRecord.mechanism",
+                            "role": "input"
+                          },
+                          {
+                            "example": "optional — the classification value for that type",
+                            "key": "mechanism_class",
+                            "path": "transcriptRelevance.mechanismClass",
+                            "role": "input"
+                          }
+                        ],
+                        "depth": 5,
+                        "description": "The fraction of the initial points carried forward, positive points only",
+                        "group": "adjuster",
+                        "id": "svcv4:NCG_PRD_EXON_REL:4.0",
+                        "kind": "leaf",
+                        "label": "Mechanism and relevance matrix, impact to a non-coding RNA gene",
+                        "methodType": "exon-relevance-assessment",
+                        "outputKind": "multiplier",
+                        "parent": "NCG_PRD",
+                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
+                        "provisional": true
+                      }
+                    ],
+                    "code": "NCG_PRD",
+                    "dataItems": [],
+                    "depth": 4,
+                    "description": "Initial points scaled by the mechanism and relevance matrix",
+                    "group": "rollup",
+                    "id": "svcv4:NCG_PRD:4.0",
+                    "kind": "combining",
+                    "label": "Prediction, impact to a non-coding RNA gene",
+                    "methodType": "noncoding-gene-prediction-assessment",
+                    "outputKind": "points",
+                    "parent": "NCG_PRD_FXN",
+                    "patternTitle": "Non-coding gene prediction roll-up (NCG_PRD)",
+                    "provisional": true
+                  },
+                  {
+                    "children": [],
+                    "code": "NCG_FXN",
+                    "dataItems": [
+                      {
+                        "example": null,
+                        "key": "assay_result",
+                        "path": "functionalAssayResult.result",
+                        "role": "input"
+                      },
+                      {
+                        "example": "OddsPath/MaveDB",
+                        "key": "calibrated_weight",
+                        "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Functional assays of the VBC's effect (impact to a non-coding RNA gene)",
+                    "group": "module",
+                    "id": "svcv4:NCG_FXN:4.0",
+                    "kind": "leaf",
+                    "label": "Functional assessment, impact to a non-coding RNA gene",
+                    "methodType": "functional-assay-assessment",
+                    "outputKind": "points",
+                    "parent": "NCG_PRD_FXN",
+                    "patternTitle": "Functional assay (generic)",
+                    "provisional": true
+                  }
+                ],
+                "code": "NCG_PRD_FXN",
+                "dataItems": [],
+                "depth": 3,
+                "description": "NCG predictive + functional evidence, under a combination cap",
+                "group": "rollup",
+                "id": "svcv4:NCG_PRD_FXN:4.0",
+                "kind": "combining",
+                "label": "NCG predictive + functional (combination cap)",
+                "methodType": "predictive-functional-combination-assessment",
+                "outputKind": "points",
+                "parent": "NCG",
+                "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
+                "provisional": true
+              },
+              {
+                "children": [],
+                "code": "NCG_INF",
+                "dataItems": [
+                  {
+                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "key": "informative_variant",
+                    "path": "informativeVariant.variant",
+                    "role": "input"
+                  },
+                  {
+                    "example": "Path/LP (clin-sig) · B/LB (not-sig) · Uncertain",
+                    "key": "classification",
+                    "path": "informativeVariant.classification",
+                    "role": "input"
+                  },
+                  {
+                    "example": "same | distinct amino-acid change vs the VBC",
+                    "key": "aa",
+                    "path": "informativeVariant.aminoAcid",
+                    "role": "router"
+                  },
+                  {
+                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
+                    "key": "grantham",
+                    "path": "informativeVariant.grantham",
+                    "role": "input"
+                  },
+                  {
+                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
+                    "key": "motif_qualifying",
+                    "path": "criticalRegion.kind",
+                    "role": "input"
+                  },
+                  {
+                    "example": "the variant's ClinVar review status, e.g. 3 stars",
+                    "key": "star_rating",
+                    "path": "informativeVariant.reviewStatus",
+                    "role": "gate"
+                  }
+                ],
+                "depth": 3,
+                "description": "Informative variants for the same effect, counted by classification",
+                "group": "module",
+                "id": "svcv4:NCG_INF:4.0",
+                "kind": "leaf",
+                "label": "Informative variants, impact to a non-coding RNA gene",
+                "methodType": "informative-variants-assessment",
+                "outputKind": "points",
+                "parent": "NCG",
+                "patternTitle": "Informative variants (generic)",
+                "provisional": true
+              }
+            ],
+            "code": "NCG",
+            "dataItems": [],
+            "depth": 2,
+            "description": "A VBC with a predicted impact to a non-coding RNA gene",
+            "group": "rollup",
+            "id": "svcv4:NCG:4.0",
+            "kind": "combining",
+            "label": "Non-coding gene",
+            "methodType": "noncoding-gene-variant-assessment",
+            "outputKind": "points",
+            "parent": "PFD",
+            "patternTitle": "Non-coding gene (NCG)",
+            "provisional": true
           }
         ],
         "code": "PFD",
@@ -2820,7 +4166,7 @@
         "group": "rollup",
         "id": "svcv4:PFD:4.0",
         "kind": "combining",
-        "label": "Predictive & Functional Data",
+        "label": "Predictive and Functional Data",
         "methodType": "predictive-functional-data-assessment",
         "outputKind": "points",
         "parent": "SVCV4",
@@ -2835,7 +4181,7 @@
     "group": "rollup",
     "id": "svcv4:SVCV4:4.0",
     "kind": "combining",
-    "label": "SVCv4 classification method",
+    "label": "SVCv4 classification",
     "methodType": "svcv4-method-assessment",
     "outputKind": "points",
     "parent": null,

@@ -4,8 +4,8 @@ in-frame and exon-level changes and for splice changes that alter the reading
 frame. Whether the transcript is degraded, how much of the protein is lost,
 and whether a downstream start codon can rescue it decide how strongly the
 prediction supports pathogenicity. It is read by the initial predictive codes
-of the null, coding and splice families (`NUL_PRD_INIT_*`, `CDS_PRD_INIT_*`,
-`SPL_PRD_INIT_MECH_IMP`).
+of the null, coding and splice families (`NUL_PRD_INIT`, `CDS_PRD_INIT`,
+`SPL_PRD_INIT`).
 
 Which branch applies:
 

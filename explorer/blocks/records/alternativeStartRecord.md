@@ -9,4 +9,4 @@ The record is a plain VA-Spec `DataItem` with `name` `alternativeStartRecord`. I
 
 **Where it comes from.** The transcript's coding sequence, read from Ensembl; `specifiedBy` names the method.
 
-**What points to it.** The `proteinConsequencePrediction` data item on a `CDS_PRD_INIT` line lists this record in `sourceRecords`. The curator's reading of the candidate starts sits on the data item, under `alternativeStart`, and is read by the alternative-start codes (`CDS_PRD_INIT_ALT_START_IMP`, `CDS_PRD_INIT_ALT_START_FXN`). The `variantConsequence` data item on the `PFD` line cites it too, for `rescuePredicted`.
+**What points to it.** The `proteinConsequencePrediction` data item on a `CDS_PRD_INIT` line lists this record in `sourceRecords`. The curator's reading of the candidate starts sits on the data item, under `alternativeStart`, and is read by the initial-points codes on the alternative-start branches (`CDS_PRD_INIT`, and `NUL_PRD_INIT` where rescue is ruled out). The `variantConsequence` data item on the `PFD` line cites it too, for `rescuePredicted`.

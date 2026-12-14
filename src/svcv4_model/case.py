@@ -24,21 +24,22 @@ class Workflow(StrEnum):
     """The evidence-assessment workflows.
 
     Five clinical (``CLN_*``) workflows plus two locus-based (``LOC_*``)
-    workflows. ``CLN_ALTV`` and ``CLN_ALTG`` generalize to ``CLN_ALT``; they
-    are kept separate here because their applicability rules diverge.
+    workflows. ``CLN_ALT_SAME`` (alternate cause in the same gene) and ``CLN_ALT_OTHER``
+    (in another gene) generalize to ``CLN_ALT``; they are kept separate here because
+    their applicability rules diverge.
     """
 
     CLN_AFF = "CLN_AFF"
     CLN_DNV = "CLN_DNV"
-    CLN_ALTV = "CLN_ALTV"
-    CLN_ALTG = "CLN_ALTG"
+    CLN_ALT_SAME = "CLN_ALT_SAME"
+    CLN_ALT_OTHER = "CLN_ALT_OTHER"
     CLN_UAF = "CLN_UAF"
     LOC_PHE = "LOC_PHE"
     LOC_SEG = "LOC_SEG"
 
 
 class MOI(StrEnum):
-    """Mode of inheritance. ALTV does not yet support AR/XLR."""
+    """Mode of inheritance. CLN_ALT_SAME does not yet support AR/XLR."""
 
     AD = "AD"
     AR = "AR"
@@ -355,7 +356,7 @@ class CompoundHetVariant(BaseModel):
 
 
 class AdditionalVariant(BaseModel):
-    """An additional variant in the case (ALTV/ALTG, or AFF when present)."""
+    """An additional variant in the case (CLN_ALT_SAME/CLN_ALT_OTHER, or AFF when present)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -370,7 +371,9 @@ class AdditionalVariant(BaseModel):
     )
     classification: str | None = Field(
         default=None,
-        description="Variant classification; must be P/LP for the ALTV and ALTG workflows.",
+        description=(
+            "Variant classification; must be P/LP for the CLN_ALT_SAME and CLN_ALT_OTHER workflows."
+        ),
     )
 
 

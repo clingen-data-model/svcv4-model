@@ -65,7 +65,7 @@ def test_cln_aff_paths_follow_the_spec_example():
         "moi": "proposition.modeOfInheritanceQualifier",
         "pop_frq_points": "line:POP_FRQ.score",
     }
-    assert _effective("CLN_AFF_BIAL_THOR_HOM")["case_group"] == (
+    assert _effective("CLN_AFF_BIAL_EXCL_HOM")["case_group"] == (
         "affectedCaseObservation.phenotypeSpecificity"
     )
 
@@ -113,7 +113,7 @@ def test_counting_code_paths_are_still_declared(code: str):
 
 
 def test_node_data_items_add_to_the_pattern():
-    keys = [di.key for di in node_data_items(RULESETS["svcv4:CLN_UAF_LOW:4.0"])]
+    keys = [di.key for di in node_data_items(RULESETS["svcv4:CLN_UAF_DOM_LOW:4.0"])]
     assert keys == ["case_group", "count", "vbc_zygosity"]
     with pytest.raises(ValueError, match="data items repeat a key"):
         ruleset(
@@ -136,7 +136,7 @@ def test_override_replaces_the_pattern_default():
 
 
 def test_no_override_keeps_the_pattern_default():
-    assert _effective("CLN_AFF_MONO_SPEC_THOR")["count"] == "affectedCaseObservation.case"
+    assert _effective("CLN_AFF_MONO_SPEC_EXCL")["count"] == "affectedCaseObservation.case"
 
 
 def test_leaves_without_subcodes_read_their_own_paths():

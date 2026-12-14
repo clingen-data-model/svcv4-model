@@ -213,11 +213,11 @@
                   "hasEvidenceItems": [
                     {
                       "type": "EvidenceLine",
-                      "name": "CLN_AFF_MONO_SPEC_THOR(1.0)",
+                      "name": "CLN_AFF_MONO_SPEC_EXCL(1.0)",
                       "specifiedBy": {
                         "type": "Method",
-                        "id": "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0",
-                        "name": "CLN_AFF_MONO_SPEC_THOR",
+                        "id": "svcv4:CLN_AFF_MONO_SPEC_EXCL:4.0",
+                        "name": "CLN_AFF_MONO_SPEC_EXCL",
                         "description": "Monoallelic, specific phenotype, thorough testing",
                         "methodType": "count_times_points"
                       },
@@ -341,11 +341,11 @@
                       "hasEvidenceItems": [
                         {
                           "type": "EvidenceLine",
-                          "name": "NUL_PRD_INIT_PROT_IMP(6.0)",
+                          "name": "NUL_PRD_INIT(6.0)",
                           "specifiedBy": {
                             "type": "Method",
-                            "id": "svcv4:NUL_PRD_INIT_PROT_IMP:4.0",
-                            "name": "NUL_PRD_INIT_PROT_IMP",
+                            "id": "svcv4:NUL_PRD_INIT:4.0",
+                            "name": "NUL_PRD_INIT",
                             "description": "Initial protein impact",
                             "methodType": "value_by_path"
                           },
@@ -402,11 +402,11 @@
                   "hasEvidenceItems": [
                     {
                       "type": "EvidenceLine",
-                      "name": "NUL_INF_PLP(0.0)",
+                      "name": "NUL_INF_MINT(0.0)",
                       "specifiedBy": {
                         "type": "Method",
-                        "id": "svcv4:NUL_INF_PLP:4.0",
-                        "name": "NUL_INF_PLP",
+                        "id": "svcv4:NUL_INF_MINT:4.0",
+                        "name": "NUL_INF_MINT",
                         "description": "Informative P/LP variant",
                         "methodType": "classify_and_combine"
                       },

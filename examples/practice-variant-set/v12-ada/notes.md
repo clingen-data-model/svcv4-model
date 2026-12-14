@@ -29,7 +29,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_HMZ](#l-POP) | [POP](#l-POP) | count_times_points | not applicable |  |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +1.0 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +1.0 points |  |
-| [CLN_AFF_BIAL_THOR_HOM](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation |
+| [CLN_AFF_BIAL_EXCL_HOM](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | no data |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | no data |  |
 | [LOC_SEG](#l-LOC) | [LOC](#l-LOC) | sum_with_cap | no data |  |
@@ -62,7 +62,7 @@ POP_FRQ scores 0.0: gnomAD v4.1 has two alleles in different groups, so no FAF, 
 
 ### CLN: Clinical observations {#l-CLN}
 
-Autosomal recessive, so the proband goes to SM 4 Table 2. Homozygous, with a large SCID panel and no other variant of interest: the homozygous column's thorough row, CLN_AFF_BIAL_THOR_HOM, +1.0.
+Autosomal recessive, so the proband goes to SM 4 Table 2. Homozygous, with a large SCID panel and no other variant of interest: the homozygous column's thorough row, CLN_AFF_BIAL_EXCL_HOM, +1.0.
 
 ### LOC: Locus data {#l-LOC}
 
@@ -202,7 +202,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | What | Older fixture | This draft |
 |----|----|----|
 | Class and total | Pathogenic (illustrative), +8.0, which is in the LP range | Likely pathogenic, +7.0 |
-| [CLN_AFF](#l-CLN) | +2.0 for one homozygous proband, SPECIFIC | +1.0: CLN_AFF_BIAL_THOR_HOM (SM 4 Table 2, homozygous column), CONSISTENT |
+| [CLN_AFF](#l-CLN) | +2.0 for one homozygous proband, SPECIFIC | +1.0: CLN_AFF_BIAL_EXCL_HOM (SM 4 Table 2, homozygous column), CONSISTENT |
 | [SPL](#l-SPL) | +6.0, all of it on SPL_SPA | +6.0: SPL_PRD +6.0 (lower orange path, top row, × 1.0) and SPL_SPA 0.0 (concordant, near to complete); SPL_FXN and SPL_INF ND |
 | [POP](#l-POP) | POP_FRQ 0, biallelic threshold, no DAFT value | POP_FRQ 0.0: two alleles in gnomAD v4.1, no FAF; biallelic DAFT 0.00144. POP_HMZ NA |
 | [LOC_PHE](#l-LOC) | Noted in the CLN_AFF description, not scored | ND, as the PVS tab says |
@@ -212,7 +212,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: SPL_PRD_INIT +6.0 (SM 11 Figure 10, top row), SPL_SPA 0.0 (SM 11 Figure 7), CLN_AFF_BIAL_THOR_HOM +1.0 (SM 4 Table 2), POP_FRQ 0.0 (SM 3), POP_HMZ NA (SM 3 Table 7) and LOC_PHE ND (SM 5).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: SPL_PRD_INIT +6.0 (SM 11 Figure 10, top row), SPL_SPA 0.0 (SM 11 Figure 7), CLN_AFF_BIAL_EXCL_HOM +1.0 (SM 4 Table 2), POP_FRQ 0.0 (SM 3), POP_HMZ NA (SM 3 Table 7) and LOC_PHE ND (SM 5).
 - Which Figure 10 row (affects ATM).\*\* The PVS tab picks the top row: more than 50% of the protein, or the entire critical functional domain experimentally implicated. Exon 4 is 48 of 363 residues (13.2%), so only the domain wording gives +6.0; the PVS tab treats the deleted region itself as the critical domain, citing PMID 3182793. That abstract reports no enzyme activity from mutant ADA coding sequences, but does not say the exon 4 deletion was tested. If the region is only part of a critical domain, the row is +4.0 (total +5.0, VUS-high). On size alone, more than 10%, it is +2.0 (total +3.0, VUS-mid). ATM took +4.0 for part of a domain. The data item gains criticalDomainExtent "entire" to tell the two rows apart; add "part" to ATM?
 - SPL_SPA is scored, not ND.\*\* SM 11 sends the lower orange path's assay step to the upper orange one (Figure 7): data present, SPL_PRD positive, assay concordant, near to complete aberrant product, so 0% of SPL_PRD, SPL_SPA 0.0. The PVS tab says the same. Had the assay shown only a substantial aberrant product, SPL_SPA would be −1.5 (total +5.5, VUS-high); incomplete, −6.0 (total +1.0, VUS-low). spliceAssayResult gains concordantWithPrediction, the fact Figure 7 reads first; LDLR asked for it (affects LDLR).
 - Whose RNA.\*\* The PVS tab says RT-PCR in the proband. The RNA work it rests on (PMIDs 3475710 and 3182793, 1987 and 1988) used cell line GM2825A, from a compound heterozygous patient (the other allele p.Ala329Val), by cDNA cloning and S1 nuclease mapping. Full-length and exon 4-skipped mRNA were equal, which this page reads as near to complete skipping of the VBC allele. The homozygous proband is a different, later patient. The page records the PVS tab's reading and leaves the sample out of the item. Is near to complete right for this evidence?
@@ -220,8 +220,8 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Exon relevance.\*\* 24 of ADA's 30 protein-coding models in Ensembl 116 hold MANE exon 4. Two of the other six are partial models; four are full-length models that skip exon 4 with other exons, and one of them (ENST00000695889) is tagged GENCODE Primary. The PVS tab says the exon is in the clinically relevant transcripts, so the tier is All, × 1.0. As Most, × 0.5: SPL_PRD +3.0 (total +4.0, VUS-high). LoF Established is from the PVS tab: ADA has no ClinGen dosage curation, so the source is the gene-disease validity placeholder.
 - SPL_FXN ND.\*\* PMID 3182793's expression data are protein-level, which SM 11 would place under SPL_FXN. The PVS tab uses them for the critical region instead, so the page does not count them twice. Scored under SM 20 at +1.0 (supporting), the total would be +8.0, still LP; it would take +3.0 (the held total's +9.0 cap) to reach Pathogenic at +10.0.
 - SPL_INF ND.\*\* The other P/LP variant at the acceptor, c.219-1G\>A, is LP from Counsyl with no assertion criteria and is no longer maintained (no stars). The PVS tab says not to count it, and it fails SM 19's three-star bar anyway. Counted as LP, SPL_INF +1.0 (total +8.0, still LP). ClinVar-GKM has c.219-1G\>T with no germline classification. Neither is in the bundle. Should examined but ineligible variants be recorded, as asked on LDLR, PAH and ATM?
-- Homozygous column (affects PAH, ATM, LDLR).\*\* SM 4 Table 2's homozygous column gives +1.0 in both thorough rows and +0.5 in the incomplete row, so the registry has two codes, CLN_AFF_BIAL_THOR_HOM and CLN_AFF_BIAL_INCP_HOM; the co-occurrence likelihood is not read for a homozygote, and there is no gnomAD co-occurrence record. The item has no secondAllele (the second allele is the VBC itself), so circularityChecked does not arise. Should a homozygous item say so explicitly?
-- Thorough testing.\*\* The PVS tab puts the proband under "SPECIFIC ... all relevant genes tested ... no other variant of interest", which is Table 1's wording. Table 2 has only CONSISTENT, so the item carries CONSISTENT, as PAH and ATM did; LDLR's biallelic proband carries SPECIFIC (affects LDLR). The large SCID panel gives THOROUGH. The PVS tab does not say a non-genetic cause is unlikely, so the case leaves it out, as ATM's did. If that bars the thorough row, CLN_AFF_BIAL_INCP_HOM +0.5 (total +6.5, still LP).
+- Homozygous column (affects PAH, ATM, LDLR).\*\* SM 4 Table 2's homozygous column gives +1.0 in both thorough rows and +0.5 in the incomplete row, so the registry has two codes, CLN_AFF_BIAL_EXCL_HOM and CLN_AFF_BIAL_OPEN_HOM; the co-occurrence likelihood is not read for a homozygote, and there is no gnomAD co-occurrence record. The item has no secondAllele (the second allele is the VBC itself), so circularityChecked does not arise. Should a homozygous item say so explicitly?
+- Thorough testing.\*\* The PVS tab puts the proband under "SPECIFIC ... all relevant genes tested ... no other variant of interest", which is Table 1's wording. Table 2 has only CONSISTENT, so the item carries CONSISTENT, as PAH and ATM did; LDLR's biallelic proband carries SPECIFIC (affects LDLR). The large SCID panel gives THOROUGH. The PVS tab does not say a non-genetic cause is unlikely, so the case leaves it out, as ATM's did. If that bars the thorough row, CLN_AFF_BIAL_OPEN_HOM +0.5 (total +6.5, still LP).
 - Consanguinity and identity by descent.\*\* SM 4 builds the lower homozygous weight in for these, so the page adds nothing. The PVS tab says nothing about consanguinity, and the case model has no field for it. The case is inferred to be from an Iranian SCID cohort (PMID 28266921), where consanguinity is common; that is not stated in the sources.
 - Case citation.\*\* reportedIn is PMID 28266921 (Fazlollahi et al. 2017), inferred from the SCID VCEP's PM3 for the VBC, which cites one homozygous SCID patient. The PVS tab cites no case report. This follows PAH.
 - POP_FRQ with two singletons.\*\* gnomAD v4.1 has 2 alleles in 1,613,984 (exomes only), one European (non-Finnish) and one in the remaining group, with no FAF and no homozygotes. SM 3 scores AC 1 as 0.0 because there is no FAF; here AC is 2 but there is still no FAF. The page compares the highest group frequency, 1.66e−5 (remaining, which is not a grpmax group), with 1.5 × DAFT (0.00216): 0.0 either way.

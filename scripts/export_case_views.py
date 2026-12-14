@@ -156,8 +156,8 @@ def build_workflow_schema(workflow: Workflow) -> dict[str, Any]:
 WORKFLOW_LABELS = {
     "CLN_AFF": "Affected",
     "CLN_DNV": "De novo",
-    "CLN_ALTV": "Alternative Cause-Variant",
-    "CLN_ALTG": "Alternative Cause-Gene",
+    "CLN_ALT_SAME": "Alternate cause, same gene",
+    "CLN_ALT_OTHER": "Alternate cause, another gene",
     "CLN_UAF": "Unaffected",
     "LOC_PHE": "Locus — Phenotype",
     "LOC_SEG": "Locus — Segregation",
@@ -192,8 +192,8 @@ def _param_matrix() -> dict[str, dict]:
 WORKFLOW_SOURCE: dict[str, str] = {
     "CLN_AFF": "v5-myh7",
     "CLN_DNV": "v10-scn2a",
-    "CLN_ALTV": "v11-acvrl1",
-    "CLN_ALTG": "v11-acvrl1",
+    "CLN_ALT_SAME": "v11-acvrl1",
+    "CLN_ALT_OTHER": "v11-acvrl1",
     "CLN_UAF": "v1-actc1",
     "LOC_PHE": "v1-actc1",
     "LOC_SEG": "v9-runx1",

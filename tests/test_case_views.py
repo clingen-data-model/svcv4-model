@@ -57,6 +57,6 @@ def test_requires_rule_becomes_conditional_annotation() -> None:
 
 
 def test_enum_exclude_drops_token_for_altg() -> None:
-    altg = json.loads((CASE_SCHEMA_DIR / "CLN_ALTG.schema.json").read_text())
+    altg = json.loads((CASE_SCHEMA_DIR / "CLN_ALT_OTHER.schema.json").read_text())
     severity = altg["properties"]["pheno_severity"]
     assert "BIALLELIC_LT_EXPECTED" not in severity["enum"]

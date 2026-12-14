@@ -29,7 +29,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_HMZ](#l-POP) | [POP](#l-POP) | count_times_points | not applicable |  |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | 0.0 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | 0.0 points |  |
-| [CLN_AFF_BIAL_NON](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | 0.0 points | affectedCaseObservation ×2 |
+| [CLN_AFF_BIAL_OPEN_NON](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | 0.0 points | affectedCaseObservation ×2 |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | no data |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | no data |  |
 | [LOC_SEG](#l-LOC) | [LOC](#l-LOC) | sum_with_cap | no data |  |
@@ -62,7 +62,7 @@ POP_FRQ scores 0.0: the grpmax FAF, 1.53e−5, is far below 1.5 × the biallelic
 
 ### CLN: Clinical observations {#l-CLN}
 
-Autosomal recessive, so the probands go to SM 4 Table 2. Each is heterozygous with no second ANO5 variant: the last column, +0.0 in every row. CLN_AFF_BIAL_NON 0.0.
+Autosomal recessive, so the probands go to SM 4 Table 2. Each is heterozygous with no second ANO5 variant: the last column, +0.0 in every row. CLN_AFF_BIAL_OPEN_NON 0.0.
 
 ### LOC: Locus data {#l-LOC}
 
@@ -237,7 +237,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | What | Older fixture | This draft |
 |----|----|----|
 | Class and total | VUS (illustrative), +2.0 | VUS-Mid, +2.0 |
-| [CLN](#l-CLN) | No case encoded: neither proband is a countable biallelic case | 0.0: CLN_AFF_BIAL_NON for both heterozygous probands (SM 4 Table 2, last column) |
+| [CLN](#l-CLN) | No case encoded: neither proband is a countable biallelic case | 0.0: CLN_AFF_BIAL_OPEN_NON for both heterozygous probands (SM 4 Table 2, last column) |
 | [SPL](#l-SPL) | +2.0 as SPL_PRD, with the same-exon missense inside it | +2.0: SPL_PRD_INIT +2.0 (lower orange path, a region with some evidence) × 1.0; the missense is cited on criticalRegion. SPL_SPA, SPL_FXN and SPL_INF ND |
 | [POP](#l-POP) | POP_FRQ 0, biallelic threshold, no DAFT value | POP_FRQ 0.0: FAF 1.53e−5 against a biallelic DAFT of 0.000485. POP_HMZ NA |
 | [LOC](#l-LOC) | Not in the fixture | ND: the PVS tab gives no yield and no relatives |
@@ -247,13 +247,13 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: SPL_PRD_INIT +2.0 (SM 11 Figure 10, fourth row), SPL_PRD_EXON_REL × 1.0 (SM 18), CLN_AFF_BIAL_NON 0.0 for each proband (SM 4 Table 2), POP_FRQ 0.0 (SM 3), POP_HMZ NA (SM 3 Table 7) and LOC ND (SM 5).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: SPL_PRD_INIT +2.0 (SM 11 Figure 10, fourth row), SPL_PRD_EXON_REL × 1.0 (SM 18), CLN_AFF_BIAL_OPEN_NON 0.0 for each proband (SM 4 Table 2), POP_FRQ 0.0 (SM 3), POP_HMZ NA (SM 3 Table 7) and LOC ND (SM 5).
 - Which Figure 10 row (class-changing; affects ATM, ADA).\*\* Figure 10 is read top down: an alternative start (−1.0); more than 50% or an entire critical domain (+6.0); more than 25% or part of a critical domain (+4.0); more than 10% or a region with some mechanistic evidence (+2.0); then three rows for 10% or less, set by an in-frame deletion predictor. Exon 4 is 14 of 913 residues (1.5%), so only the region wording gives points. The PVS tab picks that row on one Pathogenic missense in the exon, p.Arg58Trp (VCV 197402; LGMD VCEP, three stars). SM 11 suggests that several P/LP variants in the region could meet the row. Exon 4 has one three-star missense; p.Arg57Trp and p.Arg58Gln are P or LP from single submitters, with VUS from others. If one is not enough, the 10%-or-less rows apply. No in-frame predictor was run, so 0.0 (total 0.0, VUS-Low); a damaging call gives +1.0 (total +1.0, VUS-Low).
 - Figure 10 against the text (affects ATM).\*\* For a deletion of 10% or less with a damaging in-frame prediction, the text gives +0.5 and the figure +1.0. Neither is used here, and ATM's 0.0 for no predictor stands either way. Figure 10's matrix also shows Suspected × Most as 0% (Likely × Most 25%), where the repository's primitives give the product, 0.125. This page is Established × All, so it is not affected.
 - Exon relevance (class-changing).\*\* The PVS tab says exon 4 is in MANE and highly expressed in skeletal muscle, and SM 18 says no reduction is needed where an exon holds expert-classified Pathogenic variants: exon 4 holds two, both from the LGMD VCEP (p.Arg50Ter and p.Arg58Trp). So the tier is All, × 1.0. But gnomAD's pext for exon 4 is 0.59 in skeletal muscle (0.03 averaged over tissues), against 0.94 for exons 3 and 5, and GTEx has ENST00000684663, which lacks exon 4, at 4.63 TPM in muscle beside 7.97 for MANE. Under SM 18's definitions that reads as Most, × 0.5: SPL_PRD +1.0, total +1.0, VUS-Low. Which tier?
 - The predicted product is close to a natural isoform.\*\* ENST00000684663 lacks exon 4 and one residue at the exon 3 acceptor; ENST00000682341 lacks exon 4 alone but has no muscle expression. If the shorter isoform makes working protein, an in-frame exon 4 skip might be tolerated, which weighs against the region row. SM 11 has no step for this. The isoform's level rests on GTEx isoform quantification; exon-level read coverage was not checked.
 - SpliceAI just over the bar.\*\* Acceptor loss 0.211 (SpliceAI) and −0.215 (Pangolin), just over SM 11's 0.2. In both tools the delta is the whole reference score at the exon 4 acceptor (SpliceAI 0.211 to 0.000): the site is lost, but the tools rate exon 4 a weak exon to start with (SpliceAI donor 0.061). Read as uncertain, the blue path gives SPL_PRD 0.0 (total 0.0, VUS-Low). No cryptic site scores above 0.02 (SpliceAI acceptor gain 0.013 at +342; Pangolin gain 0.007), so the AG 9 nt into exon 4 is not predicted and the path stays lower orange.
-- Single heterozygotes in an AR MDE.\*\* SM 4 Table 2's last column, a heterozygous VBC with no second variant (or phase unknown, or in cis), is +0.0 in every row; the registry codes it CLN_AFF_BIAL_NON. Both probands are scored there as a 0.0 line with two items, as TRDN scored CLN_UAF_NON 0.0. ND or NA would give the same total. The items carry secondAlleleFound false, as TRDN's did, and no testingExtent, since the PVS tab names no test.
+- Single heterozygotes in an AR MDE.\*\* SM 4 Table 2's last column, a heterozygous VBC with no second variant (or phase unknown, or in cis), is +0.0 in every row; the registry codes it CLN_AFF_BIAL_OPEN_NON. Both probands are scored there as a 0.0 line with two items, as TRDN scored CLN_UAF_NON 0.0. ND or NA would give the same total. The items carry secondAlleleFound false, as TRDN's did, and no testingExtent, since the PVS tab names no test.
 - Case fields (affects TRDN).\*\* The probands have a clinical suspicion of LGMD, not a diagnosis, so the case uses suspectedDiagnosis, with the general term (MONDO:0016971), not clinicalDiagnosis (first entered as clinicalSuspicion; renamed 2026-12-12 to match PKP2). Neither proband has phenotypes recorded, and SM 4's "consistent" rests on the proband's features. additionalVariantExists FALSE follows TRDN, but the PVS tab says only that no other ANO5 variant was found. The case model has no field for "no second variant in the gene". Add one?
 - SPL_INF ND.\*\* SM 11 counts a P/LP informative variant only if it has the VBC's splice event. The exon 4 nonsense acts by NMD and the missense by the amino acid change; SpliceAI gives each a partial loss at the exon 4 acceptor (0.145 for c.148C\>T, 0.167 for c.172C\>T), in the uncertain band. SM 11 also says variants used for the region row should not count again as informative. ClinVar-GKM's only other splice-site P/LP variant at exon 4 is c.180+2T\>C (donor), LP from Labcorp alone (one star), so it fails SM 19's bar; SpliceAI gives it 0.061. Counted, SPL_INF +1.0 (total +3.0, still VUS-Mid).
 - Exon relevance uses the VCEP records.\*\* The two LGMD VCEP Statements back establishedPathogenicInExon on transcriptRelevance, and p.Arg58Trp also backs the region row. Is using one variant for both steps a double count? The multiplier step only holds the points, so the page treats it as no.

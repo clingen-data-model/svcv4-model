@@ -11,264 +11,264 @@
 
 vbc:
   model: workflow_parameters
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
   notes: "the Variant Being Considered; a shared parameter for every workflow"
 
 vbc.id:
   model: workflow_parameters
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
 
 vbc.gene:
   model: workflow_parameters
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
 
 vbc.gene.symbol:
   model: workflow_parameters
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
 
 vbc.gene.id:
   model: workflow_parameters
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
   notes: "gene identifier (e.g. HGNC / NCBI id)"
 
 vbc.gene.mde_associated_gene:
   model: workflow_parameters
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
   notes: "whether the VBC gene is the MDE-associated gene"
 
 vbc.gene.transcript:
   model: workflow_parameters
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
   notes: "transcript reference (e.g. RefSeq accession)"
 
 mde:
   model: workflow_parameters
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
   notes: "the Mendelian Disease Entity the VBC is assessed against"
 
 mde.curie:
   model: workflow_parameters
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
   value: "e.g. MONDO:0007254, OMIM:114480"
 
 mde.label:
   model: workflow_parameters
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
 
 moi:
   model: workflow_parameters
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: x, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: x, LOC_SEG: r }
   value: "AD, AR, XLD, XLR, SD"
-  notes: "ALTV does not yet support AR/XLR"
+  notes: "CLN_ALT_SAME does not yet support AR/XLR"
 
 pop_frq_points:
   model: workflow_parameters
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: r }
   notes: "must be >= -1.0"
 
 gene_disease_validity:
   model: workflow_parameters
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
   value: "DEFINITIVE, STRONG, MODERATE, LIMITED, DISPUTED, REFUTED, NOT_CLASSIFIED"
   notes: "ClinGen gene-disease validity for the gene<->MDE pair; a classification-level precondition (gates final tier-reachability and the future SM18 mechanism multiplier), not a per-workflow field driver like moi"
 
 id:
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
   notes: "match individuals across workflows (DNV/AFF, PHE/AFF, ALT/AFF, UAF standalone)"
 
 family_id:
-  applicability: { CLN_AFF: r, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: r, LOC_PHE: o, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: r, LOC_PHE: o, LOC_SEG: r }
   notes: "match individuals in families across UAF/AFF and SEG/AFF"
 
 sex:
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
   value: "M/F/U/T"
 
 age:
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
   notes: "age + unit, or an age range; general or disease-specific"
 
 phenotypes:
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
   value: "0..many"
 
 phenotypes.name:
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
 
 phenotypes.code:
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: o, LOC_PHE: o, LOC_SEG: o }
   notes: "HPO identifier when possible"
 
 pheno_specificity_for_mde:
-  applicability: { CLN_AFF: c, CLN_DNV: c, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: c, CLN_DNV: c, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
   value: "SPECIFIC, CONSISTENT, INCONSISTENT"
   notes: "how closely phenotype matches the MDE; 'SPECIFIC' n/a to biallelic AFF, none apply to biallelic DNV; curator makes the call, rule coordination is out of scope"
 
 gene_specificity_for_phenotypes:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: x }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: x }
   value: "e.g. 100%, 50%"
   notes: "how specific the phenotype(s) are to the gene (roughly the inverse of the number of genes causing them)"
 
 testing:
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: x }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: x }
 
 testing.method:
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: o, LOC_SEG: x }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: o, LOC_SEG: x }
   value: "e.g. Sanger, Exome, Genome, Cyto"
   notes: "CSV allowed for multiple methods; a single diagnostic yield / covers-all value applies"
 
 testing.diagnostic_yield_for_phenotypes:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: x }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: x }
   value: "e.g. 100%, 50%"
   notes: "supporting evidence captured as notes only this phase, not structured values"
 
 testing.covers_all_genes_relevant_to_mde:
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: o, LOC_SEG: x }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: o, LOC_SEG: x }
   value: "true, false"
   notes: "all relevant genes for the disease were covered by the test"
 
 testing.non_genetic_etiology_excluded:
-  applicability: { CLN_AFF: o, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
+  applicability: { CLN_AFF: o, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
   value: "TRUE / FALSE / UNKNOWN"
   notes: "whether a non-genetic etiology was excluded — CLN_AFF refinement factor (SM 4)"
 
 pheno_severity:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: r, CLN_ALTG: c, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
-  rule: { workflow: CLN_ALTG, effect: enum_exclude, value: BIALLELIC_LT_EXPECTED }
-  notes: "BIALLELIC<expected not applicable to ALT Gene; ALTV rule is more nuanced than ALTG"
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: r, CLN_ALT_OTHER: c, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
+  rule: { workflow: CLN_ALT_OTHER, effect: enum_exclude, value: BIALLELIC_LT_EXPECTED }
+  notes: "BIALLELIC<expected not applicable to ALT Gene; CLN_ALT_SAME rule is more nuanced than CLN_ALT_OTHER"
 
 age_matched_penetrance:
-  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALTV: o, CLN_ALTG: o, CLN_UAF: r, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: o, CLN_ALT_SAME: o, CLN_ALT_OTHER: o, CLN_UAF: r, LOC_PHE: o, LOC_SEG: o }
   value: "<80%, 80-100%, near 100%"
 
 confirmed_parental_relationship:
-  applicability: { CLN_AFF: x, CLN_DNV: r, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: x, CLN_DNV: r, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
   value: "true, false"
 
 vbc_exists:
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: r, LOC_SEG: r }
   value: "TRUE / FALSE / UNKNOWN"
   notes: "whether the proband carries the VBC"
 
 vbc_zygosity:
-  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: r, LOC_PHE: o, LOC_SEG: o }
+  applicability: { CLN_AFF: r, CLN_DNV: r, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: r, LOC_PHE: o, LOC_SEG: o }
   value: "HET / HOM / HEMI"
   notes: "zygosity of the VBC in the proband; compound_het_variant applies only when this is HET"
 
 compound_het_variant:
-  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
   rule: { requires: { field: vbc_zygosity, equals: "HET" } }
   notes: "only when vbc_zygosity is HET and there is another same-gene variant that is also HET and in trans; zygosity (HET) and phase (TRANS) are implied, so not captured"
 
 compound_het_variant.id:
-  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
 
 compound_het_variant.phase_confidence:
-  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
   notes: "confidence that the variant is in trans with the VBC"
 
 compound_het_variant.classification:
-  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
 
 compound_het_variant.co_occurrence_likelihood:
-  applicability: { CLN_AFF: o, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
+  applicability: { CLN_AFF: o, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: x }
   value: "LT_0_0001, BETWEEN_0_0001_0_01, NOT_ASSESSED"
   notes: "gnomAD co-occurrence likelihood bucket for biallelic CLN_AFF (SM 4 Table 2); captured, not scored"
 
 additional_variant_exists:
-  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: x, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: x, LOC_PHE: r, LOC_SEG: r }
   value: "TRUE / FALSE / UNKNOWN"
   notes: "TriState (Yes/No/Unknown). TRUE asserts an additional variant exists but does NOT itself carry the details — see additional_variants."
 
 additional_variants:
-  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: x, LOC_PHE: c, LOC_SEG: c }
+  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: x, LOC_PHE: c, LOC_SEG: c }
   rule: { requires: { field: additional_variant_exists, equals: "TRUE" } }
   notes: "applies only when additional_variant_exists is TRUE; the data layer permits TRUE with an empty array (details omitted) — feasible, but flagged at validate_case time for workflows that require the details. Compound-het additional variants are NOT supported."
 
 additional_variants.id:
-  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: x, LOC_PHE: r, LOC_SEG: r }
+  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: x, LOC_PHE: r, LOC_SEG: r }
 
 additional_variants.gene:
-  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: r, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
+  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: r, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
   notes: "required if gene is different from the VBC gene"
 
 additional_variants.gene.symbol:
-  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: r, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
+  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: r, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
   notes: "gene symbol; follows the gene's applicability"
 
 additional_variants.gene.id:
-  applicability: { CLN_AFF: o, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: o, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: o, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
   notes: "gene identifier"
 
 additional_variants.gene.mde_associated_gene:
-  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: r, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
+  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: r, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
   notes: "required if gene is different from VBC gene"
 
 additional_variants.gene.transcript:
-  applicability: { CLN_AFF: o, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: o, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: o, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: o, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
   notes: "transcript reference"
 
 additional_variants.zygosity:
-  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: x, LOC_PHE: r, LOC_SEG: o }
+  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: x, LOC_PHE: r, LOC_SEG: o }
   value: "HOM / HET / HEMI"
 
 additional_variants.phase_in_ref_to_vbc:
-  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALTV: r, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: o }
+  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALT_SAME: r, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: r, LOC_SEG: o }
   notes: "only if same gene as VBC"
 
 additional_variants.phase_confidence:
-  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALTV: r, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: c, CLN_DNV: x, CLN_ALT_SAME: r, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
   notes: "only if phase is captured"
 
 additional_variants.classification:
-  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALTV: r, CLN_ALTG: r, CLN_UAF: x, LOC_PHE: r, LOC_SEG: o }
-  notes: "must be P-LP if ALTV or ALTG; must be VUS/P-LP if AFF or PHE"
+  applicability: { CLN_AFF: r, CLN_DNV: x, CLN_ALT_SAME: r, CLN_ALT_OTHER: r, CLN_UAF: x, LOC_PHE: r, LOC_SEG: o }
+  notes: "must be P-LP if CLN_ALT_SAME or CLN_ALT_OTHER; must be VUS/P-LP if AFF or PHE"
 
 relatives:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
   notes: "capture multiple relatives, singularly or in bulk"
 
 relatives.parent_of_proband:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
   value: "true, false"
 
 relatives.sex:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
   rule: { requires: { context: "X-linked MOI" } }
   notes: "required if X-linked"
 
 relatives.age:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
 
 relatives.phenotypes:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
   value: "0..many"
 
 relatives.phenotypes.name:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
 
 relatives.phenotypes.code:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: o }
   notes: "HPO identifier when possible"
 
 relatives.affected_w_mde:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
   value: "true, false"
 
 relatives.severe_phenotype:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: c }
   rule: { requires: { context: "semi-dominant or X-linked MOI and affected" } }
   value: "true, false"
   notes: "distinct concept from pheno_severity"
 
 relatives.vbc_exists:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
   value: "true, false"
 
 relatives.vbc_zygosity:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
   value: "het / hom / hemi"
 
 relatives.cmp_het_variant_exists:
-  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALTV: x, CLN_ALTG: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
+  applicability: { CLN_AFF: x, CLN_DNV: x, CLN_ALT_SAME: x, CLN_ALT_OTHER: x, CLN_UAF: x, LOC_PHE: x, LOC_SEG: r }
   value: "true, false"

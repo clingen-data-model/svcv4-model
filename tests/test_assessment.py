@@ -41,7 +41,7 @@ def test_svcv4_method_composes_hod_and_prd() -> None:
     assert {r.code for r in roots()} == {"SVCV4"}
     assert {c.code for c in children("svcv4:SVCV4:4.0")} == {"HOD", "PFD"}
     assert {c.code for c in children("svcv4:HOD:4.0")} == {"POP", "CLN", "LOC"}
-    assert {c.code for c in children("svcv4:PFD:4.0")} == {"MIS", "NUL", "CDS", "SPL"}
+    assert {c.code for c in children("svcv4:PFD:4.0")} == {"MIS", "NUL", "CDS", "SPL", "REG", "NCG"}
 
 
 def test_id_round_trips() -> None:
@@ -215,16 +215,10 @@ def test_insilico_subcode_is_tool_agnostic() -> None:
     assert "REVEL" in r.params["selectable_tools"]
 
 
-def test_prd_init_spectra_are_or_siblings() -> None:
-    """NUL predictive-init offers the OR-selected impact spectra + exon-relevance."""
+def test_prd_init_is_one_leaf_per_family() -> None:
+    """NUL scores its initial points from one ordered table: one leaf, then exon relevance."""
     kids = {c.code for c in children("svcv4:NUL_PRD:4.0")}
-    assert kids == {
-        "NUL_PRD_INIT_PROT_IMP",
-        "NUL_PRD_INIT_ALT_START_IMP",
-        "NUL_PRD_INIT_ALT_START_FXN",
-        "NUL_PRD_INIT_MECH_IMP",
-        "NUL_PRD_EXON_REL",
-    }
+    assert kids == {"NUL_PRD_INIT", "NUL_PRD_EXON_REL"}
 
 
 def test_specialization_overrides_one_node_by_id() -> None:
@@ -289,15 +283,21 @@ def test_hod_count_grouping_cells() -> None:
     """HOD codes group similar cases into cells (n x per-case) under the code."""
     cells = [c.code for c in children("svcv4:CLN_AFF:4.0")]
     # no subtotal layer (Q4): monoallelic then biallelic cells, straight under CLN_AFF
-    assert "CLN_AFF_MONO_CONS_THOR" in cells and "CLN_AFF_BIAL_THOR_HOM" in cells
-    assert cells.index("CLN_AFF_MONO_UAF") < cells.index("CLN_AFF_BIAL_RARE_CTP")
-    assert len(cells) == 20
+    assert "CLN_AFF_MONO_CONS_EXCL" in cells and "CLN_AFF_BIAL_EXCL_HOM" in cells
+    assert cells.index("CLN_AFF_MONO_HOT_FEW") < cells.index("CLN_AFF_BIAL_RARE_CTP")
+    assert len(cells) == 19
     alt = [c.code for c in children("svcv4:CLN_ALT:4.0")]
-    assert alt == ["CLN_ALTV_ONE", "CLN_ALTV_BOTH", "CLN_ALTV_REC", "CLN_ALTG_ONE", "CLN_ALTG_BOTH"]
+    assert alt == [
+        "CLN_ALT_SAME_BOTH",
+        "CLN_ALT_SAME_ONE",
+        "CLN_ALT_SAME_REC",
+        "CLN_ALT_OTHER_BOTH",
+        "CLN_ALT_OTHER_ONE",
+    ]
     for gone in ("CLN_AFF_MONO", "CLN_AFF_BIAL", "CLN_ALTV", "CLN_ALTG"):
         assert f"svcv4:{gone}:4.0" not in RULESETS
     assert "moi-table-subtotal-assessment" not in ASSESSMENT_TYPES
-    assert resolve("svcv4:CLN_AFF_MONO_CONS_THOR:4.0").method_type == (
+    assert resolve("svcv4:CLN_AFF_MONO_CONS_EXCL:4.0").method_type == (
         "case-count-grouping-assessment"
     )
     # POP_FRQ, POP_HMZ and LOC_PHE are plain leaves: their bands are rules, not codes
@@ -396,4 +396,4 @@ def test_combination_caps_are_not_provisional() -> None:
     for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA", "SPL_PRD_SPA_FXN"):
         assert not resolve(f"svcv4:{code}:4.0").provisional, code
     master = [r for r in RULESETS.values() if r.namespace == MASTER_NAMESPACE]
-    assert sum(r.provisional for r in master) == 54
+    assert sum(r.provisional for r in master) == 98

@@ -33,7 +33,7 @@ SITE_REL = "../../../"
 
 def _setup():
     nodes = load_nodes()
-    line = next(x for x in index_lines(load_bundles(ROOT)) if x.code == "CLN_AFF_MONO_SPEC_THOR")
+    line = next(x for x in index_lines(load_bundles(ROOT)) if x.code == "CLN_AFF_MONO_SPEC_EXCL")
     return Linker(nodes, SITE_REL), line.line
 
 
@@ -44,7 +44,7 @@ def test_record_anchor():
 def test_window_links():
     linker, line = _setup()
     out = window(line, linker, "line", Counter())
-    assert 'href="../../../explore/codes/CLN_AFF/#CLN_AFF_MONO_SPEC_THOR"' in out
+    assert 'href="../../../explore/codes/CLN_AFF/#CLN_AFF_MONO_SPEC_EXCL"' in out
     assert 'href="#r-svcv4.record-TINY.proband-1"' in out
     assert "\n\n" not in out
 
@@ -76,8 +76,8 @@ def test_id_url():
 def test_code_md():
     linker, _ = _setup()
     assert (
-        linker.code_md("CLN_AFF_MONO_SPEC_THOR", "../../")
-        == "[`CLN_AFF_MONO_SPEC_THOR`](../../explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR)"
+        linker.code_md("CLN_AFF_MONO_SPEC_EXCL", "../../")
+        == "[`CLN_AFF_MONO_SPEC_EXCL`](../../explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_EXCL)"
     )
 
 
@@ -88,7 +88,7 @@ def test_minted_code_links_to_host_row():
     line = next(x for x in lines if x.code == "NUL_INF")
     linker = Linker(nodes, SITE_REL, bundle_parents(lines, line.slug))
     out = window(line.line, linker, "line", Counter())
-    assert 'href="../../../explore/codes/NUL_INF/#NUL_INF_PLP"' in out
+    assert 'href="../../../explore/codes/NUL_INF/#NUL_INF_MINT"' in out
 
 
 def test_hostile_pointer_is_wrapped_whole_or_not_at_all():
@@ -181,13 +181,13 @@ def test_line_head_and_fold():
     # one row: badge, code linked to its code page, score, direction, description
     assert '<span class="t">EvidenceLine</span>' in pane
     assert (
-        '<a href="../../../explore/codes/CLN_AFF/#CLN_AFF_MONO_SPEC_THOR" class="c b" '
-        'title="svcv4:CLN_AFF_MONO_SPEC_THOR:4.0">CLN_AFF_MONO_SPEC_THOR</a>' in pane
+        '<a href="../../../explore/codes/CLN_AFF/#CLN_AFF_MONO_SPEC_EXCL" class="c b" '
+        'title="svcv4:CLN_AFF_MONO_SPEC_EXCL:4.0">CLN_AFF_MONO_SPEC_EXCL</a>' in pane
     )
-    assert "CLN_AFF_MONO_SPEC_THOR · +1.0 · supports · Monoallelic" in tier1
+    assert "CLN_AFF_MONO_SPEC_EXCL · +1.0 · supports · Monoallelic" in tier1
     # the full method id and methodType are folded, not shown
-    assert "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0" not in tier1 and "count_times_points" not in tier1
-    assert "svcv4:CLN_AFF_MONO_SPEC_THOR:4.0" in _text(pane)
+    assert "svcv4:CLN_AFF_MONO_SPEC_EXCL:4.0" not in tier1 and "count_times_points" not in tier1
+    assert "svcv4:CLN_AFF_MONO_SPEC_EXCL:4.0" in _text(pane)
     assert '<details class="more"><summary>more: method</summary>' in pane
 
 
@@ -222,7 +222,7 @@ def test_type_badge_once_nested_types_folded():
 def test_provenance_count_then_labels_in_fold():
     nodes, bundles, lines = _bundle_setup()
     linker = _linker(nodes, lines, bundles, "tiny")
-    line = next(x for x in lines if x.code == "CLN_AFF_MONO_SPEC_THOR")
+    line = next(x for x in lines if x.code == "CLN_AFF_MONO_SPEC_EXCL")
     pane = _compact(window(line.line, linker, "line", Counter()))
     assert "source records: 1 record" in _tier1(pane)
     # in the fold: the short record key, linked to the record, the full key as tooltip

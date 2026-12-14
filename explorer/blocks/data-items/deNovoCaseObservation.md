@@ -16,10 +16,14 @@ parentage was confirmed and how well the phenotype fits.
   gene or disease, which bears on how surprising one is.
 - `sourceRecords` — the case record the values were taken from.
 
-The judgments of phenotype and parentage choose the cell:
-`CLN_DNV_SPEC_CONF`, `CLN_DNV_SPEC_UNCONF`, `CLN_DNV_CONS_CONF` or
-`CLN_DNV_CONS_UNCONF`, and `CLN_DNV_INCON` when the phenotype is not consistent
-with the MDE. The number of observations on a cell line is its count of cases.
+The judgments of phenotype and parentage choose the case type:
+`CLN_DNV_SPEC_CONF` or `CLN_DNV_CONS_CONF` when parentage is confirmed, and
+when it is not, one of `CLN_DNV_SPEC_UNCONF_*` or `CLN_DNV_CONS_UNCONF_*`, by
+the de novo rate band. A VBC outside the coding sequence and the adjacent
+intronic positions goes to `CLN_DNV_NONCOD_CONF` or `CLN_DNV_NONCOD_UNCONF`.
+A proband whose phenotype is not consistent with the MDE has no case type
+here; it is recorded under `CLN_UAF`. The number of observations on a
+case-type line is its count of cases.
 
 Like `CLN_AFF`, `CLN_DNV` reads the `POP_FRQ` result: a variant that is too
 common in the population does not gain support from de novo observations.

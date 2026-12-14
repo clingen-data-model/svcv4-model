@@ -7,7 +7,8 @@
 
 The scoring rules shared by the Predictive & Functional Data (PFD) codes —
 [`NUL`](../../explore/codes/NUL.md), [`CDS`](../../explore/codes/CDS.md),
-[`SPL`](../../explore/codes/SPL.md) and [`MIS`](../../explore/codes/MIS.md) and their sub-codes —
+[`SPL`](../../explore/codes/SPL.md) and [`MIS`](../../explore/codes/MIS.md) and their sub-codes,
+with the provisional [`REG`](../../explore/codes/REG.md) and [`NCG`](../../explore/codes/NCG.md) —
 as written in the SVCv4 Supplementary Materials: the pipeline and its caps, and the four shared
 submodules (SM 7, 18, 19, 20). The per-branch initial points of each variant type are on its
 [variant-type pathway](../../explore/pathways/index.md) page. The code pages say what each line
@@ -29,7 +30,8 @@ code workflows. (Figure provided by the SVCv4 Standards group.)*
 | **`CDS`** | Coding-sequence LoF that escapes NMD (rescue / no-NMD) | −8.0 … +10.0 |
 | **`SPL`** | Splice effect | −8.0 … +10.0 |
 | **`MIS`** | Missense (amino-acid effect) | −8.0 … +9.0 |
-| `NCG` / `REG` | Non-coding / regulatory | *(not yet modeled)* |
+| `REG` | Regulatory change (SM 17; provisional, [below](#reg-ncg-regulatory-and-non-coding-gene-sm-17)) | −8.0 … +10.0 |
+| `NCG` | Non-coding RNA gene (SM 17; provisional) | −8.0 … +10.0 |
 
 **A pipeline, not cells × a multiplier.** Where the CLN counting codes multiply cases across cells,
 a PFD parent code is built by a **fixed sequence of sub-code steps**, each **capped**, then combined:
@@ -75,6 +77,9 @@ parent code**:
 | **No** NMD *(escapes; downstream loss)* | **`CDS`** | +6.0 | `[0, +6]` |
 
 1. **`_PRD`** — initial points (from the NMD prediction) **× SM 18**, capped to the branch range.
+   The initial points are one leaf code, `NUL_PRD_INIT` or `CDS_PRD_INIT`: a fixed award on a
+   `NUL` path, or on a `CDS` path the first row of the path's ordered table that applies (the
+   rows are on each [variant-type pathway](../../explore/pathways/index.md) page).
 2. **`_FXN`** — a calibrated functional assay confirming loss of transcript/protein (SM 20), raw;
    `_ND` if none. *(NA on gain paths.)*
 3. **held `PRD+FXN`** — `cap(PRD + FXN, [−8, +9/+10])`; **recorded, no code.**
@@ -92,7 +97,8 @@ splice path reuses it too). Unlike LoF, it inserts a **splice-assay (`_SPA`)** s
 
 `PRD → SPA → [held PRD+SPA] → FXN → [held PRD+SPA+FXN] → INF → parent`
 
-1. **`SPL_PRD`** — initial points (from the splice prediction) **× SM 18**, capped to the branch.
+1. **`SPL_PRD`** — initial points (`SPL_PRD_INIT`: a fixed award, or the first row of the path's
+   ordered table that applies) **× SM 18**, capped to the branch.
 2. **`SPL_SPA`** — RNA splice-assay result, coded to points (raw); `_ND` if none. *(On canonical
    splice the assay usually **reduces** the PRD; on the missense splice path it scales it up.)*
 3. **held `PRD+SPA`** — `cap(PRD + SPA, branch)`; recorded, no code.
@@ -130,19 +136,28 @@ code the variant reports*.
   **× transcript relevance** (exon fraction only — **no** mechanism axis and **no** GDV gate, since
   predictors already capture LoF + GoF). Cap **[−4, +4]**.
 - **`MIS_FXN`** — functional assay (SM 20), raw. held `PRD+FXN` cap **[−8, +6]**.
-- **`MIS_INF`** — the **four-category** tally (below), cap **[−8, +8]**.
+- **`MIS_INF`** — six leaf codes (below), cap **[−8, +8]**.
 - **mis_total** — `cap(held + INF, [−8, +9])`.
 
-### `MIS_INF` — four categories (SM 6)
+### `MIS_INF` — informative variants (SM 6) {#mis_inf-four-categories-sm-6}
 
-| Category | meaning | tally |
-|---|---|---|
-| `SAME_AA_PATHOGENIC` | different variant, **same** amino-acid change, P/LP | **doubled**: +4 first P / +2 first LP, +2 each more |
-| `DISTINCT_AA_PATHOGENIC` | **different** AA change at the residue, P/LP | standard: +2 / +1 / +1 |
-| `DISTINCT_AA_BENIGN` | different AA change, B/LB | standard *(negative)* |
-| `SAME_AA_BENIGN` | same AA change, B/LB | **doubled** *(negative)* |
+An informative variant here is a distinct, classified variant at the **same codon** as the VBC
+(different nucleotide). Each is placed in one leaf code. A line scores its variants at a set
+value each, plus a one-time extra when any of them is Pathogenic (Benign on the benign rows); the
+leaf lines add, cap **[−8, +8]**.
 
-A VUS or off-polarity class scores 0. (The SM 7 motif-variant special case is deferred.)
+| Leaf code | meaning | each variant | once more, if any is P (B) |
+|---|---|---|---|
+| `MIS_INF_PLP_SAME_AA` | P/LP, **same** amino-acid change | +2.0 | +2.0 |
+| `MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE` | P/LP, **different** amino acid, Grantham distance ≤ the VBC's | +1.0 | +1.0 |
+| `MIS_INF_BLB_DISTINCT_AA_GRANTHAM_GE` | B/LB, different amino acid, Grantham distance ≥ the VBC's | −1.0 | −1.0 |
+| `MIS_INF_BLB_SAME_AA` | B/LB, same amino-acid change | −2.0 | −2.0 |
+| `MIS_INF_OTHER` | classified, but meets none of the four rows | 0 | — |
+| `MIS_INF_MOTIF` | the VBC is at a robust deleterious motif residue (SM 7) | +1.0, once | — |
+
+So the first P with the same amino acid is +4.0 and each further P/LP +2.0, as SM 6 words it. A
+VUS is not an informative variant. The motif award applies only when there is no P/LP and no
+B/LB informative variant at the codon.
 
 ### Take-higher
 
@@ -151,6 +166,34 @@ A VUS or off-polarity class scores 0. (The SM 7 motif-variant special case is de
 | negative or absent | amino-acid `MIS_` applies |
 | positive, `> MIS_` | splice `SPL_` applies (parent code becomes `SPL`) |
 | positive, `≤ MIS_` (incl. tie) | amino-acid `MIS_` applies |
+
+## `REG` / `NCG` — regulatory and non-coding gene (SM 17)
+
+!!! note "Provisional"
+
+    These two families are in the registry, but no practice variant reaches them, and SM 17
+    calls its rules a first framework. The codes and values below may change.
+
+`REG` scores a VBC in a promoter or a 5′ or 3′ UTR that changes how much of a gene is made; `NCG`
+scores a VBC that damages a non-coding RNA gene. Both follow the pattern of the coding families:
+
+```
+REG = (REG_PRD + REG_FXN → REG_PRD_FXN) + REG_INF      REG_PRD = REG_PRD_INIT × REG_PRD_EXON_REL
+NCG = (NCG_PRD + NCG_FXN → NCG_PRD_FXN) + NCG_INF      NCG_PRD = NCG_PRD_INIT × NCG_PRD_EXON_REL
+```
+
+| Step | `REG` | `NCG` |
+|---|---|---|
+| `_PRD_INIT` | first row that applies: whole promoter `+6.0`; part of the promoter, or a whole UTR or element implicated in the mechanism `+4.0`; a confirmed critical motif `+2.0`; a new upstream start codon `+2.0`; a predictor suggests damage `+1.0`; otherwise `0.0` | a critical motif, structure or region implicated in the mechanism `+2.0`; otherwise `0.0` |
+| `_PRD_EXON_REL` | the SM 18 mechanism × relevance fraction, positive points only | the same |
+| `_FXN` | `−8.0 … +8.0` | `−8.0 … +8.0` |
+| held `PRD+FXN` | `[−8, +9]` | `[−8, +9]` |
+| `_INF` | `[−8, +8]` | `[−3, +3]` |
+| parent | `[−8, +10]` | `[−8, +10]` |
+
+No prediction row is negative: no predictor is yet calibrated for these variants. A VBC that
+reaches the coding sequence is also scored on its coding path, and the higher result is kept. A
+deletion of a whole non-coding RNA gene, and no other gene, is scored on `NUL`, not `NCG`.
 
 ## Molecular Mechanism & Exon Relevance (SM 18)
 
@@ -192,7 +235,11 @@ own cap of **−8 to +8**; the negative (Benign / Likely-Benign) side is *inferr
 rather than spelled out in SM 19 (symmetric negatives for B/LB). `_ND` when nothing is classified.
 Unlike the other pipeline steps, informative-variant points are **not** reduced by the
 [Molecular Mechanism & Exon Relevance](#molecular-mechanism-exon-relevance-sm-18) matrix.
-Missense uses a richer **four-category** tally — see [`MIS_INF`](#mis_inf-four-categories-sm-6).
+Each family records this as three leaf codes — `NUL_INF_PLP` / `_VUS` / `_BLB`, and the same for
+`CDS_INF` and `SPL_INF`: each P or LP `+1.0`, plus `+1.0` once if any is P; each VUS `0.0`; each B
+or LB `−1.0`, plus `−1.0` once if any is B. This gives the same totals as the tally. Which variants
+are eligible depends on the VBC's path through its variant-type workflow. Missense uses its own
+six leaf codes — see [`MIS_INF`](#mis_inf-four-categories-sm-6).
 
 ## Functional Assays (SM 20)
 

@@ -18,11 +18,11 @@
       "description": "Additional variant(s); populated only if `additional_variant_exists` is TRUE.",
       "items": {
         "additionalProperties": false,
-        "description": "An additional variant in the case (ALTV/ALTG, or AFF when present).",
+        "description": "An additional variant in the case (CLN_ALT_SAME/CLN_ALT_OTHER, or AFF when present).",
         "properties": {
           "classification": {
             "default": null,
-            "description": "Variant classification; must be P/LP for the ALTV and ALTG workflows.",
+            "description": "Variant classification; must be P/LP for the CLN_ALT_SAME and CLN_ALT_OTHER workflows.",
             "title": "Classification",
             "type": "string"
           },

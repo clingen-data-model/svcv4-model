@@ -29,9 +29,9 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_HMZ](#l-POP) | [POP](#l-POP) | count_times_points | not applicable |  |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +2.25 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +2.25 points |  |
-| [CLN_AFF_BIAL_INCP_CTP](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation |
-| [CLN_AFF_BIAL_INCP_ATP](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.75 points | affectedCaseObservation |
-| [CLN_AFF_BIAL_INCP_HOM](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
+| [CLN_AFF_BIAL_OPEN_CTP](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation |
+| [CLN_AFF_BIAL_OPEN_ATP](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.75 points | affectedCaseObservation |
+| [CLN_AFF_BIAL_OPEN_HOM](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | +4.0 points |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | +4.0 points | locusPhenotypeSpecificity |
 | [LOC_SEG](#l-LOC) | [LOC](#l-LOC) | sum_with_cap | +4.0 points |  |
@@ -251,7 +251,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | What | Older fixture | This draft |
 |----|----|----|
 | Class and total | Pathogenic (illustrative), +8.0, which is in the LP range | Pathogenic, +10.25 |
-| [CLN_AFF](#l-CLN) | +2.0 for one homozygous proband, SPECIFIC, thorough testing | +2.25 for three probands, CONSISTENT, incomplete testing: CLN_AFF_BIAL_INCP_CTP +1.0, CLN_AFF_BIAL_INCP_ATP +0.75, CLN_AFF_BIAL_INCP_HOM +0.5 |
+| [CLN_AFF](#l-CLN) | +2.0 for one homozygous proband, SPECIFIC, thorough testing | +2.25 for three probands, CONSISTENT, incomplete testing: CLN_AFF_BIAL_OPEN_CTP +1.0, CLN_AFF_BIAL_OPEN_ATP +0.75, CLN_AFF_BIAL_OPEN_HOM +0.5 |
 | LOC_PHE, LOC_SEG | LOC_SEG noted as applicable, not encoded | LOC_PHE +4.0 (\>82%); LOC_SEG +4.0 (3 homozygous affected siblings, +6.0 before the cap); LOC capped at +4.0 |
 | Functional assay | FNC +2.0 on its own line | MIS_FXN +2.0 inside MIS, with the assay as an ExperimentalVariantFunctionalImpactStudyResult |
 | [MIS](#l-MIS) | REVEL 0.819 and the same-codon LP noted, not scored | +4.0: MIS_PRD +2.0 (REVEL 0.819, × 1.0), MIS_FXN +2.0, MIS_INF 0.0 (p.Asp1876His, Grantham 81 against the VBC's 23) |
@@ -278,7 +278,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Proband 2, assumed in trans.\*\* The PVS tab says assumed in trans, and the page scores it so (+0.75). SM 4 allows that only if neither variant has been seen in cis and both have been found in trans with other P/LP variants in other probands. The VBC has (proband 1), but the PVS tab does not name proband 2's variant, so this cannot be checked. Scored as unknown phase, Table 2's last column, it is 0.0 (total +9.5, LP). The LGMD VCEP's summary has one patient in unknown phase with c.6124C\>T p.Arg2042Cys (NM_003494.4), a missense, not a LoF; the page does not take that patient to be proband 2. Which reading should hold?
 - Second alleles not named.\*\* Neither in-trans variant is named, so secondAllele.variant is a placeholder and circularityChecked is false. For proband 1 the LGMD VCEP names c.855+1del (NM_003494.4, PMID 18853459), which is not in ClinVar-GKM 1.2. The page takes proband 1 to be that patient for reportedIn only.
 - Phase confidence for an assumed phase.\*\* The case model's enum is HIGH, MED or LOW. The page records proband 2 as LOW, with phaseEvidence "assumed" in the case record. Should the enum gain an assumed value, as the Evidence Code Mapping tab's ATP sample suggests?
-- The homozygous proband.\*\* Proband 3 takes CLN_AFF_BIAL_INCP_HOM, +0.5, with no secondAllele, as on ADA. The PVS tab says no familial consanguinity was reported; the case record adds consanguinityReported FALSE, a new field. SM 4 already builds a lower weight for homozygotes, so the page adds nothing for it.
+- The homozygous proband.\*\* Proband 3 takes CLN_AFF_BIAL_OPEN_HOM, +0.5, with no secondAllele, as on ADA. The PVS tab says no familial consanguinity was reported; the case record adds consanguinityReported FALSE, a new field. SM 4 already builds a lower weight for homozygotes, so the page adds nothing for it.
 - The proband labels.\*\* The PVS tab labels the homozygous proband "Proband 1" a second time. The page numbers it proband 3.
 - Case citations.\*\* Proband 1 cites PMID 18853459 and proband 3 PMID 11257469, both inferred from the LGMD VCEP's summary. The 2001 paper reports a homozygous change at codon 1837 in two Japanese families, with LGMD2B in one. The PVS tab cites no case reports. This follows PAH and ADA.
 - LOC_SEG for three homozygous siblings (new).\*\* SM 5 gives +2.0 for each affected sibling who carries the biallelic genotype, so +6.0, capped at +4.0. LOC_PHE is already +4.0, so LOC stays at its +4.0 cap and LOC_SEG adds nothing to the total. SM 5 also says that for an AR phenotype with locus homogeneity, segregation cannot raise the locus further, and its sibling example assumes both parents are heterozygous; the PVS tab gives no parental genotypes. With LOC_SEG ND the total is the same. The LGMD VCEP's summary describes three affected family members in all; the PVS tab says three affected siblings besides the proband, and the page follows the PVS tab.

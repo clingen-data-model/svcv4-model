@@ -14,7 +14,7 @@ Fields the source did not report are left out of the record rather than filled w
 
 **What points to it.** Data items name the record in `case` and list it in `sourceRecords`:
 
-- `affectedCaseObservation` (`CLN_AFF`): phenotype specificity for the disease (SPECIFIC, CONSISTENT or INCONSISTENT), whether testing was thorough or incomplete, zygosity and any second allele;
+- `affectedCaseObservation` (`CLN_AFF`): phenotype specificity for the disease (SPECIFIC, CONSISTENT or INCONSISTENT), whether testing was thorough or limited and other causes were excluded, zygosity and any second allele;
 - `deNovoCaseObservation` (`CLN_DNV`): whether parentage was confirmed, and phenotype specificity;
 - `unaffectedIndividualObservation` (`CLN_UAF`): age-matched penetrance and zygosity;
 - `alternativeCauseObservation` (`CLN_ALT`): another variant that may explain the phenotype;

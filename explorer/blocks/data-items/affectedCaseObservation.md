@@ -4,17 +4,20 @@ has the MDE and carries the VBC, as the curator judged that person for
 pathogenicity. Unrelated probands with a matching phenotype and thorough
 testing support it most.
 
-Each observation sits on the `CLN_AFF` cell line that matches the curator's
-judgment, and the number of observations on a cell line is its count of
-cases. The Proposition's `modeOfInheritanceQualifier` decides whether the
-monoallelic or the biallelic cells apply, and the `POP_FRQ` result decides
+Each observation sits on the `CLN_AFF` case-type line that matches the
+curator's judgment, and the number of observations on a case-type line is its
+count of cases. The Proposition's `modeOfInheritanceQualifier` decides whether
+the monoallelic or the biallelic case types apply, and the `POP_FRQ` result decides
 whether affected observations can count at all.
 
 - `case` — a pointer to the proband's `CaseObservation` record.
 - `phenotypeSpecificity` — how closely the phenotype matches what is expected
   for the MDE: `SPECIFIC`, `CONSISTENT` or `INCONSISTENT`.
 - `testingExtent` — whether the testing that found the VBC covered the genes
-  relevant to the MDE: thorough or incomplete.
+  relevant to the MDE: thorough or limited. With `nonGeneticCauseExcluded`
+  and `additionalVariantOfInterest`, it decides whether other causes are
+  excluded (the `EXCL` case types) or another cause is still possible
+  (`OPEN`).
 - `nonGeneticCauseExcluded` — whether a non-genetic cause of the phenotype was
   ruled out.
 - `zygosity` — how the proband carries the VBC.

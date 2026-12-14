@@ -28,9 +28,9 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_FRQ](#l-POP) | [POP](#l-POP) | range_lookup | 0.0 points | alleleFrequency, daft |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +3.5 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +0.5 points |  |
-| [CLN_AFF_MONO_CONS_THOR](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
+| [CLN_AFF_MONO_CONS_EXCL](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
 | [CLN_DNV](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +3.0 points |  |
-| [CLN_DNV_CONS_UNCONF](#l-CLN) | [CLN_DNV](#l-CLN) | count_times_points | +3.0 points | deNovoCaseObservation |
+| [CLN_DNV_CONS_UNCONF_HIGH](#l-CLN) | [CLN_DNV](#l-CLN) | count_times_points | +3.0 points | deNovoCaseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | 0.0 points |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | 0.0 points | locusPhenotypeSpecificity |
 | [LOC_SEG](#l-LOC) | [LOC](#l-LOC) | sum_with_cap | no data |  |
@@ -185,7 +185,7 @@ The gnomAD v4.1 query from the PVS v10 tab: the variant is absent. The site's co
 
 The DAFT calculator inputs, a gene–disease record every SCN2A classification can cite. The DAFT, 0.005 × 0.2 × 0.02 ÷ 0.5 × ½ = 2.0e−5, stays on POP_FRQ's daft data item.
 
-The rate of de novo occurrence behind CLN_DNV_CONS_UNCONF, a new gene–disease record. It holds the figure from Zeng et al. 2022 (60 of 72, 83%) and names the lower figure from a study of recurrent variants. It is not the PVS tab's 1%, which is the share of epileptic encephalopathy that SCN2A explains.
+The rate of de novo occurrence behind CLN_DNV_CONS_UNCONF_HIGH, a new gene–disease record. It holds the figure from Zeng et al. 2022 (60 of 72, 83%) and names the lower figure from a study of recurrent variants. It is not the PVS tab's 1%, which is the share of epileptic encephalopathy that SCN2A explains.
 
 The diagnostic yield behind LOC_PHE: the share of epileptic encephalopathy that SCN2A explains. The PVS tab gives only "about 1%", with no study, so the record has no reportedIn.
 
@@ -226,7 +226,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_DNV_CONS_UNCONF +3.0 (SM 4 Table 3, the \>50% row), CLN_AFF_MONO_CONS_THOR +0.5 for the same proband (SM 4 Table 1; SM 4 allows both), MIS_PRD_INIT_INSILICO +4.0 (SM 6 Figure 2), SPL_PRD_INIT −1.0 (SM 6 violet path) and LOC_PHE 0.0 (SM 5).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_DNV_CONS_UNCONF_HIGH +3.0 (SM 4 Table 3, the \>50% row), CLN_AFF_MONO_CONS_EXCL +0.5 for the same proband (SM 4 Table 1; SM 4 allows both), MIS_PRD_INIT_INSILICO +4.0 (SM 6 Figure 2), SPL_PRD_INIT −1.0 (SM 6 violet path) and LOC_PHE 0.0 (SM 5).
 - The rate of de novo (new).\*\* SM 4 Table 3 needs the share of cases of the MDE that are de novo; the PVS tab does not give it. Zeng et al. 2022, the cohort the case comes from, has 60 of 72 children de novo (83%), so the page uses the \>50% row: +3.0. The rate goes on a new gene–disease record, deNovoRateRecord, and the band on the data item as deNovoRateBand. Other readings: Berecki et al. 2022's 42% (179 people with recurrent variants, biased toward inherited benign familial ones) gives the 10% to 49% row, +2.0, total +6.5 (still Likely pathogenic); "unknown" gives 0.0, total +4.5 (VUS-High). Should the rate be for the lumped MDE as a whole, or for the proband's phenotype (early infantile DEE, where nearly all variants are de novo)? Is one cohort of 72 robust enough?
 - The PVS tab's 1% is not a de novo rate.\*\* "SCN2A pathogenic variants contribute to about 1% of epileptic encephalopathies" is locus heterogeneity: the share of the phenotype that SCN2A explains. Read as a de novo rate it would give the ≤9% row, 0.0, and a total of +4.5 (VUS-High). The page uses it as LOC_PHE's diagnostic yield instead.
 - LOC_PHE 0.0 or ND (affects ACTC1).\*\* As on ACTC1, the PVS tab's share of the phenotype explained by the gene is taken as the diagnostic yield: about 1%, the \<33% band, 0.0. SM 5 also allows ND where there are no yield data. The total is the same either way. The proband's EIDEE is a narrower phenotype than epileptic encephalopathy as a whole, so its yield would be higher, but no figure is given.

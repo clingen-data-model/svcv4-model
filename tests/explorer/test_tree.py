@@ -5,16 +5,16 @@ from svcv4_model.explorer.tree import Nodes, load_nodes
 
 def test_counts():
     n = load_nodes()
-    assert len(n.all_codes()) == 91
-    assert len([c for c in n.all_codes() if n.is_cell(c)]) == 38
-    assert len(n.page_codes()) == 53
+    assert len(n.all_codes()) == 135
+    assert len([c for c in n.all_codes() if n.is_cell(c)]) == 76
+    assert len(n.page_codes()) == 59
     assert "PFD_ROUTER" not in n.all_codes()  # folded into PFD
 
 
 def test_cell_host_and_ancestry():
     n = load_nodes()
-    assert n.is_cell("CLN_AFF_MONO_SPEC_THOR")
-    assert n.page_host("CLN_AFF_MONO_SPEC_THOR") == "CLN_AFF"
+    assert n.is_cell("CLN_AFF_MONO_SPEC_EXCL")
+    assert n.page_host("CLN_AFF_MONO_SPEC_EXCL") == "CLN_AFF"
     assert n.page_host("CLN_AFF") == "CLN_AFF"
     assert not n.is_cell("NUL_PRD_FXN")  # PFD combination cap: own page
     assert n.ancestors("MIS") == ["SVCV4", "PFD", "MIS"]
@@ -25,8 +25,8 @@ def test_cell_host_and_ancestry():
 def test_unknown_code_hosted_by_bundle_parent():
     n = load_nodes()
     # a page-minted code beneath a leaf/cell is a row on that leaf's page
-    assert n.page_host("NUL_INF_PLP", bundle_parent="NUL_INF") == "NUL_INF"
-    assert not n.in_registry("NUL_INF_PLP")
+    assert n.page_host("NUL_INF_MINT", bundle_parent="NUL_INF") == "NUL_INF"
+    assert not n.in_registry("NUL_INF_MINT")
 
 
 def test_display_kind():

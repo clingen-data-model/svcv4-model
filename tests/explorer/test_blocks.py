@@ -84,7 +84,7 @@ def test_data_item_page_lists_its_codes(pub):
     used = _section(page, "Used by")
     assert "[`CLN_AFF`](../../../explore/codes/CLN_AFF.md) (" in used
     assert (
-        "[`CLN_AFF_MONO_SPEC_THOR`](../../../explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR)"
+        "[`CLN_AFF_MONO_SPEC_EXCL`](../../../explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_EXCL)"
         in (used)
     )
 
@@ -96,9 +96,9 @@ def test_unpublished_index_lists_moi(unpub):
 
 def test_codes_index_links_cells_to_their_rows(pub):
     index = render_codes_index(pub.ctx)
-    row = next(x for x in index.splitlines() if x.startswith("| [`CLN_AFF_MONO_SPEC_THOR`]"))
-    assert "(../../explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR)" in row
-    assert "`svcv4:CLN_AFF_MONO_SPEC_THOR:4.0`" in row
+    row = next(x for x in index.splitlines() if x.startswith("| [`CLN_AFF_MONO_SPEC_EXCL`]"))
+    assert "(../../explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_EXCL)" in row
+    assert "`svcv4:CLN_AFF_MONO_SPEC_EXCL:4.0`" in row
     assert "| cell |" in row
 
 
@@ -300,11 +300,11 @@ def test_codes_index_order_and_counts(nodes, tmp_path):
     assert codes[0] == "SVCV4"
     assert "PFD_ROUTER" not in codes
     assert nodes.is_cell(codes[codes.index("CLN_AFF") + 1])
-    assert codes.index("NUL_INF_PLP") == codes.index("NUL_INF") + 1  # minted, after its parent
+    assert codes.index("NUL_INF_MINT") == codes.index("NUL_INF") + 1  # minted, after its parent
     assert len(codes) == len(set(codes))
     cln_aff = rows[codes.index("CLN_AFF")]
     assert cln_aff.endswith("| leaf | 1 | 1 |")
-    minted = rows[codes.index("NUL_INF_PLP")]
+    minted = rows[codes.index("NUL_INF_MINT")]
     assert "*not in registry*" in minted and "Informative P/LP variant" in minted
 
 
@@ -323,8 +323,8 @@ def test_codes_index_minted_pages(nodes, tmp_path):
     )
     rows = [x for x in index.splitlines() if x.startswith("| [`")]
     codes = [re.match(r"\| \[`([A-Z0-9_]+)`", x)[1] for x in rows]
-    assert codes.index("NUL_PRD_INIT") == codes.index("NUL_PRD") + 1
-    assert codes.index("NUL_PRD_INIT_SUB") == codes.index("NUL_PRD_INIT") + 1
+    assert codes.index("NUL_PRD_MINT") == codes.index("NUL_PRD") + 1
+    assert codes.index("NUL_PRD_MINT_SUB") == codes.index("NUL_PRD_MINT") + 1
     assert "[`CLN_MINT`](../../explore/codes/CLN_MINT.md)" in index
 
 

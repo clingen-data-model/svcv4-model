@@ -29,7 +29,7 @@ def test_anchors():
     anchors = {x.anchor for x in lines}
     assert "line-SVCV4" in anchors
     assert "line-SVCV4.HOD.CLN.CLN_AFF" in anchors
-    assert "line-SVCV4.HOD.CLN.CLN_AFF.CLN_AFF_MONO_SPEC_THOR" in anchors
+    assert "line-SVCV4.HOD.CLN.CLN_AFF.CLN_AFF_MONO_SPEC_EXCL" in anchors
     root = _find(lines, "SVCV4")
     assert root.parent_code is None and root.pointer.startswith("#/classification/")
 
@@ -83,10 +83,10 @@ def _parent_items(root, code):
 
 def test_repeat_anchor_gets_suffix():
     bundles = copy.deepcopy(load_bundles(ROOT))
-    items = _parent_items(_statement(bundles["tiny"]), "CLN_AFF_MONO_SPEC_THOR")
-    items.append(copy.deepcopy(_line({"hasEvidenceItems": items}, "CLN_AFF_MONO_SPEC_THOR")))
-    anchors = [x.anchor for x in index_lines(bundles) if x.code == "CLN_AFF_MONO_SPEC_THOR"]
-    assert anchors[0].endswith("THOR") and anchors[1].endswith("THOR-2")
+    items = _parent_items(_statement(bundles["tiny"]), "CLN_AFF_MONO_SPEC_EXCL")
+    items.append(copy.deepcopy(_line({"hasEvidenceItems": items}, "CLN_AFF_MONO_SPEC_EXCL")))
+    anchors = [x.anchor for x in index_lines(bundles) if x.code == "CLN_AFF_MONO_SPEC_EXCL"]
+    assert anchors[0].endswith("EXCL") and anchors[1].endswith("EXCL-2")
 
 
 def test_not_selected_status():

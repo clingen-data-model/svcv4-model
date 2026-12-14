@@ -35,14 +35,14 @@ def test_line_anchor_and_code_link(page):
     assert page.startswith(GENERATED_HEADER + "\n")
     assert "#### `CLN_AFF` {#line-SVCV4.HOD.CLN.CLN_AFF}" in page
     assert 'href="../../../explore/codes/CLN_AFF/"' in page  # the specifiedBy.id in a window
-    assert 'href="../../../explore/codes/CLN_AFF/#CLN_AFF_MONO_SPEC_THOR"' in page
+    assert 'href="../../../explore/codes/CLN_AFF/#CLN_AFF_MONO_SPEC_EXCL"' in page
 
 
 def test_record_heading_and_used_at(page):
     head = "### `svcv4.record:TINY.proband-1` {#r-svcv4.record-TINY.proband-1}"
     assert head in page
     after = page.split(head, 1)[1].split("\n### ", 1)[0]
-    assert "](#line-SVCV4.HOD.CLN.CLN_AFF.CLN_AFF_MONO_SPEC_THOR)" in after
+    assert "](#line-SVCV4.HOD.CLN.CLN_AFF.CLN_AFF_MONO_SPEC_EXCL)" in after
 
 
 def test_variant_used_by_statement_and_records(page):
@@ -197,7 +197,7 @@ def test_family_subheadings_in_order(page):
         "### `POP` — Population observations",
         "### `CLN` — Clinical observations",
         "### `LOC` — Locus specificity",
-        "### `NUL` — Null / nonsense variant",
+        "### `NUL` — Null",
     ]
     assert heads.index("#### `PFD` {#line-SVCV4.PFD}") < heads.index(families[-1])
 

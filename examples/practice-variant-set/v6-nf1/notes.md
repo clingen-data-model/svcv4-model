@@ -28,8 +28,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_FRQ](#l-POP) | [POP](#l-POP) | range_lookup | 0.0 points | alleleFrequency, daft |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +9.5 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +2.5 points |  |
-| [CLN_AFF_MONO_SPEC_THOR](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +2.0 points | affectedCaseObservation ×2 |
-| [CLN_AFF_MONO_CONS_THOR](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
+| [CLN_AFF_MONO_SPEC_EXCL](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +2.0 points | affectedCaseObservation ×2 |
+| [CLN_AFF_MONO_CONS_EXCL](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
 | [CLN_DNV](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +7.0 points |  |
 | [CLN_DNV_SPEC_CONF](#l-CLN) | [CLN_DNV](#l-CLN) | count_times_points | +7.0 points | deNovoCaseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | +4.0 points |  |

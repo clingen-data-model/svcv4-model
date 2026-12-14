@@ -928,7 +928,7 @@
         "type": "Method",
         "id": "svcv4:SVCV4:4.0",
         "name": "SVCV4",
-        "description": "The SVCv4 classification of one variant for one MDE",
+        "description": "SVCv4 classification",
         "methodType": "sum_then_classify",
         "reportedIn": "[specification document]"
       },
@@ -966,7 +966,7 @@
                 "type": "Method",
                 "id": "svcv4:POP:4.0",
                 "name": "POP",
-                "description": "Population data",
+                "description": "Population observations",
                 "methodType": "sum_with_cap"
               },
               "directionOfEvidenceProvided": "neutral",
@@ -979,7 +979,7 @@
                     "type": "Method",
                     "id": "svcv4:POP_FRQ:4.0",
                     "name": "POP_FRQ",
-                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "description": "Population Frequency",
                     "methodType": "range_lookup"
                   },
                   "directionOfEvidenceProvided": "neutral",
@@ -1025,7 +1025,7 @@
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
                     "name": "POP_HMZ",
-                    "description": "Homozygotes in a population database",
+                    "description": "Population Observations of Homozygotes/Hemizygotes",
                     "methodType": "count_times_points"
                   },
                   "evidenceOutcome": {
@@ -1059,7 +1059,7 @@
                     "type": "Method",
                     "id": "svcv4:CLN_AFF:4.0",
                     "name": "CLN_AFF",
-                    "description": "Affected probands whose phenotype fits the MDE",
+                    "description": "Affected, Unrelated Observations",
                     "methodType": "sum_with_cap"
                   },
                   "evidenceOutcome": {
@@ -1079,7 +1079,7 @@
                     "type": "Method",
                     "id": "svcv4:CLN_UAF:4.0",
                     "name": "CLN_UAF",
-                    "description": "Unaffected individuals of an age when the MDE would show",
+                    "description": "Unaffected Observations",
                     "methodType": "sum_with_cap"
                   },
                   "directionOfEvidenceProvided": "neutral",
@@ -1092,7 +1092,7 @@
                         "type": "Method",
                         "id": "svcv4:CLN_UAF_NON:4.0",
                         "name": "CLN_UAF_NON",
-                        "description": "Unaffected: recessive MDE, heterozygous, no P/LP variant confirmed in trans",
+                        "description": "Unaffected: recessive or X-linked, heterozygous, no P/LP confirmed in trans",
                         "methodType": "count_times_points"
                       },
                       "directionOfEvidenceProvided": "neutral",
@@ -1131,7 +1131,7 @@
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
                 "name": "LOC",
-                "description": "Locus data",
+                "description": "Locus specificity",
                 "methodType": "sum_with_cap"
               },
               "evidenceOutcome": {
@@ -1150,7 +1150,7 @@
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
                     "name": "LOC_PHE",
-                    "description": "How specific the phenotype is to this gene",
+                    "description": "Observation of Specific Phenotype",
                     "methodType": "range_lookup"
                   },
                   "evidenceOutcome": {
@@ -1169,7 +1169,7 @@
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
                     "name": "LOC_SEG",
-                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "description": "Segregation of variant with disease",
                     "methodType": "sum_with_cap"
                   },
                   "evidenceOutcome": {
@@ -1193,7 +1193,7 @@
             "type": "Method",
             "id": "svcv4:PFD:4.0",
             "name": "PFD",
-            "description": "Predictive and functional data",
+            "description": "Predictive and Functional Data",
             "methodType": "select_one"
           },
           "evidenceOutcome": {
@@ -1242,7 +1242,7 @@
                 "type": "Method",
                 "id": "svcv4:NUL:4.0",
                 "name": "NUL",
-                "description": "A null VBC: the protein is lost",
+                "description": "Null",
                 "methodType": "sum_with_cap"
               },
               "directionOfEvidenceProvided": "neutral",
@@ -1255,7 +1255,7 @@
                     "type": "Method",
                     "id": "svcv4:NUL_PRD_FXN:4.0",
                     "name": "NUL_PRD_FXN",
-                    "description": "Held total of the NUL prediction and functional evidence",
+                    "description": "Null predictive + functional (combination cap)",
                     "methodType": "sum_with_cap"
                   },
                   "directionOfEvidenceProvided": "neutral",
@@ -1268,7 +1268,7 @@
                         "type": "Method",
                         "id": "svcv4:NUL_PRD:4.0",
                         "name": "NUL_PRD",
-                        "description": "NUL predictive evidence after exon relevance",
+                        "description": "Null predictive",
                         "methodType": "product"
                       },
                       "directionOfEvidenceProvided": "neutral",
@@ -1281,7 +1281,7 @@
                             "type": "Method",
                             "id": "svcv4:NUL_PRD_INIT:4.0",
                             "name": "NUL_PRD_INIT",
-                            "description": "Initial points for a null VBC on a decay or whole-gene path",
+                            "description": "Initial evidence points (null)",
                             "methodType": "value_by_path"
                           },
                           "directionOfEvidenceProvided": "supports",
@@ -1310,7 +1310,7 @@
                             "type": "Method",
                             "id": "svcv4:NUL_PRD_EXON_REL:4.0",
                             "name": "NUL_PRD_EXON_REL",
-                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
+                            "description": "Molecular Mechanism and Exon Relevance, null",
                             "methodType": "category_multiplier"
                           },
                           "directionOfEvidenceProvided": "neutral",
@@ -1352,7 +1352,7 @@
                         "type": "Method",
                         "id": "svcv4:NUL_FXN:4.0",
                         "name": "NUL_FXN",
-                        "description": "Functional assays of the NUL VBC",
+                        "description": "Functional Assessment, null",
                         "methodType": "classify_and_combine"
                       },
                       "evidenceOutcome": {
@@ -1373,7 +1373,7 @@
                     "type": "Method",
                     "id": "svcv4:NUL_INF:4.0",
                     "name": "NUL_INF",
-                    "description": "Other classified variants that inform the NUL VBC",
+                    "description": "Informative variants for absent protein",
                     "methodType": "sum_with_cap"
                   },
                   "evidenceOutcome": {

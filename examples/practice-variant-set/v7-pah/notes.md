@@ -28,7 +28,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_FRQ](#l-POP) | [POP](#l-POP) | range_lookup | 0.0 points | alleleFrequency, daft |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +2.0 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +2.0 points |  |
-| [CLN_AFF_BIAL_INCP_CTP](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +2.0 points | affectedCaseObservation ×2 |
+| [CLN_AFF_BIAL_OPEN_CTP](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +2.0 points | affectedCaseObservation ×2 |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | +4.0 points |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | +4.0 points | locusPhenotypeSpecificity |
 | [LOC_SEG](#l-LOC) | [LOC](#l-LOC) | sum_with_cap | no data |  |
@@ -131,7 +131,7 @@ The VBC, as ClinVar-GKM 1.2 has it (release 2026-11-22): a VRS Allele. Its ClinG
 <td><a href="#r-clinvar-596">clinvar:596</a></td>
 <td><a href="#r-svcv4.record-PVS-V7-PAH.proband-1">svcv4.record:PVS-V7-PAH.proband-1/compoundHetVariant/variant</a><br />
 <a href="#r-clinvar.submission-SCV000852120.4">clinvar.submission:SCV000852120.4/proposition/subject</a><br />
-<a href="#l-CLN">CLN_AFF_BIAL_INCP_CTP › affectedCaseObservation/value/secondAllele/variant</a></td>
+<a href="#l-CLN">CLN_AFF_BIAL_OPEN_CTP › affectedCaseObservation/value/secondAllele/variant</a></td>
 </tr>
 <tr>
 <td><a href="#r-ga4gh-VA.DBXk9hqiQEhptC1q9N_afIvDs1yhWYtC"><span class="cut" title="ga4gh:VA.DBXk9hqiQEhptC1q9N_afIvDs1yhWYtC">ga4gh:VA.DBXk9hqiQE…</span></a></td>
@@ -142,7 +142,7 @@ The VBC, as ClinVar-GKM 1.2 has it (release 2026-11-22): a VRS Allele. Its ClinG
 <td><a href="#r-clinvar-554011">clinvar:554011</a></td>
 <td><a href="#r-svcv4.record-PVS-V7-PAH.proband-2">svcv4.record:PVS-V7-PAH.proband-2/compoundHetVariant/variant</a><br />
 <a href="#r-clinvar.submission-SCV001448615.1">clinvar.submission:SCV001448615.1/proposition/subject</a><br />
-<a href="#l-CLN">CLN_AFF_BIAL_INCP_CTP › affectedCaseObservation/value/secondAllele/variant</a></td>
+<a href="#l-CLN">CLN_AFF_BIAL_OPEN_CTP › affectedCaseObservation/value/secondAllele/variant</a></td>
 </tr>
 <tr>
 <td><a href="#r-ga4gh-VA.bPAf_6O7v-8Ih9WYVZt4wskQhUdV415a"><span class="cut" title="ga4gh:VA.bPAf_6O7v-8Ih9WYVZt4wskQhUdV415a">ga4gh:VA.bPAf_6O7v-…</span></a></td>
@@ -278,7 +278,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | What | Older fixture | This draft |
 |----|----|----|
 | Class and total | Pathogenic (illustrative), +8.0, which is in the LP range | Pathogenic, +12.0 |
-| [CLN_AFF](#l-CLN) | +4.0 for two biallelic probands, CONSISTENT | +2.0: CLN_AFF_BIAL_INCP_CTP, +1.0 for each proband, because the PVS tab does not say all relevant genes were tested. Thorough testing would give CLN_AFF_BIAL_RARE_CTP, +6.0 |
+| [CLN_AFF](#l-CLN) | +4.0 for two biallelic probands, CONSISTENT | +2.0: CLN_AFF_BIAL_OPEN_CTP, +1.0 for each proband, because the PVS tab does not say all relevant genes were tested. Thorough testing would give CLN_AFF_BIAL_RARE_CTP, +6.0 |
 | LOC_PHE, LOC_SEG | Noted as applicable, not encoded | +4.0 for Phe above 120 μmol/l with BH4 deficiency excluded (\>82%); LOC_SEG ND |
 | [MIS](#l-MIS) | +4.0 (REVEL 0.98) | +6.0: MIS_PRD +4.0 (REVEL 0.98, × 1.0) and MIS_INF +2.0 (c.865G\>C, PAH VCEP, counted as LP after its PS1 from the VBC is set aside) |
 | [SPL](#l-SPL) | Not scored; "no splicing impact" noted under MIS | −1.0 (SpliceAI 0.080, violet path), scored and not kept |
@@ -290,14 +290,14 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_AFF_BIAL_INCP_CTP +1.0 per proband (SM 4 Table 2), MIS_INF +2.0 (SM 6 Figure 4 and SM 19), LOC_PHE +4.0 for the \>82% band (SM 5), the biallelic DAFT (SM 3) and SPL_PRD_INIT −1.0 (SM 6 violet path).
-- Which Table 2 row (affects LDLR).\*\* The top two rows of SM 4 Table 2 need all relevant genes tested, a non-genetic cause unlikely and no other variant of interest. The PVS tab gives none of these: only classic PKU with BH4 deficiency excluded, which rules out the BH4 disorders biochemically but is not gene testing (and DNAJC12 deficiency, for one, has normal pterins). By the omission rule the case records leave those fields out, so this page scores the third row, CLN_AFF_BIAL_INCP_CTP, +1.0 each (CLN_AFF +2.0, total +12.0). If the BH4 exclusion is meant to stand for a full work-up, the co-occurrence row applies: both likelihoods are 0 (below), so CLN_AFF_BIAL_RARE_CTP, +3.0 each (CLN_AFF +6.0, total +16.0). Pathogenic either way. The source paper (PMID 27121329) characterized PAH in 411 patients, which suggests single-gene testing. LDLR's proband 3 was scored THOROUGH from SM 24; NF1's probands were THOROUGH with no word on non-genetic causes.
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_AFF_BIAL_OPEN_CTP +1.0 per proband (SM 4 Table 2), MIS_INF +2.0 (SM 6 Figure 4 and SM 19), LOC_PHE +4.0 for the \>82% band (SM 5), the biallelic DAFT (SM 3) and SPL_PRD_INIT −1.0 (SM 6 violet path).
+- Which Table 2 row (affects LDLR).\*\* The top two rows of SM 4 Table 2 need all relevant genes tested, a non-genetic cause unlikely and no other variant of interest. The PVS tab gives none of these: only classic PKU with BH4 deficiency excluded, which rules out the BH4 disorders biochemically but is not gene testing (and DNAJC12 deficiency, for one, has normal pterins). By the omission rule the case records leave those fields out, so this page scores the third row, CLN_AFF_BIAL_OPEN_CTP, +1.0 each (CLN_AFF +2.0, total +12.0). If the BH4 exclusion is meant to stand for a full work-up, the co-occurrence row applies: both likelihoods are 0 (below), so CLN_AFF_BIAL_RARE_CTP, +3.0 each (CLN_AFF +6.0, total +16.0). Pathogenic either way. The source paper (PMID 27121329) characterized PAH in 411 patients, which suggests single-gene testing. LDLR's proband 3 was scored THOROUGH from SM 24; NF1's probands were THOROUGH with no word on non-genetic causes.
 - Co-occurrence likelihood.\*\* gnomAD v2.1 (API, dataset gnomad_r2_1) gives, at the \<0.5% cutoff, 0 in trans and 0 unphased for pLoF + strong missense or worse (proband 1) and for strong missense or worse + strong missense or worse (proband 2; c.463C\>T has REVEL 0.952). So both likelihoods are 0, well under 0.0001, despite PAH's high carrier frequency: nearly every two-variant PAH carrier in gnomAD v2 is in cis. Is a likelihood of exactly 0 acceptable, or should it be stated as an upper bound (fewer than 1 in 125,748)? The secondAllele items point to their row inside the co-occurrence record. gnomAD's REVEL cut-offs for "strong missense" are assumed to match the calibrated bands.
 - Second allele circularity (affects LDLR).\*\* SM 4 says the second allele's classification must not use evidence from the VBC. c.814G\>T (VCEP P: PVS1, PM2, PP4) does not. c.463C\>T (VCEP LP: PM5, PM3, PM2, PP4_Moderate, PP3) does: its PM3 is the proband with the VBC in PMID 27121329. Without PM3 it still has three moderate codes and one supporting, so LP holds. This page adds circularityChecked true to secondAllele, which the LDLR page asked about and did not add. Keep the field, and add it to LDLR?
 - MIS_INF and circularity (new).\*\* c.865G\>C gives the same p.Gly289Arg from the VBC's base. The PAH VCEP classified it Pathogenic (SCV000886623.2, expert panel, 3 stars), so it meets SM 19's review-status bar. But its PS1 is the VBC itself, and the VBC's own VCEP classification (SCV001448292.1) applies PS1 from c.865G\>C: each leans on the other. SM 19 accepts a ClinVar assertion only if circularity is avoided. Without PS1, c.865G\>C has PM3, PM2, PP4_Moderate and PP3, which is LP. This page counts it as LP, +2.0 (SM 6: +2.0 for an LP same-amino-acid variant), with classification LP and the VCEP record as source. The other readings: P at face value, +4.0 (MIS +8.0, total +14.0); or not at all, MIS_INF ND (MIS +4.0, total +10.0, still Pathogenic). Is re-weighing an expert panel's evidence without the VBC the analyst's job under SM 19? informativeVariant has no field to say the classification was re-weighed; should it?
 - Other codon 289 variants.\*\* c.866G\>A p.Gly289Glu is P from Labcorp only (one star). Its Grantham distance from Gly (98) is below Arg's (125), so it would count under SM 6's second bullet if it met SM 19's bar; it does not, and its summary also leans on other variants at this residue. c.867A\>T p.Gly289= is LB (one star), a synonymous change, not a missense informative variant. Neither is on the tree. Should examined but ineligible variants be recorded, as asked on LDLR and FBN1?
 - Phenotype specificity on biallelic items (affects LDLR).\*\* SM 4 says Table 2 uses one phenotype category, CONSISTENT, so both items carry CONSISTENT. LDLR's biallelic proband carries SPECIFIC. Should LDLR change, or should biallelic items leave the field out?
-- testingExtent LIMITED.\*\* The data item enum is THOROUGH or LIMITED. LIMITED here means "not shown to be thorough", not "known to be limited". The registry names the row INCP (incomplete). Is LIMITED the right value, or should the enum follow the registry?
+- testingExtent LIMITED.\*\* The data item enum is THOROUGH or LIMITED. LIMITED here means "not shown to be thorough", not "known to be limited". The code names the row OPEN (another cause still possible), which LIMITED testing leads to. Is LIMITED the right value?
 - The probands' phenotype.\*\* The PVS tab says classic PKU with Phe above 120 μmol/l. 120 μmol/l is the threshold for hyperphenylalaninemia; classic PKU is usually above 1,200 μmol/l. The PAH VCEP's summary of c.463C\>T says its proband had mild HPA. This page takes the PVS tab as stipulated: clinicalDiagnosis points to the MDE, with Hyperphenylalaninemia (HP:0004923) and the Phe level as a free-text phenotype.
 - BH4 exclusion in the case record.\*\* It is recorded as excludedDiagnoses, holding MONDO:0016543 (hyperphenylalaninemia due to tetrahydrobiopterin deficiency), beside clinicalDiagnosis and suspectedDiagnosis. Ruling BH4 deficiency out is part of meeting the PKU diagnostic criteria, which SM 4 Table 1's "specific" asks for. (Decided 2026-12-12; it was first entered under testing.)
 - Case citations.\*\* Both probands' reportedIn is PMID 27121329 (Aldámiz-Echevarría et al. 2016), inferred from the PAH VCEP's PM3 for the VBC, which cites two patients with p.Gly272\* and p.Arg155Cys. The PVS tab cites no case reports. This follows LDLR's proband 3.
