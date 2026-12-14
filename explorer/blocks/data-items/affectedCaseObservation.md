@@ -29,12 +29,15 @@ whether affected observations can count at all.
 - `sourceRecords` — the case record and, where a variant's classification was
   taken from another group, that `Statement` record.
 
-Nothing records yet whether another variant could explain the phenotype. SM 4
-Tables 1 and 2 use it: a candidate VUS puts the proband on an `OPEN` case type,
-and a P/LP variant that explains the phenotype sends the case to `CLN_ALT`. The
-`CLN_ALT` route is recorded there, on an `alternativeCauseObservation`; the VUS
-route has no field. A field for these variants, `additionalVariants`, is
-proposed (see [Known gaps](../../../reference/known-gaps.md)).
+The case record lists any other variants testing found (`additionalVariantExists`,
+`additionalVariants`), but this data item does not carry their classification or
+whether they could explain the phenotype. SM 4 Tables 1 and 2 use both: a
+candidate VUS puts the proband on an `OPEN` case type, and a P/LP variant that
+explains the phenotype sends the case to `CLN_ALT`, where an
+`alternativeCauseObservation` records it. A proband placed on `OPEN` because of
+a VUS has nothing on the line that says so. Copying `additionalVariants`, with
+classifications, onto this item is proposed (see
+[Known gaps](../../../reference/known-gaps.md)).
 
 Cases are curated from published reports and clinical laboratory data. The
 case record holds the individual as collected; the data item holds the
