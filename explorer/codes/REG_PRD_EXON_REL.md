@@ -1,0 +1,5 @@
+A `REG_PRD_EXON_REL` line holds the mechanism and relevance matrix for a regulatory VBC: the fraction of the initial points carried forward. Its output is a factor, not points: it scales the score on the `REG_PRD_INIT` line, and the result is what `REG_PRD` carries.
+
+It crosses two things. Relevance asks whether the promoter or UTR exon is used by all, most or few of the disease-relevant transcripts; for a promoter, other start sites used in the relevant tissue count against it. Mechanism asks how well established the disease mechanism is, and it must match the direction of the effect: a VBC predicted to lower expression is weighed against loss of function. It reads the score on the `REG_PRD_INIT` line, and the relevance tier and mechanism level on `transcriptRelevance`, where the tier refers to the promoter or UTR exon rather than a coding exon.
+
+The rule sets the factor for each cell. It applies to positive initial points only. The code is provisional, and no practice variant reaches it.

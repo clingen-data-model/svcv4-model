@@ -28,7 +28,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_FRQ](#l-POP) | [POP](#l-POP) | range_lookup | 0.0 points | alleleFrequency, daft |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +5.0 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +5.0 points |  |
-| [CLN_AFF_BIAL_THOR_HOM](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation |
+| [CLN_AFF_BIAL_EXCL_HOM](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation |
 | [CLN_AFF_BIAL_UNCM_CTV](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation |
 | [CLN_AFF_BIAL_RARE_CTP](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +3.0 points | affectedCaseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | +2.0 points |  |
@@ -157,7 +157,8 @@ The gene, the MDE, the mode of inheritance and the transcript, plus ClinVar's Us
 <tr>
 <td><a href="#r-HGNC-12601">HGNC:12601</a></td>
 <td><a href="#r-svcv4.record-USH2A-usher-syndrome.epidemiology">svcv4.record:USH2A-usher-syndrome.epidemiology/value/gene</a><br />
-<a href="#r-svcv4.record-USH2A.gnomad-cooccurrence">svcv4.record:USH2A.gnomad-cooccurrence/value/gene</a><br />
+<a href="#r-svcv4.record-USH2A.gnomad-cooccurrence.plof-moderate-missense">svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense/value/gene</a><br />
+<a href="#r-svcv4.record-USH2A.gnomad-cooccurrence.moderate-missense-missense">svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense/value/gene</a><br />
 <a href="#r-svcv4.record-USH2A-usher-syndrome.diagnostic-yield">svcv4.record:USH2A-usher-syndrome.diagnostic-yield/value/gene</a><br />
 <a href="#r-svcv4.record-PVS-V20-USH2A.vep">svcv4.record:PVS-V20-USH2A.vep/value/transcriptConsequences/0/gene</a><br />
 <a href="#r-svcv4.record-USH2A.transcripts">svcv4.record:USH2A.transcripts/value/gene</a><br />
@@ -210,7 +211,7 @@ The gnomAD SV result: 10 alleles in 126,058, 9 of them in the African/African Am
 
 The DAFT calculator inputs, a gene–disease record every USH2A classification for Usher syndrome can cite. The biallelic DAFT, √(0.0000333 × 0.3 ÷ 0.8) × 0.2 = 0.000707, stays on POP_FRQ's daft data item.
 
-The gnomAD v2.1 co-occurrence counts behind probands 2 and 3's genotype likelihoods, one row per pair of consequences. It is a gene record, not a case one, so each secondAllele's item points to its row.
+The gnomAD v2.1 co-occurrence counts behind probands 2 and 3's genotype likelihoods: two records, one per pair of consequences. Both are the next most permissive pairing, since gnomAD has no category for an exon deletion. They are gene records, not case ones, so each secondAllele's item points to the row it used.
 
 The diagnostic yield behind LOC_PHE. The PVS tab gives ~60% with no study behind it, so the record has no reportedIn.
 
@@ -241,7 +242,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | What | Older fixture | This draft |
 |----|----|----|
 | Class and total | Likely pathogenic (illustrative), +5.0 | Likely pathogenic, +9.0 |
-| [CLN_AFF](#l-CLN) | +3.0 for three biallelic probands, SPECIFIC, as one item | +5.0: one item per proband in its Table 2 column. Proband 1 homozygous +1.0 (CLN_AFF_BIAL_THOR_HOM); proband 2 in trans with a VUS +1.0 (CLN_AFF_BIAL_UNCM_CTV, likelihood 0.00015); proband 3 in trans with a P/LP +3.0 (CLN_AFF_BIAL_RARE_CTP, likelihood 0.00003) |
+| [CLN_AFF](#l-CLN) | +3.0 for three biallelic probands, SPECIFIC, as one item | +5.0: one item per proband in its Table 2 column. Proband 1 homozygous +1.0 (CLN_AFF_BIAL_EXCL_HOM); proband 2 in trans with a VUS +1.0 (CLN_AFF_BIAL_UNCM_CTV, likelihood 0.00015); proband 3 in trans with a P/LP +3.0 (CLN_AFF_BIAL_RARE_CTP, likelihood 0.00003) |
 | LOC_PHE, LOC_SEG | Noted as applicable (~60%), not encoded | +2.0 for the 51-67% band, applied once; LOC_SEG ND |
 | [CDS](#l-CDS) | +2.0 as CDS_PRD, the line shape of an in-frame indel | +2.0: CDS_PRD_INIT +2.0 on SM 13's violet path (more than 10% of the protein removed) × exon relevance 1.0; CDS_FXN and CDS_INF ND |
 | [POP_FRQ](#l-POP) | 0, biallelic threshold | 0.0: the gnomAD SV covering both exons, FAF 0.000139 (the PVS tab's), about 0.2 times the biallelic DAFT of 0.000707 |
@@ -274,6 +275,6 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - POP_HMZ not run.\*\* gnomAD SVs has no homozygotes, as on PAH.
 - Transcript version.\*\* The PVS tab and ClinVar name NM_206933.3; MANE Select is NM_206933.4. VEP on .4 gives the same coding range, c.12295 to c.14133. The transcript concept keeps the PVS tab's .3; transcriptStatus says MANE Select for the matching .4.
 - VEP record.\*\* The breakpoints are unknown, so VEP was run in structural variant mode on the smallest deletion that fits the PVS tab (one intronic base each side of the exons). Its variant is the VBC, but the input is a stand-in span. Is a stand-in acceptable, or should the annotation be left out?
-- New fields to ratify.\*\* alleleFrequency.fafMethod and svMatchBasis; proteinConsequencePrediction.assumedExtent, breakpointsKnown and initialPointsRow; variantConsequence.wholeGene and nmdPredicted. No new sub-codes: CLN_AFF_BIAL_THOR_HOM, UNCM_CTV and RARE_CTP are in the registry. CDS_PRD_INIT is the leaf name, as on FOXG1 and RUNX1; the registry's nearest is CDS_PRD_INIT_PROT_IMP.
+- New fields to ratify.\*\* alleleFrequency.fafMethod and svMatchBasis; proteinConsequencePrediction.assumedExtent, breakpointsKnown and initialPointsRow; variantConsequence.wholeGene and nmdPredicted. No new sub-codes: CLN_AFF_BIAL_EXCL_HOM, UNCM_CTV and RARE_CTP are in the registry. CDS_PRD_INIT is the leaf name, as on FOXG1 and RUNX1 and in the registry.
 - Penetrance qualifier.\*\* 0.80 is entered as Typified by high penetrance (HP:4000158), as for PAH and LDLR.
 - sumed, not stated in the sources: the HPO codes; that the gnomAD SV is the VBC; that a large hearing loss panel covers every gene relevant to Usher syndrome; that a non-genetic cause is unlikely and no other variant was found; that the probands and second alleles are those the Hearing Loss VCEP cites from LMM; the co-occurrence categories for the VBC; phase confidence HIGH for "confirmed in trans"; the gnomAD SV dataset version, 4.1. Looked up: gnomAD SV counts (gnomAD API, gnomad_sv_r4); gnomAD v2.1 co-occurrence counts (gnomAD API, gene query); the VBC's CategoricalVariant and CopyNumberChange, the second alleles, the Hearing Loss VCEP and LMM SCVs (ClinVar-GKM 1.2, release 2026-11-22); VEP, REVEL for c.1000C\>G and transcripts (Ensembl 116); the CAID (ClinGen Allele Registry); UniProt domains; ClinGen dosage; HPO labels (OLS4). Left as placeholders: the gene-disease validity record, the specification document. Not in the sources, so left out: sex, ages, consanguinity, relatives, whether a non-genetic cause was excluded.

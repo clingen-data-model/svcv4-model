@@ -29,7 +29,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_HMZ](#l-POP) | [POP](#l-POP) | count_times_points | not applicable |  |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +1.0 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +1.0 points |  |
-| [CLN_AFF_MONO_CONS_THOR](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation ×2 |
+| [CLN_AFF_MONO_CONS_EXCL](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation ×2 |
 | [CLN_DNV](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | no data |  |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | no data |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | no data |  |
@@ -233,7 +233,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | What | Older fixture | This draft |
 |----|----|----|
 | Class and total | Likely pathogenic (illustrative), +6.0 | Likely pathogenic, +7.0 |
-| [CLN_AFF](#l-CLN) | +2.0 for two affected females, CONSISTENT | +1.0: CLN_AFF_MONO_CONS_THOR, +0.5 for each of the two (SM 4 Table 1) |
+| [CLN_AFF](#l-CLN) | +2.0 for two affected females, CONSISTENT | +1.0: CLN_AFF_MONO_CONS_EXCL, +0.5 for each of the two (SM 4 Table 1) |
 | [CDS](#l-CDS) | +4.0, CDS_PRD only | +6.0: CDS_PRD_INIT +6.0 (SM 10 Figure 5 top row, the whole critical TRD region removed) × 1.0; CDS_FXN ND; CDS_INF ND (the two contained P deletions are one-star records) |
 | [POP](#l-POP) | POP_FRQ 0, binning, no DAFT value | POP_FRQ 0.0: absent from gnomAD v4.1; DAFT 0.0000833 (SM 3 X-linked dominant combined table, 1 in 10,000, 0.80). POP_HMZ NA |
 | Protein change | p.Ser303_Glu360del | p.Ile305_Ser362del, as VEP and ClinVar give it by the HGVS 3' rule |
@@ -244,7 +244,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: CDS_PRD_INIT +6.0 (SM 10 Figure 5), the exon tier All × 1.0 (SM 18), CLN_AFF_MONO_CONS_THOR +0.5 each (SM 4 Table 1), POP_FRQ 0.0 (SM 3 Table 6) and CDS_INF ND (SM 10 Figure 7, SM 19).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: CDS_PRD_INIT +6.0 (SM 10 Figure 5), the exon tier All × 1.0 (SM 18), CLN_AFF_MONO_CONS_EXCL +0.5 each (SM 4 Table 1), POP_FRQ 0.0 (SM 3 Table 6) and CDS_INF ND (SM 10 Figure 7, SM 19).
 - Which Figure 5 row (affects ADA, RUNX1, ATM).\*\* SM 10 Figure 5 is read from the top. The deletion removes all of the region the Rett and Angelman-like VCEP names as the critical part of the TRD for PM1 (NM_004992 302–306, PIKKR, holding Arg306; 314–318 here), and the PVS tab says loss of that region can cause Rett syndrome. Read as an entire critical domain experimentally implicated in the mechanism, the top row gives +6.0 (total +7.0, LP). It is five residues, and SM 7 asks for a robust threshold before calling a region a critical domain. Read as part of the TRD (285–313 in the PVS tab, NM_004992 numbering), the second row gives +4.0 (total +5.0, VUS-high). On size alone, more than 10% but not 25%, +2.0 (total +3.0, VUS-mid). No indel predictor was given, so the predictor rows do not arise. ADA took the top row for a region the PVS tab called critical; RUNX1 took the second row for part of a domain. The older fixture had +4.0.
 - CDS_INF and SM 19's bar (affects NF1).\*\* The PVS tab names two P deletions wholly inside the VBC, c.954_962del and c.933_968del. Both are smaller and inside the deleted block, so SM 10's rule that a pathogenic informative variant be no more damaging than the VBC holds. But each has a single classification, Labcorp's P at one star (criteria provided, single submitter), and SM 19 counts only SVCv4 classifications or three- or four-star records. Labcorp also classified them for severe neonatal-onset encephalopathy with microcephaly, an allelic MDE with the same LoF mechanism; SM 19 allows that, but SM 10 Figure 7's header says same MDE. So CDS_INF is ND, with the two variants recorded and a notCountedReason. Counted, as NF1's one-star records were, CDS_INF_PLP +3.0 (+2.0, +1.0) and CDS +9.0: total +10.0, Pathogenic. With the second Figure 5 row, +8.0 (LP); with the third, +6.0 (LP). The PVS tab lists the two variants but, unlike NF1's, does not say to count them. Which?
 - Labcorp's own evidence.\*\* Labcorp's summaries cite other variants at Arg309 (NM_004992) and the region's importance, observation in affected people, and absence from gnomAD; one notes a de novo case. Neither cites the VBC, so circularity is checked. SM 19 warns against informative variants whose evidence is mostly predictive; these are partly regional. CDS_INF_PLP is a new page-made sub-code, like NUL_INF_PLP, SPL_INF_PLP and CDS_INF_BLB; it appears only in the alternative, not in the tree.

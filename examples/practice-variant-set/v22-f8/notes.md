@@ -39,7 +39,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +4.0 points |  |
 | [MIS_INF_PLP_SAME_AA](#l-MIS) | [MIS_INF](#l-MIS) | count_times_points | +2.0 points | informativeVariant |
-| [MIS_INF_PLP_DIST_AA](#l-MIS) | [MIS_INF](#l-MIS) | count_times_points | +2.0 points | informativeVariant |
+| [MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE](#l-MIS) | [MIS_INF](#l-MIS) | count_times_points | +2.0 points | informativeVariant |
 | [MIS_INF_OTHER](#l-MIS) | [MIS_INF](#l-MIS) | count_times_points | 0.0 points | informativeVariant |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD_SPA_FXN](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | -1.0 points |  |
@@ -129,7 +129,7 @@ The VBC, as ClinVar-GKM 1.2 has it (release 2026-11-22): a VRS Allele on chromos
 <tr>
 <td><a href="#r-clinvar-3775065">clinvar:3775065</a></td>
 <td><a href="#r-clinvar.submission-SCV005903421.1">clinvar.submission:SCV005903421.1/proposition/subject</a><br />
-<a href="#l-MIS">MIS_INF_PLP_DIST_AA › informativeVariant/value/variant</a></td>
+<a href="#l-MIS">MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE › informativeVariant/value/variant</a></td>
 </tr>
 <tr>
 <td><a href="#r-ga4gh-VA.TzsIn4emJzXtOPkQWBtKkg0OREbDUGQ0"><span class="cut" title="ga4gh:VA.TzsIn4emJzXtOPkQWBtKkg0OREbDUGQ0">ga4gh:VA.TzsIn4emJz…</span></a></td>
@@ -234,7 +234,7 @@ The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with Splice
 
 The VCEP's classification of c.1420G\>A p.Gly474Arg, Likely Pathogenic, three stars, as ClinVar-GKM 1.2 has it. Its protein change, p.Gly474Arg, matches the VBC's, so MIS_INF_PLP_SAME_AA counts it: +2.0. Its codes include PS4_Moderate and PP4_Moderate from three patients, and PM5 from p.Gly474Glu; none uses the VBC.
 
-The VCEP's classification of c.1421G\>A p.Gly474Glu, Pathogenic, three stars. Its Grantham distance from glycine, 98, is less than the VBC's 125, so MIS_INF_PLP_DIST_AA counts it: +2.0. It rests on PS4_Very Strong (at least 8 patients), PP3 and PM2_Supporting.
+The VCEP's classification of c.1421G\>A p.Gly474Glu, Pathogenic, three stars. Its Grantham distance from glycine, 98, is less than the VBC's 125, so MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE counts it: +2.0. It rests on PS4_Very Strong (at least 8 patients), PP3 and PM2_Supporting.
 
 The VCEP's classification of c.1420G\>T p.Gly474Trp, Likely Pathogenic, three stars. Its Grantham distance, 184, is more than the VBC's, so it is shown on MIS_INF_OTHER and scores 0.
 
@@ -271,7 +271,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 ## Open questions {#s-open-questions}
 
 - **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: MIS_INF +4.0 (SM 6 Figure 4 and SM 19), MIS_PRD_INIT_INSILICO +4.0 (SM 6 Figure 2), MIS_PRD_EXON_REL All (SM 18) and SPL_PRD_INIT −1.0 (SM 6 violet path).
-- MIS_INF scoring (new; affects PAH).\*\* SM 6 Figure 4's first row gives an LP with the same amino acid change +2.0 (a P would get +4.0); its second row gives the first P with a different amino acid change +2.0, if its Grantham distance from the wild type is no more than the VBC's. c.1420G\>A p.Gly474Arg is LP: +2.0. c.1421G\>A p.Gly474Glu is P at 98 against the VBC's 125: +2.0. MIS_INF +4.0. The repo's five-group config (#107) gives the same: group a 2 × 1, group b 1 × 1 plus the one-time P bonus of 1. PAH's MIS_INF_PLP_SAME_AA is reused; MIS_INF_PLP_DIST_AA and MIS_INF_OTHER are new page-made sub-codes.
+- MIS_INF scoring (new; affects PAH).\*\* SM 6 Figure 4's first row gives an LP with the same amino acid change +2.0 (a P would get +4.0); its second row gives the first P with a different amino acid change +2.0, if its Grantham distance from the wild type is no more than the VBC's. c.1420G\>A p.Gly474Arg is LP: +2.0. c.1421G\>A p.Gly474Glu is P at 98 against the VBC's 125: +2.0. MIS_INF +4.0. The repo's five-group config (#107) gives the same: group a 2 × 1, group b 1 × 1 plus the one-time P bonus of 1. PAH's MIS_INF_PLP_SAME_AA is reused; MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE and MIS_INF_OTHER are new on this page. All three are MIS_INF case types in the registry.
 - c.1420G\>T not counted (Grantham).\*\* p.Gly474Trp is LP from the VCEP, but its Grantham distance from glycine (184) is more than the VBC's (125), so SM 6's second row does not apply; in the repo's config it falls in group e, 0 points. It is shown on MIS_INF_OTHER with notCountedReason. Counted at +1.0 it would give MIS_INF +5.0 and +9.0 (still Likely pathogenic). SM 6's bullet says "less than" the VBC's distance and its next paragraph says "equal to, or less than"; that does not matter here.
 - Circularity (new check, passed).\*\* SM 19 needs a three- or four-star classification that did not use the VBC. All three are the Coagulation Factor Deficiency VCEP's, three stars. c.1420G\>A (evaluated 2024-10-08) rests on PS4_Moderate, PP4_Moderate, PP3, PM2_Supporting and PM5 from p.Gly474Glu; c.1421G\>A (2025-04-13) on PS4_Very Strong, PP3 and PM2_Supporting; c.1420G\>T (2025-04-13) on PP4_Moderate, PP3, PM2_Supporting and PM5 from p.Gly474Glu. None uses the VBC, and both counted variants have clinical evidence, so neither is LP on predictive data alone. circularityChecked is true on all three items.
 - One variant's evidence counted twice?\*\* c.1420G\>A's LP uses PM5 from p.Gly474Glu, which MIS_INF also counts directly. Without PM5 its codes still sum to LP (+6 on the Bayesian scale), so the page counts both. SM 19 does not address an informative variant whose classification leans on another informative variant. Dropping c.1420G\>A gives MIS_INF +2.0 and +6.0 (still Likely pathogenic, at the boundary); MIS_INF ND gives +4.0 (VUS-High).

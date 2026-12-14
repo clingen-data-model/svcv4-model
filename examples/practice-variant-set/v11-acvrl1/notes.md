@@ -30,8 +30,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | -1.0 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | not applicable |  |
 | [CLN_ALT](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | -1.0 points |  |
-| [CLN_ALTV_ONE](#l-CLN) | [CLN_ALT](#l-CLN) | count_times_points | -0.5 points | alternativeCauseObservation |
-| [CLN_ALTG_ONE](#l-CLN) | [CLN_ALT](#l-CLN) | count_times_points | -0.5 points | alternativeCauseObservation |
+| [CLN_ALT_SAME_ONE](#l-CLN) | [CLN_ALT](#l-CLN) | count_times_points | -0.5 points | alternativeCauseObservation |
+| [CLN_ALT_OTHER_ONE](#l-CLN) | [CLN_ALT](#l-CLN) | count_times_points | -0.5 points | alternativeCauseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | no data |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | no data |  |
 | [LOC_SEG](#l-LOC) | [LOC](#l-LOC) | sum_with_cap | no data |  |
@@ -71,7 +71,7 @@ POP_FRQ scores −6.0: the grpmax FAF in gnomAD v4.1, 4.6e−4 (amr), is 49 time
 
 ### CLN: Clinical observations {#l-CLN}
 
-At POP_FRQ −6.0 the affected-proband lines do not apply, so CLN_AFF is NA. SM 3 keeps CLN_ALT open. Both probands have typical HHT and another P LoF variant: case 1 c.191delA in ACVRL1, in trans with the VBC; case 2 one in ENG. A second contributing variant would be expected to give a more severe disease, so each takes SM 4 Table 4's −0.5: CLN_ALTV_ONE and CLN_ALTG_ONE. CLN −1.0.
+At POP_FRQ −6.0 the affected-proband lines do not apply, so CLN_AFF is NA. SM 3 keeps CLN_ALT open. Both probands have typical HHT and another P LoF variant: case 1 c.191delA in ACVRL1, in trans with the VBC; case 2 one in ENG. A second contributing variant would be expected to give a more severe disease, so each takes SM 4 Table 4's −0.5: CLN_ALT_SAME_ONE and CLN_ALT_OTHER_ONE. CLN −1.0.
 
 ### LOC: Locus data {#l-LOC}
 
@@ -124,7 +124,7 @@ The VBC, as ClinVar-GKM 1.2 has it (release 2026-11-22): a VRS Allele. Its ClinG
 <td><a href="#r-clinvar-4709965">clinvar:4709965</a></td>
 <td><a href="#r-svcv4.record-PVS-V11-ACVRL1.proband-1">svcv4.record:PVS-V11-ACVRL1.proband-1/additionalVariants/0/variant</a><br />
 <a href="#r-clinvar.submission-SCV007374555.1">clinvar.submission:SCV007374555.1/proposition/subject</a><br />
-<a href="#l-CLN">CLN_ALTV_ONE › alternativeCauseObservation/value/alternativeVariant/variant</a></td>
+<a href="#l-CLN">CLN_ALT_SAME_ONE › alternativeCauseObservation/value/alternativeVariant/variant</a></td>
 </tr>
 <tr>
 <td><a href="#r-ga4gh-VA.Uuej_KqeUdWOdcK2qggYeHZTpdpTcAq5"><span class="cut" title="ga4gh:VA.Uuej_KqeUdWOdcK2qggYeHZTpdpTcAq5">ga4gh:VA.Uuej_KqeUd…</span></a></td>
@@ -164,7 +164,7 @@ The gene, the MDE, the mode of inheritance and the transcript, plus ClinVar's Te
 <a href="#r-svcv4.record-ACVRL1.clingen-dosage">svcv4.record:ACVRL1.clingen-dosage/value/gene</a><br />
 <a href="#r-clinvar.submission-SCV007374555.1">clinvar.submission:SCV007374555.1/proposition/geneContextQualifier</a><br />
 <a href="#l-SVCV4">Statement/proposition/geneContextQualifier</a><br />
-<a href="#l-CLN">CLN_ALTV_ONE › alternativeCauseObservation/value/alternativeVariant/gene</a></td>
+<a href="#l-CLN">CLN_ALT_SAME_ONE › alternativeCauseObservation/value/alternativeVariant/gene</a></td>
 </tr>
 <tr>
 <td><a href="#r-MONDO-0019180">MONDO:0019180</a></td>
@@ -244,8 +244,8 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 |----|----|----|
 | Class and total | VUS (illustrative), 0.0 | Benign, −7.0 |
 | [POP_FRQ](#l-POP) | 0 (prevalence 1/4000, penetrance 0.80) | −6.0: grpmax FAF 4.6e−4 (amr) is 49 times the DAFT of 9.4e−6 from the PVS tab's inputs (SM 3 Figure 1); POP_HMZ NA |
-| CLN_ALT, same gene | −1.0 for case 1 | −0.5: CLN_ALTV_ONE, typical HHT with c.191delA in trans (SM 4 Table 4) |
-| CLN_ALT, other gene | −1.0 for case 2 | −0.5: CLN_ALTG_ONE, typical HHT with a P ENG variant (SM 4 Table 4) |
+| CLN_ALT, same gene | −1.0 for case 1 | −0.5: CLN_ALT_SAME_ONE, typical HHT with c.191delA in trans (SM 4 Table 4) |
+| CLN_ALT, other gene | −1.0 for case 2 | −0.5: CLN_ALT_OTHER_ONE, typical HHT with a P ENG variant (SM 4 Table 4) |
 | [CLN_AFF](#l-CLN) | Not encoded | NA: the frequency gate is closed at POP_FRQ −6.0 (SM 3) |
 | [MIS](#l-MIS) | 0 (REVEL 0.499) | 0.0: MIS_PRD 0.0 (REVEL band 0.291 to 0.644, × 1.0), MIS_FXN and MIS_INF ND |
 | [SPL](#l-SPL) | Not scored; "splice impact none" noted under MIS | −1.0 (SpliceAI 0.007, violet path), scored and not kept |
@@ -257,19 +257,19 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: POP_FRQ −6.0 (SM 3 Figure 1), CLN_ALTV_ONE and CLN_ALTG_ONE −0.5 each (SM 4 Table 4), MIS_PRD_INIT_INSILICO 0.0 (SM 6 Figure 2) and SPL_PRD_INIT −1.0 (SM 6 violet path).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: POP_FRQ −6.0 (SM 3 Figure 1), CLN_ALT_SAME_ONE and CLN_ALT_OTHER_ONE −0.5 each (SM 4 Table 4), MIS_PRD_INIT_INSILICO 0.0 (SM 6 Figure 2) and SPL_PRD_INIT −1.0 (SM 6 violet path).
 - The class moves from VUS to Benign.\*\* The older fixture scored POP_FRQ 0. With the PVS tab's inputs the DAFT is 0.00025 × 0.10 × 0.60 ÷ 0.80 × ½ = 9.4e−6, and the joint grpmax FAF, 4.6e−4 (amr), is 49 times it, past the 15-times line: −6.0. Without POP_FRQ the total is −1.0, Likely benign. The two cases alone do not make the variant Benign.
 - The PVS tab's DAFT inputs, and the VCEP's thresholds.\*\* SM 3 prefers a VCEP threshold where one exists. The HHT VCEP's ACVRL1 specification (CSpec v1.1) sets BS1_Supporting above 0.08% grpmax FAF, BS1 above 0.2% and BA1 at 1%; the VBC, at 0.046%, meets none, and the VCEP's own classification uses no frequency code. Read as the 1.5-times line, the VCEP's 0.08% gives POP_FRQ 0.0, opens the CLN_AFF gate (both probands still 0.0 under Table 1) and a total of −1.0, Likely benign. The page follows the PVS tab, which gives calculator inputs. The result also rests on the PVS tab's allelic heterogeneity of 0.10: with 1.0 (SM 3's choice under uncertainty) the DAFT is 9.4e−5, the FAF is 4.9 times it, POP_FRQ −1.0 and the total −2.0 (Likely benign); with both heterogeneities at 1.0 it is 3.0 times, the same −1.0 and −2.0. Which threshold should govern?
 - Discrepant frequencies.\*\* gnomAD flags the site because exomes (1.7e−4) and genomes (3.0e−4) differ. The PVS tab says to use the joint grpmax FAF anyway, and the page does. Exomes alone (grpmax FAF 4.5e−4) and genomes alone (3.1e−4) are both above 15 times the DAFT (1.4e−4), so POP_FRQ is −6.0 whichever is used. The API does not return the joint flags, so the flag in qualityMeasures is from the PVS tab.
 - SM 3's stop at −6.0 (as on FOXG1).\*\* SM 3 lets a VBC at 15 times the DAFT or more be classified benign without further review, if no reliable source calls it P/LP. None does: ClinVar's eight SCVs are B or LB, the HHT VCEP's among them. SM 3 also says CLN_UAF and CLN_ALT can still be used to add benign evidence, which is what this page does. Stopping at POP_FRQ would give −6.0, still Benign.
-- CLN_AFF NA (affects FOXG1).\*\* At POP_FRQ −6.0, SM 3 and SM 4 Table 1 close the affected-proband lines, so CLN_AFF is NA, as on FOXG1. Had the gate been open, both probands would be 0.0 under Table 1, since another P/LP variant explains each phenotype (CLN_AFF_MONO_ALT, as on ACTC1). The total is the same.
+- CLN_AFF NA (affects FOXG1).\*\* At POP_FRQ −6.0, SM 3 and SM 4 Table 1 close the affected-proband lines, so CLN_AFF is NA, as on FOXG1. Had the gate been open, both probands would be 0.0 under Table 1, since another P/LP variant explains each phenotype; both would be recorded under CLN_ALT, as on ACTC1. The total is the same.
 - Case 1, which Table 4 row.\*\* The PVS tab says biallelic P variants in ACVRL1 would be expected to give a severe presentation or lethality, and case 1 has typical HHT, so it counts the case as an alternative cause (variant). That is SM 4 Table 4's second row, phenotype not more severe than expected: −0.5. The third row (−1.0, same gene only) is for a VBC carrier unaffected by an established recessive disease with age-matched penetrance above 80%, the semidominant case SM 4 illustrates with BRCA2 and Fanconi anemia. Biallelic ACVRL1 has no established disease entity and the PVS tab's penetrance is 0.80, so the row is not used; with it, CLN −1.5 and a total of −7.5, still Benign. The first row (0.0) would apply if both alleles were thought to contribute: −6.5, still Benign.
-- Case 2, and which guidance governs.\*\* The PVS tab quotes the HHT VCEP: P variants in both ENG and ACVRL1 would give a complex or more severe HHT, so a typical phenotype means the ENG variant accounts for it. SM 4 sets the points: Table 4's second row, −0.5 (CLN_ALTG_ONE). SM 4 also bars CLN_ALT for an MDE in which affected people can have several genetic contributions. The VCEP's view puts HHT outside that bar: a second contribution is expected to show as a more severe disease, which is the case Table 4 is written for. So SM 4 governs the score, and the PVS tab, citing the VCEP, supplies the severity expectation SM 4 asks for; they agree. If HHT were treated as a several-contribution MDE, as HCM was on ACTC1, CLN_ALT would be NA and the total −6.0, still Benign (affects ACTC1).
+- Case 2, and which guidance governs.\*\* The PVS tab quotes the HHT VCEP: P variants in both ENG and ACVRL1 would give a complex or more severe HHT, so a typical phenotype means the ENG variant accounts for it. SM 4 sets the points: Table 4's second row, −0.5 (CLN_ALT_OTHER_ONE). SM 4 also bars CLN_ALT for an MDE in which affected people can have several genetic contributions. The VCEP's view puts HHT outside that bar: a second contribution is expected to show as a more severe disease, which is the case Table 4 is written for. So SM 4 governs the score, and the PVS tab, citing the VCEP, supplies the severity expectation SM 4 asks for; they agree. If HHT were treated as a several-contribution MDE, as HCM was on ACTC1, CLN_ALT would be NA and the total −6.0, still Benign (affects ACTC1).
 - c.191delA, the second allele.\*\* ClinVar-GKM holds it as c.191del (p.Gln64fs), variation 4709965, with one SCV: Labcorp, Pathogenic, one star (2026-02-15). The HHT VCEP's summary of the VBC says the VCEP classified c.191delA as Pathogenic, but neither ClinVar nor the ClinGen Evidence Repository holds such a record (the VCEP's 25 ACVRL1 records have none at c.191). SM 4 sets no review-status bar for an alternative-cause variant; SM 19's three-star bar is for informative variants. The page cites Labcorp's SCV and records the classification as P, as the PVS tab gives it. Labcorp's P does not use the VBC, so circularityChecked is true. If SM 19's bar applied here, case 1 would not count: CLN_ALT −0.5 and a total of −6.5, still Benign. Should a bar apply? The VCEP's own BP2 asks for a P/LP call under its rules.
 - The ENG variant.\*\* The PVS tab does not name it. The case record and the data item hold a placeholder; the classification is P, as the PVS tab says. ENG is Definitive for HHT type 1 (ClinGen Hemostasis/Thrombosis GCEP), which makes it another gene associated with the phenotype, as Table 4 asks. The gene is written inline as a MappableConcept, not in concepts, as MYBPC3 was on ACTC1.
 - The VBC's own VCEP classification is circular.\*\* The HHT VCEP calls the VBC Likely benign (SCV004805893.1, three stars, 2024-04-06) from BP2 and BP5 only, and those two codes are these two cases: the in-trans patient from PMID 16752392 and an ENG carrier from PMID 32573726. Its REVEL reading (0.499, neither damaging nor benign) matches this page. The record is not on the tree or in the bundle, as on PAH. Should the VBC's own expert classification be cited as a check, or left out?
 - Case citations.\*\* Case 1's reportedIn is PMID 16752392 (Bossler et al. 2006) and case 2's PMID 32573726 (Shovlin et al. 2020), both inferred from the VCEP's summary of the VBC. The tab cites no case reports. This follows PAH and LDLR.
-- Sub-code layers.\*\* The page hangs the Table 4 cells (CLN_ALTV_ONE, CLN_ALTG_ONE) straight from CLN_ALT, as the other pages hang CLN_AFF's cells from CLN_AFF. Settled: the cells sit directly under CLN_ALT, and the same-gene or other-gene split is part of the rule, not a code.
+- Sub-code layers.\*\* The page hangs the Table 4 case types (CLN_ALT_SAME_ONE, CLN_ALT_OTHER_ONE) straight from CLN_ALT, as the registry now does, and as CLN_AFF's case types hang from CLN_AFF.
 - New data item fields (affects ACTC1).\*\* alternativeCauseObservation gains phenotypeSeverity, with the case model's value MONO_EQ_EXPECTED, and expectedIfBothContribute, the PVS tab's severity expectation; its alternativeVariant gains phase, phaseConfidence and circularityChecked. ACTC1's NA item has none of these. The case record's additionalVariants gains phase, phaseConfidence and phaseEvidence ("family testing"). Phase confidence HIGH is read from "confirmed in trans by family testing".
 - The MDE and the ClinGen records.\*\* The MDE is MONDO:0019180, HHT of any gene. ACVRL1's gene-disease validity (Definitive), its dosage curation (haploinsufficiency 3) and Labcorp's SCV are all for HHT type 2 (MONDO:0010880). The PVS tab's locus heterogeneity of 0.60, ACVRL1's share of HHT, fits the broader MDE.
 - MIS.\*\* REVEL 0.499 is in the band from 0.291 to below 0.644, 0.0 points. MIS_FXN is ND. MIS_INF is ND: ClinVar has, at codon 30, only c.90G\>A p.Pro30= (synonymous) and c.87_94del (a frameshift), neither a missense change, which agrees with the PVS tab. MIS 0.0 is the PFD score.

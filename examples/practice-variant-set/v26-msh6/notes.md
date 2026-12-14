@@ -29,9 +29,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_HMZ](#l-POP) | [POP](#l-POP) | count_times_points | not applicable |  |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | -1.0 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | 0.0 points |  |
-| [CLN_AFF_MONO_ALT](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | 0.0 points | affectedCaseObservation |
 | [CLN_ALT](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | -1.0 points |  |
-| [CLN_ALTV_REC](#l-CLN) | [CLN_ALT](#l-CLN) | count_times_points | -1.0 points | alternativeCauseObservation |
+| [CLN_ALT_SAME_REC](#l-CLN) | [CLN_ALT](#l-CLN) | count_times_points | -1.0 points | alternativeCauseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | no data |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | no data |  |
 | [LOC_SEG](#l-LOC) | [LOC](#l-LOC) | sum_with_cap | no data |  |
@@ -71,7 +70,7 @@ POP_FRQ scores 0.0: the grpmax FAF in gnomAD v4.1, 1.45e−4 (South Asian), is 0
 
 ### CLN: Clinical observations {#l-CLN}
 
-The proband has colorectal cancer and the Pathogenic c.3202C\>T in trans, with no features of CMMRD. Under SM 4 Table 1 that is 0.0 (CLN_AFF_MONO_ALT): the cancer is consistent with the MDE but explained by the other variant. Under Table 4 the proband counts as an alternative cause: unaffected by CMMRD, the recessive disease two P alleles would cause, so the third row, −1.0 (CLN_ALTV_REC). CLN −1.0.
+The proband has colorectal cancer and the Pathogenic c.3202C\>T in trans, with no features of CMMRD. The cancer is consistent with the MDE but explained by the other variant, so the proband is recorded under CLN_ALT, not CLN_AFF, and CLN_AFF is NA. Under Table 4 the proband counts as an alternative cause: unaffected by CMMRD, the recessive disease two P alleles would cause, so the third row, −1.0 (CLN_ALT_SAME_REC). CLN −1.0.
 
 ### LOC: Locus data {#l-LOC}
 
@@ -126,7 +125,7 @@ The VBC, as ClinVar-GKM 1.2 has it (release 2026-11-22): a VRS Allele. Its ClinG
 <td><a href="#r-clinvar-89352">clinvar:89352</a></td>
 <td><a href="#r-svcv4.record-PVS-V26-MSH6.proband-1">svcv4.record:PVS-V26-MSH6.proband-1/additionalVariants/0/variant</a><br />
 <a href="#r-clinvar.submission-SCV000108028.3">clinvar.submission:SCV000108028.3/proposition/subject</a><br />
-<a href="#l-CLN">CLN_ALTV_REC › alternativeCauseObservation/value/alternativeVariant/variant</a></td>
+<a href="#l-CLN">CLN_ALT_SAME_REC › alternativeCauseObservation/value/alternativeVariant/variant</a></td>
 </tr>
 <tr>
 <td><a href="#r-ga4gh-VA.sXfbmd6QfQG_wITRTEOC5quY8dcfbfJ3"><span class="cut" title="ga4gh:VA.sXfbmd6QfQG_wITRTEOC5quY8dcfbfJ3">ga4gh:VA.sXfbmd6QfQ…</span></a></td>
@@ -164,7 +163,7 @@ The gene, the MDE, the mode of inheritance and the transcript, plus ClinVar's Ly
 <a href="#r-svcv4.record-MSH6.clingen-dosage">svcv4.record:MSH6.clingen-dosage/value/gene</a><br />
 <a href="#r-clinvar.submission-SCV000108028.3">clinvar.submission:SCV000108028.3/proposition/geneContextQualifier</a><br />
 <a href="#l-SVCV4">Statement/proposition/geneContextQualifier</a><br />
-<a href="#l-CLN">CLN_ALTV_REC › alternativeCauseObservation/value/alternativeVariant/gene</a></td>
+<a href="#l-CLN">CLN_ALT_SAME_REC › alternativeCauseObservation/value/alternativeVariant/gene</a></td>
 </tr>
 <tr>
 <td><a href="#r-MONDO-0005835">MONDO:0005835</a></td>
@@ -196,7 +195,7 @@ The gene, the MDE, the mode of inheritance and the transcript, plus ClinVar's Ly
 
 ## The evidence section {#s-the-evidence-section}
 
-Proband 1: colorectal cancer, and MSH6 c.3202C\>T p.(Arg1068\*), a Pathogenic truncating variant confirmed in trans, with no signs or features of CMMRD. The cancer is entered as Colon cancer (HPO has no colorectal term), and the absence of CMMRD as excludedPhenotypes. CLN_AFF and CLN_ALT point to it. The record holds facts only; the second variant's classification and the phenotype severity are judged on the line's data items. An attribute left out means the curator did not find or report it: the PVS tab gives no age, sex, testing method, phasing method, tumour data or relatives.
+Proband 1: colorectal cancer, and MSH6 c.3202C\>T p.(Arg1068\*), a Pathogenic truncating variant confirmed in trans, with no signs or features of CMMRD. The cancer is entered as Colon cancer (HPO has no colorectal term), and CMMRD, ruled out, as excludedDiagnoses. CLN_AFF and CLN_ALT point to it. The record holds facts only; the second variant's classification and the phenotype severity are judged on the line's data items. An attribute left out means the curator did not find or report it: the PVS tab gives no age, sex, testing method, phasing method, tumour data or relatives.
 
 **Note:** CaseObservation is **not a VA-Spec 1.1.0 class**. It is presumed to be added as a new InformationEntity class in a VA-Spec version after 1.1.0.
 
@@ -234,8 +233,8 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 |----|----|----|
 | Class and total | VUS (illustrative), 0.0 | Likely benign, −2.0 |
 | [POP_FRQ](#l-POP) | 0 (prevalence 1/14, penetrance 0.16) | 0.0: grpmax FAF 1.45e−4 (sas) is 0.65 times the DAFT of 2.23e−4 from the PVS tab's inputs (SM 3); POP_HMZ NA |
-| CLN_ALT, same gene | −1.0, with pheno_severity MONO_EQ_EXPECTED | −1.0: CLN_ALTV_REC, phenotypeSeverity BIALLELIC_LT_EXPECTED, no CMMRD with a P variant in trans (SM 4 Table 4, third row). MONO_EQ_EXPECTED would be the −0.5 row |
-| [CLN_AFF](#l-CLN) | Not encoded | 0.0: CLN_AFF_MONO_ALT, cancer consistent with the MDE and a P variant in trans (SM 4 Table 1) |
+| CLN_ALT, same gene | −1.0, with pheno_severity MONO_EQ_EXPECTED | −1.0: CLN_ALT_SAME_REC, phenotypeSeverity BIALLELIC_LT_EXPECTED, no CMMRD with a P variant in trans (SM 4 Table 4, third row). MONO_EQ_EXPECTED would be the −0.5 row |
+| [CLN_AFF](#l-CLN) | Not encoded | NA: the proband is held under CLN_ALT (cancer consistent with the MDE, a P variant in trans) |
 | [MIS](#l-MIS) | BayesDel −0.20 captured, MIS_PRD 0 | −1.0: BayesDel −0.20 is in the −0.359 to −0.179 band; exon relevance NA; MIS_FXN and MIS_INF ND |
 | [SPL](#l-SPL) | "Splice impact none" noted under MIS | −1.0 (violet path), scored and not kept |
 | [LOC](#l-LOC) | Not encoded | ND: the PVS tab gives no diagnostic yield or segregation |
@@ -246,14 +245,14 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_ALTV_REC −1.0 (SM 4 Table 4), CLN_AFF_MONO_ALT 0.0 (SM 4 Table 1), POP_FRQ 0.0 (SM 3), MIS_PRD_INIT_INSILICO −1.0 (SM 6 Figure 2), MIS_INF ND (SM 6 and SM 19) and SPL_PRD_INIT −1.0 (SM 6, violet path).
-- Which Table 4 row (affects ACVRL1).\*\* The PVS tab's curation note restates SM 4's semidominant use of CLN_ALT: a dominant phenotype explained by one P variant, where a second P variant in trans would give a severe biallelic disease. SM 4's example is BRCA2 with breast cancer and no Fanconi anemia, and it places that individual in Table 4's third row: phenotype not that of an established recessive disease with age-matched penetrance above 80%, same gene only, −1.0. This case fits it: CMMRD (MONDO:0010159, mismatch repair cancer syndrome 1) is Definitive, autosomal recessive, for MSH6 (ClinGen Hereditary Cancer GCEP, 2018-10-09). The page uses CLN_ALTV_REC, a registry code. The −0.5 row (phenotype not more severe than expected) gives −1.5, and the 0.0 row or NA gives −1.0; both stay Likely benign. ACVRL1 took the −0.5 row because biallelic ACVRL1 has no established disease.
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_ALT_SAME_REC −1.0 (SM 4 Table 4), CLN_AFF NA (SM 4 Table 1), POP_FRQ 0.0 (SM 3), MIS_PRD_INIT_INSILICO −1.0 (SM 6 Figure 2), MIS_INF ND (SM 6 and SM 19) and SPL_PRD_INIT −1.0 (SM 6, violet path).
+- Which Table 4 row (affects ACVRL1).\*\* The PVS tab's curation note restates SM 4's semidominant use of CLN_ALT: a dominant phenotype explained by one P variant, where a second P variant in trans would give a severe biallelic disease. SM 4's example is BRCA2 with breast cancer and no Fanconi anemia, and it places that individual in Table 4's third row: phenotype not that of an established recessive disease with age-matched penetrance above 80%, same gene only, −1.0. This case fits it: CMMRD (MONDO:0010159, mismatch repair cancer syndrome 1) is Definitive, autosomal recessive, for MSH6 (ClinGen Hereditary Cancer GCEP, 2018-10-09). The page uses CLN_ALT_SAME_REC, a registry code. The −0.5 row (phenotype not more severe than expected) gives −1.5, and the 0.0 row or NA gives −1.0; both stay Likely benign. ACVRL1 took the −0.5 row because biallelic ACVRL1 has no established disease.
 - The penetrance condition.\*\* The third row asks for the recessive disease's age-matched penetrance above 80%, and the proband's age, which the PVS tab does not give. The page assumes CMMRD's penetrance is above 80% and that the proband is past the age when it would show; neither is sourced on the page (ageMatchedPenetrance is entered as an assumption). The InSiGHT VCEP's MSH6 specification (CSpec GN138, v2.0, 2026-09-09) has a similar rule, BS2 at strong: in trans with a known P variant, colorectal cancer after age 45, no CMMRD features by Aronson et al. 2022, and phase by testing parents or offspring. Without an age, that rule would not be met. Should the page require an age before using the −1.0 row? If not met, the −0.5 row gives −1.5, still Likely benign.
 - Repo scorer reading (affects ACVRL1).\*\* `reference_score_cln_alt` in `scoring/hod/clinical.py` gives −1.0 for BIALLELIC_LT_EXPECTED only when the case's age_matched_penetrance is above 80%, and 0.0 otherwise. If that field is read as the MDE's penetrance (0.16 here), the scorer gives 0.0 and the total is −1.0. SM 4's row is about the recessive disease's penetrance. The case model may need a field that says whose penetrance it is.
 - The second allele and circularity.\*\* c.3202C\>T (ClinVar 89352) has 37 SCVs, all Pathogenic; one is from InSiGHT at expert-panel review (SCV000108028.3, three stars, evaluated 2013-09-05, InSiGHT guidelines v1.9), on the grounds that it is a stop codon. That is the pre-ClinGen InSiGHT panel (clinvar.submitter:500189), not the ClinGen InSiGHT VCEP (clinvar.submitter:508966), which has no MSH6 record in ClinVar-GKM (release 2026-11-22). The classification does not use the VBC, so circularityChecked is true. It meets SM 19's three-star bar too, so the review-status question raised on ACVRL1 does not arise here. The InSiGHT VCEP's v2.0 PVS1 covers PTCs up to MSH6 codon 1341; codon 1068 is inside that.
 - SM 4's bar on several genetic contributions (affects DICER1).\*\* SM 4 rules CLN_ALT out for an MDE whose affected people can have several genetic contributions, and DICER1 used that for breast cancer. Colorectal cancer is also heterogeneous, but SM 4's own BRCA2 example uses breast cancer in this semidominant setting, so the page reads the bar as not applying to a same-gene, in-trans case. Under the bar, CLN_ALT is NA: −1.0, still Likely benign.
-- CLN_AFF 0.0 and the same proband.\*\* SM 4 Table 1 lists cancer as a phenotype consistent with, not specific for, an MDE, and gives 0.0 for an additional P/LP variant in trans in the same gene (CLN_AFF_MONO_ALT), sending the case to CLN_ALT. The one proband is on both lines, which follows SM 4. Coding CLN_AFF ND (no case contributes) gives the same total. No tumour MSI or immunohistochemistry is given, so nothing raises the phenotype to specific.
-- Phenotype codes.\*\* HPO has no colorectal cancer term; the case uses Colon cancer (HP:0003003). The absence of CMMRD is entered as excludedPhenotypes with the MONDO disease (MONDO:0010159), not an HPO term. Phase confidence HIGH is read from "confirmed in trans"; the method is not given. Zygosity heterozygous is assumed.
+- CLN_AFF NA and the same proband.\*\* SM 4 Table 1 lists cancer as a phenotype consistent with, not specific for, an MDE, and an additional P/LP variant in trans in the same gene sends the case to CLN_ALT. The proband is on the CLN_ALT line only. Coding CLN_AFF ND (no case contributes) gives the same total. No tumour MSI or immunohistochemistry is given, so nothing raises the phenotype to specific.
+- Phenotype codes.\*\* HPO has no colorectal cancer term; the case uses Colon cancer (HP:0003003). CMMRD is entered as excludedDiagnoses with the MONDO disease (MONDO:0010159); excludedPhenotypes holds HPO features only. Phase confidence HIGH is read from "confirmed in trans"; the method is not given. Zygosity heterozygous is assumed.
 - The DAFT inputs (affects MSH2).\*\* The PVS tab gives prevalence 1 in 14, which is not a Lynch syndrome prevalence; with locus heterogeneity 0.01 it reads like colorectal cancer as the phenotype with MSH6's share of it. SM 3 asks for the prevalence of the phenotype chosen to represent the MDE. The inputs give a DAFT of 1/14 × 0.10 × 0.01 ÷ 0.16 × ½ = 2.23e−4, which matches the InSiGHT VCEP's MSH6 BS1 threshold (grpmax FAF 0.00022) to two figures, so the PVS tab may have back-calculated it. The FAF, 1.45e−4, is 0.65 times it: POP_FRQ 0.0, and the CLN lines are open. With the other inputs fixed, a prevalence rarer than about 1 in 32 gives −1.0 (total −3.0, Likely benign), rarer than 1 in 107 gives −3.0 (total −5.0, Benign, a class change) and rarer than 1 in 322 gives −6.0 (total −8.0, Benign). A Lynch carrier frequency of about 1 in 279 (an outside figure, not from the sources) would give 13 times, −3.0. SM 3 prefers a VCEP threshold where one exists; read as the DAFT, the VCEP's 0.00022 gives the same 0.0.
 - POP_HMZ NA.\*\* SM 3 Table 7 counts homozygotes for an AD MDE only when penetrance is near 100%; the PVS tab gives 0.16, and gnomAD has no homozygote.
 - BayesDel band.\*\* SM 6 lists BayesDel among the seven calibrated predictors. Its bands come from the repo's `config.py` (MIS_PRD_INIT_INSILICO_V4), transcribed from the October SM 6 Figure 2; the November figure is an image and was not checked. −0.20 is in the band from −0.359 to below −0.179: −1.0. VEP's dbNSFP gives −0.205 (no allele frequency, the version ClinGen calibrated) and −0.247 (with allele frequency); both are in the same band. REVEL (0.184, on the −1.0 band's lower cut) and AlphaMissense (0.139) would also give −1.0, but SM 6 asks for one predictor chosen in advance, and the page uses the one the PVS tab gives. The InSiGHT VCEP uses HCI prior probabilities for PP3 and BP4, not looked up. With MIS_PRD 0.0 the total would be −1.0, still Likely benign.

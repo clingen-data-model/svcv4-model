@@ -659,33 +659,54 @@
         }
       }
     },
-    "svcv4.record:USH2A.gnomad-cooccurrence": {
+    "svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense": {
       "type": "DataItem",
-      "id": "svcv4.record:USH2A.gnomad-cooccurrence",
+      "id": "svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense",
       "name": "variantCooccurrenceRecord",
-      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for USH2A, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%). gnomAD has no category for an exon deletion. The VBC is read as moderate missense or worse, the category whose predictive weight matches the VBC's +2.0 on CDS_PRD. c.11241C>A is a pLoF; c.1000C>G is a missense with REVEL 0.316 (Ensembl VEP 116), below gnomAD's REVEL tiers, so plain missense or worse. One row per proband's pair. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
+      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for USH2A, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%): the row for the VBC with c.11241C>A, a pLoF. gnomAD has no category for an exon deletion, so the VBC is read as moderate missense or worse, the category whose predictive weight matches the VBC's +2.0 on CDS_PRD; SM 4 says to use the next most permissive combination when the exact one is missing. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
       "value": {
         "gene": "#/concepts/HGNC:12601",
         "dataset": "gnomAD",
         "version": "2.1",
         "individuals": 125748,
         "alleleFrequencyCutoff": 0.005,
-        "combinations": [
-          {
-            "consequenceCombination": "pLoF + moderate missense or worse",
-            "inCis": 9,
-            "inTrans": 0,
-            "unphased": 4,
-            "likelihood": 3.18e-05
-          },
-          {
-            "consequenceCombination": "moderate missense or worse + missense or worse",
-            "inCis": 360,
-            "inTrans": 0,
-            "unphased": 19,
-            "likelihood": 0.000151
-          }
-        ]
+        "consequenceCombination": "pLoF + moderate missense or worse",
+        "combinationMatch": "next most permissive",
+        "inCis": 9,
+        "inTrans": 0,
+        "unphased": 4,
+        "likelihood": 3.18e-05
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "gnomAD variant co-occurrence"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://gnomad.broadinstitute.org/gene/ENSG00000042781?dataset=gnomad_r2_1"
+          ]
+        }
+      ]
+    },
+    "svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense": {
+      "type": "DataItem",
+      "id": "svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense",
+      "name": "variantCooccurrenceRecord",
+      "description": "gnomAD v2.1 heterozygous variant co-occurrence counts for USH2A, from the gnomAD API (dataset gnomad_r2_1), 2026-11-27, at the lowest allele frequency cutoff (below 0.5%): the row for the VBC with c.1000C>G, a missense with REVEL 0.316 (Ensembl VEP 116), below gnomAD's REVEL tiers, so plain missense or worse. gnomAD has no category for an exon deletion, so the VBC is read as moderate missense or worse, as on the pLoF row. The likelihood is (in trans + unphased) / individuals, as SM 4 defines it.",
+      "value": {
+        "gene": "#/concepts/HGNC:12601",
+        "dataset": "gnomAD",
+        "version": "2.1",
+        "individuals": 125748,
+        "alleleFrequencyCutoff": 0.005,
+        "consequenceCombination": "moderate missense or worse + missense or worse",
+        "combinationMatch": "next most permissive",
+        "inCis": 360,
+        "inTrans": 0,
+        "unphased": 19,
+        "likelihood": 0.000151
       },
       "specifiedBy": {
         "type": "Method",
@@ -1170,7 +1191,7 @@
         "type": "Method",
         "id": "svcv4:SVCV4:4.0",
         "name": "SVCV4",
-        "description": "The SVCv4 classification of one variant for one MDE",
+        "description": "SVCv4 classification",
         "methodType": "sum_then_classify",
         "reportedIn": "[specification document]"
       },
@@ -1180,7 +1201,8 @@
         "#/evidence/svcv4.record:PVS-V20-USH2A.proband-3",
         "#/evidence/svcv4.record:PVS-V20-USH2A.gnomad-sv",
         "#/evidence/svcv4.record:USH2A-usher-syndrome.epidemiology",
-        "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence",
+        "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense",
+        "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense",
         "#/evidence/svcv4.record:USH2A-usher-syndrome.diagnostic-yield",
         "#/evidence/svcv4.record:PVS-V20-USH2A.vep",
         "#/evidence/svcv4.record:USH2A.transcripts",
@@ -1210,7 +1232,7 @@
                 "type": "Method",
                 "id": "svcv4:POP:4.0",
                 "name": "POP",
-                "description": "Population data",
+                "description": "Population observations",
                 "methodType": "sum_with_cap"
               },
               "directionOfEvidenceProvided": "neutral",
@@ -1223,7 +1245,7 @@
                     "type": "Method",
                     "id": "svcv4:POP_FRQ:4.0",
                     "name": "POP_FRQ",
-                    "description": "Allele frequency compared with the MDE's DAFT",
+                    "description": "Population Frequency",
                     "methodType": "range_lookup"
                   },
                   "directionOfEvidenceProvided": "neutral",
@@ -1287,7 +1309,7 @@
                     "type": "Method",
                     "id": "svcv4:CLN_AFF:4.0",
                     "name": "CLN_AFF",
-                    "description": "Affected probands whose phenotype fits the MDE",
+                    "description": "Affected, Unrelated Observations",
                     "methodType": "sum_with_cap"
                   },
                   "directionOfEvidenceProvided": "supports",
@@ -1295,12 +1317,12 @@
                   "hasEvidenceItems": [
                     {
                       "type": "EvidenceLine",
-                      "name": "CLN_AFF_BIAL_THOR_HOM(1.0)",
+                      "name": "CLN_AFF_BIAL_EXCL_HOM(1.0)",
                       "specifiedBy": {
                         "type": "Method",
-                        "id": "svcv4:CLN_AFF_BIAL_THOR_HOM:4.0",
-                        "name": "CLN_AFF_BIAL_THOR_HOM",
-                        "description": "Biallelic: homozygous VBC, thorough testing",
+                        "id": "svcv4:CLN_AFF_BIAL_EXCL_HOM:4.0",
+                        "name": "CLN_AFF_BIAL_EXCL_HOM",
+                        "description": "Biallelic: other causes excluded, homozygous",
                         "methodType": "count_times_points"
                       },
                       "directionOfEvidenceProvided": "supports",
@@ -1335,7 +1357,7 @@
                         "type": "Method",
                         "id": "svcv4:CLN_AFF_BIAL_UNCM_CTV:4.0",
                         "name": "CLN_AFF_BIAL_UNCM_CTV",
-                        "description": "Biallelic: thorough testing, genotype likelihood above 0.0001 to 0.01, confirmed in trans with a VUS",
+                        "description": "Biallelic: other causes excluded, genotype likelihood above 0.0001 to 0.01, confirmed in trans with a VUS",
                         "methodType": "count_times_points"
                       },
                       "directionOfEvidenceProvided": "supports",
@@ -1365,7 +1387,7 @@
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V20-USH2A.proband-2",
-                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence/value/combinations/1",
+                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence.moderate-missense-missense",
                               "#/evidence/clinvar.submission:SCV000065359.6"
                             ]
                           }
@@ -1379,7 +1401,7 @@
                         "type": "Method",
                         "id": "svcv4:CLN_AFF_BIAL_RARE_CTP:4.0",
                         "name": "CLN_AFF_BIAL_RARE_CTP",
-                        "description": "Biallelic: thorough testing, genotype likelihood 0.0001 or less, confirmed in trans with P/LP",
+                        "description": "Biallelic: other causes excluded, genotype likelihood 0.0001 or less, confirmed in trans with P/LP",
                         "methodType": "count_times_points"
                       },
                       "directionOfEvidenceProvided": "supports",
@@ -1410,7 +1432,7 @@
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V20-USH2A.proband-3",
-                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence/value/combinations/0",
+                              "#/evidence/svcv4.record:USH2A.gnomad-cooccurrence.plof-moderate-missense",
                               "#/evidence/clinvar.submission:SCV000840528.4"
                             ]
                           }
@@ -1428,7 +1450,7 @@
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
                 "name": "LOC",
-                "description": "Locus data",
+                "description": "Locus specificity",
                 "methodType": "sum_with_cap"
               },
               "directionOfEvidenceProvided": "supports",
@@ -1441,7 +1463,7 @@
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
                     "name": "LOC_PHE",
-                    "description": "How specific the phenotype is to this gene",
+                    "description": "Observation of Specific Phenotype",
                     "methodType": "range_lookup"
                   },
                   "directionOfEvidenceProvided": "supports",
@@ -1466,7 +1488,7 @@
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
                     "name": "LOC_SEG",
-                    "description": "Relatives whose genotype and status fit the variant causing the MDE",
+                    "description": "Segregation of variant with disease",
                     "methodType": "sum_with_cap"
                   },
                   "evidenceOutcome": {
@@ -1490,7 +1512,7 @@
             "type": "Method",
             "id": "svcv4:PFD:4.0",
             "name": "PFD",
-            "description": "Predictive and functional data",
+            "description": "Predictive and Functional Data",
             "methodType": "select_one"
           },
           "evidenceOutcome": {
@@ -1537,7 +1559,7 @@
                 "type": "Method",
                 "id": "svcv4:CDS:4.0",
                 "name": "CDS",
-                "description": "A VBC that alters the coding sequence without loss of the transcript",
+                "description": "Coding sequence",
                 "methodType": "sum_with_cap"
               },
               "directionOfEvidenceProvided": "supports",
@@ -1550,7 +1572,7 @@
                     "type": "Method",
                     "id": "svcv4:CDS_PRD_FXN:4.0",
                     "name": "CDS_PRD_FXN",
-                    "description": "Held total of the coding-sequence prediction and functional evidence",
+                    "description": "CDS predictive + functional (combination cap)",
                     "methodType": "sum_with_cap"
                   },
                   "directionOfEvidenceProvided": "supports",
@@ -1563,7 +1585,7 @@
                         "type": "Method",
                         "id": "svcv4:CDS_PRD:4.0",
                         "name": "CDS_PRD",
-                        "description": "Coding-sequence predictive evidence after exon relevance",
+                        "description": "Coding-sequence prediction",
                         "methodType": "product"
                       },
                       "directionOfEvidenceProvided": "supports",
@@ -1576,7 +1598,7 @@
                             "type": "Method",
                             "id": "svcv4:CDS_PRD_INIT:4.0",
                             "name": "CDS_PRD_INIT",
-                            "description": "Initial points for a subgenic deletion not predicted to cause NMD",
+                            "description": "Initial evidence points (coding sequence)",
                             "methodType": "value_by_path"
                           },
                           "directionOfEvidenceProvided": "supports",
@@ -1610,7 +1632,7 @@
                             "type": "Method",
                             "id": "svcv4:CDS_PRD_EXON_REL:4.0",
                             "name": "CDS_PRD_EXON_REL",
-                            "description": "Disease-relevant transcripts with the VBC's exons, by mechanism",
+                            "description": "Molecular Mechanism and Exon Relevance, coding sequence",
                             "methodType": "category_multiplier"
                           },
                           "directionOfEvidenceProvided": "supports",
@@ -1647,7 +1669,7 @@
                         "type": "Method",
                         "id": "svcv4:CDS_FXN:4.0",
                         "name": "CDS_FXN",
-                        "description": "Functional assays of the shortened protein",
+                        "description": "Functional Assessment, coding sequence",
                         "methodType": "classify_and_combine"
                       },
                       "evidenceOutcome": {
@@ -1668,7 +1690,7 @@
                     "type": "Method",
                     "id": "svcv4:CDS_INF:4.0",
                     "name": "CDS_INF",
-                    "description": "Other classified variants that remove a similar region",
+                    "description": "Informative variants for altered RNA sequence",
                     "methodType": "sum_with_cap"
                   },
                   "evidenceOutcome": {

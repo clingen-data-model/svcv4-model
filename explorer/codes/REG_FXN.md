@@ -1,0 +1,5 @@
+A `REG_FXN` line holds the functional evidence for a regulatory VBC: assays of its effect on expression, such as reporter assays, massively parallel reporter assays, or RNA or protein levels in patient cells. It follows the functional-assay pattern shared by the other families.
+
+It holds the `functionalAssayResult` data item, with the assay `result` and its `calibratedStrength`. The assay must measure the disease mechanism, agree with the known disease-causing variants, and be able to measure this VBC's effect. An assay that covers only one way the variant could act, such as translation but not RNA stability, cannot show it is benign, and a partial effect may count for less.
+
+The line is ND when no functional data were found, and NA when the only assay cannot measure this variant's effect, for example a reporter built from a promoter fragment that does not include it. Its score is combined with `REG_PRD` in `REG_PRD_FXN`; the rule sets the points and the cap. The code is provisional, and no practice variant reaches it.

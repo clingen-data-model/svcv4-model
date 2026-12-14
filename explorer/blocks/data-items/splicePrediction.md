@@ -3,7 +3,7 @@ VBC: whether it is likely to disrupt a splice site or create a new one. Many
 variants act through splicing rather than through the amino acid they change,
 including intronic and synonymous variants and some missense variants. The
 prediction is the first step of the splice family's predictive evidence and
-is read by `SPL_PRD_INIT_SPLICE`.
+is read by `SPL_PRD_INIT`.
 
 - `predictor` — the tool used, such as SpliceAI or Pangolin.
 - `scores` — the tool's scores for the VBC. Their keys differ by predictor:

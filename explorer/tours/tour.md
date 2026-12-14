@@ -77,7 +77,7 @@ items. This bundle has both kinds:
 | Leaf | Cell | Score |
 |---|---|---|
 | [`POP_FRQ`](codes/POP_FRQ.md) | | 0.0 |
-| [`CLN_AFF`](codes/CLN_AFF.md) | [`CLN_AFF_MONO_SPEC_THOR`](codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR) | +1.0 |
+| [`CLN_AFF`](codes/CLN_AFF.md) | [`CLN_AFF_MONO_SPEC_EXCL`](codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_EXCL) | +1.0 |
 | [`LOC_PHE`](codes/LOC_PHE.md) | | +1.0 |
 | [`LOC_SEG`](codes/LOC_SEG.md) | [`LOC_SEG_AD_AFF_HET`](codes/LOC_SEG.md#LOC_SEG_AD_AFF_HET) | +3.0 |
 | [`NUL_PRD_INIT`](codes/NUL_PRD_INIT.md) | | +6.0 |
@@ -85,8 +85,8 @@ items. This bundle has both kinds:
 | [`NUL_INF`](codes/NUL_INF.md) | [`NUL_INF_PLP`](codes/NUL_INF.md#NUL_INF_PLP) | +4.0 |
 
 The `CLN_AFF` cell counts the proband once: a monoallelic case with a
-specific phenotype and thorough testing. A cell has its own method id,
-`svcv4:CLN_AFF_MONO_SPEC_THOR:4.0`, and is a row on its leaf's code page.
+specific phenotype and other causes excluded. A cell has its own method id,
+`svcv4:CLN_AFF_MONO_SPEC_EXCL:4.0`, and is a row on its leaf's code page.
 
 {{ window: v4-hnf4a #/classification/svcv4.classification:PVS-v4-HNF4A/hasEvidenceLines/0/hasEvidenceItems/1/hasEvidenceItems/0/hasEvidenceItems/0 }}
 

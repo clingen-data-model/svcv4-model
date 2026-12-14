@@ -75,7 +75,7 @@
       "type": "string"
     },
     "MOI": {
-      "description": "Mode of inheritance. ALTV does not yet support AR/XLR.",
+      "description": "Mode of inheritance. CLN_ALT_SAME does not yet support AR/XLR.",
       "enum": [
         "AD",
         "AR",

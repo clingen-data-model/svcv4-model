@@ -18,12 +18,12 @@ following the code tree from `HOD` and `PFD` down to the leaf codes.
 | **combining** | child evidence lines, whose results it combines | `HOD`, `POP`, `CLN`, `NUL` |
 | **leaf** | `DataItem`s: the curated values the code's rule reads (see [Data items](data-items.md)) | `POP_FRQ`, `CLN_UAF` |
 
-Some leaf codes have **cells** beneath them, one per case type, each
-with its own method id, such as `svcv4:CLN_AFF_MONO_SPEC_THOR:4.0`. The leaf
+Some leaf codes have **cells** beneath them, the case types of `CLN_AFF` for
+example, each with its own method id, such as `svcv4:CLN_AFF_MONO_SPEC_EXCL:4.0`. The leaf
 line then holds cell lines, and the cell lines hold the data items. A code whose
 children are all cells is shown as a leaf, and its cells appear as anchored rows
 on the leaf's code page rather than as pages of their own, for example
-[`CLN_AFF_MONO_SPEC_THOR`](../../explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR).
+[`CLN_AFF_MONO_SPEC_EXCL`](../../explore/codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_EXCL).
 
 ## `specifiedBy`: which code a line is for
 
@@ -48,7 +48,7 @@ Method Model and is not restated here.
 
 | Status | What the line carries |
 |---|---|
-| **scored** | `directionOfEvidenceProvided` and `scoreOfEvidenceProvided`, and no `evidenceOutcome` (except on `PFD`, below). Its `name` is its code with its score, such as `CLN_AFF_MONO_CONS_THOR(0.5)`; it is a label, and the score and direction carry the result. |
+| **scored** | `directionOfEvidenceProvided` and `scoreOfEvidenceProvided`, and no `evidenceOutcome` (except on `PFD`, below). Its `name` is its code with its score, such as `CLN_AFF_MONO_CONS_EXCL(0.5)`; it is a label, and the score and direction carry the result. |
 | **ND** (no data) | no score; an `evidenceOutcome` coded `ND` in the `SVCv4` system: no evidence was found for the code. |
 | **NA** (not applicable) | no score; an `evidenceOutcome` coded `NA` in the `SVCv4` system: the code does not apply to this variant. |
 | **not selected** | a score, under a `PFD` line whose `evidenceOutcome` names a different family: the line was assessed, but `PFD` did not select it. |

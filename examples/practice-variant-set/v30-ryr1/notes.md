@@ -29,7 +29,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_HMZ](#l-POP) | [POP](#l-POP) | count_times_points | not applicable |  |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +0.5 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +0.5 points |  |
-| [CLN_AFF_MONO_CONS_THOR](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
+| [CLN_AFF_MONO_CONS_EXCL](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +0.5 points | affectedCaseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | no data |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | no data |  |
 | [LOC_SEG](#l-LOC) | [LOC](#l-LOC) | sum_with_cap | no data |  |
@@ -206,7 +206,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | Class and total | VUS (illustrative), +2.0 | VUS-Low, −0.5 |
 | [POP_FRQ](#l-POP) | 0 (illustrative) | 0.0: absent from gnomAD v4.1 at a covered site; DAFT 3.8e−4 from the PVS tab's inputs |
 | [POP_HMZ](#l-POP) | Not captured | NA: penetrance 0.01 is not near 100% |
-| [CLN_AFF](#l-CLN) | +2.0 (illustrative), CONSISTENT | +0.5: CLN_AFF_MONO_CONS_THOR, the PVS tab's Table 1 row (SM 4) |
+| [CLN_AFF](#l-CLN) | +2.0 (illustrative), CONSISTENT | +0.5: CLN_AFF_MONO_CONS_EXCL, the PVS tab's Table 1 row (SM 4) |
 | [MIS](#l-MIS) | 0 (REVEL 0.248, "low") | −1.0: REVEL 0.248 is in the 0.184 to 0.291 band; exon relevance NA; MIS_FXN and MIS_INF ND; kept |
 | [SPL](#l-SPL) | "No splice impact" noted under MIS | −1.0 (violet path), scored and not kept |
 | [LOC](#l-LOC) | Not captured | ND: no diagnostic yield and no relatives |
@@ -217,7 +217,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: POP_FRQ 0.0 (SM 3 Figure 1), CLN_AFF_MONO_CONS_THOR +0.5 (SM 4 Table 1), MIS_PRD_INIT_INSILICO −1.0 (SM 6 Figure 2), SPL_PRD_INIT −1.0 (SM 6 violet path) and the choice of MIS over SPL (SM 6 Table 1).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: POP_FRQ 0.0 (SM 3 Figure 1), CLN_AFF_MONO_CONS_EXCL +0.5 (SM 4 Table 1), MIS_PRD_INIT_INSILICO −1.0 (SM 6 Figure 2), SPL_PRD_INIT −1.0 (SM 6 violet path) and the choice of MIS over SPL (SM 6 Table 1).
 - The Table 1 row.\*\* The PVS tab says to count the proband as CONSISTENT, all relevant genes tested, no other variant of interest, because many MHS cases have no genetic cause in the known genes: +0.5. Table 1's +0.5 CONSISTENT row also needs a non-genetic cause to be unlikely; the PVS tab does not say so, and the case record leaves nonGeneticEtiologyExcluded out, as on ATXN7L3. Table 1 also lists a high number of unexplained cases as one of the conditions of the lower row, so the PVS tab's own reason points to +0.25, not to a lower phenotype category. Read that way: CONSISTENT at +0.25, total −0.75. Read the other way, an MH episode with a positive IVCT meets the diagnostic standard and is SPECIFIC, and the unexplained-case condition puts it in SPECIFIC's lower row: +0.5, the same as this page. SPECIFIC with a non-genetic cause unlikely gives +1.0, total 0.0. All are VUS-Low. The page records what the PVS tab instructs (affects ATXN7L3, ACTC1).
 - All relevant genes.\*\* The PVS tab names only CACNA1S as ruled out. The case record lists RYR1 and CACNA1S under genesTested, a field the case model does not have, and carries coversAllGenesRelevantToMde TRUE because the PVS tab says to count the case that way. Is RYR1 plus CACNA1S enough for MHS? If not, the lower row applies: +0.25, total −0.75.
 - Table 1's conditions on the VBC.\*\* Table 1 gives points only when POP_FRQ is 0.0 or −1.0 and the VBC's exon is in all clinically relevant transcripts. POP_FRQ is 0.0, and all five full-length protein-coding models in Ensembl 116 hold the exon, so the points stand.

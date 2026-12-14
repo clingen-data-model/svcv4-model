@@ -2,33 +2,32 @@
 
 !!! warning "Rules as documented"
 
-    SVCv4 rules as documented in the October 2026 drafts; the rules are owned by the
-    specification (CSpec), not this model.
+    SVCv4 rules as documented in the October 2026 drafts and the November 2026 review version;
+    the rules are owned by the specification (CSpec), not this model.
 
 The scoring tables for the Clinical Observations (CLN) codes —
 [`CLN_AFF`](../../explore/codes/CLN_AFF.md), [`CLN_DNV`](../../explore/codes/CLN_DNV.md),
-[`CLN_ALT`](../../explore/codes/CLN_ALT.md) (same gene / other gene),
-[`CLN_UAF`](../../explore/codes/CLN_UAF.md) and [`CLN_CCS`](../../explore/codes/CLN_CCS.md) — as
-written in SVCv4 Supplementary Material 4. The code pages say what each line records and which
-data items it holds; this page says how the drafts score it. When the rules are published in
-CSpec, this page will link there instead.
+[`CLN_ALT`](../../explore/codes/CLN_ALT.md), [`CLN_UAF`](../../explore/codes/CLN_UAF.md) and
+[`CLN_CCS`](../../explore/codes/CLN_CCS.md) — as written in SVCv4 Supplementary Material 4. The
+code pages say what each line records and which data items it holds; this page says how the
+drafts score it. When the rules are published in CSpec, this page will link there instead.
 
-In the tables, ✅ marks an SVCv4 code and ⬦ a cell id proposed by this model. Each cell is a row
-under *Cells* on its code page. Attribute names in the cross-reference tables are the `Case`
-fields of the [case applicability matrix](../case-applicability.md).
+In the tables, ✅ marks an SVCv4 code and ⬦ a case-type code (a cell) in this model's registry;
+the SM tables give the rows and points, not these names. Each cell is a row under *Cells* on its
+code page. Attribute names in the cross-reference tables are the `Case` fields of the
+[case applicability matrix](../case-applicability.md).
 
 ## `CLN` — category roll-up
 
-`CLN` is a **grouping label** (⬦ not an official SVCv4 code) collecting the codes — pathogenic
-**`CLN_AFF`**, **`CLN_DNV`**, **`CLN_CCS`** and benign **`CLN_ALT`** (same gene and other gene),
-**`CLN_UAF`**. The category total is the **sum of the sub-codes that survive two cross-code
-override rules**.
+`CLN` is a **grouping label** (⬦ not an official SVCv4 code) collecting five codes — pathogenic
+**`CLN_AFF`**, **`CLN_DNV`**, **`CLN_CCS`** and benign **`CLN_ALT`**, **`CLN_UAF`**. The category
+total is the **sum of the sub-codes that survive two cross-code override rules**.
 
 Both rules are *removals*, applied to the summed CLN sub-codes (order-independent):
 
 **1 — `CLN_CCS` exclusivity** (SM 4). When a `CLN_CCS` code is present — *regardless of its value,
-even 0.0* — mark **`CLN_AFF`, `CLN_ALT`, `CLN_UAF` as NA**; keep only **`CLN_CCS` +
-`CLN_DNV`**. A robust case-control study supersedes individual proband counting.
+even 0.0* — mark **`CLN_AFF`, `CLN_ALT`, `CLN_UAF` as NA**; keep only **`CLN_CCS` + `CLN_DNV`**. A
+robust case-control study supersedes individual proband counting.
 
 **2 — `POP_FRQ` gate** (SM 4 Fig 1 / L27). The pathogenic **counting** codes **`CLN_AFF` +
 `CLN_DNV`** are awarded **only when the VBC is rare** — its `POP_FRQ` score is `0.0` or `−1.0`. If
@@ -41,10 +40,8 @@ codes (`CLN_UAF`, `CLN_ALT`) are *not* POP-gated.**
 Evidence Code Cap **≥ 0** (SM 4 Tables 1 & 2). A `CLN_AFF` score is built **per unrelated
 proband**, then **summed** across probands (SM 4 L29/L80).
 
-**Which table(s) apply is set by the MDE's MOI.** `CLN_AFF` = monoallelic subtotal + biallelic
-subtotal — the **sum of both table subtotals** — where MOI determines which are populated (SM 4
-L28/L77/L80). The subtotals are steps in the sum, not codes: the cells sit directly under
-`CLN_AFF`.
+**Which table(s) apply is set by the MDE's MOI.** `CLN_AFF` is the **sum of its cells from both
+tables**, where MOI determines which are populated (SM 4 L28/L77/L80):
 
 | MOI | Monoallelic (Table 1) | Biallelic (Table 2) |
 |---|---|---|
@@ -53,148 +50,173 @@ L28/L77/L80). The subtotals are steps in the sum, not codes: the cells sit direc
 | **XLR** | ✔ affected males | ✔ affected females |
 | **Semidominant** | ✔ heterozygotes | ✔ biallelic individuals |
 
-For most MOIs exactly one subtotal contributes; for **XLR** and **semidominant** both can, and
-their subtotals are summed. **The per-cell scores are identical either way** — only which subtotals
-are non-empty changes.
+For most MOIs only one table's cells are used; for **XLR** and **semidominant** cells from both
+can, and they are summed. **The per-cell scores are identical either way** — only which cells are
+non-empty changes.
 
-1. **Combo** — each unique (phenotype × testing × second-variant) **cell** yields a per-case score
-   and its own proposed code.
-2. **Aggregation** — for each cell, `n × per-case` summed across the probands of that cell type,
-   rolling into the table **subtotal** (monoallelic / biallelic).
-3. **Roll-up** — `CLN_AFF` = monoallelic subtotal + biallelic subtotal (MOI sets which are
-   populated; XLR/SD sum both), range **≥ 0**.
+1. **Cell** — each unique (phenotype × other causes × second-variant) **cell** yields a per-case
+   score and its own case-type code.
+2. **Aggregation** — for each cell, `n × per-case` summed across the probands of that cell type.
+3. **Roll-up** — `CLN_AFF` = Σ of the cells of Tables 1 and 2 (MOI sets which are populated;
+   XLR/SD can draw on both), range **≥ 0**.
 
-**Cell ids.** `CLN_AFF_<TABLE>_<ROW>_<COL>` — **only `CLN_AFF` is an official SVCv4 code**; the
-suffix is a proposed identifier so every cell/aggregation line has a stable name.
-`TABLE` = `MONO`/`BIAL`; biallelic `ROW` = `RARE` (co-occ < 0.0001) / `UNCM` (0.0001–0.01) /
-`INCP` (incomplete); `COL` = `CTP` confirmed-trans P/LP · `ATP` assumed-trans P/LP · `CTV`
-confirmed-trans VUS · `HOM` homozygous · `NON` none.
+**Cell ids.** `CLN_AFF_<TABLE>_…` — **only `CLN_AFF` is an official SVCv4 code**; the suffix
+names the cell so every cell line has a stable name. `TABLE` = `MONO`/`BIAL`.
+
+- **Monoallelic** cells are `<PHENO>_<CAUSES>`: `PHENO` = `SPEC` (specific) / `CONS`
+  (consistent); `CAUSES` = `EXCL` (other causes excluded) / `OPEN` (another cause still
+  possible). The cancer-hotspot cells are `HOT_MANY` / `HOT_FEW`.
+- **Biallelic** cells are `<ROW>_<COL>`: `ROW` = `RARE` (other causes excluded, co-occ 0.0001 or
+  less) / `UNCM` (other causes excluded, co-occ above 0.0001 to 0.01) / `OPEN` (another cause
+  still possible); `COL` = `CTP` confirmed-trans P/LP · `ATP` assumed-trans P/LP · `CTV`
+  confirmed-trans VUS · `HOM` homozygous · `NON` none. Co-occurrence does not apply to `HOM` and
+  `NON`, so their row is `EXCL` or `OPEN`.
 
 ### Monoallelic — Table 1 *(when the MDE is monoallelic-inherited)*
 
-| Proposed code | Cell | Per-case | Aggregation | Official? | SM 4 (Table 1) |
+| Case-type code | Cell | Per-case | Aggregation | Official? | SM 4 (Table 1) |
 |---|---|---|---|---|---|
-| `CLN_AFF_MONO_SPEC_THOR` | Specific · thorough | **+1.0** | `n × +1.0` | ⬦ | specific; non-genetic unlikely **and** all relevant genes tested **and** no add'l variant |
-| `CLN_AFF_MONO_SPEC_LIM` | Specific · limited | **+0.5** | `n × +0.5` | ⬦ | specific; non-genetic not excluded **or** limited testing **or** add'l VUS |
-| `CLN_AFF_MONO_CONS_THOR` | Consistent · thorough | **+0.5** | `n × +0.5` | ⬦ | consistent; thorough |
-| `CLN_AFF_MONO_CONS_LIM` | Consistent · limited | **+0.25** | `n × +0.25` | ⬦ | consistent; limited |
-| `CLN_AFF_MONO_ALT` | P/LP alt explains phenotype → `CLN_ALT` | **+0.0** | `n × +0.0` | ⬦ | L29: add'l P/LP fully accounts for phenotype |
-| `CLN_AFF_MONO_UAF` | Not consistent / unaffected → `CLN_UAF` | **+0.0** | `n × +0.0` | ⬦ | phenotype not consistent |
-| *Monoallelic* (no code) | **Monoallelic subtotal** | — | `Σ (n × per-case)` | — | L29/L80 |
+| `CLN_AFF_MONO_SPEC_EXCL` | Specific · other causes excluded | **+1.0** | `n × +1.0` | ⬦ | specific; non-genetic unlikely **and** all relevant genes tested **and** no add'l variant |
+| `CLN_AFF_MONO_SPEC_OPEN` | Specific · another cause possible | **+0.5** | `n × +0.5` | ⬦ | specific; non-genetic not excluded **or** limited testing **or** add'l VUS |
+| `CLN_AFF_MONO_CONS_EXCL` | Consistent · other causes excluded | **+0.5** | `n × +0.5` | ⬦ | consistent; other causes excluded |
+| `CLN_AFF_MONO_CONS_OPEN` | Consistent · another cause possible | **+0.25** | `n × +0.25` | ⬦ | consistent; another cause possible |
+| `CLN_AFF_MONO_HOT_MANY` | Cancer hotspot, reported 10 or more times | **+2.0** | see § | ⬦ | hotspot row |
+| `CLN_AFF_MONO_HOT_FEW` | Cancer hotspot, reported 2 to 9 times | **+1.0** | see § | ⬦ | hotspot row |
+
+Two rows of Table 1 have no cell: a proband whose phenotype an additional P/LP variant explains
+is scored under [`CLN_ALT`](#cln_alt-alternate-cause), and one whose phenotype is not consistent
+with the MDE under [`CLN_UAF`](#cln_uaf-unaffected-observations).
+
+§ The hotspot rows count reports in a cancer hotspot database. Whether they are scored once per
+variant or once per proband is not yet settled.
 
 ### Biallelic — Table 2 *(when the MDE is biallelic-inherited)*
 
-| Proposed code | Cell | Per-case | Aggregation | Official? | SM 4 (Table 2) |
+| Case-type code | Cell | Per-case | Aggregation | Official? | SM 4 (Table 2) |
 |---|---|---|---|---|---|
-| `CLN_AFF_BIAL_RARE_CTP` | Rare co-occ · confirmed-trans P/LP | **+3.0** | `n × +3.0` | ⬦ | co-occ < 0.0001 |
-| `CLN_AFF_BIAL_RARE_ATP` | Rare co-occ · assumed-trans P/LP | **+1.5** | `n × +1.5` | ⬦ | co-occ < 0.0001 |
-| `CLN_AFF_BIAL_RARE_CTV` | Rare co-occ · confirmed-trans VUS | **+1.5** | `n × +1.5` | ⬦ | co-occ < 0.0001 |
+| `CLN_AFF_BIAL_RARE_CTP` | Rare co-occ · confirmed-trans P/LP | **+3.0** | `n × +3.0` | ⬦ | co-occ ≤ 0.0001 |
+| `CLN_AFF_BIAL_RARE_ATP` | Rare co-occ · assumed-trans P/LP | **+1.5** | `n × +1.5` | ⬦ | co-occ ≤ 0.0001 |
+| `CLN_AFF_BIAL_RARE_CTV` | Rare co-occ · confirmed-trans VUS | **+1.5** | `n × +1.5` | ⬦ | co-occ ≤ 0.0001 |
 | `CLN_AFF_BIAL_UNCM_CTP` | Uncommon co-occ · confirmed-trans P/LP | **+2.0** | `n × +2.0` | ⬦ | co-occ 0.0001–0.01 |
 | `CLN_AFF_BIAL_UNCM_ATP` | Uncommon co-occ · assumed-trans P/LP | **+1.0** | `n × +1.0` | ⬦ | co-occ 0.0001–0.01 |
 | `CLN_AFF_BIAL_UNCM_CTV` | Uncommon co-occ · confirmed-trans VUS | **+1.0** | `n × +1.0` | ⬦ | co-occ 0.0001–0.01 |
-| `CLN_AFF_BIAL_INCP_CTP` | Incomplete‡ · confirmed-trans P/LP | **+1.0** | `n × +1.0` | ⬦ | incomplete row |
-| `CLN_AFF_BIAL_INCP_ATP` | Incomplete‡ · assumed-trans P/LP | **+0.75** | `n × +0.75` | ⬦ | incomplete row |
-| `CLN_AFF_BIAL_INCP_CTV` | Incomplete‡ · confirmed-trans VUS | **+0.5** | `n × +0.5` | ⬦ | incomplete row |
-| `CLN_AFF_BIAL_THOR_HOM` | Homozygous VBC · thorough | **+1.0** | `n × +1.0` | ⬦ | homozygous; thorough (co-occ N/A) |
-| `CLN_AFF_BIAL_INCP_HOM` | Homozygous VBC · incomplete‡ | **+0.5** | `n × +0.5` | ⬦ | homozygous; incomplete (co-occ N/A) |
-| `CLN_AFF_BIAL_NON` | Any row · none† (het, no valid in-trans 2nd variant) | **+0.0** | `n × +0.0` | ⬦ | col 5 |
-| `CLN_AFF_BIAL_ALT` | P/LP alt (different gene) → `CLN_ALT` | **+0.0** | `n × +0.0` | ⬦ | row C |
-| `CLN_AFF_BIAL_UAF` | Not consistent / unaffected → `CLN_UAF` | **+0.0** | `n × +0.0` | ⬦ | last row |
-| *Biallelic* (no code) | **Biallelic subtotal** | — | `Σ (n × per-case)` | — | L80 |
+| `CLN_AFF_BIAL_OPEN_CTP` | Another cause possible‡ · confirmed-trans P/LP | **+1.0** | `n × +1.0` | ⬦ | other-causes-possible row |
+| `CLN_AFF_BIAL_OPEN_ATP` | Another cause possible‡ · assumed-trans P/LP | **+0.75** | `n × +0.75` | ⬦ | other-causes-possible row |
+| `CLN_AFF_BIAL_OPEN_CTV` | Another cause possible‡ · confirmed-trans VUS | **+0.5** | `n × +0.5` | ⬦ | other-causes-possible row |
+| `CLN_AFF_BIAL_EXCL_HOM` | Homozygous VBC · other causes excluded | **+1.0** | `n × +1.0` | ⬦ | homozygous; excluded (co-occ N/A) |
+| `CLN_AFF_BIAL_OPEN_HOM` | Homozygous VBC · another cause possible‡ | **+0.5** | `n × +0.5` | ⬦ | homozygous; possible (co-occ N/A) |
+| `CLN_AFF_BIAL_EXCL_NON` | Other causes excluded · none† | **+0.0** | `n × +0.0` | ⬦ | col 5 |
+| `CLN_AFF_BIAL_OPEN_NON` | Another cause possible‡ · none† | **+0.0** | `n × +0.0` | ⬦ | col 5 |
+
+As in Table 1, a proband whose phenotype an additional P/LP variant (different gene) explains is
+scored under `CLN_ALT`, and one whose phenotype is not consistent under `CLN_UAF`; neither has a
+`CLN_AFF` cell.
 
 ### Roll-up
 
-| Proposed code | Node | Value | Official? | SM 4 |
+| Code | Node | Value | Official? | SM 4 |
 |---|---|---|---|---|
-| `CLN_AFF` | **Roll-up** = monoallelic subtotal + biallelic subtotal (MOI sets which contribute; XLR/SD can sum both) | **≥ 0** | ✅ | L28/L77/L80 |
+| `CLN_AFF` | **Roll-up** = Σ of the cells of Tables 1 and 2 (MOI sets which contribute; XLR/SD can sum both) | **≥ 0** | ✅ | L28/L77/L80 |
 
-† **none** = heterozygous VBC with no 2nd variant, or 2nd variant in *cis*, or unknown phase.
-‡ **incomplete (`INCP`)** = not all relevant genes tested **or** high number of unexplained cases
-**or** non-genetic etiology cannot be excluded **or** an additional plausible VUS is present.
+† **none** = heterozygous VBC with no 2nd variant, or 2nd variant in *cis*, or unknown phase, or
+a VUS assumed (not confirmed) in trans.
+‡ **another cause possible (`OPEN`)** = not all relevant genes tested **or** high number of
+unexplained cases **or** non-genetic etiology cannot be excluded **or** an additional plausible
+VUS is present.
 
 Per-case scores: `+3.0, +2.0, +1.5, +1.0, +0.75, +0.5, +0.25, +0.0`. The rolled-up `CLN_AFF` is
 the sum over probands (≥ 0, no cap at this layer — the Summary Table shows `≥ 0`).
 
-### Thoroughness — `THOR`, and its counterparts `LIM` / `INCP`
+### Other causes — `EXCL`, and its counterpart `OPEN`
 
-**`THOR` (thorough) is the same composite condition wherever it appears in `CLN_AFF`:**
+**`EXCL` (other causes excluded) is the same composite condition wherever it appears in
+`CLN_AFF`:**
 
 > `covers_all_genes_relevant_to_mde` = TRUE **and** `non_genetic_etiology_excluded` = TRUE
 > **and** no VUS in `additional_variants[].classification`.
 
-(A P/LP additional variant is *not* part of THOR — it routes to the `_ALT` exit. So THOR means
-"all relevant genes tested **and** non-genetic cause excluded **and** no competing VUS.")
+(A P/LP additional variant is *not* part of EXCL — the proband is scored under `CLN_ALT`. So EXCL
+means "all relevant genes tested **and** non-genetic cause unlikely **and** no competing VUS.")
+**`OPEN`** is the plain negation: `covers_all`≠TRUE **or** `non_genetic`≠TRUE **or** a VUS
+additional variant. Testing alone does not decide it: an exome that also found a plausible VUS
+is `OPEN`. The `testingExtent` value on an observation (`THOROUGH` / `LIMITED`) describes the
+testing only.
 
-| | Positive (top tier) | Counterpart | Counterpart condition |
-|---|---|---|---|
-| **Monoallelic** | `THOR` (best tier) | **`LIM`** (limited) | the **plain negation** of THOR: `covers_all`≠TRUE **or** `non_genetic`≠TRUE **or** a VUS additional variant |
-| **Biallelic** | `THOR` → `RARE`/`UNCM`/`THOR_HOM` | **`INCP`** (incomplete) | the **same** negation of THOR, **plus** one biallelic-only trigger: THOR holds but `compound_het_variant.co_occurrence_likelihood` is unestablished (neither `LT_0_0001` nor `BETWEEN_0_0001_0_01`) |
+| | Other causes excluded | Another cause possible |
+|---|---|---|
+| **Monoallelic** | `SPEC_EXCL`, `CONS_EXCL` | `SPEC_OPEN`, `CONS_OPEN` |
+| **Biallelic** | `RARE_*`, `UNCM_*` (by co-occurrence), `EXCL_HOM`, `EXCL_NON` | `OPEN_*` |
 
-So on the THOR *attributes*, **`LIM` = `INCP`** (both are "not THOR"). They differ only because
-biallelic has a **co-occurrence** dimension monoallelic lacks: `INCP` ⊋ `LIM`, additionally
-catching "thorough testing but co-occurrence likelihood not established." Hence the different names
-— mono's counterpart is about *limited testing*; biallelic's is about *incomplete evidence*
-(testing **or** co-occurrence).
+Biallelic adds a **co-occurrence** dimension monoallelic lacks: an `EXCL` heterozygote is placed
+in `RARE` or `UNCM` by `compound_het_variant.co_occurrence_likelihood`. When that likelihood is
+not established (neither `LT_0_0001` nor `BETWEEN_0_0001_0_01`), Table 2 has no excluded-row
+cell for the proband; this model places it in the `OPEN` row, as the
+[reference scorer](../scoring.md) does.
 
 ### Which attributes reach each monoallelic cell
 
 | Code | Required attributes → values |
 |---|---|
-| `CLN_AFF_MONO_SPEC_THOR` | `pheno_specificity_for_mde`=SPECIFIC · `covers_all_genes_relevant_to_mde`=TRUE · `non_genetic_etiology_excluded`=TRUE · no P/LP or VUS in `additional_variants[].classification` |
-| `CLN_AFF_MONO_SPEC_LIM` | `pheno_specificity_for_mde`=SPECIFIC · *limited*‖ |
-| `CLN_AFF_MONO_CONS_THOR` | `pheno_specificity_for_mde`=CONSISTENT · `covers_all_genes_relevant_to_mde`=TRUE · `non_genetic_etiology_excluded`=TRUE · no P/LP or VUS add'l |
-| `CLN_AFF_MONO_CONS_LIM` | `pheno_specificity_for_mde`=CONSISTENT · *limited*‖ |
-| `CLN_AFF_MONO_ALT` | ≥1 `additional_variants[].classification` ∈ {P, LP} *(pheno irrelevant)* |
-| `CLN_AFF_MONO_UAF` | `pheno_specificity_for_mde`=INCONSISTENT |
+| `CLN_AFF_MONO_SPEC_EXCL` | `pheno_specificity_for_mde`=SPECIFIC · `covers_all_genes_relevant_to_mde`=TRUE · `non_genetic_etiology_excluded`=TRUE · no P/LP or VUS in `additional_variants[].classification` |
+| `CLN_AFF_MONO_SPEC_OPEN` | `pheno_specificity_for_mde`=SPECIFIC · *open*‖ |
+| `CLN_AFF_MONO_CONS_EXCL` | `pheno_specificity_for_mde`=CONSISTENT · `covers_all_genes_relevant_to_mde`=TRUE · `non_genetic_etiology_excluded`=TRUE · no P/LP or VUS add'l |
+| `CLN_AFF_MONO_CONS_OPEN` | `pheno_specificity_for_mde`=CONSISTENT · *open*‖ |
+| `CLN_AFF_MONO_HOT_MANY` | a cancer hotspot database count of 10 or more *(no `Case` attribute yet)* |
+| `CLN_AFF_MONO_HOT_FEW` | a cancer hotspot database count of 2 to 9 *(no `Case` attribute yet)* |
 
-‖ *limited* = `covers_all_genes_relevant_to_mde`≠TRUE **or** `non_genetic_etiology_excluded`≠TRUE
+‖ *open* = `covers_all_genes_relevant_to_mde`≠TRUE **or** `non_genetic_etiology_excluded`≠TRUE
 **or** a VUS in `additional_variants[].classification`.
+
+A proband with ≥1 `additional_variants[].classification` ∈ {P, LP} goes to `CLN_ALT`; one with
+`pheno_specificity_for_mde`=INCONSISTENT goes to `CLN_UAF`.
 
 ### Every cell of Table 2
 
-SM 4 Table 2 is a **5 × 5 grid (25 positions)**, but only the positions with a *distinct case
-signature* are separately reachable — several grid positions collapse because the case attributes
-that would reach them are identical. The grid shows the cell id (abbreviated `…` =
-`CLN_AFF_BIAL_`) and score for every position:
+SM 4 Table 2 is a **5 × 5 grid (25 positions)**. Its last two rows (an alternate cause; a phenotype
+that is not consistent) send the proband to another code, and the co-occurrence rows do not apply
+to a homozygote. The grid shows the cell id (abbreviated `…` = `CLN_AFF_BIAL_`) and score for
+every position:
 
 | Row ＼ Col | `CTP` | `ATP` | `CTV` | `HOM` | `NON` |
 |---|---|---|---|---|---|
-| **RARE** (co-occ <0.0001, thorough) | `…RARE_CTP` +3.0 | `…RARE_ATP` +1.5 | `…RARE_CTV` +1.5 | `…THOR_HOM` +1.0 ¹ | `…NON` 0 ² |
-| **UNCM** (co-occ 0.0001–0.01, thorough) | `…UNCM_CTP` +2.0 | `…UNCM_ATP` +1.0 | `…UNCM_CTV` +1.0 | `…THOR_HOM` +1.0 ¹ | `…NON` 0 ² |
-| **INCP** (incomplete) | `…INCP_CTP` +1.0 | `…INCP_ATP` +0.75 | `…INCP_CTV` +0.5 | `…INCP_HOM` +0.5 | `…NON` 0 ² |
-| **ALT-CAUSE** (P/LP alt, diff gene) | `…ALT` 0 ³ | `…ALT` 0 ³ | `…ALT` 0 ³ | `…ALT` 0 ³ | `…ALT` 0 ³ |
-| **NOT-CONSISTENT** (INCONSISTENT) | `…UAF` 0 ⁴ | `…UAF` 0 ⁴ | `…UAF` 0 ⁴ | `…UAF` 0 ⁴ | `…UAF` 0 ⁴ |
+| **RARE** (excluded, co-occ ≤ 0.0001) | `…RARE_CTP` +3.0 | `…RARE_ATP` +1.5 | `…RARE_CTV` +1.5 | `…EXCL_HOM` +1.0 ¹ | `…EXCL_NON` 0 ² |
+| **UNCM** (excluded, co-occ 0.0001–0.01) | `…UNCM_CTP` +2.0 | `…UNCM_ATP` +1.0 | `…UNCM_CTV` +1.0 | `…EXCL_HOM` +1.0 ¹ | `…EXCL_NON` 0 ² |
+| **OPEN** (another cause possible) | `…OPEN_CTP` +1.0 | `…OPEN_ATP` +0.75 | `…OPEN_CTV` +0.5 | `…OPEN_HOM` +0.5 | `…OPEN_NON` 0 ² |
+| **ALT-CAUSE** (P/LP alt, diff gene) | → `CLN_ALT` ³ | → `CLN_ALT` ³ | → `CLN_ALT` ³ | → `CLN_ALT` ³ | → `CLN_ALT` ³ |
+| **NOT-CONSISTENT** (INCONSISTENT) | → `CLN_UAF` ⁴ | → `CLN_UAF` ⁴ | → `CLN_UAF` ⁴ | → `CLN_UAF` ⁴ | → `CLN_UAF` ⁴ |
 
-Where positions share a code (the collapses):
+Where positions share a code, or have none:
 
 - ¹ **`HOM` · RARE = UNCM.** Co-occurrence is the likelihood of *two heterozygous* variants — it is
   undefined for a homozygote, so `RARE×HOM` and `UNCM×HOM` have the *same* signature (homozygous ·
-  thorough) → one reachable code `…THOR_HOM`. Only thoroughness distinguishes HOM (`THOR_HOM` +1.0
-  vs `INCP_HOM` +0.5). A curator can never assign a homozygote to a co-occurrence row.
-- ² **`NON` · row-invariant.** A het with no valid in-trans 2nd variant earns 0 biallelic points
-  regardless of the co-occurrence row → one code.
-- ³ **ALT-CAUSE · column-invariant.** A P/LP alternate cause (different gene) overrides every column
-  to 0 → one code (redirect `CLN_ALT`).
-- ⁴ **NOT-CONSISTENT · column-invariant.** An inconsistent phenotype overrides every column to 0 →
-  one code (redirect `CLN_UAF`).
+  other causes excluded) → one code `…EXCL_HOM`. Only other causes distinguish HOM (`EXCL_HOM`
+  +1.0 vs `OPEN_HOM` +0.5). A curator can never assign a homozygote to a co-occurrence row.
+- ² **`NON` · two codes, both 0.** A het with no valid in-trans 2nd variant earns 0 biallelic
+  points in every row. The excluded rows share `…EXCL_NON`; the open row is `…OPEN_NON`. They are
+  kept apart, as `EXCL_HOM` and `OPEN_HOM` are, so the line records whether other causes were
+  excluded.
+- ³ **ALT-CAUSE · no `CLN_AFF` cell.** A P/LP alternate cause (different gene) is scored under
+  `CLN_ALT`.
+- ⁴ **NOT-CONSISTENT · no `CLN_AFF` cell.** An inconsistent phenotype is scored under `CLN_UAF`.
 
-**⇒ 14 uniquely-reachable codes:** `RARE_{CTP,ATP,CTV}`, `UNCM_{CTP,ATP,CTV}`,
-`INCP_{CTP,ATP,CTV}`, `THOR_HOM`, `INCP_HOM`, `NON`, `ALT`, `UAF` (each prefixed `CLN_AFF_BIAL_`).
-Distinct cells keep distinct codes even when their point values coincide — e.g. `…RARE_ATP` and
-`…RARE_CTV` are both `+1.5` but are different cells (different second-variant status).
+**⇒ 13 biallelic cells:** `RARE_{CTP,ATP,CTV}`, `UNCM_{CTP,ATP,CTV}`, `OPEN_{CTP,ATP,CTV}`,
+`EXCL_HOM`, `OPEN_HOM`, `EXCL_NON`, `OPEN_NON` (each prefixed `CLN_AFF_BIAL_`); with Table 1's six,
+`CLN_AFF` has 19 cells. Distinct cells keep distinct codes even when their point values coincide —
+e.g. `…RARE_ATP` and `…RARE_CTV` are both `+1.5` but are different cells (different second-variant
+status).
 
 **Co-occurrence likelihood.** For a biallelic evaluation where the VBC is heterozygous, the
 compound-het variant carries `co_occurrence_likelihood` — the gnomAD co-occurrence bucket
-(`<0.0001` / `>0.0001–0.01`, or `NOT_ASSESSED`) that SM 4's Table 2 uses to select a row, computed
+(`≤0.0001` / `>0.0001–0.01`, or `NOT_ASSESSED`) that SM 4's Table 2 uses to select a row, computed
 as (in-trans + unphased counts) / gnomAD v2 exome total.
 
 ### Which attributes reach each biallelic cell
 
-`thorough♦` = `covers_all_genes_relevant_to_mde`=TRUE **and** `non_genetic_etiology_excluded`=TRUE
-**and** no VUS additional variant. All rows require `pheno_specificity_for_mde`≠INCONSISTENT unless
-noted.
+`excl♦` = `covers_all_genes_relevant_to_mde`=TRUE **and** `non_genetic_etiology_excluded`=TRUE
+**and** no VUS additional variant. All rows require `pheno_specificity_for_mde`≠INCONSISTENT and no
+P/LP additional variant.
 
-| Code | `vbc_zygosity` | `compound_het_variant.classification` | `.phase_confidence` | `.co_occurrence_likelihood` | thorough♦ | per-case |
+| Code | `vbc_zygosity` | `compound_het_variant.classification` | `.phase_confidence` | `.co_occurrence_likelihood` | excl♦ | per-case |
 |---|---|---|---|---|---|---|
 | `CLN_AFF_BIAL_RARE_CTP` | HET | P/LP | HIGH | `LT_0_0001` | ✓ | +3.0 |
 | `CLN_AFF_BIAL_RARE_ATP` | HET | P/LP | ≠HIGH | `LT_0_0001` | ✓ | +1.5 |
@@ -202,19 +224,21 @@ noted.
 | `CLN_AFF_BIAL_UNCM_CTP` | HET | P/LP | HIGH | `BETWEEN_0_0001_0_01` | ✓ | +2.0 |
 | `CLN_AFF_BIAL_UNCM_ATP` | HET | P/LP | ≠HIGH | `BETWEEN_0_0001_0_01` | ✓ | +1.0 |
 | `CLN_AFF_BIAL_UNCM_CTV` | HET | VUS | HIGH | `BETWEEN_0_0001_0_01` | ✓ | +1.0 |
-| `CLN_AFF_BIAL_INCP_CTP` | HET | P/LP | HIGH | `NOT_ASSESSED` *(or not thorough)* | ✗ | +1.0 |
-| `CLN_AFF_BIAL_INCP_ATP` | HET | P/LP | ≠HIGH | `NOT_ASSESSED` *(or not thorough)* | ✗ | +0.75 |
-| `CLN_AFF_BIAL_INCP_CTV` | HET | VUS | HIGH | `NOT_ASSESSED` *(or not thorough)* | ✗ | +0.5 |
-| `CLN_AFF_BIAL_THOR_HOM` | HOM | — | — | N/A | ✓ | +1.0 |
-| `CLN_AFF_BIAL_INCP_HOM` | HOM | — | — | N/A | ✗ | +0.5 |
-| `CLN_AFF_BIAL_NON` | HET | none / *cis* / absent / (VUS·≠HIGH) / B / LB | — | — | — | +0.0 |
-| `CLN_AFF_BIAL_ALT` | — | — | — | — | — | +0.0 → `CLN_ALT` *(≥1 P/LP additional variant, different gene)* |
-| `CLN_AFF_BIAL_UAF` | — | — | — | — | — | +0.0 → `CLN_UAF` *(`pheno_specificity_for_mde`=INCONSISTENT)* |
+| `CLN_AFF_BIAL_OPEN_CTP` | HET | P/LP | HIGH | *(any)* | ✗ *(or ✓ with `NOT_ASSESSED`)* | +1.0 |
+| `CLN_AFF_BIAL_OPEN_ATP` | HET | P/LP | ≠HIGH | *(any)* | ✗ *(or ✓ with `NOT_ASSESSED`)* | +0.75 |
+| `CLN_AFF_BIAL_OPEN_CTV` | HET | VUS | HIGH | *(any)* | ✗ *(or ✓ with `NOT_ASSESSED`)* | +0.5 |
+| `CLN_AFF_BIAL_EXCL_HOM` | HOM | — | — | N/A | ✓ | +1.0 |
+| `CLN_AFF_BIAL_OPEN_HOM` | HOM | — | — | N/A | ✗ | +0.5 |
+| `CLN_AFF_BIAL_EXCL_NON` | HET | none / *cis* / absent / (VUS·≠HIGH) / B / LB | — | — | ✓ | +0.0 |
+| `CLN_AFF_BIAL_OPEN_NON` | HET | none / *cis* / absent / (VUS·≠HIGH) / B / LB | — | — | ✗ | +0.0 |
+
+A proband with ≥1 P/LP additional variant (different gene) goes to `CLN_ALT`; one with
+`pheno_specificity_for_mde`=INCONSISTENT goes to `CLN_UAF`.
 
 The **homozygous** cells never read `compound_het_variant.co_occurrence_likelihood`
 (co-occurrence of two heterozygous variants is meaningless for a homozygote), so the table carries
-a single **`CLN_AFF_BIAL_THOR_HOM`** (homozygous · thorough → `+1.0`) plus
-**`CLN_AFF_BIAL_INCP_HOM`** (homozygous · incomplete → `+0.5`).
+a single **`CLN_AFF_BIAL_EXCL_HOM`** (homozygous · other causes excluded → `+1.0`) plus
+**`CLN_AFF_BIAL_OPEN_HOM`** (homozygous · another cause possible → `+0.5`).
 
 ## `CLN_DNV` — de novo observations
 
@@ -239,71 +263,87 @@ discrepancy to reconcile; the table below follows the SM 4 structure, where both
 reachable.)
 
 1. **Cell** — each unique (phenotype × parentage-confirmation) **cell** yields a per-case score and
-   its own proposed code (the `SPECIFIC` row is monoallelic-only).
+   its own case-type code (the `SPECIFIC` row is monoallelic-only). For unconfirmed parentage the
+   cell also depends on the **de novo rate band** of the MDE; for a VBC outside coding and
+   adjacent intronic regions the `NONCOD` cells replace the phenotype rows.
 2. **Aggregation** — for each cell, `n × per-case` summed across that cell's eligible de-novo
    probands.
 3. **Roll-up** — `CLN_DNV` = Σ of the cells across probands, floored at 0 and **capped at +12**
    (Evidence Code Cap); the raw sum is retained alongside the capped score.
 
-Table 3 is a single grid: rows = phenotype consistency, columns = parentage confirmation. The
-**SPECIFIC row is mono-allelic only** — biallelic disorders fold `SPECIFIC → CONSISTENT` (Table 2
-has no SPECIFIC tier), so the `SPEC_*` cells are reachable only for monoallelic MOIs.
+Table 3: rows = phenotype consistency, columns = parentage confirmation, with the unconfirmed
+column split by de novo rate. The **SPECIFIC row is mono-allelic only** — biallelic disorders fold
+`SPECIFIC → CONSISTENT` (Table 2 has no SPECIFIC tier), so the `SPEC_*` cells are reachable only for
+monoallelic MOIs.
 
-| Proposed code | phenotype | parentage | per-case | note |
+| Case-type code | phenotype | parentage | de novo rate | per-case |
 |---|---|---|---|---|
-| `CLN_DNV_SPEC_CONF`   | SPECIFIC *(mono only)*   | confirmed   | **+7.0** ** | ** reduce if the VBC is outside coding / adjacent-intronic regions (no VBC-region annotation → awarded in full + flagged) |
-| `CLN_DNV_SPEC_UNCONF` | SPECIFIC *(mono only)*   | unconfirmed | **+2.0** | |
-| `CLN_DNV_CONS_CONF`   | CONSISTENT               | confirmed   | **+4.0** | biallelic-SPECIFIC probands land here |
-| `CLN_DNV_CONS_UNCONF` | CONSISTENT               | unconfirmed | **+1.0** | |
-| `CLN_DNV_INCON`       | not consistent           | *(either)*  | **+0.0** | column-invariant → route to `CLN_UAF` |
+| `CLN_DNV_SPEC_CONF`        | SPECIFIC *(mono only)* | confirmed   | —                   | **+7.0** |
+| `CLN_DNV_SPEC_UNCONF_HIGH` | SPECIFIC *(mono only)* | unconfirmed | 50% or more         | **+6.0** |
+| `CLN_DNV_SPEC_UNCONF_MID`  | SPECIFIC *(mono only)* | unconfirmed | 10–49%              | **+4.0** |
+| `CLN_DNV_SPEC_UNCONF_LOW`  | SPECIFIC *(mono only)* | unconfirmed | 5–9%                | **+3.0** |
+| `CLN_DNV_SPEC_UNCONF_NONE` | SPECIFIC *(mono only)* | unconfirmed | under 5%, or unknown | **0.0** |
+| `CLN_DNV_CONS_CONF`        | CONSISTENT             | confirmed   | —                   | **+4.0** |
+| `CLN_DNV_CONS_UNCONF_HIGH` | CONSISTENT             | unconfirmed | 50% or more         | **+3.0** |
+| `CLN_DNV_CONS_UNCONF_MID`  | CONSISTENT             | unconfirmed | 10–49%              | **+2.0** |
+| `CLN_DNV_CONS_UNCONF_NONE` | CONSISTENT             | unconfirmed | 9% or less, or unknown | **0.0** |
+| `CLN_DNV_NONCOD_CONF`      | either *(VBC outside coding / adjacent intronic)* | confirmed   | — | **+1.0** |
+| `CLN_DNV_NONCOD_UNCONF`    | either *(VBC outside coding / adjacent intronic)* | unconfirmed | — | **0.0** |
 
-Five cells — 6 grid positions (3 rows × 2 columns) collapse to 5 because the **not-consistent row
-is column-invariant** (+0 whether or not parentage is confirmed), so it is one merged code (same
-rule as `CLN_AFF`'s `NON`/`ALT`/`UAF`). Post-zygotic mosaic events use the **same weights** (SM 4
-caveats: exclude CHIP variants, monogenic mosaic entities only, watch revertants) — a mosaic proband
-resolves to the same cells, not new codes.
+Eleven cells. Biallelic-SPECIFIC probands land in the `CONS_*` cells. The consistent row has no
+5–9% band. A proband whose phenotype is not consistent with the MDE has no `CLN_DNV` cell; it is
+scored under `CLN_UAF`. The de novo rate is the share of cases of the MDE in which the causative
+variant arose de novo; it is needed only when parentage is not confirmed. Post-zygotic mosaic
+events use the **same weights** (SM 4 caveats: exclude CHIP variants, monogenic mosaic entities
+only, watch revertants) — a mosaic proband resolves to the same cells, not new codes. (The
+reference scorer still uses a single unconfirmed value per row, `+2.0` / `+1.0`, from the
+October drafts.)
 
 | Code | pheno row | `confirmed_parental_relationship` | `relatives[]` (both parents) | MOI |
 |---|---|---|---|---|
-| `CLN_DNV_SPEC_CONF`   | `SPECIFIC`     | `TRUE`   | genotyped, VBC-absent, unaffected | mono |
-| `CLN_DNV_SPEC_UNCONF` | `SPECIFIC`     | ≠ `TRUE` | genotyped, VBC-absent, unaffected | mono |
-| `CLN_DNV_CONS_CONF`   | `CONSISTENT` † | `TRUE`   | genotyped, VBC-absent, unaffected | any |
-| `CLN_DNV_CONS_UNCONF` | `CONSISTENT` † | ≠ `TRUE` | genotyped, VBC-absent, unaffected | any |
-| `CLN_DNV_INCON`       | `INCONSISTENT` | *(n/a)*  | genotyped, VBC-absent, unaffected | any |
+| `CLN_DNV_SPEC_CONF`       | `SPECIFIC`     | `TRUE`   | genotyped, VBC-absent, unaffected | mono |
+| `CLN_DNV_SPEC_UNCONF_*`   | `SPECIFIC`     | ≠ `TRUE` | genotyped, VBC-absent, unaffected | mono |
+| `CLN_DNV_CONS_CONF`       | `CONSISTENT` † | `TRUE`   | genotyped, VBC-absent, unaffected | any |
+| `CLN_DNV_CONS_UNCONF_*`   | `CONSISTENT` † | ≠ `TRUE` | genotyped, VBC-absent, unaffected | any |
+| `CLN_DNV_NONCOD_CONF`     | *(either)*     | `TRUE`   | genotyped, VBC-absent, unaffected | any |
+| `CLN_DNV_NONCOD_UNCONF`   | *(either)*     | ≠ `TRUE` | genotyped, VBC-absent, unaffected | any |
 
-† includes biallelic probands whose `pheno_specificity_for_mde` is `SPECIFIC` (folded).
+† includes biallelic probands whose `pheno_specificity_for_mde` is `SPECIFIC` (folded). The rate
+band (`_HIGH` / `_MID` / `_LOW` / `_NONE`) and the VBC's region have no `Case` attribute yet; the
+practice examples record the band on the de novo observation.
 
-## `CLN_ALT` — alternative cause
+## `CLN_ALT` — alternate cause
 
 **Benignity-only (≤ 0)** (SM 4 Table 4). The VBC is seen in an **affected** individual whose
 phenotype is already explained by a **P/LP alternate cause**. Scored **per individual**, summed.
-The cells split by *where* the alternate variant sits; the split is part of the rule, not a code:
+The cells are split by *where* the alternate variant sits:
 
-- ***Same gene*** (`CLN_ALTV_*` cells) — the alternate P/LP is in the **same gene** as the VBC.
-- ***Other gene*** (`CLN_ALTG_*` cells) — the alternate P/LP is in a **different gene** associated
-  with the phenotype.
+- **`CLN_ALT_SAME_*`** — the alternate P/LP is in the **same gene** as the VBC.
+- **`CLN_ALT_OTHER_*`** — the alternate P/LP is in a **different gene** associated with the
+  phenotype.
 
 Not applicable to AR MDEs or MDEs with multiple genetic contributions — except the semidominant
 `_REC` case below (SM 4's BRCA2 / Fanconi example: a P variant confirmed in trans that would give a
 severe biallelic phenotype, which is *not* observed).
 
-1. **Cell** — the phenotype-severity row selects a per-individual score.
+1. **Cell** — the alternate variant's location and the phenotype-severity row select a
+   per-individual score.
 2. **Aggregation** — `n × per-case` summed across the individuals of that cell.
-3. **Roll-up** — `CLN_ALT` = Σ its same-gene and other-gene cells, **benignity-only (≤ 0)**.
+3. **Roll-up** — `CLN_ALT` = Σ its cells, **benignity-only (≤ 0)**.
 
-| Proposed code | phenotype severity vs expectation | per-case |
+| Case-type code | phenotype severity vs expectation | per-case |
 |---|---|---|
-| `CLN_ALTV_BOTH` / `CLN_ALTG_BOTH` | more severe than expected, **or** ≥ expected for >1 allele (both alleles contribute) | **0.0** |
-| `CLN_ALTV_ONE` / `CLN_ALTG_ONE`   | **not** more severe (only the alternate allele contributes) | **−0.5** |
-| `CLN_ALTV_REC`                    | recessive/biallelic phenotype **not** observed despite VBC + alt in trans, penetrance >80% (**same gene only**) | **−1.0** |
+| `CLN_ALT_SAME_BOTH` / `CLN_ALT_OTHER_BOTH` | more severe than expected, **or** ≥ expected for >1 allele (both alleles contribute) | **0.0** |
+| `CLN_ALT_SAME_ONE` / `CLN_ALT_OTHER_ONE`   | **not** more severe (only the alternate allele contributes) | **−0.5** |
+| `CLN_ALT_SAME_REC`                         | recessive/biallelic phenotype **not** observed despite VBC + alt in trans, penetrance >80% (**same gene only**) | **−1.0** |
 
-The other-gene cells have **no `_REC` cell** — the `−1.0` row is same-gene only (Table 4).
+There is **no `CLN_ALT_OTHER_REC` cell** — the `−1.0` row is same-gene only (Table 4).
 
 | Code | alt-variant location | `pheno_severity` | penetrance |
 |---|---|---|---|
-| `CLN_ALTV_BOTH` / `CLN_ALTG_BOTH` | same / different gene | `MONO_GT_OR_BIALLELIC_EQ_EXPECTED` | — |
-| `CLN_ALTV_ONE` / `CLN_ALTG_ONE`   | same / different gene | `MONO_EQ_EXPECTED`                  | — |
-| `CLN_ALTV_REC`                    | same gene             | `BIALLELIC_LT_EXPECTED`             | >80% |
+| `CLN_ALT_SAME_BOTH` / `CLN_ALT_OTHER_BOTH` | same / different gene | `MONO_GT_OR_BIALLELIC_EQ_EXPECTED` | — |
+| `CLN_ALT_SAME_ONE` / `CLN_ALT_OTHER_ONE`   | same / different gene | `MONO_EQ_EXPECTED`                  | — |
+| `CLN_ALT_SAME_REC`                         | same gene             | `BIALLELIC_LT_EXPECTED`             | >80% |
 
 ## `CLN_UAF` — unaffected observations
 
@@ -315,52 +355,59 @@ younger than the penetrance window, no points are awarded.
 **Age-matched penetrance gate.** SM 4: *"the unaffected individual needs to be in the age range of
 the penetrance estimate to be considered … If the penetrance estimates are unknown for the MDE, then
 no points should be applied."* So an unaffected carrier who is too young (or an MDE with unknown
-penetrance) lands in the zero cell, not a negative one.
+penetrance) scores zero, not a negative value.
 
-1. **Cell** — each (penetrance-band × signature-strength) is a distinct scoring opportunity → its
-   own proposed code.
+1. **Cell** — each (signature column × penetrance band) is a distinct scoring opportunity → its
+   own case-type code.
 2. **Aggregation** — for each cell, `n × per-case` summed across that cell's well-phenotyped
    unaffected individuals.
 3. **Roll-up** — `CLN_UAF` = Σ of the cells, **benignity-only (≤ 0)**; feeds the **CLN** category
    (cross-proband sum; `CLN_CCS` exclusivity is handled at aggregation).
 
-Table 5 lists **four columns** — *dominant/SD*, *rec/XL homozygous-or-hemizygous*, *rec/XL
-confirmed-trans P*, *rec/XL confirmed-trans LP* — but the **first three are point-identical across
-every penetrance row** (`−4 / −2 / 0`), so they collapse to one **`FULL`** signature; only
-**confirmed-trans LP** is reduced (`−2 / −1 / 0`) → **`RED`**. Penetrance `<80%` (or unknown) is
-`0` for every column → one `LOW` cell; a rec/XL het with **no** confirmed-trans P/LP (or unknown
-phase) is `0` → `NON`.
+Table 5 lists **four columns** — *dominant/SD* (`DOM`), *rec/XL homozygous-or-hemizygous*
+(`HOM`), *rec/XL confirmed-trans P* (`TRANSP`), *rec/XL confirmed-trans LP* (`TRANSLP`) — and three
+penetrance rows, near 100% (`NEAR`), 80–100% (`HIGH`) and under 80% (`LOW`). Cells are named
+`CLN_UAF_<column>_<row>`. A rec/XL het with **no** confirmed-trans P/LP (or unknown phase) is `0`
+→ `CLN_UAF_NON`.
 
-| Proposed code | penetrance (age-matched) | signature | per-case |
+| Penetrance (age-matched) | `DOM` | `HOM` | `TRANSP` | `TRANSLP` |
+|---|---|---|---|---|
+| near 100% (`NEAR`) | **−4.0** | **−4.0** | **−4.0** | **−2.0** |
+| 80–100% (`HIGH`)   | **−2.0** | **−2.0** | **−2.0** | **−1.0** |
+| <80% / unknown (`LOW`) | **0.0** | **0.0** | **0.0** | **0.0** |
+
+| Case-type code | column | penetrance | per-case |
 |---|---|---|---|
-| `CLN_UAF_FULL_NEAR` | near 100%      | dom/SD · **or** rec/XL homo/hemi · **or** rec/XL confirmed-trans P | **−4.0** |
-| `CLN_UAF_FULL_HIGH` | 80–100%        | *(same as above)*                                                 | **−2.0** |
-| `CLN_UAF_RED_NEAR`  | near 100%      | rec/XL confirmed-trans **LP**                                     | **−2.0** |
-| `CLN_UAF_RED_HIGH`  | 80–100%        | rec/XL confirmed-trans **LP**                                     | **−1.0** |
-| `CLN_UAF_LOW`       | <80% / unknown | *(any signature)* — column-invariant                             | **0.0** |
-| `CLN_UAF_NON`       | *(any)*        | rec/XL het · no confirmed-trans P/LP (or unknown phase)           | **0.0** |
-| `CLN_UAF`           | roll-up        | Σ cells                                                           | **≤ 0** |
+| `CLN_UAF_DOM_NEAR` / `_HOM_NEAR` / `_TRANSP_NEAR` | dom/SD · rec/XL homo/hemi · rec/XL confirmed-trans P | near 100% | **−4.0** |
+| `CLN_UAF_DOM_HIGH` / `_HOM_HIGH` / `_TRANSP_HIGH` | *(same)* | 80–100% | **−2.0** |
+| `CLN_UAF_TRANSLP_NEAR` | rec/XL confirmed-trans **LP** | near 100% | **−2.0** |
+| `CLN_UAF_TRANSLP_HIGH` | rec/XL confirmed-trans **LP** | 80–100% | **−1.0** |
+| `CLN_UAF_DOM_LOW` / `_HOM_LOW` / `_TRANSP_LOW` / `_TRANSLP_LOW` | *(each column)* | <80% / unknown | **0.0** |
+| `CLN_UAF_NON` | rec/XL het · no confirmed-trans P/LP (or unknown phase) | *(any)* | **0.0** |
+| `CLN_UAF` | roll-up | Σ cells | **≤ 0** |
 
-The `FULL` collapse follows the code-minting rule: dominant carrier, recessive homozygote, and
-recessive confirmed-trans-P **never diverge** in score across the penetrance rows, so they are the
-*same* scoring opportunity → one code. `RED` (trans-LP) diverges → its own code. (Contrast
-`CLN_AFF`, where `RARE_ATP` and `RARE_CTV` share `+1.5` at one row but diverge at another, so they
-stay separate.)
+Thirteen cells. The `DOM`, `HOM` and `TRANSP` columns carry the same points in every row, but they
+stay separate cells: the carriers differ in kind, and a specification can weight dominant and
+recessive carriers differently. (`CLN_AFF` follows the same rule: `RARE_ATP` and `RARE_CTV` share
+`+1.5` but stay separate.)
 
 | Code | `age_matched_penetrance` | signature attributes |
 |---|---|---|
-| `CLN_UAF_FULL_NEAR` | `NEAR_100`    | dom/SD; **or** `vbc_zygosity` HOM/HEMI; **or** HET + trans `P` |
-| `CLN_UAF_FULL_HIGH` | `PCT_80_100`  | *(same as above)* |
-| `CLN_UAF_RED_NEAR`  | `NEAR_100`    | `vbc_zygosity` HET + `compound_het_variant.classification` `LP` |
-| `CLN_UAF_RED_HIGH`  | `PCT_80_100`  | HET + trans `LP` |
-| `CLN_UAF_LOW`       | `LT_80` / `None` | *(any)* |
-| `CLN_UAF_NON`       | *(any)*       | rec/XL, HET, no confirmed-trans P/LP (or unknown phase) |
+| `CLN_UAF_DOM_*`     | `NEAR_100` / `PCT_80_100` / `LT_80` or `None` | dom/SD MOI; `vbc_zygosity` HET |
+| `CLN_UAF_HOM_*`     | *(same)* | rec/XL MOI; `vbc_zygosity` HOM/HEMI |
+| `CLN_UAF_TRANSP_*`  | *(same)* | rec/XL; HET + `compound_het_variant.classification` `P`, confirmed in trans |
+| `CLN_UAF_TRANSLP_*` | *(same)* | rec/XL; HET + `compound_het_variant.classification` `LP`, confirmed in trans |
+| `CLN_UAF_NON`       | *(any)*  | rec/XL, HET, no confirmed-trans P/LP (or unknown phase) |
+
+The row suffix follows `age_matched_penetrance`: `NEAR_100` → `_NEAR`, `PCT_80_100` → `_HIGH`,
+`LT_80` or `None` → `_LOW`.
 
 ## `CLN_CCS` — case-control
 
 **Pathogenic**, `0` or `+4.0` (SM 4). A robust **variant-specific case-control** study — the VBC's
 frequency in a cohort of affected cases vs unaffected controls. Operates on a standalone
 **case-control study**, not a per-proband case (like `POP_FRQ`, one assessment per study).
+`CLN_CCS` is a leaf code: its odds-ratio outcomes are part of its rule, not cells.
 
 **Exclusivity.** When `CLN_CCS` is applied — *regardless of the point value* — **all other CLN
 codes are marked NA except `CLN_DNV`** (SM 4). That override is an aggregation-layer rule, applied
@@ -372,27 +419,28 @@ measured by an **odds ratio (OR)** with its **confidence interval**.
 **Robustness gate.** The study must have **≥ 5 case-variant observations**, **≥ 100 unrelated
 cases**, and **matched controls**. If not, or if no odds ratio is given → `CLN_CCS_ND` (no code).
 
-1. **Outcome** — the odds ratio + confidence interval (past the robustness gate) select one cell.
+1. **Outcome** — the odds ratio + confidence interval (past the robustness gate) select one
+   outcome.
 2. **No aggregation** — a single per-study assessment; no multiplier.
-3. **Roll-up** — `CLN_CCS` = the cell; when applied, it silences the other CLN codes (except
-   `CLN_DNV`).
+3. **Roll-up** — `CLN_CCS` = the outcome's points; when applied, it silences the other CLN codes
+   (except `CLN_DNV`).
 
-| Proposed code | condition | points |
+| Outcome | condition | points |
 |---|---|---|
-| `CLN_CCS_SIG` | robust · **OR > 5.0** · CI **excludes** 1.0 | **+4.0** |
-| `CLN_CCS_NS`  | robust · OR ≤ 5.0, **or** CI includes 1.0, **or** OR ≤ 1.0 | **0.0** |
-| `CLN_CCS`     | roll-up | **0 or +4.0** |
+| significant | robust · **OR > 5.0** · CI **excludes** 1.0 | **+4.0** |
+| not significant | robust · OR ≤ 5.0, **or** CI includes 1.0, **or** OR ≤ 1.0 | **0.0** |
+| `CLN_CCS` | roll-up | **0 or +4.0** |
 | *(no code → `_ND`)* | not robust, or no odds ratio | — |
 
 `OR > 5.0` is **strict**. A CI that includes 1.0 vetoes the award even when OR > 5 (SM 4's example:
 `OR = 5.5, CI = 0.9–7.4` → `0.0`). `OR ≤ 1.0` indicates *benignity*, but **SM 4 assigns no benign
-`CLN_CCS` value** — a documented gap, so it lands in `NS` (`0.0`) with a provenance flag. Finer
+`CLN_CCS` value** — a documented gap, so it scores `0.0` with a provenance flag. Finer
 case-control guidance is anticipated in future SVCv4 iterations.
 
 | Attribute (real name) | Feeds | Threshold |
 |---|---|---|
-| `evidence.odds_ratio`                    | outcome    | `> 5.0` for `SIG` |
-| `evidence.ci_lower`, `evidence.ci_upper` | CI veto    | must **exclude** 1.0 for `SIG` |
+| `evidence.odds_ratio`                    | outcome    | `> 5.0` for `+4.0` |
+| `evidence.ci_lower`, `evidence.ci_upper` | CI veto    | must **exclude** 1.0 for `+4.0` |
 | `evidence.case_variant_count`            | robustness | `≥ 5` |
 | `evidence.case_cohort_size`              | robustness | `≥ 100` |
 | `evidence.controls_matched`              | robustness | `TRUE` |

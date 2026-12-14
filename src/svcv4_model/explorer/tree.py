@@ -8,6 +8,8 @@ from pathlib import Path
 
 TREE_PATH = Path(__file__).resolve().parents[3] / "docs" / "_generated" / "explorer-tree.json"
 SHORT_DESCRIPTION_MAX = 160
+#: The pattern of a case type (a cell), hosted on its parent's page.
+CELL_METHOD_TYPE = "case-count-grouping-assessment"
 #: A sentence ends at ". " before an uppercase letter, but not after "e.g." or "i.e.".
 _SENTENCE_END = re.compile(r"(?<!\be\.g\.)(?<!\bi\.e\.)(?<=\.)\s+(?=[A-Z])")
 
@@ -75,12 +77,9 @@ class Nodes:
         return out[::-1]
 
     def is_cell(self, code: str) -> bool:
-        """A provisional node with HOD among its ancestors."""
-        return (
-            code in self._node
-            and bool(self._node[code].get("provisional"))
-            and "HOD" in self.ancestors(code)[:-1]
-        )
+        """A case type: a count-times-points row of the code above it (e.g. a CLN_AFF or
+        an x_INF class), shown on that code's page."""
+        return code in self._node and self._node[code].get("methodType") == CELL_METHOD_TYPE
 
     def page_host(self, code: str, bundle_parent: str | None = None) -> str:
         """The code whose page shows this code: itself, or the nearest non-cell ancestor."""

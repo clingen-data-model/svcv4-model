@@ -289,29 +289,31 @@ Duplicate classifications of one variant collapse to the highest-ranked, most
 clinically-significant call. **No qualifying variants → `evaluate` returns `None`
 and the code reads `*_INF_ND`.**
 
-**Missense** (`MIS_INF`) has the five-group model from SM 6, Figure 4 (with the SM 19 gates):
+**Missense** (`MIS_INF`) has the five-group model from SM 6, Figure 4 (with the SM 19 gates).
+Each group is one leaf code under `MIS_INF`:
 
-| group | direction | pts/variant | definitive bonus |
-|---|---|--:|--:|
-| a) clin-sig, same AA | P/LP | +2 | +2 (Path) |
-| b) clin-sig, distinct AA, VBC−INF ≥ 0 | P/LP | +1 | +1 (Path) |
-| c) not-sig, distinct AA, VBC−INF ≤ 0 | B/LB | −1 | −1 (Benign) |
-| d) not-sig, same AA | B/LB | −2 | −2 (Benign) |
-| e) all other | — | 0 | 0 |
+| group | leaf code | direction | pts/variant | definitive bonus |
+|---|---|---|--:|--:|
+| a) clin-sig, same AA | `MIS_INF_PLP_SAME_AA` | P/LP | +2 | +2 (Path) |
+| b) clin-sig, distinct AA, VBC−INF ≥ 0 | `MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE` | P/LP | +1 | +1 (Path) |
+| c) not-sig, distinct AA, VBC−INF ≤ 0 | `MIS_INF_BLB_DISTINCT_AA_GRANTHAM_GE` | B/LB | −1 | −1 (Benign) |
+| d) not-sig, same AA | `MIS_INF_BLB_SAME_AA` | B/LB | −2 | −2 (Benign) |
+| e) all other | `MIS_INF_OTHER` | — | 0 | 0 |
 
 Each group scores `count × points_per_variant`, plus its `definitive_bonus` once if
 it holds at least one **definitive** (Path / Benign) call; group sums add, cap ±8.
 
 **Motif variants** (SM 7): a VBC in a robustly-defined deleterious motif — the
 Gly-X-Y motif of collagen triple-helical domains, or functional Cys/His in a C2H2
-DNA-binding domain — awards `motif_points` (MIS = **+1**) **once** via
+DNA-binding domain — awards `motif_points` (MIS = **+1**; leaf code `MIS_INF_MOTIF`) **once** via
 `evaluate(..., motif_qualifying=True)`, acting as a virtual group-b Pathogenic
 variant. It applies only when there are **no** clinically-significant informative
 variants (it substitutes for a missing one) and is **suppressed by any benign**
 informative variant at the codon.
 
 `NUL_INF` / `CDS_INF` / `SPL_INF` carry **provisional** clinically-significant /
-not-significant groups (no motif) pending each pathway's own rules (see
+not-significant / other groups (no motif) pending each pathway's own rules; their leaf codes are
+`<FAMILY>_INF_PLP`, `_BLB` and `_VUS` (see
 [variant-impact pathways](../explore/pathways/index.md)). A specialization re-weights
 a group, sets `motif_points`, or swaps in its own groups.
 

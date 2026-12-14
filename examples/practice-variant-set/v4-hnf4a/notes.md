@@ -28,7 +28,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [POP_FRQ](#l-POP) | [POP](#l-POP) | range_lookup | 0.0 points | alleleFrequency, daft |
 | [CLN](#l-CLN) | [HOD](#l-HOD) | sum_with_cap | +1.0 points |  |
 | [CLN_AFF](#l-CLN) | [CLN](#l-CLN) | sum_with_cap | +1.0 points |  |
-| [CLN_AFF_MONO_SPEC_THOR](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation |
+| [CLN_AFF_MONO_SPEC_EXCL](#l-CLN) | [CLN_AFF](#l-CLN) | count_times_points | +1.0 points | affectedCaseObservation |
 | [LOC](#l-LOC) | [HOD](#l-HOD) | sum_with_cap | +4.0 points |  |
 | [LOC_PHE](#l-LOC) | [LOC](#l-LOC) | range_lookup | +1.0 points | locusPhenotypeSpecificity |
 | [LOC_SEG](#l-LOC) | [LOC](#l-LOC) | sum_with_cap | +3.0 points |  |
@@ -257,7 +257,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 | What | Older fixture | This draft |
 |----|----|----|
 | Class and total | Likely Pathogenic, +5.0 | Pathogenic, +15.0 |
-| Phenotype specificity | CONSISTENT | SPECIFIC, so CLN_AFF_MONO_SPEC_THOR +1.0 |
+| Phenotype specificity | CONSISTENT | SPECIFIC, so CLN_AFF_MONO_SPEC_EXCL +1.0 |
 | LOC_PHE, LOC_SEG | Noted, not scored | +1.0 and +3.0 (3 affected relatives) |
 | [NUL_PRD](#l-NUL) | +4.0 | +6.0: initial +6.0 × exon multiplier 1.0 |
 | [NUL_INF](#l-NUL) | Not scored | +4.0 for 3 P variants in exon 4 |

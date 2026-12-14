@@ -78,7 +78,7 @@ def test_map_data_parses(ctx):
         "variants": 1 if ctx.published else 0,
     }
     assert data["CLN_AFF"]["label"]
-    assert data["CLN_AFF_MONO_SPEC_THOR"]["kind"] == "cell"
+    assert data["CLN_AFF_MONO_SPEC_EXCL"]["kind"] == "cell"
     assert "CLN_AFF_MONO" not in data and "CLN_AFF_BIAL" not in data  # no subtotal layer (Q4)
     assert list(data) == sorted(data)
 
@@ -109,12 +109,12 @@ def test_every_page_code_and_cell_is_listed(ctx):
 
 def test_cells_link_to_their_rows(ctx):
     items = _items(render_map(ctx))
-    line = next(it for it in items if it[1] == "CLN_AFF_MONO_SPEC_THOR")
-    assert line[2] == "codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_THOR"
-    assert _parent_of(items, "CLN_AFF_MONO_SPEC_THOR") == "CLN_AFF"
-    assert _parent_of(items, "CLN_AFF_BIAL_THOR_HOM") == "CLN_AFF"
-    assert _parent_of(items, "CLN_ALTV_ONE") == "CLN_ALT"  # no subtotal layer (Q4)
-    assert _parent_of(items, "CLN_ALTG_ONE") == "CLN_ALT"
+    line = next(it for it in items if it[1] == "CLN_AFF_MONO_SPEC_EXCL")
+    assert line[2] == "codes/CLN_AFF.md#CLN_AFF_MONO_SPEC_EXCL"
+    assert _parent_of(items, "CLN_AFF_MONO_SPEC_EXCL") == "CLN_AFF"
+    assert _parent_of(items, "CLN_AFF_BIAL_EXCL_HOM") == "CLN_AFF"
+    assert _parent_of(items, "CLN_ALT_SAME_ONE") == "CLN_ALT"  # no subtotal layer (Q4)
+    assert _parent_of(items, "CLN_ALT_OTHER_ONE") == "CLN_ALT"
     assert '<span class="xm-badge">cell</span>' in line[3]
 
 
@@ -133,14 +133,14 @@ def test_badges(nodes, tmp_path):
 def test_unpublished_has_no_line_counts(nodes, tmp_path):
     page = render_map(_ctx(nodes, tmp_path, {}))
     assert "line</span>" not in page and "lines</span>" not in page
-    assert "NUL_INF_PLP" not in page
+    assert "NUL_INF_MINT" not in page
 
 
 def test_minted_row_under_its_parent(nodes, tmp_path):
     items = _items(render_map(_ctx(nodes, tmp_path)))
-    line = next(it for it in items if it[1] == "NUL_INF_PLP")
-    assert _parent_of(items, "NUL_INF_PLP") == "NUL_INF"
-    assert line[2] == "codes/NUL_INF.md#NUL_INF_PLP"
+    line = next(it for it in items if it[1] == "NUL_INF_MINT")
+    assert _parent_of(items, "NUL_INF_MINT") == "NUL_INF"
+    assert line[2] == "codes/NUL_INF.md#NUL_INF_MINT"
     assert '<span class="xm-badge">not in registry</span>' in line[3]
 
 
@@ -148,9 +148,9 @@ def test_minted_pages_and_chains(nodes, tmp_path):
     ctx = _ctx(nodes, tmp_path, _with_minted_chains(load_bundles(ROOT)))
     items = _items(render_map(ctx))
     urls = {code: url for _, code, url, _ in items}
-    assert urls["NUL_PRD_INIT"] == "codes/NUL_PRD_INIT.md"
-    assert _parent_of(items, "NUL_PRD_INIT") == "NUL_PRD"
-    assert _parent_of(items, "NUL_PRD_INIT_SUB") == "NUL_PRD_INIT"
+    assert urls["NUL_PRD_MINT"] == "codes/NUL_PRD_MINT.md"
+    assert _parent_of(items, "NUL_PRD_MINT") == "NUL_PRD"
+    assert _parent_of(items, "NUL_PRD_MINT_SUB") == "NUL_PRD_MINT"
     assert _parent_of(items, "CLN_MINT_SUB") == "CLN_MINT"
     assert _parent_of(items, "CLN_MINT") == "CLN"
     data = json.loads(render_map_data(ctx))
@@ -182,5 +182,3 @@ def test_code_and_label_are_escaped(nodes, tmp_path):
         '<span class="xm-label">A &lt;b&gt;bold&lt;/b&gt; &amp; \\[odd\\] \\`label\\`</span>'
         in line
     )
-    items = {code: x for _, code, _, x in _items(render_map(_ctx(nodes, tmp_path)))}
-    assert '<span class="xm-label">Predictive &amp; Functional Data</span>' in items["PFD"]

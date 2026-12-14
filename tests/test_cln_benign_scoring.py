@@ -103,7 +103,7 @@ def test_uaf_nd_when_moi_or_zygosity_unknown() -> None:
 
 
 def _alt(classification: str, *, same_gene: bool) -> AdditionalVariant:
-    # same-gene (ALTV) is signalled by a captured phase_in_ref_to_vbc
+    # same-gene (CLN_ALT_SAME) is signalled by a captured phase_in_ref_to_vbc
     return AdditionalVariant(
         classification=classification,
         phase_in_ref_to_vbc=Phase.TRANS if same_gene else None,
@@ -134,7 +134,7 @@ def test_alt_biallelic_lt_different_gene_is_zero() -> None:
     c = Case(
         pheno_severity=PhenoSeverity.BIALLELIC_LT_EXPECTED,
         age_matched_penetrance=NEAR,
-        additional_variants=[_alt("P", same_gene=False)],  # ALTG -> -1.0 row N/A
+        additional_variants=[_alt("P", same_gene=False)],  # CLN_ALT_OTHER -> -1.0 row N/A
     )
     assert reference_score_cln_alt(c, moi=MOI.AD).sub_code_points["CLN_ALT"] == 0.0
 

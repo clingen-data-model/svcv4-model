@@ -172,7 +172,7 @@ def _outcomes(ctx: Context, info: CodeInfo) -> list[str]:
     else:
         scored = (
             f"A scored line has no `evidenceOutcome`; its `name` is `{code}(<score>)`, "
-            "such as `CLN_AFF_MONO_CONS_THOR(0.5)`."
+            "such as `CLN_AFF_MONO_CONS_EXCL(0.5)`."
         )
     out = [
         "## Outcomes without a score",

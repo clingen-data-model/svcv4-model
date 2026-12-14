@@ -33,7 +33,7 @@ Proposition. It enters in three places:
 
 | Where | What is captured | Code |
 |---|---|---|
-| Unaffected individuals | the **age-matched penetrance** for each unaffected carrier: whether the person is old enough, for this condition's penetrance estimate, for being unaffected to count. A carrier younger than the penetrance window, or a condition whose penetrance is unknown, falls in the low or unknown penetrance cell, `CLN_UAF_LOW`. | [`CLN_UAF`](../../explore/codes/CLN_UAF.md) |
+| Unaffected individuals | the **age-matched penetrance** for each unaffected carrier: whether the person is old enough, for this condition's penetrance estimate, for being unaffected to count. A carrier younger than the penetrance window, or a condition whose penetrance is unknown, falls in a low or unknown penetrance cell, such as `CLN_UAF_DOM_LOW`, and scores 0. | [`CLN_UAF`](../../explore/codes/CLN_UAF.md) |
 | Disease allele frequency threshold | an **expected penetrance** estimate, one of the inputs (with disease prevalence and locus and allelic heterogeneity) from which the DAFT is calculated. The population frequency is compared against the DAFT. | [`POP_FRQ`](../../explore/codes/POP_FRQ.md) |
 | Homozygotes in a population database | whether the MDE's **penetrance and severity** mean that affected people would not be expected in the database, which decides whether homozygous or hemizygous occurrences count at all | [`POP_HMZ`](../../explore/codes/POP_HMZ.md) |
 

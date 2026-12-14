@@ -127,7 +127,7 @@ def reference_score_cln_alt(case: Case, *, moi: MOI | None) -> ScoreResult:
         pts = 0.0
     elif sev == PhenoSeverity.MONO_EQ_EXPECTED:
         pts = -0.5
-    else:  # BIALLELIC_LT_EXPECTED: -1.0 only if same-gene (ALTV) AND penetrance >80%
+    else:  # BIALLELIC_LT_EXPECTED: -1.0 only if same-gene (CLN_ALT_SAME) AND penetrance >80%
         same_gene = any(v.phase_in_ref_to_vbc is not None for v in plp_alts)
         pen_gt_80 = case.age_matched_penetrance in _PEN_GT_80
         pts = -1.0 if (same_gene and pen_gt_80) else 0.0
