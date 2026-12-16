@@ -81,6 +81,7 @@ from svcv4_model.critical_amino_acid import (
 )
 from svcv4_model.data_item import DataItem, EvidenceData, EvidenceItem
 from svcv4_model.exon_deletion import (
+    CriticalDomainImpact,
     ExonDeletionAssessment,
     ExonDeletionOutcome,
     ExonDeletionPredictiveEvidence,
@@ -91,6 +92,7 @@ from svcv4_model.exon_duplication import (
     ExonDuplicationPredictiveEvidence,
     ExpertAssignedCode,
     ExpertCode,
+    Triplosensitivity,
 )
 from svcv4_model.frameshift import (
     FrameshiftAssessment,
@@ -154,6 +156,13 @@ from svcv4_model.population import (
     PopulationEvidence,
 )
 from svcv4_model.proposition import Predicate, Proposition
+from svcv4_model.regulatory_noncoding import (
+    RegulatoryImpactCriterion,
+    RegulatoryNoncodingAssessment,
+    RegulatoryNoncodingOutcome,
+    RegulatoryNoncodingPredictiveEvidence,
+    regulatory_noncoding_parent_code,
+)
 from svcv4_model.splice import (
     SpliceAssayEvidence,
     SpliceAssayResult,
@@ -219,6 +228,7 @@ __all__ = [
     "DataItem",
     "EvidenceData",
     "EvidenceItem",
+    "CriticalDomainImpact",
     "ExonDeletionAssessment",
     "ExonDeletionOutcome",
     "ExonDeletionPredictiveEvidence",
@@ -227,6 +237,12 @@ __all__ = [
     "ExonDuplicationPredictiveEvidence",
     "ExpertAssignedCode",
     "ExpertCode",
+    "Triplosensitivity",
+    "RegulatoryImpactCriterion",
+    "RegulatoryNoncodingAssessment",
+    "RegulatoryNoncodingOutcome",
+    "RegulatoryNoncodingPredictiveEvidence",
+    "regulatory_noncoding_parent_code",
     "ExonRelevance",
     "ExonRelevanceConfig",
     "FrameshiftAssessment",

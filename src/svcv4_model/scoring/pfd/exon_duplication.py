@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+from svcv4_model.assessment import RULESETS
 from svcv4_model.case import GeneDiseaseValidity
-from svcv4_model.exon_duplication import ExonDuplicationAssessment, ExonDuplicationOutcome
+from svcv4_model.exon_duplication import (
+    ExonDuplicationAssessment,
+    ExonDuplicationOutcome,
+    Triplosensitivity,
+)
 from svcv4_model.scoring.pfd._common import BranchSpec, score_nul_cds_workflow
 from svcv4_model.scoring.primitives import cap
 from svcv4_model.scoring.result import ScoreResult
@@ -19,19 +24,22 @@ _BRANCH: dict[ExonDuplicationOutcome, BranchSpec] = {
     ExonDuplicationOutcome.GAIN_NO_NMD: BranchSpec(
         "CDS", 0.0, 2.0, fxn_na=True, parent_lo=-1.0, parent_hi=6.0, inf_hi=6.0
     ),
-    # BREAKPOINT_OUTSIDE_CDS is analyst-assigned and WHOLE_GENE_NA all NA (both in the wrapper)
+    # BREAKPOINT_OUTSIDE_CDS is analyst-assigned; WHOLE_GENE turns on triplosensitivity (both
+    # in the wrapper)
 }
 # SM 14 states no caps on the green path; the generic PFD parent range holds the sum.
 _EXPERT_PARENT_LO, _EXPERT_PARENT_HI = -8.0, 10.0
 
 
-def _score_expert(assessment: ExonDuplicationAssessment) -> ScoreResult:
+def _score_expert(
+    assessment: ExonDuplicationAssessment,
+    label: str = ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS.value,
+) -> ScoreResult:
     """SM 14 green path: record the analyst-assigned codes and points (no table, no 0.0 ceiling).
 
     The parent code is the captured ``parent_code``, else the one family every assigned code
     belongs to; mixed families without a captured parent are flagged.
     """
-    label = ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS.value
     prov = [
         f"{label}: expert-assigned path (SM 14 gives no table; the analyst assigns codes and "
         "points, erring toward zero). Caps are not stated; the generic parent range "
@@ -68,6 +76,53 @@ def _score_expert(assessment: ExonDuplicationAssessment) -> ScoreResult:
     )
 
 
+def _score_whole_gene(assessment: ExonDuplicationAssessment) -> ScoreResult:
+    """SM 14 whole-gene duplication, by the gene's triplosensitivity (the code list's
+    ``exon_duplication.whole_gene`` rows on CDS_PRD_INIT).
+
+    Evidence the gene is not triplosensitive: CDS_PRD is the analyst's points, held to the
+    row's range (-4.0 to -1.0). A known triplosensitive gene: the expert path. No evidence
+    either way, or none captured: CDS_NA, since SM 14 gives both 0.0 and NA (open with the
+    authors).
+    """
+    label = ExonDuplicationOutcome.WHOLE_GENE.value
+    pred = assessment.predictive
+    trip = pred.triplosensitivity if pred is not None else None
+    if trip == Triplosensitivity.KNOWN_TRIPLOSENSITIVE:
+        return _score_expert(assessment, f"{label} (known triplosensitive)")
+    if trip != Triplosensitivity.NOT_TRIPLOSENSITIVE:
+        why = "no triplosensitivity captured" if trip is None else "no evidence either way"
+        return ScoreResult(
+            parent_code="CDS",
+            parent_total=None,
+            provenance=[
+                f"{label}: CDS_NA ({why}; SM 14 gives both CDS_PRD 0.0 and NA here, open with "
+                "the authors)"
+            ],
+            authoritative=False,
+        )
+    rows = RULESETS["svcv4:CDS_PRD_INIT:4.0"].params["path_tables"]["exon_duplication.whole_gene"]
+    row = next(r for r in rows if "points_min" in r)
+    lo, hi = float(row["points_min"]), float(row["points_max"])
+    if pred is None or pred.initial_points is None:
+        return ScoreResult(
+            parent_code="CDS",
+            provenance=[
+                f"{label}: _ND (gene not triplosensitive, but the analyst's points "
+                f"({lo} to {hi}) are not captured in initial_points)"
+            ],
+            authoritative=False,
+        )
+    pts = cap(pred.initial_points, lo, hi)
+    return ScoreResult(
+        parent_code="CDS",
+        sub_code_points={"CDS_PRD": pts},
+        parent_total=pts,
+        provenance=[f"{label}: CDS_PRD {pts} (gene shown not triplosensitive; {lo} to {hi})"],
+        authoritative=False,
+    )
+
+
 def reference_score_exon_duplication(
     assessment: ExonDuplicationAssessment,
     *,
@@ -77,16 +132,11 @@ def reference_score_exon_duplication(
     CSpec is authoritative. ``gene_disease_validity`` is required (pass explicit None for a
     not-classified / below-Moderate MDE). The gain table paths code functional data as NA
     (FXN skipped); a breakpoint outside the CDS is the green path, where the analyst-assigned
-    codes and points are recorded; whole-gene duplication is CDS_NA (all steps not
-    applicable).
+    codes and points are recorded; whole-gene duplication turns on the gene's
+    triplosensitivity.
     """
-    if assessment.prediction_outcome == ExonDuplicationOutcome.WHOLE_GENE_NA:
-        return ScoreResult(
-            parent_code="CDS",
-            parent_total=None,
-            provenance=["WHOLE_GENE_NA: CDS_NA (evaluated, determined not applicable)"],
-            authoritative=False,
-        )
+    if assessment.prediction_outcome == ExonDuplicationOutcome.WHOLE_GENE:
+        return _score_whole_gene(assessment)
     if assessment.prediction_outcome == ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS:
         return _score_expert(assessment)
     return score_nul_cds_workflow(assessment, _BRANCH, gene_disease_validity=gene_disease_validity)

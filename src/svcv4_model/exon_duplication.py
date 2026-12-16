@@ -1,15 +1,15 @@
 """SVCv4 Single/Multi-Exon Duplication/Gain variants workflow (SM 14).
 
-Duplications/gains of one or more exons resolve to a parent code via a decision tree:
-whole gene (recorded as ``WHOLE_GENE_NA``); then, for tandem and gain alike, whether both
-breakpoints of the VBC lie inside the start and end points of the CDS. If not, the green
-path (``BREAKPOINT_OUTSIDE_CDS``): no table, the analyst assigns codes and points. If so,
-molecularly proven tandem vs an unproven copy-number gain, then NMD predicted, give four
-table paths to NUL_ or CDS_. Tandem-proven variants accrue more points than gains (only
-~80% of subgenic gains are actually tandem). The table paths run the shared pipeline —
-predictive (PRD) adjusted by the SM 18 mechanism/exon matrix, functional (FXN, SM 20; not
-considered on the gain paths), informative (INF, SM 19), parent total. This module captures
-the analyst's inputs; the scoring is documented, not computed.
+Duplications/gains of one or more exons resolve to a parent code via a decision tree: whole
+gene (``WHOLE_GENE``, scored by the gene's triplosensitivity); then, for tandem and gain
+alike, whether both breakpoints of the VBC lie inside the start and end points of the CDS.
+If not, the green path (``BREAKPOINT_OUTSIDE_CDS``): no table, the analyst assigns codes and
+points. If so, molecularly proven tandem vs an unproven copy-number gain, then NMD
+predicted, give four table paths to NUL_ or CDS_. Tandem-proven variants accrue more points
+than gains (only ~80% of subgenic gains are actually tandem). The table paths run the shared
+pipeline — predictive (PRD) adjusted by the SM 18 mechanism/exon matrix, functional (FXN, SM
+20; not considered on the gain paths), informative (INF, SM 19), parent total. This module
+captures the analyst's inputs; the scoring is documented, not computed.
 """
 
 from __future__ import annotations
@@ -36,7 +36,20 @@ class ExonDuplicationOutcome(StrEnum):
     GAIN_NMD = "GAIN_NMD"
     GAIN_NO_NMD = "GAIN_NO_NMD"
     BREAKPOINT_OUTSIDE_CDS = "BREAKPOINT_OUTSIDE_CDS"
-    WHOLE_GENE_NA = "WHOLE_GENE_NA"
+    WHOLE_GENE = "WHOLE_GENE"
+
+
+class Triplosensitivity(StrEnum):
+    """Dosage evidence for a whole-gene duplication (SM 14; e.g. the ClinGen dosage map).
+
+    ``NOT_TRIPLOSENSITIVE``: evidence the gene is not triplosensitive (CDS_PRD -1.0 to -4.0,
+    by the analyst). ``KNOWN_TRIPLOSENSITIVE`` (e.g. PMP22, PLP1): an expert evaluates it.
+    ``NO_EVIDENCE``: neither; SM 14 gives both CDS_PRD 0.0 and NA, open with the authors.
+    """
+
+    NO_EVIDENCE = "NO_EVIDENCE"
+    NOT_TRIPLOSENSITIVE = "NOT_TRIPLOSENSITIVE"
+    KNOWN_TRIPLOSENSITIVE = "KNOWN_TRIPLOSENSITIVE"
 
 
 class ExpertCode(StrEnum):
@@ -95,6 +108,13 @@ class ExonDuplicationPredictiveEvidence(BaseModel):
         description=(
             "Both breakpoints of the VBC lie inside the start and end points of the CDS. "
             "False sends tandem and gain alike to the green path."
+        ),
+    )
+    triplosensitivity: Triplosensitivity | None = Field(
+        default=None,
+        description=(
+            "Whole-gene duplication: evidence the gene is or is not triplosensitive. With "
+            "NOT_TRIPLOSENSITIVE, ``initial_points`` holds the analyst's -1.0 to -4.0."
         ),
     )
     orf_fraction_duplicated: float | None = Field(

@@ -150,6 +150,20 @@
       "additionalProperties": false,
       "description": "Variant Being Considered \u2014 the curation-level reference to the variant\nunder evaluation, shared across workflows as a parameter (id + gene).\n\nCuration-level counterpart to the formal VA-Spec ``inputs.VBC``; the two\nreconcile in a later phase.",
       "properties": {
+        "cancer_hotspot_report_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How many times the VBC is reported in a cancer hotspot database (somatic). Feeds the SM 4 Table 1 hotspot row: >=10 +2.0, 2-9 +1.0. None = not captured.",
+          "title": "Cancer Hotspot Report Count"
+        },
         "exon_in_relevant_transcripts": {
           "anyOf": [
             {

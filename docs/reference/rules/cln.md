@@ -99,7 +99,7 @@ is scored under [`CLN_ALT`](#cln_alt-alternate-cause), and one whose phenotype i
 with the MDE under [`CLN_UAF`](#cln_uaf-unaffected-observations).
 
 § The hotspot rows count reports in a cancer hotspot database. Whether they are scored once per
-variant or once per proband is not yet settled.
+variant or once per proband is not yet settled; the reference scorer scores them once per variant.
 
 ### Biallelic — Table 2 *(when the MDE is biallelic-inherited)*
 
@@ -172,8 +172,8 @@ cell for the proband; this model places it in the `OPEN` row, as the
 | `CLN_AFF_MONO_SPEC_OPEN` | `pheno_specificity_for_mde`=SPECIFIC · *open*‖ |
 | `CLN_AFF_MONO_CONS_EXCL` | `pheno_specificity_for_mde`=CONSISTENT · `covers_all_genes_relevant_to_mde`=TRUE · `non_genetic_etiology_excluded`=TRUE · no P/LP or VUS add'l |
 | `CLN_AFF_MONO_CONS_OPEN` | `pheno_specificity_for_mde`=CONSISTENT · *open*‖ |
-| `CLN_AFF_MONO_HOT_MANY` | a cancer hotspot database count of 10 or more *(no `Case` attribute yet)* |
-| `CLN_AFF_MONO_HOT_FEW` | a cancer hotspot database count of 2 to 9 *(no `Case` attribute yet)* |
+| `CLN_AFF_MONO_HOT_MANY` | `vbc.cancer_hotspot_report_count` of 10 or more |
+| `CLN_AFF_MONO_HOT_FEW` | `vbc.cancer_hotspot_report_count` of 2 to 9 |
 
 ‖ *open* = `covers_all_genes_relevant_to_mde`≠TRUE **or** `non_genetic_etiology_excluded`≠TRUE
 **or** a VUS in `additional_variants[].classification`.
@@ -314,9 +314,8 @@ Eleven cells. Biallelic-SPECIFIC probands land in the `CONS_*` cells. The consis
 scored under `CLN_UAF`. The de novo rate is the share of cases of the MDE in which the causative
 variant arose de novo; it is needed only when parentage is not confirmed. Post-zygotic mosaic
 events use the **same weights** (SM 4 caveats: exclude CHIP variants, monogenic mosaic entities
-only, watch revertants) — a mosaic proband resolves to the same cells, not new codes. (The
-reference scorer still uses a single unconfirmed value per row, `+2.0` / `+1.0`, from drafts
-before October 2026.)
+only, watch revertants) — a mosaic proband resolves to the same cells, not new codes. The
+reference scorer reads each cell's points from the code list.
 
 | Code | pheno row | `confirmed_parental_relationship` | `relatives[]` (both parents) | MOI |
 |---|---|---|---|---|

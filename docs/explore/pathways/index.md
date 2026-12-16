@@ -53,7 +53,7 @@ x_PRD_INIT (initial points)  ─×─  SM 18 mechanism/exon matrix  ──▶  x
 | **Start-lost** (SM 15) | start lost | **NUL** \| **CDS** | `NO_ALT_START`→NUL · `ALT_START_UNPROVEN`→CDS · `ALT_START_FUNCTIONAL`→CDS *(fixed −1, benign-only)* | branch-restricted — TBD |
 | **Stop-lost** (SM 16) | stop lost | **NUL** \| **CDS** | `NSD_PREDICTED`→NUL · `NO_NSD`→CDS | extension length / similar variants — TBD |
 | **Exon deletion** (SM 13) | exon deletion | **NUL** \| **CDS** | `WHOLE_GENE`→NUL *(mechanism-only)* · `SUBGENIC_NMD`→NUL · `SUBGENIC_NO_NMD`→CDS · start-codon ×3 (alt-start logic) | **whole-gene deletion** (distinct breakpoints ok) — TBD |
-| **Exon duplication** (SM 14) | exon duplication | **NUL** \| **CDS** *(+ SPL on the expert path)* | `TANDEM_*` / `GAIN_*` × NMD (4) · `BREAKPOINT_OUTSIDE_CDS` (expert) · `WHOLE_GENE_NA`→NA | **tandem duplication** — TBD |
+| **Exon duplication** (SM 14) | exon duplication | **NUL** \| **CDS** *(+ SPL on the expert path)* | `TANDEM_*` / `GAIN_*` × NMD (4) · `BREAKPOINT_OUTSIDE_CDS` (expert) · `WHOLE_GENE`→NA | **tandem duplication** — TBD |
 | **Regulatory** (SM 17) | regulatory | **REG** *(+ SPL when a UTR-intron splice effect is likely; + the coding workflow when the VBC reaches the CDS, higher applies)* | promoter or UTR (violet) · distal CRE (green, expert) | same region, binding site or motif, same mechanism |
 | **Non-coding gene** (SM 17) | non-coding gene | **NCG** \| **NUL** *(whole gene)* *(+ SPL when a splice effect is likely)* | whole gene (yellow, NUL) · other (orange) | independently shown same mechanistic effect |
 
