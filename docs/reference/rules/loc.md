@@ -41,7 +41,8 @@ based on the **most-specific proband** (not a per-proband multiplier). The score
 **diagnostic yield**: the % of individuals with a precisely defined phenotype who are found to have
 a causative genotype.
 
-1. **Band** — the diagnostic yield selects one of five bands (part of the rule, not codes).
+1. **Band** — the diagnostic yield selects one of five bands (part of the rule, not codes). Every
+   scored `LOC_PHE` line records its band as `diagnosticYieldBand`; the figure itself stays on the yield record.
 2. **No aggregation** — one assessment per locus (the single most-specific proband).
 3. **Roll-up** — `LOC_PHE` = the band, unless a **non-segregation** zeroes it; feeds `LOC`.
 

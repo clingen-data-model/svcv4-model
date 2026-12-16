@@ -3023,9 +3023,9 @@
                     "role": "input"
                   },
                   {
-                    "example": null,
+                    "example": "one of the five SM 5 rows, e.g. 51 to 67%",
                     "key": "testing.diagnostic_yield_for_phenotypes",
-                    "path": "locusPhenotypeSpecificity.diagnosticYield",
+                    "path": "locusPhenotypeSpecificity.diagnosticYieldBand",
                     "role": "input"
                   },
                   {

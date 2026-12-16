@@ -247,8 +247,9 @@ class CaseTesting(BaseModel):
     diagnostic_yield_for_phenotypes: str | None = Field(
         default=None,
         description=(
-            "Diagnostic yield for the phenotype(s), e.g. `100%`, `50%`. Supporting "
-            "evidence is captured as notes only this phase, not as structured values."
+            "Diagnostic yield for the phenotype(s): the band as the LOC_PHE line records it "
+            "(one of the five SM 5 rows, e.g. `51 to 67%`), or a figure such as `90%`. "
+            "Supporting evidence is captured as notes only this phase, not as structured values."
         ),
     )
     covers_all_genes_relevant_to_mde: TriState | None = Field(

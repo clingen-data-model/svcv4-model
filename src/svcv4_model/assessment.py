@@ -778,7 +778,8 @@ _pat(
         _di(
             "testing.diagnostic_yield_for_phenotypes",
             "input",
-            path="locusPhenotypeSpecificity.diagnosticYield",
+            "one of the five SM 5 rows, e.g. 51 to 67%",
+            path="locusPhenotypeSpecificity.diagnosticYieldBand",
         ),
         _di("non_segregation", "gate", path="locusPhenotypeSpecificity.nonSegregationObserved"),
         _di("semantic_similarity", "input", path="locusPhenotypeSpecificity.semanticSimilarity"),

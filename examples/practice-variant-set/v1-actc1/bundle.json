@@ -1001,7 +1001,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYieldBand": "<33%",
+                        "diagnosticYieldBand": "under 33% or unknown",
                         "sourceRecords": [
                           "#/evidence/svcv4.record:ACTC1-hypertrophic-cardiomyopathy.diagnostic-yield"
                         ]

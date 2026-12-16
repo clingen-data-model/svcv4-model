@@ -1497,7 +1497,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYieldBand": "51-67%",
+                        "diagnosticYieldBand": "51 to 67%",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:USH2A-usher-syndrome.diagnostic-yield"

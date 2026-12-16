@@ -11,6 +11,7 @@ from svcv4_model.case import (
     TriState,
 )
 from svcv4_model.scoring import reference_score_loc_phe
+from svcv4_model.scoring.hod.locus import yield_band_points
 
 
 def _case(
@@ -35,6 +36,19 @@ def _phe(case: Case, *, moi: MOI | None = MOI.AD) -> float | None:
 
 
 # --- bands ---------------------------------------------------------------
+def test_the_line_band_values_score_their_rows() -> None:
+    # diagnosticYieldBand on a LOC_PHE line: the five rows of the code list's table
+    assert yield_band_points() == {
+        "82% or more": 4.0,
+        "68 to 81%": 3.0,
+        "51 to 67%": 2.0,
+        "33 to 50%": 1.0,
+        "under 33% or unknown": 0.0,
+    }
+    for band, pts in yield_band_points().items():
+        assert _phe(_case(band)) == pts, band
+
+
 def test_band_top() -> None:
     r = reference_score_loc_phe(_case("90%"), moi=MOI.AD)
     assert r.parent_code == "LOC"

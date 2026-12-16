@@ -100,9 +100,11 @@ result.provenance        # the audit trail, step by step
   (see known-gaps); the exclusivity rule (other CLN NA except CLN_DNV) is deferred to aggregation.
   **This completes the CLN codes** (UAF, ALT, AFF, DNV, CCS).
 - **Locus specificity — phenotype** (SM 5) — `reference_score_loc_phe`, the first **LOC** code.
-  `parent_code="LOC"` is the SVCv4 parent code; the single sub-code **LOC_PHE** bands
-  `testing.diagnostic_yield_for_phenotypes` (`<33→0 / 33-50→+1 / 51-67→+2 / 68-81→+3 / ≥82→+4`; the
-  `+2` band and the `(81,82)` boundary are inferred — see known-gaps). An observed
+  `parent_code="LOC"` is the SVCv4 parent code; the single sub-code **LOC_PHE** scores
+  `testing.diagnostic_yield_for_phenotypes`, which holds the line's `diagnosticYieldBand` (one of the
+  five SM 5 rows, e.g. `51 to 67%`); a bare figure or range is banded instead
+  (`<33→0 / 33-50→+1 / 51-67→+2 / 68-81→+3 / ≥82→+4`; the `+2` band and the `(81,82)` boundary are
+  inferred — see known-gaps). Points come from the code list's `specificity_table`. An observed
   **non-segregation** zeroes the points (the two-case rule: an affected VBC-absent relative, or —
   except under AR — an unaffected VBC-carrier at near-100% penetrance); under AR a rule-(a)
   non-segregation zeroes with a caveat. Absent/unparseable yield → `_ND`.

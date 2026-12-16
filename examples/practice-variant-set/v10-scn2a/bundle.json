@@ -780,7 +780,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYieldBand": "<33%",
+                        "diagnosticYieldBand": "under 33% or unknown",
                         "sourceRecords": [
                           "#/evidence/svcv4.record:SCN2A-epileptic-encephalopathy.diagnostic-yield"
                         ]
