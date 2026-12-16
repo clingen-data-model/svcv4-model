@@ -10,11 +10,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class MolecularConsequence(StrEnum):
     """The VBC's predicted molecular consequence — the evidence that routes it to a
-    PFD variant-impact family (MIS / NUL / CDS / SPL).
+    PFD variant-impact family (MIS / NUL / CDS / SPL / REG / NCG).
 
     Each value names one variant-type entry; in a bundle, the PFD line's
     ``variantConsequence.entryWorkflows`` carries the same entry as a lowercase label
-    (``INFRAME_INDEL`` is "in-frame indel", ``SPLICE`` is "canonical splice"). Several
+    (``INFRAME_INDEL`` is "in-frame indel", ``SPLICE`` is "canonical splice",
+    ``NONCODING_GENE`` is "non-coding gene"). Several
     entries resolve to NUL *or* CDS via a branch inside their own variant-type
     workflow (NMD / non-stop decay / alternative start / whole gene); PFD's route
     map names the candidate family set and that branch picks the final one.
@@ -31,6 +32,8 @@ class MolecularConsequence(StrEnum):
     EXON_DUPLICATION = "EXON_DUPLICATION"
     INTRONIC = "INTRONIC"
     SYNONYMOUS = "SYNONYMOUS"
+    REGULATORY = "REGULATORY"
+    NONCODING_GENE = "NONCODING_GENE"
 
 
 class VBC(BaseModel):

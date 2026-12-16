@@ -3697,12 +3697,12 @@
                           {
                             "example": "the path through the variant-type workflow",
                             "key": "workflow_path",
-                            "path": "proteinConsequencePrediction.workflowPath",
+                            "path": "regulatoryImpactPrediction.criterion",
                             "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Initial points for the change in gene regulation, from the first row that applies",
+                        "description": "Initial points for the change in gene regulation, 0.0 to +6.0, from the first row of the promoter or UTR table that applies; a distal regulatory element has no table, and an expert adapts those rows (SM 17)",
                         "group": "initial",
                         "id": "svcv4:REG_PRD_INIT:4.0",
                         "kind": "leaf",
@@ -3718,7 +3718,7 @@
                     "code": "REG_PRD",
                     "dataItems": [],
                     "depth": 4,
-                    "description": "Initial points scaled by the mechanism and relevance matrix",
+                    "description": "Initial points scaled by the mechanism and relevance matrix, where the mechanism must be consistent with the predicted direction of effect",
                     "group": "rollup",
                     "id": "svcv4:REG_PRD:4.0",
                     "kind": "combining",
@@ -3727,7 +3727,7 @@
                     "outputKind": "points",
                     "parent": "REG_PRD_FXN",
                     "patternTitle": "Regulatory prediction roll-up (REG_PRD)",
-                    "provisional": true,
+                    "provisional": false,
                     "usedUnder": []
                   },
                   {
@@ -3757,7 +3757,7 @@
                     "outputKind": "points",
                     "parent": "REG_PRD_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": true,
+                    "provisional": false,
                     "usedUnder": []
                   }
                 ],
@@ -3834,7 +3834,7 @@
             "code": "REG",
             "dataItems": [],
             "depth": 2,
-            "description": "A VBC with a predicted change in gene regulation",
+            "description": "A VBC with a predicted change in gene regulation: in a promoter or UTR, or in a distal regulatory element linked by experiment to a gene whose validity for the MDE is moderate or stronger",
             "group": "rollup",
             "id": "svcv4:REG:4.0",
             "kind": "combining",
@@ -3843,7 +3843,7 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Regulatory change (REG)",
-            "provisional": true,
+            "provisional": false,
             "usedUnder": []
           },
           {
@@ -3859,12 +3859,12 @@
                           {
                             "example": "the path through the variant-type workflow",
                             "key": "workflow_path",
-                            "path": "proteinConsequencePrediction.workflowPath",
+                            "path": "criticalRegion.kind",
                             "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Initial points for the impact to a non-coding RNA gene, from the first row that applies",
+                        "description": "Initial points for the impact to a non-coding RNA gene, 0.0 or +2.0, from the first row that applies; there is no predictor row (SM 17)",
                         "group": "initial",
                         "id": "svcv4:NCG_PRD_INIT:4.0",
                         "kind": "leaf",
@@ -3880,7 +3880,7 @@
                     "code": "NCG_PRD",
                     "dataItems": [],
                     "depth": 4,
-                    "description": "Initial points scaled by the mechanism and relevance matrix",
+                    "description": "Initial points scaled by the mechanism and relevance matrix, where the mechanism must be consistent with the predicted direction of effect",
                     "group": "rollup",
                     "id": "svcv4:NCG_PRD:4.0",
                     "kind": "combining",
@@ -3889,7 +3889,7 @@
                     "outputKind": "points",
                     "parent": "NCG_PRD_FXN",
                     "patternTitle": "Non-coding gene prediction roll-up (NCG_PRD)",
-                    "provisional": true,
+                    "provisional": false,
                     "usedUnder": []
                   },
                   {
@@ -3919,7 +3919,7 @@
                     "outputKind": "points",
                     "parent": "NCG_PRD_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": true,
+                    "provisional": false,
                     "usedUnder": []
                   }
                 ],
@@ -3996,7 +3996,7 @@
             "code": "NCG",
             "dataItems": [],
             "depth": 2,
-            "description": "A VBC with a predicted impact to a non-coding RNA gene",
+            "description": "A VBC with a predicted impact to a non-coding RNA gene, other than a deletion of the whole gene",
             "group": "rollup",
             "id": "svcv4:NCG:4.0",
             "kind": "combining",
@@ -4005,7 +4005,7 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Non-coding gene (NCG)",
-            "provisional": true,
+            "provisional": false,
             "usedUnder": []
           },
           {
@@ -4208,6 +4208,12 @@
             "role": "gate"
           },
           {
+            "example": "none | predicted | functional",
+            "key": "alternative_start",
+            "path": "variantConsequence.alternativeStart",
+            "role": "gate"
+          },
+          {
             "example": "false",
             "key": "whole_gene",
             "path": "variantConsequence.wholeGene",
@@ -4232,6 +4238,12 @@
             "role": "gate"
           },
           {
+            "example": "protein-coding",
+            "key": "gene_type",
+            "path": "variantConsequence.geneType",
+            "role": "gate"
+          },
+          {
             "example": "-2",
             "key": "intron_position",
             "path": "variantConsequence.intronPosition",
@@ -4244,14 +4256,44 @@
             "role": "gate"
           },
           {
-            "example": "false",
+            "example": "likely | indeterminate | unlikely",
             "key": "splice_impact_predicted",
             "path": "variantConsequence.spliceImpactPredicted",
+            "role": "gate"
+          },
+          {
+            "example": "promoter | UTR | UTR intron | distal CRE",
+            "key": "region_type",
+            "path": "variantConsequence.regionType",
+            "role": "gate"
+          },
+          {
+            "example": "false",
+            "key": "includes_coding_region",
+            "path": "variantConsequence.includesCodingRegion",
+            "role": "gate"
+          },
+          {
+            "example": "true",
+            "key": "cre_target_link_established",
+            "path": "variantConsequence.creTargetLinkEstablished",
+            "role": "gate"
+          },
+          {
+            "example": "true",
+            "key": "gdv_moderate_or_above",
+            "path": "variantConsequence.gdvModerateOrAbove",
+            "role": "gate"
+          },
+          {
+            "example": "true",
+            "key": "single_gene_only",
+            "path": "variantConsequence.singleGeneOnly",
             "role": "gate"
           }
         ],
         "depth": 1,
-        "description": "Predictive and functional data. The VBC's variantConsequence routes it to one or more families, each is assessed, and the selected family line supplies the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher total applies; a negative splice total or a tie keeps MIS. An in-frame indel with a predicted splice effect is assessed on CDS and SPL by the same rule; a negative splice total or a tie keeps CDS. For a frameshift whose new stop lies past the native stop, the violet CDS path and the non-stop decay (NUL) or extension (CDS) path are both assessed and the higher applies; they are never summed. An exon duplication with a breakpoint outside the CDS has no table: the analyst may assign NUL, CDS or SPL codes.",
+        "description": "Predictive and functional data. The VBC's variantConsequence routes it to one or more families, each is assessed, and the selected family line supplies the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher total applies; a negative splice total or a tie keeps MIS. A missense VBC that changes the start codon is assessed as start lost. An in-frame indel with a likely splice effect is assessed on CDS and SPL by the same rule; a negative splice total or a tie keeps CDS. For a frameshift whose new stop lies past the native stop, the violet CDS path and the non-stop decay (NUL) or extension (CDS) path are both assessed and the higher applies; they are never summed. An exon duplication with a breakpoint outside the CDS has no table: the analyst may assign NUL, CDS or SPL codes. A VBC that reaches both coding sequence and a promoter or UTR is assessed on its coding workflow and on REG; the higher total applies. A whole-gene deletion of a non-coding RNA gene is assessed on NUL, and a regulatory or non-coding gene VBC with a likely splice effect on SPL instead (SM 17). Exon deletions and duplications in a non-coding RNA gene enter as non-coding gene; one that reaches more than one gene falls under the CNV standards. In the mitochondrial genome splicing and NMD do not apply: SPL is recorded NA and NMD is not asked (SM 22).",
         "group": "rollup",
         "id": "svcv4:PFD:4.0",
         "kind": "combining",

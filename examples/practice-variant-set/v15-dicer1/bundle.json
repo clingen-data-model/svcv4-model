@@ -1501,6 +1501,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_177438.3",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0002012",
@@ -1509,8 +1510,8 @@
                 "met1Affected": true,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
-                "rescuePredicted": true,
+                "spliceImpactPredicted": "unlikely",
+                "alternativeStart": "predicted",
                 "entryWorkflows": [
                   "start lost"
                 ],

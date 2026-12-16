@@ -437,9 +437,11 @@ MIS_PRD_INIT_V4 = InsilicoPredictorConfig(
 
 
 # --------------------------------------------------------------------------- #
-# Initial points by path (svcv4:NUL_PRD_INIT and CDS_PRD_INIT, 4.0)
+# Initial points by path (svcv4:NUL_PRD_INIT, CDS_PRD_INIT, REG_PRD_INIT and
+# NCG_PRD_INIT, 4.0)
 #
-# Each NUL or CDS path of SM 8, 9, 10 and 13-16 has an ordered initial-points table:
+# Each NUL or CDS path of SM 8, 9, 10 and 13-16, and each REG or NCG path of SM 17,
+# has an ordered initial-points table:
 # the analyst reads it top to bottom and the first row that applies gives the points.
 # Paths are keyed `<workflow>.<path>`, the path named by its SM figure colour
 # (`nonsense.orange`, `exon_duplication.upper_orange`) or its branch
@@ -501,7 +503,7 @@ class IndelPredictorConfig(BaseModel):
 
 class InitialPointsConfig(BaseModel):
     """Configuration behind an initial-points-by-path code (``NUL_PRD_INIT``,
-    ``CDS_PRD_INIT``).
+    ``CDS_PRD_INIT``, ``REG_PRD_INIT``, ``NCG_PRD_INIT``).
 
     ``path_tables[path]`` is the ordered table for one path; the first row that
     applies gives the points. ``indel_predictor`` configures the in-silico indel
@@ -557,6 +559,8 @@ NUL_PRD_INIT_V4 = InitialPointsConfig(
         "frameshift.yellow": _rows((6.0, "NMD predicted, no alternative start rescue")),
         "frameshift.nsd": _rows((4.0, "non-stop decay predicted")),
         "exon_deletion.whole_gene": _rows((10.0, "the whole gene is deleted")),
+        # SM 17 Figure 9: a whole non-coding RNA gene deletion, as SM 13's whole-gene path
+        "noncoding_gene.whole_gene": _rows((10.0, "the whole gene is deleted, no other gene")),
         "exon_deletion.orange": _rows((6.0, "first coding exon kept, NMD predicted")),
         "exon_deletion.green": _rows((6.0, "first coding exon deleted, no alternative start")),
         "exon_duplication.yellow": _rows(
@@ -637,6 +641,38 @@ CDS_PRD_INIT_V4 = InitialPointsConfig(
         calibrated_max=2.0,
         uncalibrated_points={"damaging": 1.0, "indeterminate_or_none": 0.0, "benign": -1.0},
     ),
+)
+
+# SM 17 Figure 4 (violet: promoter or UTR), first row that applies. The distal CRE
+# (green) path has no table: an expert adapts the violet rows (Figure 7).
+REG_PRD_INIT_V4 = InitialPointsConfig(
+    path_tables={
+        "regulatory.violet": _rows(
+            (6.0, "removes or alters the transcription start site and >=500 nt upstream"),
+            (
+                4.0,
+                "removes or alters part of the promoter, or an entire UTR or element "
+                "experimentally implicated in the mechanism",
+            ),
+            (2.0, "removes or alters an experimentally confirmed critical motif"),
+            (2.0, "creates an upstream AUG in the 5' UTR"),
+            (1.0, "a predictor suggests a damaging impact (at most +1.0, never negative)"),
+            (0.0, "none of the above"),
+        ),
+        "regulatory.green": [
+            PathRow(when="distal CRE: an expert adapts the violet rows", expert=True)
+        ],
+    }
+)
+
+# SM 17 Figure 12 (orange: other variants in a non-coding RNA gene). No predictor row.
+NCG_PRD_INIT_V4 = InitialPointsConfig(
+    path_tables={
+        "noncoding_gene.orange": _rows(
+            (2.0, "in a critical motif, structure or region implicated in the mechanism"),
+            (0.0, "the region's role is unknown or uncertain"),
+        ),
+    }
 )
 
 # Per-path _PRD caps narrower than the code's own range (manuscript Table 3 footnote).
@@ -744,11 +780,43 @@ def exon_relevance_baseline(
 # Exon relevance only (missense): the tier matrix, no mechanism.
 PRD_EXON_REL_V4 = exon_relevance_baseline(only_positive=True)
 
+# A second mechanism TYPE for REG and NCG (SM 17 Figures 4 and 12): the MDE's mechanism
+# must be consistent with the predicted direction of effect, not loss of function only
+# (a VBC predicted to lower expression is weighed against loss of function, one predicted
+# to raise it against gain or over-expression).
+CONSISTENT_WITH_EFFECT_MECHANISM_BAND = MechanismBand(
+    mechanism_type="CONSISTENT_WITH_EFFECT",
+    classifications=[
+        MechanismClassification(
+            classification="Established",
+            weight=1.0,
+            description="a mechanism consistent with the predicted effect is established",
+        ),
+        MechanismClassification(
+            classification="Likely",
+            weight=0.5,
+            description="a mechanism consistent with the predicted effect is likely",
+        ),
+        MechanismClassification(
+            classification="Suspected",
+            weight=0.25,
+            description="a mechanism consistent with the predicted effect is suspected",
+        ),
+        MechanismClassification(
+            classification="Uncertain or Inconsistent",
+            weight=0.0,
+            description="mechanism uncertain, or inconsistent with the predicted effect",
+        ),
+    ],
+)
+
 # Mechanism and exon relevance (the SM 18 grid): tier fraction × mechanism weight, so
 # Most × Suspected is 0.5 × 0.25 = 0.125. The printed copies in SM 6 and 8-16 show 0
-# for that cell; which one is meant is open with the SM authors.
+# for that cell; which one is meant is open with the SM authors. NUL, CDS and SPL read
+# the LOF band; REG and NCG read CONSISTENT_WITH_EFFECT.
 PRD_MECH_EXON_REL_V4 = exon_relevance_baseline(
-    only_positive=True, mechanism_bands=[LOF_MECHANISM_BAND]
+    only_positive=True,
+    mechanism_bands=[LOF_MECHANISM_BAND, CONSISTENT_WITH_EFFECT_MECHANISM_BAND],
 )
 
 # Mechanism only (whole-gene paths): the mechanism band, no tiers.

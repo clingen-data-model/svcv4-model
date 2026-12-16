@@ -2,6 +2,6 @@ A `REG` line is the regulatory family total under `PFD`: the evidence that the V
 
 It holds two child lines: `REG_PRD_FXN` (the predictive and functional evidence under a combination cap) and `REG_INF` (informative variants). The rule adds the two and caps the family total.
 
-The routing is set by where the VBC lies. A VBC with a predicted splice effect goes to `SPL` instead. A VBC that also reaches the coding sequence is scored on its coding path (`NUL` or `CDS`) as well, and the higher result is kept. For most such variants the predictive evidence alone is weak, so a strong result usually rests on functional or human data.
+The routing is set by where the VBC lies: `PFD` sends a `regulatory` entry to `REG`, recording the region (`regionType`), whether a splice effect is predicted and whether the VBC also reaches the coding sequence. A VBC in a UTR intron with a likely splice effect goes to `SPL` instead. A VBC that also reaches the coding sequence is scored on its coding path (`NUL` or `CDS`) as well, and the higher result is kept. For most such variants the predictive evidence alone is weak, so a strong result usually rests on functional or human data.
 
-`REG` and its codes are provisional, and the route map has no regulatory entry yet. No practice variant reaches `REG`, so no bundle carries these lines.
+The manuscript names `REG`, `REG_PRD`, `REG_FXN` and `REG_INF` as standard codes; SM 17 calls the framework a first one that may change. No practice variant reaches `REG`, so no bundle carries these lines.

@@ -77,6 +77,7 @@ def test_nul_path_tables_are_one_fixed_award_per_path() -> None:
         "frameshift.yellow": [6.0],
         "frameshift.nsd": [4.0],
         "exon_deletion.whole_gene": [10.0],
+        "noncoding_gene.whole_gene": [10.0],
         "exon_deletion.orange": [6.0],
         "exon_deletion.green": [6.0],
         "exon_duplication.yellow": [6.0],
@@ -150,15 +151,18 @@ def test_conditional_routes() -> None:
     assert set(PFD_ROUTE_CONDITIONS) <= set(PFD_ROUTE_MAP)
     for entry, fams in PFD_ROUTE_CONDITIONS.items():
         assert set(fams) <= set(PFD_ROUTE_MAP[entry])
-    assert routed_families("in-frame indel", {"spliceImpactPredicted": False}) == ["CDS"]
-    assert routed_families("in-frame indel", {"spliceImpactPredicted": True}) == ["CDS", "SPL"]
+    assert routed_families("in-frame indel", {"spliceImpactPredicted": "unlikely"}) == ["CDS"]
+    assert routed_families("in-frame indel", {"spliceImpactPredicted": "likely"}) == [
+        "CDS",
+        "SPL",
+    ]
     assert routed_families("exon duplication", {"bothBreakpointsInCds": True}) == ["NUL", "CDS"]
     assert routed_families("exon duplication", {"bothBreakpointsInCds": False}) == [
         "NUL",
         "CDS",
         "SPL",
     ]
-    assert routed_families("missense", {"spliceImpactPredicted": False}) == ["MIS", "SPL"]
+    assert routed_families("missense", {"spliceImpactPredicted": "unlikely"}) == ["MIS", "SPL"]
 
 
 def test_pfd_description_states_the_selection_rules() -> None:

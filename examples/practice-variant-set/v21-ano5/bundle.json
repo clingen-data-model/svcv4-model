@@ -1340,6 +1340,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_213599.3",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001574",
@@ -1349,7 +1350,7 @@
                 "met1Affected": false,
                 "extent": "within one intron",
                 "intronPosition": -1,
-                "spliceImpactPredicted": true,
+                "spliceImpactPredicted": "likely",
                 "entryWorkflows": [
                   "canonical splice"
                 ],

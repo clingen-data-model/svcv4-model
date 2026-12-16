@@ -93,7 +93,7 @@ total (`parent_total`) is coded `CDS_ −8.0 to +10.0`.
 - **Splice effects** — an indel whose splice prediction suggests an effect is also
   assessed on the splice flow ([Missense](missense.md) SM 6; an indel spanning an
   exon/intron junction uses [Canonical Splice](canonical-splice.md) SM 11). PFD routes the
-  VBC to `SPL` as well as `CDS` when `spliceImpactPredicted` is true, and the higher total
+  VBC to `SPL` as well as `CDS` when `spliceImpactPredicted` is `likely`, and the higher total
   applies; a negative splice total or a tie keeps `CDS`, as for missense.
 
 !!! note "SM 7 cross-reference"

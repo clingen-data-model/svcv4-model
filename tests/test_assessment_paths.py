@@ -210,6 +210,9 @@ LONG_DESCRIPTIONS = frozenset(
         "NUL_INF",
         "CDS_INF",
         "SPL_INF",
+        "PFD",
+        "REG_PRD_INIT",
+        "NCG_PRD_INIT",
     }
 )
 MASTER = [rs for rs in RULESETS.values() if rs.namespace == "svcv4"]

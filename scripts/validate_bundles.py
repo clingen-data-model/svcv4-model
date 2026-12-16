@@ -25,7 +25,8 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
    fields that entry type branches on (``PFD_ENTRY_GATES`` in the registry); the
    ``PFD`` line's family lines are among the families its entry types route to, given
    its gate values (``routed_families``: some families are reached only when a gate
-   says so, ``PFD_ROUTE_CONDITIONS``).
+   says so, ``PFD_ROUTE_CONDITIONS``). A gate with a set of values
+   (``PFD_GATE_VALUES``, e.g. ``spliceImpactPredicted``) holds one of them.
 6. Record shapes: no retired field names (``RETIRED_FIELDS``); a case record's
    ``excludedPhenotypes`` holds features (HPO), and diseases ruled out go in
    ``excludedDiagnoses``; a ``variantCooccurrenceRecord`` holds the one gnomAD row a
@@ -65,6 +66,7 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 from svcv4_model.assessment import (
+    PFD_GATE_VALUES,
     PFD_ROUTE_MAP,
     RULESETS,
     VARIANT_CONSEQUENCE_CORE_FIELDS,
@@ -244,6 +246,11 @@ def check_routing(
             missing = [f for f in VARIANT_CONSEQUENCE_CORE_FIELDS if f not in value]
             if missing:
                 errors.append(f"{at}: variantConsequence lacks core field(s) {missing}")
+            for field, allowed in PFD_GATE_VALUES.items():
+                if field in value and value[field] not in allowed:
+                    errors.append(
+                        f"{at}: {field} is {value[field]!r}; expected one of {list(allowed)}"
+                    )
             for entry in value.get("entryWorkflows", []):
                 if entry not in PFD_ROUTE_MAP:
                     errors.append(

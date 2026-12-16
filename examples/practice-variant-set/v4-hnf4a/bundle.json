@@ -1730,6 +1730,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_175914.5",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001589",

@@ -204,10 +204,13 @@ def test_a_pattern_is_reused_across_distinct_rulesets() -> None:
     nul_er = resolve("svcv4:PRD_MECH_EXON_REL:4.0")
     assert mis_er.method_type == nul_er.method_type == "exon-relevance-assessment"
     assert mis_er.id != nul_er.id
-    # same pattern, different config: missense configures no mechanism type;
-    # the null family configures a "LOF" mechanism-classification type
+    # same pattern, different config: missense configures no mechanism type; the
+    # mechanism step configures "LOF" (NUL/CDS/SPL) and "CONSISTENT_WITH_EFFECT" (REG/NCG)
     assert mis_er.params["mechanism_bands"] == []
-    assert [b["mechanism_type"] for b in nul_er.params["mechanism_bands"]] == ["LOF"]
+    assert [b["mechanism_type"] for b in nul_er.params["mechanism_bands"]] == [
+        "LOF",
+        "CONSISTENT_WITH_EFFECT",
+    ]
 
 
 def test_hierarchy_is_navigable() -> None:
@@ -348,6 +351,7 @@ def test_pfd_routes_by_variant_consequence() -> None:
         ASSESSMENT_TYPES,
         PFD_ENTRY_GATES,
         PFD_ROUTE_MAP,
+        VARIANT_CONSEQUENCE_CORE_FIELDS,
     )
     from svcv4_model.inputs import MolecularConsequence
 
@@ -383,35 +387,44 @@ def test_pfd_routes_by_variant_consequence() -> None:
     for gates in PFD_ENTRY_GATES.values():
         assert set(gates) <= gate_fields
         for when in gates.values():
-            assert when is None or set(when) <= set(gates)
+            assert when is None or set(when) <= set(gates) | set(VARIANT_CONSEQUENCE_CORE_FIELDS)
 
 
 def test_required_gates_follow_their_conditions() -> None:
     from svcv4_model.assessment import required_gates
 
-    assert required_gates("missense", {}) == ["spliceImpactPredicted"]
-    assert required_gates("nonsense", {"nmdPredicted": False}) == ["nmdPredicted"]
-    assert required_gates("nonsense", {"nmdPredicted": True}) == [
+    nuclear = {"mitochondrial": False}
+    assert required_gates("missense", {}) == ["spliceImpactPredicted", "met1Affected"]
+    assert required_gates("nonsense", {**nuclear, "nmdPredicted": False}) == ["nmdPredicted"]
+    assert required_gates("nonsense", {**nuclear, "nmdPredicted": True}) == [
         "nmdPredicted",
         "rescuePredicted",
     ]
-    assert required_gates("exon deletion", {"wholeGene": True}) == ["wholeGene"]
+    # SM 22: no NMD in the mitochondrial genome
+    assert required_gates("nonsense", {"mitochondrial": True}) == []
+    assert required_gates("exon deletion", {"wholeGene": True}) == ["geneType", "wholeGene"]
     assert required_gates("exon deletion", {"wholeGene": False}) == [
+        "geneType",
         "wholeGene",
         "firstCodingExonDeleted",
     ]
     assert required_gates(
-        "exon deletion", {"wholeGene": False, "firstCodingExonDeleted": False}
-    ) == ["wholeGene", "firstCodingExonDeleted", "nmdPredicted"]
+        "exon deletion", {**nuclear, "wholeGene": False, "firstCodingExonDeleted": False}
+    ) == ["geneType", "wholeGene", "firstCodingExonDeleted", "nmdPredicted"]
+    assert required_gates(
+        "exon deletion", {"wholeGene": False, "firstCodingExonDeleted": True}
+    ) == ["geneType", "wholeGene", "firstCodingExonDeleted", "alternativeStart"]
+    assert required_gates("start lost", {}) == ["met1Affected", "alternativeStart"]
     assert required_gates("in-frame indel", {}) == ["framePreserved", "spliceImpactPredicted"]
     assert required_gates("exon duplication", {"wholeGene": False}) == [
+        "geneType",
         "wholeGene",
         "molecularlyTandem",
         "bothBreakpointsInCds",
     ]
     assert required_gates(
-        "exon duplication", {"wholeGene": False, "bothBreakpointsInCds": True}
-    ) == ["wholeGene", "molecularlyTandem", "bothBreakpointsInCds", "nmdPredicted"]
+        "exon duplication", {**nuclear, "wholeGene": False, "bothBreakpointsInCds": True}
+    ) == ["geneType", "wholeGene", "molecularlyTandem", "bothBreakpointsInCds", "nmdPredicted"]
     with pytest.raises(KeyError):
         required_gates("single- or multi-exon deletion", {})
 
@@ -421,4 +434,4 @@ def test_combination_caps_are_not_provisional() -> None:
     for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA", "SPL_PRD_SPA_FXN"):
         assert not resolve(f"svcv4:{code}:4.0").provisional, code
     master = [r for r in RULESETS.values() if r.namespace == MASTER_NAMESPACE]
-    assert sum(r.provisional for r in master) == 95
+    assert sum(r.provisional for r in master) == 89

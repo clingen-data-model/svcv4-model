@@ -39,12 +39,14 @@ from svcv4_model.config import (
     CDS_PRD_PATH_CAPS_V4,
     MIS_INF_V4,
     MIS_PRD_INIT_V4,
+    NCG_PRD_INIT_V4,
     NUL_INF_V4,
     NUL_PRD_INIT_V4,
     NUL_PRD_PATH_CAPS_V4,
     PRD_EXON_REL_V4,
     PRD_MECH_EXON_REL_V4,
     PRD_MECH_V4,
+    REG_PRD_INIT_V4,
     SPL_INF_V4,
 )
 
@@ -535,7 +537,7 @@ _pat(
     "Predictive & Functional Data (PRD)",
     "rollup",
     "points",
-    params=("route_map", "route_conditions", "entry_gates"),
+    params=("route_map", "route_conditions", "entry_gates", "gate_values"),
     data_items=(
         _di(
             "entry_workflows",
@@ -557,13 +559,24 @@ _pat(
                 ("nmd_predicted", "nmdPredicted", "true"),
                 ("non_stop_decay_predicted", "nonStopDecayPredicted", "false"),
                 ("rescue_predicted", "rescuePredicted", "false"),
+                ("alternative_start", "alternativeStart", "none | predicted | functional"),
                 ("whole_gene", "wholeGene", "false"),
                 ("first_coding_exon_deleted", "firstCodingExonDeleted", "false"),
                 ("molecularly_tandem", "molecularlyTandem", "true"),
                 ("both_breakpoints_in_cds", "bothBreakpointsInCds", "true"),
+                ("gene_type", "geneType", "protein-coding"),
                 ("intron_position", "intronPosition", "-2"),
                 ("canonical_dinucleotide", "canonicalDinucleotide", "AG"),
-                ("splice_impact_predicted", "spliceImpactPredicted", "false"),
+                (
+                    "splice_impact_predicted",
+                    "spliceImpactPredicted",
+                    "likely | indeterminate | unlikely",
+                ),
+                ("region_type", "regionType", "promoter | UTR | UTR intron | distal CRE"),
+                ("includes_coding_region", "includesCodingRegion", "false"),
+                ("cre_target_link_established", "creTargetLinkEstablished", "true"),
+                ("gdv_moderate_or_above", "gdvModerateOrAbove", "true"),
+                ("single_gene_only", "singleGeneOnly", "true"),
             )
         ),
     ),
@@ -1047,14 +1060,15 @@ _pat(
         ),
     ),
 )
-_pat("regulatory-variant-assessment", "Regulatory change (REG)", "rollup", "points")
-_pat("noncoding-gene-variant-assessment", "Non-coding gene (NCG)", "rollup", "points")
+_pat("regulatory-variant-assessment", "Regulatory change (REG)", "rollup", "points", -8.0, 10.0)
+_pat("noncoding-gene-variant-assessment", "Non-coding gene (NCG)", "rollup", "points", -8.0, 10.0)
+# Manuscript Table 3 gives REG_PRD -1 to +6; no SM 17 Figure 4 row is negative.
 _pat(
     "regulatory-prediction-assessment",
     "Regulatory prediction roll-up (REG_PRD)",
     "rollup",
     "points",
-    0.0,
+    -1.0,
     6.0,
 )
 _pat(
@@ -1082,7 +1096,7 @@ register_specification(
 # variant-type workflow (the bundle labels below); the route map gives the families
 # that workflow can reach. Where it names two, the workflow's own gates (recorded on
 # `variantConsequence`, listed in PFD_ENTRY_GATES) pick one; missense assesses both
-# MIS and SPL, and an in-frame indel with a predicted splice effect both CDS and SPL,
+# MIS and SPL, and an in-frame indel with a likely splice effect both CDS and SPL,
 # and each keeps one by the selection rule in PFD's description. PFD_ROUTE_CONDITIONS
 # lists the families a workflow reaches only when its gates say so.
 PFD_ROUTE_MAP: dict[str, list[str]] = {
@@ -1097,11 +1111,20 @@ PFD_ROUTE_MAP: dict[str, list[str]] = {
     "exon duplication": ["NUL", "CDS", "SPL"],
     "start lost": ["NUL", "CDS"],
     "stop lost": ["NUL", "CDS"],
+    # SM 17: a promoter, UTR or distal CRE VBC; a UTR intron VBC that is predicted to
+    # affect splicing takes the splice workflows (SM 11, 12) instead.
+    "regulatory": ["REG", "SPL"],
+    # SM 17: a VBC in a non-coding RNA gene; a whole-gene deletion takes the NUL
+    # whole-gene path, and one predicted to affect splicing the splice workflows.
+    "non-coding gene": ["NCG", "NUL", "SPL"],
 }
-#: Fields every `variantConsequence` carries, whatever the entry type.
+#: Fields every `variantConsequence` carries, whatever the entry type. `mitochondrial`
+#: is true for a VBC in the mitochondrial genome: with no introns there, splicing and
+#: NMD do not apply (SM 22).
 VARIANT_CONSEQUENCE_CORE_FIELDS: tuple[str, ...] = (
     "genesAffected",
     "geneType",
+    "mitochondrial",
     "transcript",
     "transcriptStatus",
     "molecularConsequence",
@@ -1112,13 +1135,17 @@ VARIANT_CONSEQUENCE_CORE_FIELDS: tuple[str, ...] = (
 )
 #: The gate fields a `variantConsequence` carries for each entry type: the facts the
 #: pathway pages branch on to pick the family and branch. Each gate maps to the
-#: condition under which it is asked (other gate values), or None when always asked.
+#: condition under which it is asked (values of other gates or core fields), or None
+#: when always asked. `nmdPredicted` is not asked for a mitochondrial VBC (SM 22).
+#: `geneType` is a gate of exon deletion and duplication: in a non-coding RNA gene they
+#: enter as "non-coding gene" instead (SM 13, 14).
+_NUCLEAR = {"mitochondrial": False}
 PFD_ENTRY_GATES: dict[str, dict[str, dict[str, Any] | None]] = {
-    "missense": {"spliceImpactPredicted": None},
-    "nonsense": {"nmdPredicted": None, "rescuePredicted": {"nmdPredicted": True}},
+    "missense": {"spliceImpactPredicted": None, "met1Affected": None},
+    "nonsense": {"nmdPredicted": _NUCLEAR, "rescuePredicted": {"nmdPredicted": True}},
     "frameshift": {
         "framePreserved": None,
-        "nmdPredicted": None,
+        "nmdPredicted": _NUCLEAR,
         "nonStopDecayPredicted": None,
         "rescuePredicted": {"nmdPredicted": True},
     },
@@ -1131,28 +1158,58 @@ PFD_ENTRY_GATES: dict[str, dict[str, dict[str, Any] | None]] = {
     "intronic": {"intronPosition": None, "spliceImpactPredicted": None},
     "synonymous": {"spliceImpactPredicted": None},
     "exon deletion": {
+        "geneType": None,
         "wholeGene": None,
         "firstCodingExonDeleted": {"wholeGene": False},
-        "nmdPredicted": {"firstCodingExonDeleted": False},
-        "rescuePredicted": {"firstCodingExonDeleted": True},
+        "nmdPredicted": {"firstCodingExonDeleted": False, **_NUCLEAR},
+        "alternativeStart": {"firstCodingExonDeleted": True},
     },
     "exon duplication": {
+        "geneType": None,
         "wholeGene": None,
         "molecularlyTandem": {"wholeGene": False},
         "bothBreakpointsInCds": {"wholeGene": False},
-        "nmdPredicted": {"bothBreakpointsInCds": True},
+        "nmdPredicted": {"bothBreakpointsInCds": True, **_NUCLEAR},
     },
-    "start lost": {"met1Affected": None, "rescuePredicted": None},
+    "start lost": {"met1Affected": None, "alternativeStart": None},
     "stop lost": {"nonStopDecayPredicted": None},
+    "regulatory": {
+        "regionType": None,
+        "spliceImpactPredicted": None,
+        "includesCodingRegion": None,
+        "creTargetLinkEstablished": {"regionType": "distal CRE"},
+        "gdvModerateOrAbove": {"regionType": "distal CRE"},
+    },
+    "non-coding gene": {
+        "wholeGene": None,
+        "singleGeneOnly": None,
+        "spliceImpactPredicted": {"wholeGene": False},
+    },
+}
+#: The values a gate may take, where it is not true/false. `spliceImpactPredicted`
+#: follows the splice predictors' three outcomes (SM 11, 12); `alternativeStart` the
+#: three start-lost options of SM 15 (and SM 13's first-coding-exon paths).
+PFD_GATE_VALUES: dict[str, tuple[str, ...]] = {
+    "spliceImpactPredicted": ("likely", "indeterminate", "unlikely"),
+    "alternativeStart": ("none", "predicted", "functional"),
+    "regionType": ("promoter", "UTR", "UTR intron", "distal CRE"),
 }
 
 
 #: Families a workflow reaches only under a condition on its gate values: SM 10 sends an
-#: in-frame indel to SPL when a splice effect is predicted; SM 14 lets the analyst use SPL
-#: codes on the expert path of a duplication with a breakpoint outside the CDS.
+#: in-frame indel to SPL when a splice effect is likely; SM 14 lets the analyst use SPL
+#: codes on the expert path of a duplication with a breakpoint outside the CDS; SM 17
+#: sends a regulatory or non-coding gene VBC to SPL when a splice effect is likely, and
+#: a whole non-coding RNA gene deletion to NUL instead of NCG.
 PFD_ROUTE_CONDITIONS: dict[str, dict[str, dict[str, Any]]] = {
-    "in-frame indel": {"SPL": {"spliceImpactPredicted": True}},
+    "in-frame indel": {"SPL": {"spliceImpactPredicted": "likely"}},
     "exon duplication": {"SPL": {"bothBreakpointsInCds": False}},
+    "regulatory": {"SPL": {"spliceImpactPredicted": "likely"}},
+    "non-coding gene": {
+        "NCG": {"wholeGene": False},
+        "NUL": {"wholeGene": True},
+        "SPL": {"wholeGene": False, "spliceImpactPredicted": "likely"},
+    },
 }
 
 
@@ -1199,18 +1256,27 @@ ruleset(
         "route_map": PFD_ROUTE_MAP,
         "route_conditions": PFD_ROUTE_CONDITIONS,
         "entry_gates": PFD_ENTRY_GATES,
+        "gate_values": PFD_GATE_VALUES,
     },
     description=(
         "Predictive and functional data. The VBC's variantConsequence routes it to one "
         "or more families, each is assessed, and the selected family line supplies "
         "the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher "
-        "total applies; a negative splice total or a tie keeps MIS. An in-frame indel "
-        "with a predicted splice effect is assessed on CDS and SPL by the same rule; a "
+        "total applies; a negative splice total or a tie keeps MIS. A missense VBC that "
+        "changes the start codon is assessed as start lost. An in-frame indel "
+        "with a likely splice effect is assessed on CDS and SPL by the same rule; a "
         "negative splice total or a tie keeps CDS. For a frameshift whose new stop lies "
         "past the native stop, the violet CDS path and the non-stop decay (NUL) or "
         "extension (CDS) path are both assessed and the higher applies; they are never "
         "summed. An exon duplication with a breakpoint outside the CDS has no table: the "
-        "analyst may assign NUL, CDS or SPL codes."
+        "analyst may assign NUL, CDS or SPL codes. A VBC that reaches both coding "
+        "sequence and a promoter or UTR is assessed on its coding workflow and on REG; "
+        "the higher total applies. A whole-gene deletion of a non-coding RNA gene is "
+        "assessed on NUL, and a regulatory or non-coding gene VBC with a likely splice "
+        "effect on SPL instead (SM 17). Exon deletions and duplications in a non-coding "
+        "RNA gene enter as non-coding gene; one that reaches more than one gene falls "
+        "under the CNV standards. In the mitochondrial genome splicing and NMD do not "
+        "apply: SPL is recorded NA and NMD is not asked (SM 22)."
     ),
 )
 # POP
@@ -1969,15 +2035,19 @@ for _c, _d in [
         description=_d,
         paths=_CASE_COUNT_PATHS["SPL_INF"],
     )
-# REG (SM 17): REG = (REG_PRD + REG_FXN -> REG_PRD_FXN) + REG_INF.
-# Not yet in the practice data, so every node below is provisional.
+# REG (SM 17): REG = (REG_PRD + REG_FXN -> REG_PRD_FXN) + REG_INF. The manuscript names
+# REG, REG_PRD, REG_FXN and REG_INF; the held and initial-points nodes are the model's.
+# No practice variant reaches the family yet.
 ruleset(
     "REG",
     "Regulatory change",
     "regulatory-variant-assessment",
     parent="PFD",
-    provisional=True,
-    description="A VBC with a predicted change in gene regulation",
+    description=(
+        "A VBC with a predicted change in gene regulation: in a promoter or UTR, or in a "
+        "distal regulatory element linked by experiment to a gene whose validity for the "
+        "MDE is moderate or stronger"
+    ),
 )
 ruleset(
     "REG_PRD_FXN",
@@ -1992,23 +2062,30 @@ ruleset(
     "Prediction, change in gene regulation",
     "regulatory-prediction-assessment",
     parent="REG_PRD_FXN",
-    provisional=True,
-    description="Initial points scaled by the mechanism and relevance matrix",
+    description=(
+        "Initial points scaled by the mechanism and relevance matrix, where the mechanism "
+        "must be consistent with the predicted direction of effect"
+    ),
 )
 ruleset(
     "REG_PRD_INIT",
     "Initial evidence points, change in gene regulation",
     "initial-points-by-path-assessment",
     parent="REG_PRD",
+    params=REG_PRD_INIT_V4.model_dump(exclude_none=True, exclude_defaults=True),
+    paths={"workflow_path": "regulatoryImpactPrediction.criterion"},
     provisional=True,
-    description="Initial points for the change in gene regulation, from the first row that applies",
+    description=(
+        "Initial points for the change in gene regulation, 0.0 to +6.0, from the first "
+        "row of the promoter or UTR table that applies; a distal regulatory element has "
+        "no table, and an expert adapts those rows (SM 17)"
+    ),
 )
 ruleset(
     "REG_FXN",
     "Functional assessment, change in gene regulation",
     "functional-assay-assessment",
     parent="REG_PRD_FXN",
-    provisional=True,
     description="Functional assays of the VBC's effect (change in gene regulation)",
 )
 ruleset(
@@ -2019,15 +2096,18 @@ ruleset(
     provisional=True,
     description="Informative variants for the same effect, counted by classification",
 )
-# NCG (SM 17): NCG = (NCG_PRD + NCG_FXN -> NCG_PRD_FXN) + NCG_INF.
-# Not yet in the practice data, so every node below is provisional.
+# NCG (SM 17): NCG = (NCG_PRD + NCG_FXN -> NCG_PRD_FXN) + NCG_INF. The manuscript names
+# NCG, NCG_PRD, NCG_FXN and NCG_INF; the held and initial-points nodes are the model's.
+# No practice variant reaches the family yet.
 ruleset(
     "NCG",
     "Non-coding gene",
     "noncoding-gene-variant-assessment",
     parent="PFD",
-    provisional=True,
-    description="A VBC with a predicted impact to a non-coding RNA gene",
+    description=(
+        "A VBC with a predicted impact to a non-coding RNA gene, other than a deletion of "
+        "the whole gene"
+    ),
 )
 ruleset(
     "NCG_PRD_FXN",
@@ -2042,17 +2122,22 @@ ruleset(
     "Prediction, impact to a non-coding RNA gene",
     "noncoding-gene-prediction-assessment",
     parent="NCG_PRD_FXN",
-    provisional=True,
-    description="Initial points scaled by the mechanism and relevance matrix",
+    description=(
+        "Initial points scaled by the mechanism and relevance matrix, where the mechanism "
+        "must be consistent with the predicted direction of effect"
+    ),
 )
 ruleset(
     "NCG_PRD_INIT",
     "Initial evidence points, impact to a non-coding RNA gene",
     "initial-points-by-path-assessment",
     parent="NCG_PRD",
+    params=NCG_PRD_INIT_V4.model_dump(exclude_none=True, exclude_defaults=True),
+    paths={"workflow_path": "criticalRegion.kind"},
     provisional=True,
     description=(
-        "Initial points for the impact to a non-coding RNA gene, from the first row that applies"
+        "Initial points for the impact to a non-coding RNA gene, 0.0 or +2.0, from the "
+        "first row that applies; there is no predictor row (SM 17)"
     ),
 )
 ruleset(
@@ -2060,7 +2145,6 @@ ruleset(
     "Functional assessment, impact to a non-coding RNA gene",
     "functional-assay-assessment",
     parent="NCG_PRD_FXN",
-    provisional=True,
     description="Functional assays of the VBC's effect (impact to a non-coding RNA gene)",
 )
 ruleset(

@@ -172,7 +172,7 @@ The LoF mechanism level behind transcriptRelevance's mechanismClass Suspected an
 
 The annotation behind variantConsequence and proteinConsequencePrediction. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown. VEP gives no NMD call here; the stop codon was placed from the Ensembl CDS.
 
-The SpliceAI deltas behind spliceImpactPredicted false: every delta is 0.024 or less, far under SM 6's 0.2 threshold.
+The SpliceAI deltas behind spliceImpactPredicted unlikely: every delta is 0.024 or less, far under SM 6's 0.2 threshold.
 
 The Pangolin scores, a second predictor agreeing with SpliceAI.
 
