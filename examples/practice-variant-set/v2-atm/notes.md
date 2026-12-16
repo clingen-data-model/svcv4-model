@@ -38,7 +38,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | +4.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | +4.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | +4.0 points | proteinConsequencePrediction, criticalRegion, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | +1.0 points |  |
@@ -209,7 +209,7 @@ The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing on the dono
 
 The transcript facts behind transcriptRelevance: ATM's 29 protein-coding transcripts in Ensembl 116. The 8 full-length ones all hold MANE exon 33 and its donor (numbered 31 to 34 by model); the other 21 are partial models that end before it.
 
-ClinGen's dosage curation of ATM, the source for SPL_PRD_EXON_REL's Established LoF mechanism. ClinGen names the MDE, MONDO:0008840.
+ClinGen's dosage curation of ATM, the source for PRD_MECH_EXON_REL's Established LoF mechanism. ClinGen names the MDE, MONDO:0008840.
 
 The critical region behind SPL_PRD_INIT's +4.0, as the PVS tab gives it. The VCEP document it comes from is a placeholder: the VCEP's ATM specification does not name the region.
 

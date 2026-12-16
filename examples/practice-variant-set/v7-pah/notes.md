@@ -36,8 +36,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | +6.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +4.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | +4.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +4.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +4.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +2.0 points |  |
 | [MIS_INF_PLP_SAME_AA](#l-MIS) | [MIS_INF](#l-MIS) | count_times_points | +2.0 points | informativeVariant |
@@ -46,7 +46,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -85,7 +85,7 @@ MIS_PRD is initial +4.0 (REVEL 0.98, band from 0.932) × exon multiplier 1.0. MI
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.080) and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI (largest delta 0.080) and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -243,7 +243,7 @@ The diagnostic yield behind LOC_PHE. The PVS tab gives the band only, with no st
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap.
+The REVEL score behind MIS_PRD_INIT. The version is a gap.
 
 The transcript facts behind transcriptRelevance: PAH's 13 protein-coding transcripts in Ensembl 116. The 10 that span the VBC all hold it, in the exon matching MANE exon 8 (numbered 2 to 9 by model); the other 3 are partial models that stop short of it.
 
@@ -304,7 +304,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Biallelic DAFT (new).\*\* SM 3 sends AR MDEs to the calculator's biallelic setting: the square root of prevalence × locus heterogeneity ÷ penetrance, times allelic heterogeneity (Whiffin et al. 2017). That gives √(0.0002 × 0.9 ÷ 0.8) × 0.12 = 0.0018, so 1.5 × DAFT is 0.0027. SM 3 Table 2's binned AR value at 1/5,000 and 80% is 0.0158, which matches the formula with both heterogeneities at 1. The daft data item gains an inheritance field; the earlier pages, all monoallelic, have none. Add "monoallelic" to them?
 - POP_FRQ at AC 1 (affects LDLR).\*\* gnomAD v4.1 has one allele (genomes, Admixed American, 1 in 59,992), no FAF and no homozygotes. SM 3 says to score AC 1 as 0.0; the group frequency, 1.67e−5, is also far below 1.5 × DAFT. LDLR compared the group frequency with the DAFT for the same case. This page records both and scores 0.0, which keeps the CLN gate open. POP_HMZ is not run: there are no homozygotes.
 - LOC_PHE for a compound heterozygote.\*\* SM 5 applies the yield points to each variant of a compound heterozygote, so the VBC gets +4.0. The PVS tab gives only the band, so the data item uses diagnosticYieldBand, as NF1 did. SM 5 writes the top band as \>83% in one place and \>82% elsewhere.
-- Exon relevance.\*\* All 10 PAH protein-coding models that span the VBC hold it (exon 8 of 13 in MANE). The 3 that do not are partial models whose 3' ends lie upstream of it. That makes the tier All, so MIS_PRD_EXON_REL is × 1.0 and SM 4 Table 2's 50% reduction does not apply. VEP calls the change stop_gained on one NMD-biotype model (ENST00001071806), which is not used.
+- Exon relevance.\*\* All 10 PAH protein-coding models that span the VBC hold it (exon 8 of 13 in MANE). The 3 that do not are partial models whose 3' ends lie upstream of it. That makes the tier All, so PRD_EXON_REL is × 1.0 and SM 4 Table 2's 50% reduction does not apply. VEP calls the change stop_gained on one NMD-biotype model (ENST00001071806), which is not used.
 - Predictor chosen in advance.\*\* The PVS tab gives REVEL 0.98 and BayesDel 0.58; both are +4.0. The page uses REVEL, as on FBN1 and NF1.
 - ClinGen dosage.\*\* PAH's haploinsufficiency score is 30 (autosomal recessive). Nothing on the tree reads a mechanism class, so the record is cited from the Statement only, as on FBN1. The PVS tab's "LoF is an established mechanism" has no other record behind it.
 - Penetrance qualifier.\*\* 0.80 is entered as Typified by high penetrance (HP:4000158), as for LDLR and NF1.

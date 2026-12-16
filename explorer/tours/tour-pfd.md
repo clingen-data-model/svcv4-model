@@ -66,19 +66,19 @@ comparison stays visible.
 
 ## 4. Leaf lines
 
-On the `MIS` path, [`MIS_PRD_INIT_INSILICO`](codes/MIS_PRD_INIT_INSILICO.md)
+On the `MIS` path, [`MIS_PRD_INIT`](codes/MIS_PRD_INIT.md)
 takes its points from one missense predictor chosen in advance. Its data item
 gives the predictor, REVEL, and its score, 0.841.
 
 {{ window: example-fbn1 #/classification/svcv4.classification:PVS-EXAMPLE-FBN1/hasEvidenceLines/1/hasEvidenceItems/1/hasEvidenceItems/0/hasEvidenceItems/0/hasEvidenceItems/0 }}
 
-[`MIS_PRD_EXON_REL`](codes/MIS_PRD_EXON_REL.md) applies a multiplier of 1.0.
+[`PRD_EXON_REL`](codes/PRD_EXON_REL.md) applies a multiplier of 1.0.
 [`MIS_FXN`](codes/MIS_FXN.md) and [`MIS_INF`](codes/MIS_INF.md) are `ND`.
 
 ### A line that does not apply
 
 On the `SPL` path, [`SPL_PRD_INIT`](codes/SPL_PRD_INIT.md) scores −1.0.
-[`SPL_PRD_EXON_REL`](codes/SPL_PRD_EXON_REL.md) has no score and an
+[`PRD_MECH_EXON_REL`](codes/PRD_MECH_EXON_REL.md) has no score and an
 `evidenceOutcome` coded `NA`: not applicable. `NA` is not the same as `ND`.
 `ND` means no evidence was found for the code; `NA` means the code does not
 apply to this variant. The variant page's note gives the reason here:

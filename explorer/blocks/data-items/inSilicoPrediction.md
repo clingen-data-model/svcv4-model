@@ -15,10 +15,10 @@ weight than earlier versions did.
 
 The curator records the score; the rule reads it against the chosen tool's
 bands to give the initial predictive result. It is read by
-`MIS_PRD_INIT_INSILICO`, and by `CDS_PRD_INIT` on the in-frame indel path,
+`MIS_PRD_INIT`, and by `CDS_PRD_INIT` on the in-frame indel path,
 which uses an in-frame indel predictor. The initial result is
-then adjusted by the exon-relevance code of the family (`MIS_PRD_EXON_REL`,
-`CDS_PRD_EXON_REL`), which reads `transcriptRelevance`, so a strong prediction
+then adjusted by the exon-relevance code of the family (`PRD_EXON_REL`,
+`PRD_MECH_EXON_REL`), which reads `transcriptRelevance`, so a strong prediction
 in an exon that is not relevant to the disease counts for less.
 
 Scores are read from the predictor's published scores or by running the tool,

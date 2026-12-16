@@ -5,9 +5,9 @@ from svcv4_model.explorer.tree import Nodes, load_nodes
 
 def test_counts():
     n = load_nodes()
-    assert len(n.all_codes()) == 135
+    assert len(n.all_codes()) == 132
     assert len([c for c in n.all_codes() if n.is_cell(c)]) == 76
-    assert len(n.page_codes()) == 59
+    assert len(n.page_codes()) == 56
     assert "PFD_ROUTER" not in n.all_codes()  # folded into PFD
 
 
@@ -51,12 +51,12 @@ def _nodes(**fields) -> Nodes:
 
 def test_short_description_is_the_first_sentence():
     n = load_nodes()
-    s = n.short_description("MIS_PRD_INIT_INSILICO")
+    s = n.short_description("MIS_PRD_INIT")
     assert s.startswith("Missense in-silico predictor")
     assert not re.search(r"speciali", s, re.I)
     assert not s.endswith("…")
     # the later sentences do mention specialisation
-    assert re.search(r"speciali", n.node("MIS_PRD_INIT_INSILICO")["description"], re.I)
+    assert re.search(r"speciali", n.node("MIS_PRD_INIT")["description"], re.I)
 
 
 def test_short_description_for_every_code():

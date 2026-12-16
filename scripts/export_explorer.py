@@ -44,7 +44,7 @@ TREE_PATH = REPO_ROOT / "docs" / "_generated" / "explorer-tree.json"
 
 #: Version of the tree JSON contract that the map widget reads. Bump the minor
 #: version for added fields, the major version for renamed or removed ones.
-TREE_FORMAT = "0.2.0"
+TREE_FORMAT = "0.3.0"
 
 
 def _node(rs: Ruleset, depth: int, seen: set[str]) -> dict[str, Any]:
@@ -57,6 +57,7 @@ def _node(rs: Ruleset, depth: int, seen: set[str]) -> dict[str, Any]:
         "code": rs.code,
         "id": rs.id,
         "parent": resolve(rs.parent).code if rs.parent else None,
+        "usedUnder": [resolve(u).code for u in rs.used_under],
         "depth": depth,
         "label": rs.label,
         "description": rs.description,

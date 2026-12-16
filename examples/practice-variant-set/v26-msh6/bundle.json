@@ -1307,11 +1307,11 @@
                       "hasEvidenceItems": [
                         {
                           "type": "EvidenceLine",
-                          "name": "MIS_PRD_INIT_INSILICO(-1.0)",
+                          "name": "MIS_PRD_INIT(-1.0)",
                           "specifiedBy": {
                             "type": "Method",
-                            "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
-                            "name": "MIS_PRD_INIT_INSILICO",
+                            "id": "svcv4:MIS_PRD_INIT:4.0",
+                            "name": "MIS_PRD_INIT",
                             "description": "Initial Evidence Points from In Silico Prediction (missense)",
                             "methodType": "table_range_lookup"
                           },
@@ -1336,14 +1336,15 @@
                           "type": "EvidenceLine",
                           "specifiedBy": {
                             "type": "Method",
-                            "id": "svcv4:MIS_PRD_EXON_REL:4.0",
-                            "name": "MIS_PRD_EXON_REL",
-                            "description": "Molecular Mechanism and Exon Relevance, missense",
+                            "id": "svcv4:PRD_EXON_REL:4.0",
+                            "name": "PRD_EXON_REL",
+                            "description": "Exon relevance",
                             "methodType": "category_multiplier"
                           },
                           "evidenceOutcome": {
                             "type": "MappableConcept",
                             "name": "not applicable",
+                            "description": "The initial points are not positive, and this step scales positive points only.",
                             "primaryCoding": {
                               "system": "SVCv4",
                               "code": "NA"
@@ -1509,14 +1510,15 @@
                               "type": "EvidenceLine",
                               "specifiedBy": {
                                 "type": "Method",
-                                "id": "svcv4:SPL_PRD_EXON_REL:4.0",
-                                "name": "SPL_PRD_EXON_REL",
-                                "description": "Molecular Mechanism and Exon Relevance, splice",
+                                "id": "svcv4:PRD_MECH_EXON_REL:4.0",
+                                "name": "PRD_MECH_EXON_REL",
+                                "description": "Molecular mechanism and exon relevance",
                                 "methodType": "category_multiplier"
                               },
                               "evidenceOutcome": {
                                 "type": "MappableConcept",
                                 "name": "not applicable",
+                                "description": "The initial points are not positive, and this step scales positive points only.",
                                 "primaryCoding": {
                                   "system": "SVCv4",
                                   "code": "NA"

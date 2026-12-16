@@ -178,8 +178,8 @@ B/LB informative variant at the codon.
 scores a VBC that damages a non-coding RNA gene. Both follow the pattern of the coding families:
 
 ```
-REG = (REG_PRD + REG_FXN → REG_PRD_FXN) + REG_INF      REG_PRD = REG_PRD_INIT × REG_PRD_EXON_REL
-NCG = (NCG_PRD + NCG_FXN → NCG_PRD_FXN) + NCG_INF      NCG_PRD = NCG_PRD_INIT × NCG_PRD_EXON_REL
+REG = (REG_PRD + REG_FXN → REG_PRD_FXN) + REG_INF      REG_PRD = REG_PRD_INIT × PRD_MECH_EXON_REL
+NCG = (NCG_PRD + NCG_FXN → NCG_PRD_FXN) + NCG_INF      NCG_PRD = NCG_PRD_INIT × PRD_MECH_EXON_REL
 ```
 
 | Step | `REG` | `NCG` |

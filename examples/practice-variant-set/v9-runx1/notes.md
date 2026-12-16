@@ -38,7 +38,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [CDS_PRD_FXN](#l-CDS) | [CDS](#l-CDS) | sum_with_cap | +4.0 points |  |
 | [CDS_PRD](#l-CDS) | [CDS_PRD_FXN](#l-CDS) | product | +4.0 points |  |
 | [CDS_PRD_INIT](#l-CDS) | [CDS_PRD](#l-CDS) | value_by_path | +4.0 points | proteinConsequencePrediction, criticalRegion |
-| [CDS_PRD_EXON_REL](#l-CDS) | [CDS_PRD](#l-CDS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-CDS) | [CDS_PRD](#l-CDS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [CDS_FXN](#l-CDS) | [CDS_PRD_FXN](#l-CDS) | classify_and_combine | no data |  |
 | [CDS_INF](#l-CDS) | [CDS](#l-CDS) | sum_with_cap | no data | informativeVariant ×2 |
 
@@ -212,7 +212,7 @@ The Pangolin scores, a second predictor agreeing with SpliceAI.
 
 The transcript facts behind transcriptRelevance: RUNX1's 13 protein-coding transcripts in Ensembl 116. Six hold the VBC, in the exon matching MANE exon 9 (numbered 5 to 9 by model), among them RUNX1b. The other seven end before it: three RUNX1a-like models with another last exon, and four short partial models.
 
-ClinGen's dosage curation of RUNX1, the source for CDS_PRD_EXON_REL's Established LoF mechanism. ClinGen names MONDO:0100083, the RUNX1-specific child of the MDE's term, so the record has no condition. Triplosensitivity (score 0) is not used here and is left out.
+ClinGen's dosage curation of RUNX1, the source for PRD_MECH_EXON_REL's Established LoF mechanism. ClinGen names MONDO:0100083, the RUNX1-specific child of the MDE's term, so the record has no condition. Triplosensitivity (score 0) is not used here and is left out.
 
 The critical region behind CDS_PRD_INIT's +4.0: the VWRPY motif, with the papers that show its role. The open questions weigh how strongly they tie it to the MDE.
 

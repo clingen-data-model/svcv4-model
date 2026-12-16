@@ -35,8 +35,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | -4.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | -4.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | 0.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | 0.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | 0.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | -4.0 points | functionalAssayResult |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
@@ -44,7 +44,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | not applicable |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -79,11 +79,11 @@ variantConsequence routes the missense change to both MIS and SPL. Both are scor
 
 ### MIS: A missense VBC {#l-MIS}
 
-MIS_PRD_INIT is 0.0 (REVEL 0.40, band 0.291 to 0.644). Exon relevance is skipped for a score of 0 or below, so MIS_PRD_EXON_REL is NA. MIS_FXN is −4.0: the variant scores −3.662 in the MSH2 deep mutational scan, in the normal range, which the Scott calibration gives an OddsPath of 0.043. The assay measures loss of mismatch repair, the MDE's mechanism, at the amino acid level. MIS_PRD plus MIS_FXN is −4.0, inside the −8.0 to +6.0 cap. MIS_INF is ND: codon 210's other missense changes are one-star LB or VUS. −4.0, the PFD score.
+MIS_PRD_INIT is 0.0 (REVEL 0.40, band 0.291 to 0.644). Exon relevance is skipped for a score of 0 or below, so PRD_EXON_REL is NA. MIS_FXN is −4.0: the variant scores −3.662 in the MSH2 deep mutational scan, in the normal range, which the Scott calibration gives an OddsPath of 0.043. The assay measures loss of mismatch repair, the MDE's mechanism, at the amino acid level. MIS_PRD plus MIS_FXN is −4.0, inside the −8.0 to +6.0 cap. MIS_INF is ND: codon 210's other missense changes are one-star LB or VUS. −4.0, the PFD score.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-The variant is 15 nt from the end of exon 3. SpliceAI (largest delta 0.037) and Pangolin (0.028) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA and SPL_INF are ND. SPL_FXN is NA: the MAVE expresses MSH2 from cDNA and cannot show a splice effect. −1.0, not kept.
+The variant is 15 nt from the end of exon 3. SpliceAI (largest delta 0.037) and Pangolin (0.028) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA and SPL_INF are ND. SPL_FXN is NA: the MAVE expresses MSH2 from cDNA and cannot show a splice effect. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -181,7 +181,7 @@ The DAFT calculator inputs, a gene–disease record every MSH2 Lynch syndrome cl
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap.
+The REVEL score behind MIS_PRD_INIT. The version is a gap.
 
 The VBC's score in the MSH2 deep mutational scan (Jia et al. 2021, PMID 33357406), from MaveDB. It is the measurement behind MIS_FXN; the calibration that turns it into points is a separate record.
 

@@ -1271,6 +1271,26 @@
                               }
                             }
                           ]
+                        },
+                        {
+                          "type": "EvidenceLine",
+                          "specifiedBy": {
+                            "type": "Method",
+                            "id": "svcv4:PRD_MECH_EXON_REL:4.0",
+                            "name": "PRD_MECH_EXON_REL",
+                            "description": "Molecular mechanism and exon relevance",
+                            "methodType": "category_multiplier"
+                          },
+                          "evidenceOutcome": {
+                            "type": "MappableConcept",
+                            "name": "not applicable",
+                            "description": "This path, an in-frame indel in a simple sequence repeat, has no mechanism and exon relevance step.",
+                            "primaryCoding": {
+                              "system": "SVCv4",
+                              "code": "NA"
+                            }
+                          },
+                          "directionOfEvidenceProvided": "neutral"
                         }
                       ]
                     },

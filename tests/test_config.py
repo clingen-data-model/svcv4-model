@@ -6,9 +6,9 @@ import pytest
 
 from svcv4_model.assessment import RULESETS
 from svcv4_model.config import (
-    EXON_REL_LOF_V4,
-    MIS_PRD_EXON_REL_V4,
-    MIS_PRD_INIT_INSILICO_V4,
+    MIS_PRD_INIT_V4,
+    PRD_EXON_REL_V4,
+    PRD_MECH_EXON_REL_V4,
     ExonRelevanceConfig,
     InsilicoPredictorConfig,
     MechanismBand,
@@ -25,8 +25,8 @@ from svcv4_model.config import (
     mechanism_band,
 )
 
-BASELINE_ID = "svcv4:MIS_PRD_INIT_INSILICO:4.0"
-MYH7_ID = "vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0"
+BASELINE_ID = "svcv4:MIS_PRD_INIT:4.0"
+MYH7_ID = "vcep-cm-svcv4:MIS_PRD_INIT:1.0"
 
 
 class TestScoreBand:
@@ -62,7 +62,7 @@ class TestLadder:
 
 class TestBaselineConfig:
     def test_tool_counts(self):
-        cfg = MIS_PRD_INIT_INSILICO_V4
+        cfg = MIS_PRD_INIT_V4
         # 4 tools reach -3.0 (8 bands), 3 reach -4.0 (9 bands); OTHER_CALIBRATED has none
         assert len(cfg.selectable_tools) == 8
         assert set(cfg.per_tool_bands) == {
@@ -102,10 +102,10 @@ class TestBaselineConfig:
         ],
     )
     def test_points_for(self, tool, score, expected):
-        assert MIS_PRD_INIT_INSILICO_V4.points_for(tool, score) == expected
+        assert MIS_PRD_INIT_V4.points_for(tool, score) == expected
 
     def test_every_tool_covers_the_real_line(self):
-        cfg = MIS_PRD_INIT_INSILICO_V4
+        cfg = MIS_PRD_INIT_V4
         for tool in cfg.per_tool_bands:
             lo, hi = cfg.domain(tool)
             assert lo is None and hi is None, f"{tool} should span -inf..+inf"
@@ -114,35 +114,35 @@ class TestBaselineConfig:
 
     def test_bands_are_contiguous(self):
         # constructing already validated coverage; assert no gaps explicitly too
-        for tool, bands in MIS_PRD_INIT_INSILICO_V4.per_tool_bands.items():
+        for tool, bands in MIS_PRD_INIT_V4.per_tool_bands.items():
             ordered = sorted(bands, key=lambda b: float("-inf") if b.min is None else b.min)
             for lower, upper in zip(ordered, ordered[1:], strict=False):
                 assert lower.max == upper.min, f"{tool} gap/overlap"
                 assert lower.max_incl != upper.min_incl, f"{tool} boundary not clean"
 
     def test_round_trips_through_params(self):
-        dumped = MIS_PRD_INIT_INSILICO_V4.model_dump(exclude_none=True)
-        assert insilico_config(dumped) == MIS_PRD_INIT_INSILICO_V4
+        dumped = MIS_PRD_INIT_V4.model_dump(exclude_none=True)
+        assert insilico_config(dumped) == MIS_PRD_INIT_V4
 
 
 class TestInsilicoApi:
     def test_tools_returns_selectable_menu(self):
-        tools = MIS_PRD_INIT_INSILICO_V4.tools()
+        tools = MIS_PRD_INIT_V4.tools()
         assert "REVEL" in tools and "OTHER_CALIBRATED" in tools
-        assert tools == MIS_PRD_INIT_INSILICO_V4.selectable_tools
-        assert tools is not MIS_PRD_INIT_INSILICO_V4.selectable_tools  # a copy
+        assert tools == MIS_PRD_INIT_V4.selectable_tools
+        assert tools is not MIS_PRD_INIT_V4.selectable_tools  # a copy
 
     def test_evaluate_returns_points(self):
-        assert MIS_PRD_INIT_INSILICO_V4.evaluate("REVEL", 0.86) == 2.0
+        assert MIS_PRD_INIT_V4.evaluate("REVEL", 0.86) == 2.0
 
     def test_unknown_tool_raises(self):
         with pytest.raises(UnknownTool, match="unknown tool"):
-            MIS_PRD_INIT_INSILICO_V4.evaluate("SIFT", 0.5)
+            MIS_PRD_INIT_V4.evaluate("SIFT", 0.5)
 
     def test_tool_without_bands_raises(self):
         # OTHER_CALIBRATED is selectable but has no baseline bands
         with pytest.raises(UnknownTool, match="no configured bands"):
-            MIS_PRD_INIT_INSILICO_V4.evaluate("OTHER_CALIBRATED", 0.5)
+            MIS_PRD_INIT_V4.evaluate("OTHER_CALIBRATED", 0.5)
 
     def test_score_out_of_range_raises(self):
         # a bounded tool: only covers [0.0, 1.0)
@@ -191,7 +191,7 @@ class TestRegistryWiring:
     def test_baseline_ruleset_carries_config(self):
         r = RULESETS[BASELINE_ID]
         cfg = insilico_config(r.params)
-        assert cfg == MIS_PRD_INIT_INSILICO_V4
+        assert cfg == MIS_PRD_INIT_V4
         assert r.description and "SM 6" in r.description
 
     def test_specialisation_overrides_baseline(self):
@@ -212,16 +212,16 @@ def test_invalid_config_rejects_unknown_field():
 
 
 EXON_REL_IDS = [
-    "svcv4:MIS_PRD_EXON_REL:4.0",
-    "svcv4:NUL_PRD_EXON_REL:4.0",
-    "svcv4:CDS_PRD_EXON_REL:4.0",
-    "svcv4:SPL_PRD_EXON_REL:4.0",
+    "svcv4:PRD_EXON_REL:4.0",
+    "svcv4:PRD_MECH_EXON_REL:4.0",
+    "svcv4:PRD_MECH_EXON_REL:4.0",
+    "svcv4:PRD_MECH_EXON_REL:4.0",
 ]
 
 
 class TestExonRelevanceConfig:
     def test_baseline_matrix(self):
-        cfg = MIS_PRD_EXON_REL_V4
+        cfg = PRD_EXON_REL_V4
         assert [(t.tier, t.multiplier) for t in cfg.tier_multipliers] == [
             ("All", 1.0),
             ("Most", 0.5),
@@ -235,15 +235,15 @@ class TestExonRelevanceConfig:
         [("All", 1.0), ("Most", 0.5), ("Few", 0.0), ("all", 1.0), ("FEW", 0.0)],
     )
     def test_multiplier_for(self, tier, expected):
-        assert MIS_PRD_EXON_REL_V4.multiplier_for(tier) == expected
+        assert PRD_EXON_REL_V4.multiplier_for(tier) == expected
 
     def test_unknown_tier_raises(self):
         with pytest.raises(UnknownTier, match="unknown relevance tier"):
-            MIS_PRD_EXON_REL_V4.multiplier_for("Some")
+            PRD_EXON_REL_V4.multiplier_for("Some")
 
     def test_round_trips_through_params(self):
-        dumped = MIS_PRD_EXON_REL_V4.model_dump()
-        assert exon_relevance_config(dumped) == MIS_PRD_EXON_REL_V4
+        dumped = PRD_EXON_REL_V4.model_dump()
+        assert exon_relevance_config(dumped) == PRD_EXON_REL_V4
 
     def test_all_exon_rel_rulesets_carry_the_matrix(self):
         for rid in EXON_REL_IDS:
@@ -253,7 +253,7 @@ class TestExonRelevanceConfig:
 
     def test_mechanism_by_family(self):
         # missense has no mechanism; null / in-frame / splice configure "LOF"
-        mis = exon_relevance_config(RULESETS["svcv4:MIS_PRD_EXON_REL:4.0"].params)
+        mis = exon_relevance_config(RULESETS["svcv4:PRD_EXON_REL:4.0"].params)
         assert mis.has_mechanism is False
         for rid in EXON_REL_IDS[1:]:
             cfg = exon_relevance_config(RULESETS[rid].params)
@@ -271,7 +271,7 @@ class TestExonRelevanceConfig:
             }
         )
         assert spec.multiplier_for("Most") == 0.75
-        assert MIS_PRD_EXON_REL_V4.multiplier_for("Most") == 0.5
+        assert PRD_EXON_REL_V4.multiplier_for("Most") == 0.5
 
     def test_weight_must_be_0_to_1(self):
         with pytest.raises(ValueError):
@@ -279,20 +279,22 @@ class TestExonRelevanceConfig:
 
     def test_introspection_lists(self):
         # each subcode reports valid tiers, mech types, and classes per type
-        assert MIS_PRD_EXON_REL_V4.tiers() == ["All", "Most", "Few"]
-        assert MIS_PRD_EXON_REL_V4.mechanism_types() == []
-        assert EXON_REL_LOF_V4.mechanism_types() == ["LOF"]
-        assert EXON_REL_LOF_V4.classifications("LOF") == [
+        assert PRD_EXON_REL_V4.tiers() == ["All", "Most", "Few"]
+        assert PRD_EXON_REL_V4.mechanism_types() == []
+        assert PRD_MECH_EXON_REL_V4.mechanism_types() == ["LOF"]
+        assert PRD_MECH_EXON_REL_V4.classifications("LOF") == [
             "Established",
             "Likely",
             "Suspected",
             "Uncertain or Not LOF",
         ]
-        assert EXON_REL_LOF_V4.classifications("lof") == EXON_REL_LOF_V4.classifications("LOF")
+        assert PRD_MECH_EXON_REL_V4.classifications("lof") == PRD_MECH_EXON_REL_V4.classifications(
+            "LOF"
+        )
 
     def test_classifications_unknown_type_raises(self):
         with pytest.raises(UnknownMechanism, match="mechanism type"):
-            EXON_REL_LOF_V4.classifications("GOF")
+            PRD_MECH_EXON_REL_V4.classifications("GOF")
 
     def test_subcode_introspection_from_registry(self):
         for rid in EXON_REL_IDS[1:]:  # NUL / CDS / SPL
@@ -312,10 +314,10 @@ class TestReusableMechanismBand:
         # define once, pass into several exon-relevance configs
         lof = mechanism_band("LOF", ("Established", 1.0), ("Suspected", 0.25))
         nul = ExonRelevanceConfig(
-            tier_multipliers=MIS_PRD_EXON_REL_V4.tier_multipliers, mechanism_bands=[lof]
+            tier_multipliers=PRD_EXON_REL_V4.tier_multipliers, mechanism_bands=[lof]
         )
         cds = ExonRelevanceConfig(
-            tier_multipliers=MIS_PRD_EXON_REL_V4.tier_multipliers, mechanism_bands=[lof]
+            tier_multipliers=PRD_EXON_REL_V4.tier_multipliers, mechanism_bands=[lof]
         )
         assert nul.evaluate(2.0, "All", "LOF", "Suspected") == 0.25
         assert cds.evaluate(2.0, "All", "LOF", "Suspected") == 0.25
@@ -323,7 +325,7 @@ class TestReusableMechanismBand:
     def test_a_family_may_pass_a_different_band(self):
         strict = mechanism_band("LOF", ("Established", 1.0), ("Suspected", 0.0))
         cfg = ExonRelevanceConfig(
-            tier_multipliers=MIS_PRD_EXON_REL_V4.tier_multipliers, mechanism_bands=[strict]
+            tier_multipliers=PRD_EXON_REL_V4.tier_multipliers, mechanism_bands=[strict]
         )
         # same type, re-weighted for this variant-impact family
         assert cfg.evaluate(2.0, "All", "LOF", "Suspected") == 0.0
@@ -333,13 +335,13 @@ class TestExonRelevanceApi:
     """evaluate(initial_points, tier, mechanism_type, mechanism_class)."""
 
     def test_no_mechanism_returns_tier_fraction(self):
-        cfg = MIS_PRD_EXON_REL_V4  # only_positive True, no mechanism
+        cfg = PRD_EXON_REL_V4  # only_positive True, no mechanism
         assert cfg.evaluate(2.0, "All") == 1.0
         assert cfg.evaluate(2.0, "Most") == 0.5
         assert cfg.evaluate(2.0, "Few") == 0.0
 
     def test_only_positive_shortcircuits_nonpositive(self):
-        cfg = MIS_PRD_EXON_REL_V4  # only_positive True
+        cfg = PRD_EXON_REL_V4  # only_positive True
         # non-positive initial points → 1.0 regardless of tier (tier optional)
         assert cfg.evaluate(0.0) == 1.0
         assert cfg.evaluate(-3.0) == 1.0
@@ -347,19 +349,21 @@ class TestExonRelevanceApi:
 
     def test_only_positive_false_applies_to_all(self):
         cfg = ExonRelevanceConfig(
-            tier_multipliers=MIS_PRD_EXON_REL_V4.tier_multipliers, only_positive=False
+            tier_multipliers=PRD_EXON_REL_V4.tier_multipliers, only_positive=False
         )
         assert cfg.evaluate(-3.0, "Few") == 0.0  # applied even though non-positive
 
     def test_tier_required_when_computing(self):
         cfg = ExonRelevanceConfig(
-            tier_multipliers=MIS_PRD_EXON_REL_V4.tier_multipliers, only_positive=False
+            tier_multipliers=PRD_EXON_REL_V4.tier_multipliers, only_positive=False
         )
         with pytest.raises(MissingInput, match="tier is required"):
             cfg.evaluate(2.0)
 
     def test_mechanism_multiplies_tier_and_weight(self):
-        cfg = EXON_REL_LOF_V4  # LOF: Established=1.0, Likely=0.5, Suspected=0.25, Uncertain=0.0
+        cfg = (
+            PRD_MECH_EXON_REL_V4  # LOF: Established=1.0, Likely=0.5, Suspected=0.25, Uncertain=0.0
+        )
         # tier Most (0.5) × LOF Established (1.0) = 0.5
         assert cfg.evaluate(2.0, "Most", "LOF", "Established") == 0.5
         # tier All (1.0) × LOF Suspected (0.25) = 0.25
@@ -369,21 +373,21 @@ class TestExonRelevanceApi:
 
     def test_mechanism_required_when_configured(self):
         with pytest.raises(MissingInput, match="mechanism"):
-            EXON_REL_LOF_V4.evaluate(2.0, "All")
+            PRD_MECH_EXON_REL_V4.evaluate(2.0, "All")
 
     def test_unknown_mechanism_type_and_class(self):
         with pytest.raises(UnknownMechanism, match="mechanism type"):
-            EXON_REL_LOF_V4.evaluate(2.0, "All", "GOF", "Established")
+            PRD_MECH_EXON_REL_V4.evaluate(2.0, "All", "GOF", "Established")
         with pytest.raises(UnknownMechanism, match="classification"):
-            EXON_REL_LOF_V4.evaluate(2.0, "All", "LOF", "Maybe")
+            PRD_MECH_EXON_REL_V4.evaluate(2.0, "All", "LOF", "Maybe")
 
     def test_only_positive_still_wins_with_mechanism(self):
         # non-positive short-circuits before mechanism args are needed
-        assert EXON_REL_LOF_V4.evaluate(-1.0) == 1.0
+        assert PRD_MECH_EXON_REL_V4.evaluate(-1.0) == 1.0
 
     def test_multiple_mechanism_types(self):
         cfg = ExonRelevanceConfig(
-            tier_multipliers=MIS_PRD_EXON_REL_V4.tier_multipliers,
+            tier_multipliers=PRD_EXON_REL_V4.tier_multipliers,
             mechanism_bands=[
                 MechanismBand(
                     mechanism_type="LOF",

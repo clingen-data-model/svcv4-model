@@ -38,8 +38,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | +4.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +4.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | +4.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +4.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +4.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
@@ -47,7 +47,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -86,7 +86,7 @@ REVEL 0.977 is in the top band: MIS_PRD_INIT +4.0. The VBC's exon is in every fu
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI's largest delta is 0.039, under SM 6's 0.1 threshold for an unlikely splice change: the lower violet path, SPL_PRD_INIT −1.0. Exon relevance is skipped for a negative score, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI's largest delta is 0.039, under SM 6's 0.1 threshold for an unlikely splice change: the lower violet path, SPL_PRD_INIT −1.0. Exon relevance is skipped for a negative score, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -191,7 +191,7 @@ The diagnostic yield behind LOC_PHE: the share of epileptic encephalopathy that 
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap. The VCEP's record gives the same score.
+The REVEL score behind MIS_PRD_INIT. The version is a gap. The VCEP's record gives the same score.
 
 The transcript facts behind transcriptRelevance: SCN2A's 11 protein-coding transcripts in Ensembl 116. The 9 that span the VBC all hold it, in the exon matching MANE exon 9 (numbered 9 or 10 by model); the other 2 are partial models that end before it.
 
@@ -226,7 +226,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_DNV_CONS_UNCONF_HIGH +3.0 (SM 4 Table 3, the \>50% row), CLN_AFF_MONO_CONS_EXCL +0.5 for the same proband (SM 4 Table 1; SM 4 allows both), MIS_PRD_INIT_INSILICO +4.0 (SM 6 Figure 2), SPL_PRD_INIT −1.0 (SM 6 violet path) and LOC_PHE 0.0 (SM 5).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_DNV_CONS_UNCONF_HIGH +3.0 (SM 4 Table 3, the \>50% row), CLN_AFF_MONO_CONS_EXCL +0.5 for the same proband (SM 4 Table 1; SM 4 allows both), MIS_PRD_INIT +4.0 (SM 6 Figure 2), SPL_PRD_INIT −1.0 (SM 6 violet path) and LOC_PHE 0.0 (SM 5).
 - The rate of de novo (new).\*\* SM 4 Table 3 needs the share of cases of the MDE that are de novo; the PVS tab does not give it. Zeng et al. 2022, the cohort the case comes from, has 60 of 72 children de novo (83%), so the page uses the \>50% row: +3.0. The rate goes on a new gene–disease record, deNovoRateRecord, and the band on the data item as deNovoRateBand. Other readings: Berecki et al. 2022's 42% (179 people with recurrent variants, biased toward inherited benign familial ones) gives the 10% to 49% row, +2.0, total +6.5 (still Likely pathogenic); "unknown" gives 0.0, total +4.5 (VUS-High). Should the rate be for the lumped MDE as a whole, or for the proband's phenotype (early infantile DEE, where nearly all variants are de novo)? Is one cohort of 72 robust enough?
 - The PVS tab's 1% is not a de novo rate.\*\* "SCN2A pathogenic variants contribute to about 1% of epileptic encephalopathies" is locus heterogeneity: the share of the phenotype that SCN2A explains. Read as a de novo rate it would give the ≤9% row, 0.0, and a total of +4.5 (VUS-High). The page uses it as LOC_PHE's diagnostic yield instead.
 - LOC_PHE 0.0 or ND (affects ACTC1).\*\* As on ACTC1, the PVS tab's share of the phenotype explained by the gene is taken as the diagnostic yield: about 1%, the \<33% band, 0.0. SM 5 also allows ND where there are no yield data. The total is the same either way. The proband's EIDEE is a narrower phenotype than epileptic encephalopathy as a whole, so its yield would be higher, but no figure is given.

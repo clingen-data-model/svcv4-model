@@ -67,7 +67,7 @@
   "description": "A specific registered ruleset \u2014 one node of a pathway. Its id is never reused.",
   "properties": {
     "code": {
-      "description": "The SVCv4 code this node produces, e.g. `MIS_PRD_EXON_REL`.",
+      "description": "The SVCv4 code this node produces, e.g. `PRD_EXON_REL`.",
       "title": "Code",
       "type": "string"
     },
@@ -143,6 +143,14 @@
       "description": "True when this node's CODE is a provisional SVCv4 code/subcode (a deeper method-level subcode, or a cell beneath a leaf code).",
       "title": "Provisional",
       "type": "boolean"
+    },
+    "used_under": {
+      "description": "For a shared step, the ruleset ids of the lines it sits under in a bundle (e.g. each family's `_PRD`). Its `parent` is where it is registered.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Used Under",
+      "type": "array"
     },
     "version": {
       "default": "4.0",

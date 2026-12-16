@@ -58,7 +58,7 @@ def test_no_bundles_writes_code_pages_only(repo):
     written = _rel(build_all(repo, docs), docs)
     codes = {p for p in written if p.startswith("explore/codes/")}
     assert "explore/codes/index.md" in codes
-    assert len(codes - {"explore/codes/index.md"}) == 59
+    assert len(codes - {"explore/codes/index.md"}) == 56
     assert "explore/blocks/index.md" in written
     assert not any(p.startswith("examples/") for p in written)
     assert not (docs / "examples").exists()

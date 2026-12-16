@@ -37,8 +37,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | +8.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +6.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | +2.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +2.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +2.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | +4.0 points | functionalAssayResult ×3 |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +2.0 points |  |
 | [MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE](#l-MIS) | [MIS_INF](#l-MIS) | count_times_points | +2.0 points | informativeVariant |
@@ -47,7 +47,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -86,7 +86,7 @@ BayesDel 0.32 is in the band from 0.270: MIS_PRD_INIT +2.0, × 1.0 for exon rele
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.031) and Pangolin (−0.050) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI (largest delta 0.031) and Pangolin (−0.050) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -208,7 +208,7 @@ The DAFT calculator inputs, a gene–disease record every TP53 classification ca
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The BayesDel score behind MIS_PRD_INIT_INSILICO, the page's first predictor other than REVEL. The version is a gap; the TP53 VCEP's record gives the same score to six places.
+The BayesDel score behind MIS_PRD_INIT, the page's first predictor other than REVEL. The version is a gap; the TP53 VCEP's record gives the same score to six places.
 
 The transcript facts behind transcriptRelevance: TP53's 34 protein-coding transcripts in Ensembl 116. All hold the VBC, in the exon matching MANE exon 6 (numbered 2 to 7 by model).
 
@@ -259,7 +259,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: MIS_FXN +4.0 (SM 20, from the TP53 VCEP's rule as the PVS tab instructs), MIS_PRD_INIT_INSILICO +2.0 for BayesDel 0.32 (SM 6 Figure 2), MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE +2.0 (SM 6 Figure 4, second bullet, and SM 19), CLN_UAF_DOM_LOW 0.0 (SM 4 Table 5) and SPL_PRD_INIT −1.0 (SM 6 violet path).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: MIS_FXN +4.0 (SM 20, from the TP53 VCEP's rule as the PVS tab instructs), MIS_PRD_INIT +2.0 for BayesDel 0.32 (SM 6 Figure 2), MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE +2.0 (SM 6 Figure 4, second bullet, and SM 19), CLN_UAF_DOM_LOW 0.0 (SM 4 Table 5) and SPL_PRD_INIT −1.0 (SM 6 violet path).
 - MIS_FXN from the VCEP's combination rule (new).\*\* The PVS tab says the TP53 VCEP's combination of the three assays is worth +4, and the page scores that. The VCEP's specification (CSpec GN009, v2.4) gives PS3 at strong weight for a non-functional Kato result with loss of function in most of the other assays; strong is +4 points. SM 20 asks for each assay's strength from a likelihood ratio or a published calibration, and, where assays measure distinct functions, for the one most relevant to the mechanism to be scored, not a combination. Yeast transactivation and growth in human cells are different readouts. Is a VCEP's combined, calibrated rule acceptable as one MIS_FXN score? The calibration itself is not on this page. Other readings: one assay at moderate weight (+2.0) gives MIS_PRD_FXN +4.0 and a total of +6.0 (still Likely pathogenic); MIS_FXN ND gives +4.0 (VUS-High).
 - MIS_PRD and MIS_FXN are added (new).\*\* SM 6 and SM 20 add the two and cap the sum at +6.0: +2.0 and +4.0 reach the cap exactly. The older fixture held them at +4.0 ("capped, not summed"), which gives a total of +6.0 (Likely pathogenic). With MIS_FXN at +4.0, any MIS_PRD of +2.0 or more gives the same +6.0, so the predictor band matters only below +2.0.
 - The predictor (new).\*\* SM 6 asks for one calibrated predictor chosen in advance and allows gene-specific choices. The PVS tab gives only BayesDel, and the TP53 VCEP uses BayesDel, so the page uses it: 0.32 is in the 0.270 to 0.410 band, +2.0. The VCEP's own rule pairs BayesDel ≥0.16 with Align-GVGD: C65 gives PP3 at moderate weight, C25 to C55 at supporting. The VBC is C35 (from the VCEP's record), so the VCEP gives PP3 supporting, +1 point. Scoring that instead gives MIS_PRD +1.0, MIS_PRD_FXN +5.0 and a total of +7.0 (still Likely pathogenic). Should a VCEP's gene-specific threshold replace SVCv4's calibrated bands when it is the predictor chosen in advance? REVEL was not consulted.

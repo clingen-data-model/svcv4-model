@@ -34,8 +34,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | +8.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +4.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | +4.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +4.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +4.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +4.0 points |  |
 | [MIS_INF_PLP_SAME_AA](#l-MIS) | [MIS_INF](#l-MIS) | count_times_points | +2.0 points | informativeVariant |
@@ -46,7 +46,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -85,7 +85,7 @@ REVEL 0.972 is in the top band: MIS_PRD_INIT +4.0. Exon 9 is in every full-lengt
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI's largest delta is 0.024, under SM 6's 0.1 threshold for an unlikely splice change: the lower violet path, SPL_PRD_INIT −1.0. Exon relevance is skipped for a negative score, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI's largest delta is 0.024, under SM 6's 0.1 threshold for an unlikely splice change: the lower violet path, SPL_PRD_INIT −1.0. Exon relevance is skipped for a negative score, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -224,7 +224,7 @@ The DAFT binning inputs, a gene–disease record every F8 classification for hem
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap.
+The REVEL score behind MIS_PRD_INIT. The version is a gap.
 
 The transcript facts behind transcriptRelevance: F8's 8 protein-coding transcripts in Ensembl 116. Two hold the VBC, in exon 9 of 26: the MANE transcript and ENST00001132502.1. Four are 5' partial models that end before it, and two are short 3' isoforms, F8B among them, that start after it.
 
@@ -270,14 +270,14 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: MIS_INF +4.0 (SM 6 Figure 4 and SM 19), MIS_PRD_INIT_INSILICO +4.0 (SM 6 Figure 2), MIS_PRD_EXON_REL All (SM 18) and SPL_PRD_INIT −1.0 (SM 6 violet path).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: MIS_INF +4.0 (SM 6 Figure 4 and SM 19), MIS_PRD_INIT +4.0 (SM 6 Figure 2), PRD_EXON_REL All (SM 18) and SPL_PRD_INIT −1.0 (SM 6 violet path).
 - MIS_INF scoring (new; affects PAH).\*\* SM 6 Figure 4's first row gives an LP with the same amino acid change +2.0 (a P would get +4.0); its second row gives the first P with a different amino acid change +2.0, if its Grantham distance from the wild type is no more than the VBC's. c.1420G\>A p.Gly474Arg is LP: +2.0. c.1421G\>A p.Gly474Glu is P at 98 against the VBC's 125: +2.0. MIS_INF +4.0. The repo's five-group config (#107) gives the same: group a 2 × 1, group b 1 × 1 plus the one-time P bonus of 1. PAH's MIS_INF_PLP_SAME_AA is reused; MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE and MIS_INF_OTHER are new on this page. All three are MIS_INF case types in the registry.
 - c.1420G\>T not counted (Grantham).\*\* p.Gly474Trp is LP from the VCEP, but its Grantham distance from glycine (184) is more than the VBC's (125), so SM 6's second row does not apply; in the repo's config it falls in group e, 0 points. It is shown on MIS_INF_OTHER with notCountedReason. Counted at +1.0 it would give MIS_INF +5.0 and +9.0 (still Likely pathogenic). SM 6's bullet says "less than" the VBC's distance and its next paragraph says "equal to, or less than"; that does not matter here.
 - Circularity (new check, passed).\*\* SM 19 needs a three- or four-star classification that did not use the VBC. All three are the Coagulation Factor Deficiency VCEP's, three stars. c.1420G\>A (evaluated 2024-10-08) rests on PS4_Moderate, PP4_Moderate, PP3, PM2_Supporting and PM5 from p.Gly474Glu; c.1421G\>A (2025-04-13) on PS4_Very Strong, PP3 and PM2_Supporting; c.1420G\>T (2025-04-13) on PP4_Moderate, PP3, PM2_Supporting and PM5 from p.Gly474Glu. None uses the VBC, and both counted variants have clinical evidence, so neither is LP on predictive data alone. circularityChecked is true on all three items.
 - One variant's evidence counted twice?\*\* c.1420G\>A's LP uses PM5 from p.Gly474Glu, which MIS_INF also counts directly. Without PM5 its codes still sum to LP (+6 on the Bayesian scale), so the page counts both. SM 19 does not address an informative variant whose classification leans on another informative variant. Dropping c.1420G\>A gives MIS_INF +2.0 and +6.0 (still Likely pathogenic, at the boundary); MIS_INF ND gives +4.0 (VUS-High).
 - Other variants at codon 474.\*\* The VCEP also classified c.1421G\>T p.Gly474Val (Grantham 109) as a VUS (SCV006337741.1, three stars); a VUS scores nothing under SM 6, so it is left out. gnomAD v4.1 has c.1421G\>C p.Gly474Ala once in exomes; it is not in ClinVar.
 - The VCEP's own classification of the VBC.\*\* The VCEP classified c.1420G\>C Likely Pathogenic (SCV005903425.1, 2025-04-13) on PS1_Moderate (from c.1420G\>A), PM5 (from c.1421G\>A), PM2_Supporting and PP3, with no cases. It is left out of the evidence, as on HNF4A and SCN2A, since citing it would be circular. SVCv4 reaches the same class from the same evidence.
-- The Grantham rule assumes LoF.\*\* SM 6 notes its Grantham criteria assume a loss of function effect. The PVS tab says LoF is established for F8-related hemophilia, and ClinGen gives F8 haploinsufficiency score 3 for MONDO:0010602 (2020-10-13), so the rule is applied. No dosage record is drafted, since MIS_PRD_EXON_REL does not use mechanism. Should the informative variant items cite one?
+- The Grantham rule assumes LoF.\*\* SM 6 notes its Grantham criteria assume a loss of function effect. The PVS tab says LoF is established for F8-related hemophilia, and ClinGen gives F8 haploinsufficiency score 3 for MONDO:0010602 (2020-10-13), so the rule is applied. No dosage record is drafted, since PRD_EXON_REL does not use mechanism. Should the informative variant items cite one?
 - POP binning table (new; X-linked).\*\* The PVS tab says to use SM 3's X-linked dominant combined table at 1 in 10,000 and 20% penetrance: DAFT 0.000333. The page records that. Hemophilia A is usually called X-linked recessive, for which SM 3 offers the male table (Table 3: 0.0005 at 20%, 0.000125 at 80%) or the recessive female table (Table 5: 0.0224 at 20%). The variant is absent, so POP_FRQ is 0.0 under any of them. Why the dominant combined table? Is 20% meant to allow for heterozygous females, given near-complete penetrance in males?
 - Mode of inheritance (affects the MDE pattern).\*\* The earlier pages write the MDE as "name (MONDO id), AD" or "AR". This page writes "XL" with HP:0001417 X-linked inheritance: the PVS tab says X-linked, the VCEP's ClinVar records use HP:0001417, and ClinGen's validity curation says XL. The older fixture said XLR (HP:0001419 would be the term). SM 4 needs dominant or recessive to place an XX proband (Table 1 for XL dominant, Table 2 for XL recessive; XY probands always Table 1), and SM 3's binning tables split the same way. Should an X-linked MDE carry XLD or XLR when SM 3 and SM 4 need it, and where?
 - POP_HMZ left out (as on NF1).\*\* SM 3 Table 7 gives −0.5 for each X-linked hemizygote from the second. The variant has no call in gnomAD, so it has no hemizygotes and the line is left out, as on the other absent-variant pages. ADA shows POP_HMZ as NA. Show it here, as the first X-linked page?

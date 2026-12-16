@@ -36,8 +36,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | -1.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | -1.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | -1.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | -1.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
@@ -45,7 +45,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -80,11 +80,11 @@ variantConsequence routes the missense change to both MIS and SPL. Both are scor
 
 ### MIS: A missense VBC {#l-MIS}
 
-MIS_PRD_INIT is −1.0 (REVEL 0.205, band 0.184 to 0.291). Exon relevance is skipped for a score of 0 or below, so MIS_PRD_EXON_REL is NA. MIS_FXN is ND. MIS_INF is ND: no other variant at codon 240 is in ClinVar. −1.0, the PFD score.
+MIS_PRD_INIT is −1.0 (REVEL 0.205, band 0.184 to 0.291). Exon relevance is skipped for a score of 0 or below, so PRD_EXON_REL is NA. MIS_FXN is ND. MIS_INF is ND: no other variant at codon 240 is in ClinVar. −1.0, the PFD score.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.009) and Pangolin (0.044) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI (largest delta 0.009) and Pangolin (0.044) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -176,7 +176,7 @@ The DAFT calculator inputs, a gene–disease record every MYOC glaucoma classifi
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap.
+The REVEL score behind MIS_PRD_INIT. The version is a gap.
 
 The SpliceAI deltas behind SPL_PRD_INIT: none above 0.009 on the MANE transcript, under SM 6's 0.1 line for an unlikely splice change.
 
@@ -210,14 +210,14 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: MIS_PRD_INIT_INSILICO −1.0 (SM 6 Figure 2), POP_FRQ 0.0 (SM 3 Figure 1), MIS_INF ND (SM 6 and SM 19), SPL_PRD_INIT −1.0 (SM 6 Figure 19) and CLN and LOC ND (SM 4, SM 5).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: MIS_PRD_INIT −1.0 (SM 6 Figure 2), POP_FRQ 0.0 (SM 3 Figure 1), MIS_INF ND (SM 6 and SM 19), SPL_PRD_INIT −1.0 (SM 6 Figure 19) and CLN and LOC ND (SM 4, SM 5).
 - The total is on the class line.\*\* SVCv4 puts Likely benign at above −4.0 to −1.0 and VUS-Low at above −1.0 (manuscript, November 2026 review version, Table 1). The one point that makes the variant Likely benign is REVEL's. The older fixture read REVEL 0.205 as low but neutral: MIS 0.0, total 0.0, VUS-Low, a class change. The calibrated band (repo config.py, from SM 6 Figure 2) gives −1.0 from 0.184 up to 0.291; a REVEL under 0.184 would give −2.0, total −2.0, still Likely benign.
 - The VBC's own VCEP classification differs (affects ACVRL1, PAH).\*\* The Glaucoma VCEP calls the VBC a VUS (SCV003836518.2, three stars, evaluated 2025-11-12) from BP4 (REVEL 0.205, its 0.184 to 0.290 band) and PM2_Supporting (rare in gnomAD), summing to 0. The PVS tab's text follows that summary. SVCv4 gives no points for rarity (SM 3), so the PM2 point drops out and BP4's reading alone is left: −1.0, Likely benign. The record is left out of the tree and the bundle, as on ACVRL1 and PAH. Cite it as a check, or leave it out?
 - The frequency band.\*\* The DAFT is 1/24 × 0.04 × 0.60 ÷ 0.56 × ½ = 8.9e−4. The grpmax FAF, 1.83e−6 (non-Finnish European, 6 alleles, all exomes), is 0.002 times it, far under the 1.5-times line: POP_FRQ 0.0, and the gate for CLN_AFF and CLN_DNV is open (SM 3). The PVS tab's prevalence, 1 in 24, is high, which raises the DAFT; no plausible input moves the band, since the DAFT would have to fall below 1.2e−6. The exome FAF (1.94e−6) gives the same.
 - VCEP thresholds and the calculator (affects ACVRL1).\*\* SM 3 prefers a VCEP threshold where one exists. The Glaucoma VCEP's MYOC specification (CSpec GN019, v2.1) sets BS1 (strong) at 0.1% and BA1 at 1%, with PM2_Supporting at 0.01% or less. The calculator's lines from the PVS tab's inputs are 0.134% (−1.0), 0.446% (−3.0) and 1.34% (−6.0). So the VCEP's BS1 sits below the calculator's first line, and its BA1 below the −6.0 line: a MYOC variant between 0.1% and 0.134% gets strong benign evidence from the VCEP and none from the calculator. The VBC, at 0.0002%, meets no threshold either way, so the score is the same. The VCEP's SCV cites specification v2.0.0; the current one is v2.1.
 - POP_HMZ.\*\* gnomAD has no homozygote. SM 3 Table 7 counts homozygotes for an AD MDE only when the age-matched penetrance is near 100%; the PVS tab gives 0.56, so the line is NA, as on TNNI3. ND would give the same total.
 - CLN and LOC ND.\*\* The PVS tab says the VBC has not yet been seen in a proband with juvenile or primary open-angle glaucoma, so CLN_AFF is ND and so is CLN; POP_FRQ 0.0 leaves the gate open, so NA does not fit. Only CLN_AFF is listed, since that is what the PVS tab speaks to (AIPL1 lists no CLN sub-line; TNNI3 lists CLN_AFF and CLN_UAF). LOC_PHE is ND (no diagnostic yield, no proband) and LOC_SEG ND (no relatives). Ensembl lists an HGMD entry at this position (CM1110782), which was not looked up; if it reports an affected proband, CLN_AFF would have data.
-- Exon relevance for a negative score.\*\* SM 6 skips the exon relevance step when the initial missense score is zero or below and codes MIS_PRD from −4.0 to 0.0 directly, and SM 18 applies its matrix to positive initial points only. So MIS_PRD_EXON_REL is NA, as on TNNI3, and the −1.0 passes through. Applying the step would change nothing here: every protein-coding MYOC model in Ensembl 116 carries the change as missense.
+- Exon relevance for a negative score.\*\* SM 6 skips the exon relevance step when the initial missense score is zero or below and codes MIS_PRD from −4.0 to 0.0 directly, and SM 18 applies its matrix to positive initial points only. So PRD_EXON_REL is NA, as on TNNI3, and the −1.0 passes through. Applying the step would change nothing here: every protein-coding MYOC model in Ensembl 116 carries the change as missense.
 - LoF not the mechanism.\*\* SM 6 does not use mechanism on the missense amino acid path, because calibrated predictors score damage of any kind, gain or loss of function. So a benign REVEL score counts the same whatever the mechanism, and the page uses it in full. The violet SPL path does not use mechanism either. The one place it bears is MIS_INF, where SM 6 says its Grantham rules assume loss of function; with no informative variant it changes nothing. ClinGen has no dosage curation for MYOC. If a benign score were set aside for a non-LoF MDE: MIS 0.0, total 0.0, VUS-Low.
 - MIS_INF ND.\*\* ClinVar-GKM 1.2 (release 2026-11-22) has no variant at c.718 to c.720 other than the VBC, which agrees with the PVS tab. With no informative variant, SM 6 and SM 19 code the line ND.
 - MIS over SPL.\*\* Both families score −1.0. SM 6 uses the amino acid path whenever the splice path is negative, so MIS is kept; the total is the same either way. SpliceAI's largest delta is 0.009 and Pangolin's 0.044, both under SM 6's 0.1 line for unlikely. The VBC is 11 bases from the end of exon 2; SpliceAI sees no change at its donor.

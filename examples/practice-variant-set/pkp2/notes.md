@@ -38,7 +38,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [NUL_PRD_FXN](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | 0.0 points |  |
 | [NUL_PRD](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | product | 0.0 points |  |
 | [NUL_PRD_INIT](#l-NUL) | [NUL_PRD](#l-NUL) | value_by_path | +6.0 points | proteinConsequencePrediction |
-| [NUL_PRD_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 0.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 0.0 | transcriptRelevance |
 | [NUL_FXN](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | classify_and_combine | no data |  |
 | [NUL_INF](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | 0.0 points |  |
@@ -46,7 +46,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | 0.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | 0.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | +3.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | multiplier 0.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | multiplier 0.0 | transcriptRelevance |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -170,8 +170,8 @@ The gene, the MDE, the mode of inheritance, the MANE Select transcript (the Stat
 <a href="#r-svcv4.record-PKP2.transcripts">svcv4.record:PKP2.transcripts/value/transcripts/6/refseq</a><br />
 <a href="#l-SVCV4">Statement/proposition/transcriptQualifier</a><br />
 <a href="#l-PFD">PFD › variantConsequence/value/transcript</a><br />
-<a href="#l-NUL">NUL_PRD_EXON_REL › transcriptRelevance/value/diseaseRelevantTranscripts/0/transcript</a><br />
-<a href="#l-SPL">SPL_PRD_EXON_REL › transcriptRelevance/value/diseaseRelevantTranscripts/0/transcript</a></td>
+<a href="#l-NUL">PRD_MECH_EXON_REL › transcriptRelevance/value/diseaseRelevantTranscripts/0/transcript</a><br />
+<a href="#l-SPL">PRD_MECH_EXON_REL › transcriptRelevance/value/diseaseRelevantTranscripts/0/transcript</a></td>
 </tr>
 <tr>
 <td><a href="#r-NM_004572.4">NM_004572.4</a></td>
@@ -241,7 +241,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: NUL_PRD_EXON_REL and SPL_PRD_EXON_REL × 0.0 (SM 18), NUL_INF ND (SM 8 and SM 19), the SPL path and its +3.0 (SM 12), CLN_AFF and LOC_PHE ND (SM 4, SM 5 and the PVS tab), POP_FRQ 0.0 (SM 3) and POP_HMZ NA (SM 3 Table 7). NUL_PRD_INIT +6.0 follows SM 8's yellow path directly, once the variant is read on NM_004572.4.
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: PRD_MECH_EXON_REL and PRD_MECH_EXON_REL × 0.0 (SM 18), NUL_INF ND (SM 8 and SM 19), the SPL path and its +3.0 (SM 12), CLN_AFF and LOC_PHE ND (SM 4, SM 5 and the PVS tab), POP_FRQ 0.0 (SM 3) and POP_HMZ NA (SM 3 Table 7). NUL_PRD_INIT +6.0 follows SM 8's yellow path directly, once the variant is read on NM_004572.4.
 - Exon relevance: Few, by SM 18's MANE rule (affects TRDN).\*\* SM 18 says an exon in neither MANE Select nor MANE Plus Clinical takes only the Few tier. NM_004572.4 exon 6 is in neither (VEP 116 flags no MANE Plus Clinical transcript for PKP2), so × 0.0, whatever the mechanism. The data agree: in Ensembl 116 only ENST00000070846 of 14 protein-coding models has the exon; gnomAD pext for it is 0.002 in heart left ventricle against 0.71 for the MANE exons; GTEx has ENST00000070846 at 0.13 TPM in left ventricle against 44.3 for MANE Select. The exon is mostly an Alu element. TRDN reached Few by SM 18's named example; this page reaches it by the MANE rule, and sets exonKnownIrrelevant false, since no source names this exon. Other reading: All (× 1.0) gives NUL +6.0 and a total of +6.0 (Likely pathogenic). Most is not open to an exon outside MANE Select.
 - NUL_INF ND, and ClinVar's one-star LoF calls in this exon.\*\* SM 8 counts other NMD-predicted variants in the VBC's own exon. ClinVar-GKM 1.2 has 9 nonsense or frameshift variants there (and one deletion across the exon's acceptor). None is classified by a VCEP, and no PKP2 submission is above one star, so none meets SM 19's three-star bar: NUL_INF ND. The Cardiomyopathy VCEP has no PKP2 classifications (it covers sarcomere genes). Six have a P or LP submission: p.Gln499Ter and a 41-nt deletion (P, one lab each, Labcorp) and four with P or LP among VUS submissions (p.Arg466Ter, p.Arg497Ter, the 5-nt deletion c.1379-2047_1379-2043del, the 2-nt duplication). Counting the two uncontested P variants gives NUL_INF +3.0 and a total of +3.0 (VUS-Mid); counting all six gives +7.0 and a total of +7.0 (Likely pathogenic). SM 18 says P/LP variants in an exon scored Few contradict that score, and both should be re-examined. Here the one-star calls look like the error SM 18 warns about: NM_004572 is the LRG_398 transcript, so labs may have read these as ordinary nonsense changes.
 - The deep-intronic MANE consequence as an SPL candidate (new).\*\* On MANE Select the VBC is intronic, so SM 12 applies. SpliceAI's largest delta (4,999 bp window, unmasked) is a donor gain of 0.277, 3 nt from the VBC, over SM 12's 0.2 line for a likely change. Pangolin agrees (gain 0.298, loss −0.216). All the deltas sit on the extra exon: the new donor would cut it to 100 nt and the old donor weakens. In a transcript that keeps the exon that is a frameshift with NMD predicted, so this page takes SM 12's yellow path, +3.0, and SM 18's Few tier for the exon it affects, × 0.0: SPL 0.0. Other readings: SM 12's blue path for a likely score with an unclear outcome gives SPL_PRD 0.0 and the same total. Reading it as a new 100-nt pseudoexon in MANE Select (acceptor 0.41, donor 0.28 after the change; out of frame, NMD predicted) with the All tier gives SPL +3.0, which PFD would keep: a total of +3.0 (VUS-Mid). The acceptor gain is only 0.064, so this page does not read it as new inclusion.

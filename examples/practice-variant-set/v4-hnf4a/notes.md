@@ -38,7 +38,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [NUL_PRD_FXN](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | +6.0 points |  |
 | [NUL_PRD](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | product | +6.0 points |  |
 | [NUL_PRD_INIT](#l-NUL) | [NUL_PRD](#l-NUL) | value_by_path | +6.0 points | proteinConsequencePrediction |
-| [NUL_PRD_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [NUL_FXN](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | classify_and_combine | no data |  |
 | [NUL_INF](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | +4.0 points |  |
 | [NUL_INF_PLP](#l-NUL) | [NUL_INF](#l-NUL) | count_times_points | +4.0 points | informativeVariant ×3 |

@@ -40,7 +40,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [NUL_PRD_FXN](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | 0.0 points |  |
 | [NUL_PRD](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | product | 0.0 points |  |
 | [NUL_PRD_INIT](#l-NUL) | [NUL_PRD](#l-NUL) | value_by_path | +6.0 points | proteinConsequencePrediction |
-| [NUL_PRD_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 0.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 0.0 | transcriptRelevance |
 | [NUL_FXN](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | classify_and_combine | no data |  |
 | [NUL_INF](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | no data |  |
 
@@ -191,7 +191,7 @@ The transcript facts behind transcriptRelevance: ACTC1's 17 protein-coding trans
 
 Exon-level expression behind exonRelevanceTier All: gnomAD's pext for exon 4 is 0.99 in heart, so transcripts that skip it carry almost none of the gene's expression there.
 
-ClinGen's dosage curation of ACTC1: haploinsufficiency score 1, little evidence. With the PVS tab's statement, it is behind mechanismClass "Uncertain or Not LOF" and NUL_PRD_EXON_REL's × 0.0. Triplosensitivity (score 0) is not used here and is left out.
+ClinGen's dosage curation of ACTC1: haploinsufficiency score 1, little evidence. With the PVS tab's statement, it is behind mechanismClass "Uncertain or Not LOF" and PRD_MECH_EXON_REL's × 0.0. Triplosensitivity (score 0) is not used here and is left out.
 
 Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
 
@@ -222,7 +222,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: NUL_PRD_EXON_REL × 0.0 (SM 18), CLN_AFF_MONO_CONS_EXCL +0.5 (SM 4 Table 1), CLN_UAF_DOM_LOW 0.0 (SM 4 Table 5), CLN_ALT NA (SM 4) and LOC_PHE 0.0 (SM 5).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: PRD_MECH_EXON_REL × 0.0 (SM 18), CLN_AFF_MONO_CONS_EXCL +0.5 (SM 4 Table 1), CLN_UAF_DOM_LOW 0.0 (SM 4 Table 5), CLN_ALT NA (SM 4) and LOC_PHE 0.0 (SM 5).
 - VUS bands in build.py (affects every later VUS page).\*\* build.py's classify() calls 0.0 to +2.0 VUS-Mid. The manuscript (November 2026 review version, Table 1) puts VUS-Low at above −1.0 to below +2.0 and VUS-Mid at +2.0 to below +4.0, as the repo's scoring/classification.py does. This page states VUS-Low, so build.py reports a class mismatch until classify() is fixed (diff in the report). No earlier page is affected: all are Pathogenic.
 - Mechanism class name.\*\* The PVS tab says LoF is not a mechanism of ACTC1-related HCM. SM 18 names four levels (Established, Likely, Suspected, Uncertain) and zeroes the initial points for Uncertain, Inconsistent or not assessed; it has no level for a refuted mechanism. This page uses the repo config's label, "Uncertain or Not LOF" (×0.0). The case model's enum has only UNCERTAIN. Which value should transcriptRelevance carry? The evidence behind it: ClinGen haploinsufficiency score 1 (curated for cardiogenetic disease, not the MDE), the PVS tab, and a Definitive gene-disease validity, which is what lets SM 18's framework apply at all. Other readings: Suspected (×0.25) gives NUL +1.5 and a total of +2.0 (VUS-Mid); Likely (×0.5) gives +3.0 and +3.5 (VUS-Mid); Established gives +6.0 and +6.5 (Likely pathogenic).
 - Does a non-LoF mechanism leave the PFD at 0.0?\*\* SM 9 has one path for a frameshift predicted to cause NMD, the yellow path, and SM 18 zeroes its initial points. Neither SM 9 nor SM 18 routes the variant elsewhere, and SM 9 notes it has no flow for gain of function. So NUL is 0.0, not NA, and the PFD is 0.0. Should the line carry 0.0 (as here) or NA?

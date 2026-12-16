@@ -3,7 +3,7 @@ A `CDS_PRD` line stands for the predictive evidence about a coding-sequence VBC:
 It holds two child lines:
 
 - `CDS_PRD_INIT`: the initial points, from the first row of the branch's table that applies: the fraction of protein lost or altered, a critical domain lost, a protein extension, a downstream alternative start codon, a simple sequence repeat, or an in-frame indel predictor;
-- `CDS_PRD_EXON_REL`: the adjuster that scales the initial points.
+- `PRD_MECH_EXON_REL`: the adjuster that scales the initial points.
 
 The table used differs by variant type and branch.
 

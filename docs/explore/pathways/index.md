@@ -117,8 +117,8 @@ Notes that already fall out of the pathway map:
 
 ## Status and next steps
 
-**Modeled today:** the PFD routing + family tree; the `MIS` configs (`MIS_PRD_INIT_INSILICO`,
-`MIS_PRD_EXON_REL`, and the six `MIS_INF` case types). `NUL_INF` / `CDS_INF` / `SPL_INF`
+**Modeled today:** the PFD routing + family tree; the `MIS` configs (`MIS_PRD_INIT`,
+`PRD_EXON_REL`, and the six `MIS_INF` case types). `NUL_INF` / `CDS_INF` / `SPL_INF`
 carry **provisional** case types (P/LP, VUS, B/LB) — not yet specific to the pathway.
 
 **Next:** capture each pathway's own `x_INF` rules (as the missense diagram was

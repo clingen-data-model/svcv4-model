@@ -1,6 +1,6 @@
 """Typed **configuration model** behind SVCv4 codes.
 
-A code (e.g. ``svcv4:MIS_PRD_INIT_INSILICO``) is only a name; the *behaviour* behind
+A code (e.g. ``svcv4:MIS_PRD_INIT``) is only a name; the *behaviour* behind
 it — the numbers that turn evidence into points — lives in the ruleset's
 ``params``. This module gives those params a typed shape so the baseline
 configuration can be validated, documented, and **modified** by a specialisation
@@ -222,8 +222,8 @@ class ExonRelevanceConfig(BaseModel):
     - *Input 1* is the initial points being adjusted.
     - If ``only_positive`` is set and ``initial_points <= 0`` → returns ``1.0``
       (no impact — benign/neutral points pass through); no other input is needed.
-    - Otherwise ``tier`` is required (``MissingInput`` if absent) and gives the
-      tier fraction.
+    - Otherwise, when tiers are configured, ``tier`` is required (``MissingInput`` if
+      absent) and gives the tier fraction; a mechanism-only config has no tiers.
     - If any ``mechanism_bands`` are configured, ``mechanism_type`` and
       ``mechanism_class`` are also required, and the output is
       ``tier_fraction × mechanism_weight``; otherwise it is just ``tier_fraction``.
@@ -234,7 +234,11 @@ class ExonRelevanceConfig(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    tier_multipliers: list[RelevanceTier]
+    tier_multipliers: list[RelevanceTier] = Field(
+        default_factory=list,
+        description="The transcript-relevance tiers. Empty for a mechanism-only step "
+        "(PRD_MECH), which needs no tier.",
+    )
     only_positive: bool = Field(
         default=False,
         description="If True, the weighting applies only to positive initial points; "
@@ -292,9 +296,11 @@ class ExonRelevanceConfig(BaseModel):
         """
         if self.only_positive and initial_points <= 0:
             return 1.0
-        if tier is None:
-            raise MissingInput("tier is required to compute the exon-relevance weighting")
-        factor = self.multiplier_for(tier)
+        factor = 1.0
+        if self.tier_multipliers:
+            if tier is None:
+                raise MissingInput("tier is required to compute the exon-relevance weighting")
+            factor = self.multiplier_for(tier)
         if self.mechanism_bands:
             if mechanism_type is None or mechanism_class is None:
                 raise MissingInput(
@@ -327,7 +333,7 @@ def ladder(*rows: tuple[float, float | None]) -> list[ScoreBand]:
 
 
 # --------------------------------------------------------------------------- #
-# Master configuration for svcv4:MIS_PRD_INIT_INSILICO:4.0
+# Master configuration for svcv4:MIS_PRD_INIT:4.0
 #
 # Transcribed from SM 6, Figure 2 ("Initial evidence points for missense variants
 # based on in-silico prediction"), as contiguous bands (each band's lower = the
@@ -337,7 +343,7 @@ def ladder(*rows: tuple[float, float | None]) -> list[ScoreBand]:
 # from +4 up to −3. All tools span −∞…+∞, so any real score maps to a band.
 # --------------------------------------------------------------------------- #
 
-MIS_PRD_INIT_INSILICO_V4 = InsilicoPredictorConfig(
+MIS_PRD_INIT_V4 = InsilicoPredictorConfig(
     selectable_tools=[
         "AlphaMissense",
         "BayesDel",
@@ -431,7 +437,8 @@ MIS_PRD_INIT_INSILICO_V4 = InsilicoPredictorConfig(
 
 
 # --------------------------------------------------------------------------- #
-# Master configuration for the exon-relevance codes (svcv4:*_PRD_EXON_REL:4.0)
+# Master configuration for the shared PRD step codes (svcv4:PRD_MECH_EXON_REL,
+# PRD_EXON_REL and PRD_MECH, 4.0)
 #
 # The tier → fraction matrix from SM 6, Figure 2 (right box, "Exon Relevance
 # Matrix. Multiply Number From Prior Box by this Fraction."). The exon(s)
@@ -472,11 +479,10 @@ def mechanism_band(mechanism_type: str, *pairs: tuple[str, float]) -> MechanismB
     )
 
 
-# Baseline exon-relevance config. All four families share the tier matrix.
-# MIS configures NO mechanism; the null / in-frame / splice families (NUL, CDS,
-# SPL) each configure a "LOF" mechanism-classification type. Because a band is a
-# reusable component, they share ONE LOF_MECHANISM_BAND — but a family may pass a
-# different band if its mechanism weights need to differ.
+# Baseline configs for the three shared PRD steps. PRD_MECH_EXON_REL crosses the tier
+# matrix with one mechanism band (the SM 18 Figure 1 grid, used by NUL, CDS, SPL, REG
+# and NCG); PRD_EXON_REL is the tier matrix alone (missense, whose predictors already
+# capture mechanism); PRD_MECH is the mechanism band alone (whole-gene paths).
 
 # One reusable mechanism-classification TYPE, "LOF" (loss-of-function): how well
 # the established gene-disease molecular mechanism supports LoF for this VBC.
@@ -518,12 +524,18 @@ def exon_relevance_baseline(
     )
 
 
-# Convenience baseline (missense — no mechanism). Per-family flags live in the registry.
-MIS_PRD_EXON_REL_V4 = exon_relevance_baseline(only_positive=True)
+# Exon relevance only (missense): the tier matrix, no mechanism.
+PRD_EXON_REL_V4 = exon_relevance_baseline(only_positive=True)
 
-# Convenience baseline for the LOF families (null / in-frame / splice) — the reusable
-# LOF band passed in. Each family could instead pass its own band if weights diverge.
-EXON_REL_LOF_V4 = exon_relevance_baseline(only_positive=True, mechanism_bands=[LOF_MECHANISM_BAND])
+# Mechanism and exon relevance (the SM 18 grid): tier fraction × mechanism weight, so
+# Most × Suspected is 0.5 × 0.25 = 0.125. The printed copies in SM 6 and 8-16 show 0
+# for that cell; which one is meant is open with the SM authors.
+PRD_MECH_EXON_REL_V4 = exon_relevance_baseline(
+    only_positive=True, mechanism_bands=[LOF_MECHANISM_BAND]
+)
+
+# Mechanism only (whole-gene paths): the mechanism band, no tiers.
+PRD_MECH_V4 = ExonRelevanceConfig(only_positive=True, mechanism_bands=[LOF_MECHANISM_BAND])
 
 
 # --------------------------------------------------------------------------- #

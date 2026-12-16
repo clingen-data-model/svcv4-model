@@ -38,8 +38,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | -1.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | -1.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | -1.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | -1.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
@@ -47,7 +47,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -82,11 +82,11 @@ variantConsequence routes the missense change to both MIS and SPL. Both are scor
 
 ### MIS: A missense VBC {#l-MIS}
 
-MIS_PRD_INIT is −1.0 (BayesDel −0.20, band −0.359 to −0.179). Exon relevance is skipped for a score of 0 or below, so MIS_PRD_EXON_REL is NA. MIS_FXN is ND. MIS_INF is ND: codon 36's other missense changes have no classification at three stars or more. −1.0, the PFD score.
+MIS_PRD_INIT is −1.0 (BayesDel −0.20, band −0.359 to −0.179). Exon relevance is skipped for a score of 0 or below, so PRD_EXON_REL is NA. MIS_FXN is ND. MIS_INF is ND: codon 36's other missense changes have no classification at three stars or more. −1.0, the PFD score.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.005) and Pangolin (0.006) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI (largest delta 0.005) and Pangolin (0.006) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -205,7 +205,7 @@ The DAFT calculator inputs, a gene–disease record every MSH6 Lynch syndrome cl
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The BayesDel score behind MIS_PRD_INIT_INSILICO: the PVS tab's −0.20, with the two dbNSFP values from VEP. The version the PVS tab used is a gap.
+The BayesDel score behind MIS_PRD_INIT: the PVS tab's −0.20, with the two dbNSFP values from VEP. The version the PVS tab used is a gap.
 
 The SpliceAI deltas behind SPL_PRD_INIT: none above 0.005 on MANE, under SM 6's 0.1 line for an unlikely splice change.
 
@@ -245,7 +245,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_ALT_SAME_REC −1.0 (SM 4 Table 4), CLN_AFF NA (SM 4 Table 1), POP_FRQ 0.0 (SM 3), MIS_PRD_INIT_INSILICO −1.0 (SM 6 Figure 2), MIS_INF ND (SM 6 and SM 19) and SPL_PRD_INIT −1.0 (SM 6, violet path).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CLN_ALT_SAME_REC −1.0 (SM 4 Table 4), CLN_AFF NA (SM 4 Table 1), POP_FRQ 0.0 (SM 3), MIS_PRD_INIT −1.0 (SM 6 Figure 2), MIS_INF ND (SM 6 and SM 19) and SPL_PRD_INIT −1.0 (SM 6, violet path).
 - Which Table 4 row (affects ACVRL1).\*\* The PVS tab's curation note restates SM 4's semidominant use of CLN_ALT: a dominant phenotype explained by one P variant, where a second P variant in trans would give a severe biallelic disease. SM 4's example is BRCA2 with breast cancer and no Fanconi anemia, and it places that individual in Table 4's third row: phenotype not that of an established recessive disease with age-matched penetrance above 80%, same gene only, −1.0. This case fits it: CMMRD (MONDO:0010159, mismatch repair cancer syndrome 1) is Definitive, autosomal recessive, for MSH6 (ClinGen Hereditary Cancer GCEP, 2018-10-09). The page uses CLN_ALT_SAME_REC, a registry code. The −0.5 row (phenotype not more severe than expected) gives −1.5, and the 0.0 row or NA gives −1.0; both stay Likely benign. ACVRL1 took the −0.5 row because biallelic ACVRL1 has no established disease.
 - The penetrance condition.\*\* The third row asks for the recessive disease's age-matched penetrance above 80%, and the proband's age, which the PVS tab does not give. The page assumes CMMRD's penetrance is above 80% and that the proband is past the age when it would show; neither is sourced on the page (ageMatchedPenetrance is entered as an assumption). The InSiGHT VCEP's MSH6 specification (CSpec GN138, v2.0, 2026-09-09) has a similar rule, BS2 at strong: in trans with a known P variant, colorectal cancer after age 45, no CMMRD features by Aronson et al. 2022, and phase by testing parents or offspring. Without an age, that rule would not be met. Should the page require an age before using the −1.0 row? If not met, the −0.5 row gives −1.5, still Likely benign.
 - Repo scorer reading (affects ACVRL1).\*\* `reference_score_cln_alt` in `scoring/hod/clinical.py` gives −1.0 for BIALLELIC_LT_EXPECTED only when the case's age_matched_penetrance is above 80%, and 0.0 otherwise. If that field is read as the MDE's penetrance (0.16 here), the scorer gives 0.0 and the total is −1.0. SM 4's row is about the recessive disease's penetrance. The case model may need a field that says whose penetrance it is.

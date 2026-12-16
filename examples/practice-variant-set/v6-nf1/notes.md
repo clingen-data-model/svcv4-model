@@ -39,8 +39,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | 0.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | 0.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | 0.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | 0.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | 0.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | +6.0 points |  |
@@ -48,7 +48,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | +3.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | +3.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | +3.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | +3.0 points |  |
@@ -84,7 +84,7 @@ variantConsequence routes the missense change to both MIS and SPL. Both are scor
 
 ### MIS: A missense VBC {#l-MIS}
 
-MIS_PRD_INIT is 0.0 (REVEL 0.51, band 0.291 to 0.643). Exon relevance is skipped for a score of 0 or below, so MIS_PRD_EXON_REL is NA. MIS_FXN and MIS_INF are ND. 0.0, not kept.
+MIS_PRD_INIT is 0.0 (REVEL 0.51, band 0.291 to 0.643). Exon relevance is skipped for a score of 0 or below, so PRD_EXON_REL is NA. MIS_FXN and MIS_INF are ND. 0.0, not kept.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
@@ -227,11 +227,11 @@ The diagnostic yield behind LOC_PHE, for a clinical NF1 diagnosis. The PVS tab g
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown. VEP adds splice_region_variant to the missense consequence.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap.
+The REVEL score behind MIS_PRD_INIT. The version is a gap.
 
 The transcript facts behind transcriptRelevance: NF1's 18 protein-coding transcripts in Ensembl 116. The 9 that span the VBC all hold it, in the exon matching MANE exon 26 (numbered 18 to 27 by model); the other 9 are partial models that end before it or start after it.
 
-ClinGen's dosage curation of NF1, the source for SPL_PRD_EXON_REL's Established LoF mechanism.
+ClinGen's dosage curation of NF1, the source for PRD_MECH_EXON_REL's Established LoF mechanism.
 
 The SpliceAI deltas behind SPL_PRD_INIT: donor loss 0.758, well above SM 6's 0.2 threshold for a likely splice change.
 
@@ -277,7 +277,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Which ClinVar classification counts (affects HNF4A).\*\* SM 6 and SM 19 want the informative variant classified for the same MDE. Each variant has several SCVs: c.3496G\>A is P (Labcorp, NF1), P (Ambry, hereditary cancer and cardiovascular) and LP (GeneDx, condition not given); c.3496G\>T is P (Labcorp, NF1) and LP (Juno, five conditions including NF1). Only Labcorp's are for NF1 alone, so both count as P: +2.0 for the first, +1.0 for the second. HNF4A's informative variants each had one VCEP SCV, so this did not come up. informativeVariant still has no field for the condition the variant was classified for.
 - Circularity.\*\* Both Labcorp SCVs lean on other variants at the same base or residue from internal data, which may include the VBC. circularityChecked is false on both items: it could not be checked. Should an item that fails the check still count?
 - Splice-acting informative variants and MIS_INF.\*\* The only P/LP missense variants at codon 1166 are the two at the VBC's base, which act through splicing; SM 6 sends them to SPL_INF, not MIS_INF. The other codon changes (c.3497G\>C, c.3497G\>T, c.3497_3498delinsAT) are VUS. So MIS_INF is ND. A variant can feed only one of the two families.
-- MIS_PRD_EXON_REL NA (affects FBN1).\*\* SM 6 skips exon relevance when the in silico score is 0 or below, so the line is NA, as FBN1's SPL_PRD_EXON_REL was for a negative score. The product takes MIS_PRD_INIT alone.
+- PRD_EXON_REL NA (affects FBN1).\*\* SM 6 skips exon relevance when the in silico score is 0 or below, so the line is NA, as FBN1's PRD_MECH_EXON_REL was for a negative score. The product takes MIS_PRD_INIT alone.
 - SPL_PRD cap (affects FBN1, LDLR).\*\* On the yellow path SM 6 caps SPL_PRD at 0 to +3.0 and SPL_PRD plus SPL_SPA at 0 to +6.0. FBN1's violet path reached −1.0, so the caps differ by path, which the registry's single SPL_PRD range of 0 to +6 does not show. LDLR's synonymous path is SM 12's, whose caps have not been checked against SM 6's.
 - RNA evidence on an informative variant.\*\* GeneDx reports RNA studies of c.3496G\>A showing exon 26 skipped (PMID 24789688). That supports the VBC's predicted product but is not an assay of the VBC, so SPL_SPA is ND. SM 6 has no place for it except through SPL_INF.
 - LOC_PHE band, no number (affects HNF4A, LDLR, FBN1).\*\* The PVS tab gives only the band, so locusPhenotypeSpecificity carries diagnosticYieldBand "\>82%" where the earlier pages carry diagnosticYield as a number. One attribute or two?

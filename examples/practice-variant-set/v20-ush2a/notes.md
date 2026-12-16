@@ -39,7 +39,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [CDS_PRD_FXN](#l-CDS) | [CDS](#l-CDS) | sum_with_cap | +2.0 points |  |
 | [CDS_PRD](#l-CDS) | [CDS_PRD_FXN](#l-CDS) | product | +2.0 points |  |
 | [CDS_PRD_INIT](#l-CDS) | [CDS_PRD](#l-CDS) | value_by_path | +2.0 points | proteinConsequencePrediction |
-| [CDS_PRD_EXON_REL](#l-CDS) | [CDS_PRD](#l-CDS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-CDS) | [CDS_PRD](#l-CDS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [CDS_FXN](#l-CDS) | [CDS_PRD_FXN](#l-CDS) | classify_and_combine | no data |  |
 | [CDS_INF](#l-CDS) | [CDS](#l-CDS) | sum_with_cap | no data |  |
 
@@ -219,7 +219,7 @@ The annotation behind variantConsequence: VEP 116 in structural variant mode on 
 
 The transcript facts behind transcriptRelevance: USH2A's four protein-coding transcripts in Ensembl 116. The three full-length models hold both exons, as 63 and 64; isoform a, with 21 exons, holds neither.
 
-ClinGen's dosage curation of USH2A: score 30, a gene for an autosomal recessive phenotype, with Usher syndrome type 2A as its disease. It is behind CDS_PRD_EXON_REL's Established LoF mechanism, with the PVS tab's statement.
+ClinGen's dosage curation of USH2A: score 30, a gene for an autosomal recessive phenotype, with Usher syndrome type 2A as its disease. It is behind PRD_MECH_EXON_REL's Established LoF mechanism, with the PVS tab's statement.
 
 The Hearing Loss VCEP's classification of c.11241C\>A p.Tyr3747Ter, proband 3's second allele: Pathogenic, expert panel (3 stars), as ClinVar-GKM 1.2 has it. Its PM3_Supporting likely rests on the VBC; without it, PVS1 and PM2_Supporting give LP, which is what secondAllele records.
 
@@ -254,7 +254,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CDS_PRD_INIT +2.0 (SM 13 Figure 8), CDS_PRD_EXON_REL × 1.0 (SM 18), the three CLN_AFF items (SM 4 Table 2), the co-occurrence categories behind them, LOC_PHE +2.0 for the 51-67% band (SM 5 Figure 1) and the biallelic DAFT (SM 3).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: CDS_PRD_INIT +2.0 (SM 13 Figure 8), PRD_MECH_EXON_REL × 1.0 (SM 18), the three CLN_AFF items (SM 4 Table 2), the co-occurrence categories behind them, LOC_PHE +2.0 for the 51-67% band (SM 5 Figure 1) and the biallelic DAFT (SM 3).
 - Representing the VBC (new).\*\* ClinVar-GKM 1.2 has the VBC as clinvar:177859, a CategoricalVariant with a DefiningLocationConstraint (a location whose outer ends are open: start ≤ 215,670,971, end ≥ 215,675,616) and a CopyChangeConstraint (loss), and one member, the CopyNumberChange ga4gh:CX.tM09M3mPwQpD4pK1oERDoB5cLDUqVG9W. The page uses them as given, with the CategoricalVariant as the proposition's subject; the constraint points to its member's location rather than repeating it. ClinVar-GKM's constraint carries a liftover_to relation and an is_within match, kept as given though neither reads naturally for a defining location. Is the CategoricalVariant the right subject, or should it be the CopyNumberChange? VariantPathogenicityProposition 1.1.0 allows a CategoricalVariant but not a CopyNumberChange (not a MolecularVariation).
 - The CAID.\*\* The PVS tab gives CA3246685756. In the ClinGen Allele Registry that is a precise 4,645 bp deletion, NC_000001.11:g.215670974_215675618del (c.12295_14133del), exactly the two exons and intron 63 with no intronic flank. That is one possible member of the VBC, not the VBC, so it is left out of the bundle; ClinVar-GKM does not map it to clinvar:177859 either. Should the CAID be kept as a related mapping?
 - gnomAD SV and POP_FRQ (new).\*\* gnomAD's SV DEL_CHR1_311284BE deletes chr1:215,669,294-215,676,587: both exons, with its ends 1.7 kb into intron 64 and 1.0 kb into intron 62. It is called by read depth alone, so its own ends are approximate. It fits the PVS tab's assumed extent, so the page counts it as the VBC: AC 10 in 126,058, 9 of them African (9 in 33,808). It spans more than the smallest deletion that fits, but no more exons, and the VBC's own ends are unknown, so a longer intronic span is no reason to set it aside. The FAF, 0.0001388, is the PVS tab's (inverse allele frequency); gnomAD gives none for SVs. Against the biallelic DAFT of 0.000707 it is 0.2 times, so POP_FRQ 0.0. If the SV were judged a different event, the SV dataset still measured the site, so the VBC would be absent, also 0.0 (the absent-variant rule). No class change either way. SM 3 lists complex SVs as possibly not robust in population data; a simple deletion called by depth seems fine. The gnomAD record's focus is typed Allele in VA-Spec 1.1.0; here it points to a CopyNumberChange, which validates only because a pointer is accepted. That needs a VA-Spec change.

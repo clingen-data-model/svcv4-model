@@ -39,7 +39,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -3.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | -2.0 points | spliceAssayResult |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | -2.0 points |  |
@@ -75,7 +75,7 @@ variantConsequence routes the intronic change, three bases before exon 8, to SM 
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.072) and Pangolin predict no splice effect, so SM 12's lilac path applies: SPL_PRD_INIT −1.0. The path does not weigh exon relevance, so SPL_PRD_EXON_REL is NA. SPL_SPA −2.0: the PVS tab's RNA study from the proband found no abnormal splicing, which agrees with the prediction. The held total, −3.0, is at its cap. SPL_FXN is ND. SPL_INF −2.0 for c.802-51_802-14del, a deletion upstream of the same acceptor with the same unlikely prediction, which the PTEN VCEP classified Benign. −5.0, the PFD score.
+SpliceAI (largest delta 0.072) and Pangolin predict no splice effect, so SM 12's lilac path applies: SPL_PRD_INIT −1.0. The path does not weigh exon relevance, so PRD_MECH_EXON_REL is NA. SPL_SPA −2.0: the PVS tab's RNA study from the proband found no abnormal splicing, which agrees with the prediction. The held total, −3.0, is at its cap. SPL_FXN is ND. SPL_INF −2.0 for c.802-51_802-14del, a deletion upstream of the same acceptor with the same unlikely prediction, which the PTEN VCEP classified Benign. −5.0, the PFD score.
 
 ## The variants section {#s-the-variants-section}
 
@@ -236,7 +236,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - POP_FRQ and the filtered call.\*\* gnomAD v4.1 has one allele, in the exomes, and that call fails AS_VQSR; the site is flagged low-complexity (a run of 15 T's). The genomes have no call at a well-covered site (mean depth 30.6). Taken at face value or as absent, the frequency is far below 1.5 × DAFT, so POP_FRQ is 0.0 either way and the CLN gate stays open. With one allele gnomAD gives no FAF, so the item carries the group frequency, as on ADA. Should a page note a failed filter on the data item too?
 - DAFT.\*\* AD, so no square root: 1/9,000 × 0.08 × 1.00 ÷ 0.1 × ½ = 4.44e−5, and 1.5 × DAFT is 6.7e−5. The VBC's joint frequency is 0.014 times the DAFT.
 - CLN_AFF ND, LOC ND.\*\* No affected person carries the VBC, so CLN_AFF is ND, as on TP53. The PVS tab gives no diagnostic yield and no relatives, so LOC_PHE and LOC_SEG are ND.
-- Exon relevance and mechanism.\*\* SM 12 does not weigh them on the lilac path, so SPL_PRD_EXON_REL is NA, as on AIPL1. The PVS tab says LoF is established; ClinGen's dosage score for PTEN is 3. All PTEN transcripts in Ensembl 116 that reach exon 8 share its acceptor.
+- Exon relevance and mechanism.\*\* SM 12 does not weigh them on the lilac path, so PRD_MECH_EXON_REL is NA, as on AIPL1. The PVS tab says LoF is established; ClinGen's dosage score for PTEN is 3. All PTEN transcripts in Ensembl 116 that reach exon 8 share its acceptor.
 - Predictor chosen in advance.\*\* SM 12 asks for one splice tool used consistently. The page uses SpliceAI (largest delta 0.072, acceptor gain 46 nt into exon 8) and records Pangolin (0.036) beside it, as on AIPL1. Both say unlikely.
 - New names (affects AIPL1, ADA).\*\* SPL_INF_BLB is an SPL_INF case type, as on AIPL1. spliceAssayResult gains sampleSource; the splice assay record gains sample (a pointer to the case) and abnormalSplicingObserved. informativeVariant gains intron and sameIntronAsVbc, beside AIPL1's exon and sameExonAsVbc. variantConsequence gains intronPosition.
 - Penetrance qualifier.\*\* 0.1 is entered as Typified by low penetrance (HP:4000160), as on DICER1.

@@ -31,7 +31,7 @@ is registered.
 
 | Gap | Area | Notes |
 |---|---|---|
-| REG and NCG families are provisional | PFD | The fourteen codes (`REG`, `REG_PRD_FXN`, `REG_PRD`, `REG_PRD_INIT`, `REG_PRD_EXON_REL`, `REG_FXN`, `REG_INF`, and the same for NCG) are in the registry, all provisional. The manuscript names eight of them; `_PRD_INIT`, `_PRD_EXON_REL` and `_PRD_FXN` are proposed. No practice variant is in a promoter, UTR or RNA gene. |
+| REG and NCG families are provisional | PFD | The fourteen codes (`REG`, `REG_PRD_FXN`, `REG_PRD`, `REG_PRD_INIT`, `PRD_MECH_EXON_REL`, `REG_FXN`, `REG_INF`, and the same for NCG) are in the registry, all provisional. The manuscript names eight of them; `_PRD_INIT`, `_PRD_EXON_REL` and `_PRD_FXN` are proposed. No practice variant is in a promoter, UTR or RNA gene. |
 | REG and NCG routing | PFD | `PFD_ROUTE_MAP` has no regulatory or non-coding-gene entry, and `PFD_ENTRY_GATES` none of SM 17's gates (region, gene type, coding overlap, splice effect, one gene only, distal-element link). A whole non-coding RNA gene deletion routes to NUL, with no relevance axis. A variant that reaches the coding sequence is scored on its coding path **and** REG, and the higher kept. |
 | REG and NCG data items | PFD | Proposed `regulatoryImpactPrediction` (REG initial points) and `criticalRegion` (NCG initial points) have no model. |
 | REG / NCG held cap | PFD | SM 17 gives the held prediction-plus-function cap as +9.0 in one place and +10.0 in another; its text writes `NUL_PRD_` where the figures say `REG_PRD` / `NCG_PRD`. Raise with the authors. |
@@ -46,7 +46,7 @@ is registered.
 | Cancer hotspot record | CLN | The hotspot rows need a record of the tumour-sample count and significance (proposed `cancerHotspotRecord`); none exists. |
 | Pending lookups | Practice set | 9 bundle values are placeholders awaiting lookup (allele number at the site). |
 | Reasons missing on ND and NA lines | Practice set | Many ND and NA lines have no reason (e.g. all 14 POP_HMZ NA lines, 21 LOC_PHE ND lines, SPL NA lines), so "not eligible" can't be told from "nothing found". |
-| Practice lines to recheck | Practice set | ACVRL1 `MIS_PRD_EXON_REL` scores 0 × 1.0 where the multiplier should be skipped (NA); DYSF `MIS_INF` scores 0.0 on a variant that doesn't qualify (ND); PKP2 is intronic but scored on NUL as well as SPL; RS1 `NUL_INF` counts stops in another exon. |
+| Practice lines to recheck | Practice set | ACVRL1 `PRD_EXON_REL` scores 0 × 1.0 where the multiplier should be skipped (NA); DYSF `MIS_INF` scores 0.0 on a variant that doesn't qualify (ND); PKP2 is intronic but scored on NUL as well as SPL; RS1 `NUL_INF` counts stops in another exon. |
 
 ### Case model
 

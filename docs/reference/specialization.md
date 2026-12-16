@@ -12,7 +12,7 @@ disease area) reuses the *same* `methodType` but registers its own
 | Field | Purpose | Example |
 |---|---|---|
 | `specifiedBy.methodType` | *What kind of rule this is* — stable across the master and every derived specification; this is what makes results **comparable**. | `insilico-predictor-assessment` |
-| `specifiedBy.id` | *Which configured ruleset actually ran* — namespaced + versioned; this is what makes results **reproducible**. | `svcv4:MIS_PRD_INIT_INSILICO:4.0` |
+| `specifiedBy.id` | *Which configured ruleset actually ran* — namespaced + versioned; this is what makes results **reproducible**. | `svcv4:MIS_PRD_INIT:4.0` |
 
 The id scheme is **`<namespace>:<CODE>:<version>`**.
 
@@ -21,7 +21,7 @@ The id scheme is **`<namespace>:<CODE>:<version>`**.
 **SVC** is ACMG/AMP/CAP/ClinGen Sequence Variant Classification.
 
 - **The master namespace is `svcv4`.** Its releases are `4.0`, `4.1`, `4.2`,
-  … A ruleset id reads `svcv4:MIS_PRD_INIT_INSILICO:4.0`, and the release
+  … A ruleset id reads `svcv4:MIS_PRD_INIT:4.0`, and the release
   itself is `svcv4:4.0`.
     - The namespace names the guideline family; the version carries the major.
     - "SVCv4" is the label for the 4.x line: in prose it means the current 4.x
@@ -71,7 +71,7 @@ the one master release it is built from — `vcep-hl-svcv4` `1.0` is based on
 ## Worked example — same evidence, two configurations
 
 A missense VBC in *MYH7* with an in-silico predictor **raw score of 0.91**. The
-subcode is the tool-agnostic `MIS_PRD_INIT_INSILICO` — the predictor tool (REVEL,
+subcode is the tool-agnostic `MIS_PRD_INIT` — the predictor tool (REVEL,
 here) is selected in the ruleset's params, not baked into the code. The master
 calibration reaches `+4.0` only at `≥ 0.932`, so 0.91 lands in the next band down;
 the Cardiomyopathy VCEP's derived specification (`vcep-cm-svcv4`) was re-calibrated for *MYH7* and reaches `+4.0`
@@ -91,9 +91,9 @@ different score.
     ```jsonc
     {
       "type": "Statement",
-      "code": "MIS_PRD_INIT_INSILICO",
+      "code": "MIS_PRD_INIT",
       "specifiedBy": {
-        "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
+        "id": "svcv4:MIS_PRD_INIT:4.0",
         "methodType": "insilico-predictor-assessment",
         "version": "4.0"
       },
@@ -112,9 +112,9 @@ different score.
     ```jsonc
     {
       "type": "Statement",
-      "code": "MIS_PRD_INIT_INSILICO",
+      "code": "MIS_PRD_INIT",
       "specifiedBy": {
-        "id": "vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0",
+        "id": "vcep-cm-svcv4:MIS_PRD_INIT:1.0",
         "methodType": "insilico-predictor-assessment",
         "version": "1.0"
       },
@@ -180,7 +180,7 @@ class InsilicoPredictorConfig:         # the configuration behind the code
 Each tool's bands are **contiguous and cover 100%** of its `[min, max]` domain —
 adjacent bands meet exactly (a boundary value belongs to the higher band), with
 no gaps or overlaps. This is checked on construction, so a specialization that
-leaves a hole is rejected. The master `svcv4:MIS_PRD_INIT_INSILICO:4.0` carries
+leaves a hole is rejected. The master `svcv4:MIS_PRD_INIT:4.0` carries
 all seven ClinGen-approved tools (four reach `−3.0`, three reach `−4.0`; ESM1b's
 scale is inverted, so its intervals run the other way). For example REVEL, whose
 bands tile the whole real line:
@@ -194,14 +194,14 @@ bands tile the whole real line:
 | 0 | [0.291, 0.644) | | |
 
 A specialization stores the **same** shape under its namespaced id, overriding
-only what it needs — e.g. `vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0` narrows
+only what it needs — e.g. `vcep-cm-svcv4:MIS_PRD_INIT:1.0` narrows
 `selectable_tools` to `["REVEL"]`, pins `selected_tool`, and re-thresholds
 REVEL's bands so `+4.0` begins at `≥ 0.900`. The config validates the same way
 in either namespace, so a reader can diff two configurations field-for-field.
 
 ### Exon relevance
 
-The `*_PRD_EXON_REL` codes output a **multiplier**, not points, so their model is
+The `PRD_MECH_EXON_REL`, `PRD_EXON_REL` and `PRD_MECH` codes output a **multiplier**, not points, so their model is
 a tier → fraction matrix (SM 6, Figure 2, right box), optionally combined with a
 gene-disease **mechanism-classification** weight. Like the predictor code it is an
 API — `evaluate` takes the initial points plus the tier (and, when a mechanism
@@ -329,7 +329,7 @@ release, so a derived namespace reads as a full copy.
 
 ## Top-level wiring
 
-The whole method is a single root ruleset — `svcv4:SVCV4:4.0` — that composes two evidence categories — **HOD** (`svcv4:HOD:4.0`, rolling up POP + CLN + LOC) and **PFD** (`svcv4:PFD:4.0`, the selected variant-impact outcome across MIS/NUL/CDS/SPL). HOD + PRD roll up to the final `score`/`outcome`. The **top-level classification `Statement`** carries `specifiedBy.id = svcv4:SVCV4:4.0` (the applied SVCv4 method); each **evidence-line `Statement`** carries `specifiedBy.id` = its own ruleset node (e.g. `svcv4:MIS_PRD_EXON_REL:4.0`). A derived specification swaps the namespace (`vcep-hl-svcv4:SVCV4:1.0`) without changing any `methodType`.
+The whole method is a single root ruleset — `svcv4:SVCV4:4.0` — that composes two evidence categories — **HOD** (`svcv4:HOD:4.0`, rolling up POP + CLN + LOC) and **PFD** (`svcv4:PFD:4.0`, the selected variant-impact outcome across MIS/NUL/CDS/SPL). HOD + PRD roll up to the final `score`/`outcome`. The **top-level classification `Statement`** carries `specifiedBy.id = svcv4:SVCV4:4.0` (the applied SVCv4 method); each **evidence-line `Statement`** carries `specifiedBy.id` = its own ruleset node (e.g. `svcv4:PRD_EXON_REL:4.0`). A derived specification swaps the namespace (`vcep-hl-svcv4:SVCV4:1.0`) without changing any `methodType`.
 
 ## Specification release (SVC, SVCv4)
 

@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 135,
+  "nodeCount": 132,
   "specification": "svcv4:4.0",
   "tree": {
     "children": [
@@ -35,7 +35,8 @@
                 "outputKind": "points",
                 "parent": "POP",
                 "patternTitle": "Population allele frequency",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [],
@@ -76,7 +77,8 @@
                 "outputKind": "points",
                 "parent": "POP",
                 "patternTitle": "Homozygote / hemizygote burden",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               }
             ],
             "code": "POP",
@@ -91,7 +93,8 @@
             "outputKind": "points",
             "parent": "HOD",
             "patternTitle": "Population observations (POP)",
-            "provisional": false
+            "provisional": false,
+            "usedUnder": []
           },
           {
             "children": [
@@ -124,7 +127,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -153,7 +157,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -182,7 +187,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -211,7 +217,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -240,7 +247,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -269,7 +277,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -298,7 +307,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -327,7 +337,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -356,7 +367,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -385,7 +397,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -414,7 +427,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -443,7 +457,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -472,7 +487,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -501,7 +517,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -530,7 +547,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -559,7 +577,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -588,7 +607,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -617,7 +637,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -646,7 +667,8 @@
                     "outputKind": "points",
                     "parent": "CLN_AFF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "CLN_AFF",
@@ -674,7 +696,8 @@
                 "outputKind": "points",
                 "parent": "CLN",
                 "patternTitle": "Affected proband",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [
@@ -711,7 +734,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -746,7 +770,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -781,7 +806,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -816,7 +842,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -851,7 +878,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -886,7 +914,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -921,7 +950,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -956,7 +986,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -991,7 +1022,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1026,7 +1058,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1061,7 +1094,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1096,7 +1130,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1131,7 +1166,8 @@
                     "outputKind": "points",
                     "parent": "CLN_UAF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "CLN_UAF",
@@ -1146,7 +1182,8 @@
                 "outputKind": "points",
                 "parent": "CLN",
                 "patternTitle": "Unaffected carrier",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [
@@ -1189,7 +1226,8 @@
                     "outputKind": "points",
                     "parent": "CLN_ALT",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1230,7 +1268,8 @@
                     "outputKind": "points",
                     "parent": "CLN_ALT",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1271,7 +1310,8 @@
                     "outputKind": "points",
                     "parent": "CLN_ALT",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1312,7 +1352,8 @@
                     "outputKind": "points",
                     "parent": "CLN_ALT",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1353,7 +1394,8 @@
                     "outputKind": "points",
                     "parent": "CLN_ALT",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "CLN_ALT",
@@ -1368,7 +1410,8 @@
                 "outputKind": "points",
                 "parent": "CLN",
                 "patternTitle": "Alternative cause",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [
@@ -1405,7 +1448,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1440,7 +1484,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1475,7 +1520,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1510,7 +1556,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1545,7 +1592,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1580,7 +1628,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1615,7 +1664,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1650,7 +1700,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1685,7 +1736,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1720,7 +1772,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1755,7 +1808,8 @@
                     "outputKind": "points",
                     "parent": "CLN_DNV",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "CLN_DNV",
@@ -1770,7 +1824,8 @@
                 "outputKind": "points",
                 "parent": "CLN",
                 "patternTitle": "De-novo occurrence",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [],
@@ -1805,7 +1860,8 @@
                 "outputKind": "points",
                 "parent": "CLN",
                 "patternTitle": "Case-control study",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               }
             ],
             "code": "CLN",
@@ -1820,7 +1876,8 @@
             "outputKind": "points",
             "parent": "HOD",
             "patternTitle": "Clinical observations (CLN)",
-            "provisional": false
+            "provisional": false,
+            "usedUnder": []
           },
           {
             "children": [
@@ -1851,7 +1908,8 @@
                 "outputKind": "points",
                 "parent": "LOC",
                 "patternTitle": "Phenotype specificity",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [
@@ -1888,7 +1946,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1923,7 +1982,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1958,7 +2018,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -1993,7 +2054,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2028,7 +2090,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2063,7 +2126,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2098,7 +2162,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2133,7 +2198,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2168,7 +2234,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2203,7 +2270,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2238,7 +2306,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2273,7 +2342,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2308,7 +2378,8 @@
                     "outputKind": "points",
                     "parent": "LOC_SEG",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "LOC_SEG",
@@ -2336,7 +2407,8 @@
                 "outputKind": "points",
                 "parent": "LOC",
                 "patternTitle": "Co-segregation",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               }
             ],
             "code": "LOC",
@@ -2351,7 +2423,8 @@
             "outputKind": "points",
             "parent": "HOD",
             "patternTitle": "Locus specificity (LOC)",
-            "provisional": false
+            "provisional": false,
+            "usedUnder": []
           }
         ],
         "code": "HOD",
@@ -2366,7 +2439,8 @@
         "outputKind": "points",
         "parent": "SVCV4",
         "patternTitle": "Human Observational Data (HOD)",
-        "provisional": false
+        "provisional": false,
+        "usedUnder": []
       },
       {
         "children": [
@@ -2378,7 +2452,7 @@
                     "children": [
                       {
                         "children": [],
-                        "code": "MIS_PRD_INIT_INSILICO",
+                        "code": "MIS_PRD_INIT",
                         "dataItems": [
                           {
                             "example": "the tool's name, e.g. REVEL",
@@ -2394,63 +2468,17 @@
                           }
                         ],
                         "depth": 5,
-                        "description": "Missense in-silico predictor — initial predictive points (SM 6, Fig 2). For a missense VBC the analyst selects one ClinGen-approved calibrated predictor in advance; its raw score maps through that tool's calibration table (per_tool_bands) to an initial point value (−4 benign … +4 pathogenic). These points feed MIS_PRD and are then scaled by MIS_PRD_EXON_REL. Missense only. A specialisation may recalibrate a tool's bands, narrow selectable_tools, or pin selected_tool.",
+                        "description": "Missense in-silico predictor — initial predictive points (SM 6, Fig 2). For a missense VBC the analyst selects one ClinGen-approved calibrated predictor in advance; its raw score maps through that tool's calibration table (per_tool_bands) to an initial point value (−4 benign … +4 pathogenic). These points feed MIS_PRD and are then scaled by PRD_EXON_REL. Missense only. A specialisation may recalibrate a tool's bands, narrow selectable_tools, or pin selected_tool.",
                         "group": "initial",
-                        "id": "svcv4:MIS_PRD_INIT_INSILICO:4.0",
+                        "id": "svcv4:MIS_PRD_INIT:4.0",
                         "kind": "leaf",
                         "label": "Initial Evidence Points from In Silico Prediction (missense)",
                         "methodType": "insilico-predictor-assessment",
                         "outputKind": "points",
                         "parent": "MIS_PRD",
                         "patternTitle": "In-silico predictor spectrum (tool-agnostic)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "MIS_PRD_EXON_REL",
-                        "dataItems": [
-                          {
-                            "example": "the points being scaled",
-                            "key": "initial_points",
-                            "path": "line:MIS_PRD_INIT_INSILICO.score",
-                            "role": "input"
-                          },
-                          {
-                            "example": "All/Most/Few",
-                            "key": "exon_relevance",
-                            "path": "transcriptRelevance.exonRelevanceTier",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "mane_status",
-                            "path": "transcriptRelevance.maneStatus",
-                            "role": "gate"
-                          },
-                          {
-                            "example": "optional — e.g. loss of function",
-                            "key": "mechanism_type",
-                            "path": "evidence:molecularMechanismRecord.mechanism",
-                            "role": "input"
-                          },
-                          {
-                            "example": "optional — the classification value for that type",
-                            "key": "mechanism_class",
-                            "path": "transcriptRelevance.mechanismClass",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Exon relevance (missense) — a multiplier (SM 6, Fig 2 matrix) scaling the initial predictive points by how many clinically-relevant transcripts contain the exon(s) harbouring the VBC (All, Most or Few). Each tier's multiplier is in tier_multipliers. MIS_PRD = MIS_PRD_INIT × this multiplier. Missense configures NO mechanism type (predictors already capture mechanism); only_positive scales positive points only. A specialisation may re-weight the tiers.",
-                        "group": "adjuster",
-                        "id": "svcv4:MIS_PRD_EXON_REL:4.0",
-                        "kind": "leaf",
-                        "label": "Molecular Mechanism and Exon Relevance, missense",
-                        "methodType": "exon-relevance-assessment",
-                        "outputKind": "multiplier",
-                        "parent": "MIS_PRD",
-                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                        "provisional": true
+                        "provisional": true,
+                        "usedUnder": []
                       }
                     ],
                     "code": "MIS_PRD",
@@ -2465,7 +2493,8 @@
                     "outputKind": "points",
                     "parent": "MIS_PRD_FXN",
                     "patternTitle": "Single-AA-change prediction (MIS_PRD)",
-                    "provisional": false
+                    "provisional": false,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2494,7 +2523,8 @@
                     "outputKind": "points",
                     "parent": "MIS_PRD_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": false
+                    "provisional": false,
+                    "usedUnder": []
                   }
                 ],
                 "code": "MIS_PRD_FXN",
@@ -2509,7 +2539,8 @@
                 "outputKind": "points",
                 "parent": "MIS",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [
@@ -2540,7 +2571,8 @@
                     "outputKind": "points",
                     "parent": "MIS_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2569,7 +2601,8 @@
                     "outputKind": "points",
                     "parent": "MIS_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2598,7 +2631,8 @@
                     "outputKind": "points",
                     "parent": "MIS_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2627,7 +2661,8 @@
                     "outputKind": "points",
                     "parent": "MIS_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2656,7 +2691,8 @@
                     "outputKind": "points",
                     "parent": "MIS_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2685,7 +2721,8 @@
                     "outputKind": "points",
                     "parent": "MIS_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "MIS_INF",
@@ -2737,7 +2774,8 @@
                 "outputKind": "points",
                 "parent": "MIS",
                 "patternTitle": "Informative variants (generic)",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               }
             ],
             "code": "MIS",
@@ -2752,7 +2790,8 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Missense variant (MIS)",
-            "provisional": false
+            "provisional": false,
+            "usedUnder": []
           },
           {
             "children": [
@@ -2781,54 +2820,8 @@
                         "outputKind": "points",
                         "parent": "NUL_PRD",
                         "patternTitle": "Initial points by path (the first table row that applies)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "NUL_PRD_EXON_REL",
-                        "dataItems": [
-                          {
-                            "example": "the points being scaled",
-                            "key": "initial_points",
-                            "path": "line:NUL_PRD_INIT.score",
-                            "role": "input"
-                          },
-                          {
-                            "example": "All/Most/Few",
-                            "key": "exon_relevance",
-                            "path": "transcriptRelevance.exonRelevanceTier",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "mane_status",
-                            "path": "transcriptRelevance.maneStatus",
-                            "role": "gate"
-                          },
-                          {
-                            "example": "optional — e.g. loss of function",
-                            "key": "mechanism_type",
-                            "path": "evidence:molecularMechanismRecord.mechanism",
-                            "role": "input"
-                          },
-                          {
-                            "example": "optional — the classification value for that type",
-                            "key": "mechanism_class",
-                            "path": "transcriptRelevance.mechanismClass",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
-                        "group": "adjuster",
-                        "id": "svcv4:NUL_PRD_EXON_REL:4.0",
-                        "kind": "leaf",
-                        "label": "Molecular Mechanism and Exon Relevance, null",
-                        "methodType": "exon-relevance-assessment",
-                        "outputKind": "multiplier",
-                        "parent": "NUL_PRD",
-                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                        "provisional": true
+                        "provisional": true,
+                        "usedUnder": []
                       }
                     ],
                     "code": "NUL_PRD",
@@ -2843,7 +2836,8 @@
                     "outputKind": "points",
                     "parent": "NUL_PRD_FXN",
                     "patternTitle": "Null predictive roll-up (NUL_PRD)",
-                    "provisional": false
+                    "provisional": false,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2872,7 +2866,8 @@
                     "outputKind": "points",
                     "parent": "NUL_PRD_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": false
+                    "provisional": false,
+                    "usedUnder": []
                   }
                 ],
                 "code": "NUL_PRD_FXN",
@@ -2887,7 +2882,8 @@
                 "outputKind": "points",
                 "parent": "NUL",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [
@@ -2918,7 +2914,8 @@
                     "outputKind": "points",
                     "parent": "NUL_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2947,7 +2944,8 @@
                     "outputKind": "points",
                     "parent": "NUL_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -2976,7 +2974,8 @@
                     "outputKind": "points",
                     "parent": "NUL_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "NUL_INF",
@@ -3028,7 +3027,8 @@
                 "outputKind": "points",
                 "parent": "NUL",
                 "patternTitle": "Informative variants (generic)",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               }
             ],
             "code": "NUL",
@@ -3043,7 +3043,8 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Null / nonsense variant (NUL)",
-            "provisional": false
+            "provisional": false,
+            "usedUnder": []
           },
           {
             "children": [
@@ -3072,54 +3073,8 @@
                         "outputKind": "points",
                         "parent": "CDS_PRD",
                         "patternTitle": "Initial points by path (the first table row that applies)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "CDS_PRD_EXON_REL",
-                        "dataItems": [
-                          {
-                            "example": "the points being scaled",
-                            "key": "initial_points",
-                            "path": "line:CDS_PRD_INIT.score",
-                            "role": "input"
-                          },
-                          {
-                            "example": "All/Most/Few",
-                            "key": "exon_relevance",
-                            "path": "transcriptRelevance.exonRelevanceTier",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "mane_status",
-                            "path": "transcriptRelevance.maneStatus",
-                            "role": "gate"
-                          },
-                          {
-                            "example": "optional — e.g. loss of function",
-                            "key": "mechanism_type",
-                            "path": "evidence:molecularMechanismRecord.mechanism",
-                            "role": "input"
-                          },
-                          {
-                            "example": "optional — the classification value for that type",
-                            "key": "mechanism_class",
-                            "path": "transcriptRelevance.mechanismClass",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
-                        "group": "adjuster",
-                        "id": "svcv4:CDS_PRD_EXON_REL:4.0",
-                        "kind": "leaf",
-                        "label": "Molecular Mechanism and Exon Relevance, coding sequence",
-                        "methodType": "exon-relevance-assessment",
-                        "outputKind": "multiplier",
-                        "parent": "CDS_PRD",
-                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                        "provisional": true
+                        "provisional": true,
+                        "usedUnder": []
                       }
                     ],
                     "code": "CDS_PRD",
@@ -3134,7 +3089,8 @@
                     "outputKind": "points",
                     "parent": "CDS_PRD_FXN",
                     "patternTitle": "Coding-sequence prediction (CDS_PRD)",
-                    "provisional": false
+                    "provisional": false,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -3163,7 +3119,8 @@
                     "outputKind": "points",
                     "parent": "CDS_PRD_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": false
+                    "provisional": false,
+                    "usedUnder": []
                   }
                 ],
                 "code": "CDS_PRD_FXN",
@@ -3178,7 +3135,8 @@
                 "outputKind": "points",
                 "parent": "CDS",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [
@@ -3209,7 +3167,8 @@
                     "outputKind": "points",
                     "parent": "CDS_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -3238,7 +3197,8 @@
                     "outputKind": "points",
                     "parent": "CDS_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -3267,7 +3227,8 @@
                     "outputKind": "points",
                     "parent": "CDS_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "CDS_INF",
@@ -3319,7 +3280,8 @@
                 "outputKind": "points",
                 "parent": "CDS",
                 "patternTitle": "Informative variants (generic)",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               }
             ],
             "code": "CDS",
@@ -3334,7 +3296,8 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Coding-sequence variant (CDS)",
-            "provisional": false
+            "provisional": false,
+            "usedUnder": []
           },
           {
             "children": [
@@ -3365,54 +3328,8 @@
                             "outputKind": "points",
                             "parent": "SPL_PRD",
                             "patternTitle": "Splice prediction",
-                            "provisional": true
-                          },
-                          {
-                            "children": [],
-                            "code": "SPL_PRD_EXON_REL",
-                            "dataItems": [
-                              {
-                                "example": "the points being scaled",
-                                "key": "initial_points",
-                                "path": "line:SPL_PRD_INIT.score",
-                                "role": "input"
-                              },
-                              {
-                                "example": "All/Most/Few",
-                                "key": "exon_relevance",
-                                "path": "transcriptRelevance.exonRelevanceTier",
-                                "role": "input"
-                              },
-                              {
-                                "example": null,
-                                "key": "mane_status",
-                                "path": "transcriptRelevance.maneStatus",
-                                "role": "gate"
-                              },
-                              {
-                                "example": "optional — e.g. loss of function",
-                                "key": "mechanism_type",
-                                "path": "evidence:molecularMechanismRecord.mechanism",
-                                "role": "input"
-                              },
-                              {
-                                "example": "optional — the classification value for that type",
-                                "key": "mechanism_class",
-                                "path": "transcriptRelevance.mechanismClass",
-                                "role": "input"
-                              }
-                            ],
-                            "depth": 6,
-                            "description": "Disease-relevant transcripts with the VBC's exon, by mechanism",
-                            "group": "adjuster",
-                            "id": "svcv4:SPL_PRD_EXON_REL:4.0",
-                            "kind": "leaf",
-                            "label": "Molecular Mechanism and Exon Relevance, splice",
-                            "methodType": "exon-relevance-assessment",
-                            "outputKind": "multiplier",
-                            "parent": "SPL_PRD",
-                            "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                            "provisional": true
+                            "provisional": true,
+                            "usedUnder": []
                           }
                         ],
                         "code": "SPL_PRD",
@@ -3427,7 +3344,8 @@
                         "outputKind": "points",
                         "parent": "SPL_PRD_SPA",
                         "patternTitle": "Splice predictive roll-up (SPL_PRD)",
-                        "provisional": false
+                        "provisional": false,
+                        "usedUnder": []
                       },
                       {
                         "children": [],
@@ -3450,7 +3368,8 @@
                         "outputKind": "points",
                         "parent": "SPL_PRD_SPA",
                         "patternTitle": "Splice assay",
-                        "provisional": false
+                        "provisional": false,
+                        "usedUnder": []
                       }
                     ],
                     "code": "SPL_PRD_SPA",
@@ -3465,7 +3384,8 @@
                     "outputKind": "points",
                     "parent": "SPL_PRD_SPA_FXN",
                     "patternTitle": "Splice prediction + assay combination cap (SPL_PRD_SPA)",
-                    "provisional": false
+                    "provisional": false,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -3494,7 +3414,8 @@
                     "outputKind": "points",
                     "parent": "SPL_PRD_SPA_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": false
+                    "provisional": false,
+                    "usedUnder": []
                   }
                 ],
                 "code": "SPL_PRD_SPA_FXN",
@@ -3509,7 +3430,8 @@
                 "outputKind": "points",
                 "parent": "SPL",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               },
               {
                 "children": [
@@ -3540,7 +3462,8 @@
                     "outputKind": "points",
                     "parent": "SPL_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -3569,7 +3492,8 @@
                     "outputKind": "points",
                     "parent": "SPL_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -3598,7 +3522,8 @@
                     "outputKind": "points",
                     "parent": "SPL_INF",
                     "patternTitle": "Case-count grouping (n x per-case)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "SPL_INF",
@@ -3650,7 +3575,8 @@
                 "outputKind": "points",
                 "parent": "SPL",
                 "patternTitle": "Informative variants (generic)",
-                "provisional": false
+                "provisional": false,
+                "usedUnder": []
               }
             ],
             "code": "SPL",
@@ -3665,7 +3591,8 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Splice variant (SPL)",
-            "provisional": false
+            "provisional": false,
+            "usedUnder": []
           },
           {
             "children": [
@@ -3694,54 +3621,8 @@
                         "outputKind": "points",
                         "parent": "REG_PRD",
                         "patternTitle": "Initial points by path (the first table row that applies)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "REG_PRD_EXON_REL",
-                        "dataItems": [
-                          {
-                            "example": "the points being scaled",
-                            "key": "initial_points",
-                            "path": "line:REG_PRD_INIT.score",
-                            "role": "input"
-                          },
-                          {
-                            "example": "All/Most/Few",
-                            "key": "exon_relevance",
-                            "path": "transcriptRelevance.exonRelevanceTier",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "mane_status",
-                            "path": "transcriptRelevance.maneStatus",
-                            "role": "gate"
-                          },
-                          {
-                            "example": "optional — e.g. loss of function",
-                            "key": "mechanism_type",
-                            "path": "evidence:molecularMechanismRecord.mechanism",
-                            "role": "input"
-                          },
-                          {
-                            "example": "optional — the classification value for that type",
-                            "key": "mechanism_class",
-                            "path": "transcriptRelevance.mechanismClass",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "The fraction of the initial points carried forward, positive points only",
-                        "group": "adjuster",
-                        "id": "svcv4:REG_PRD_EXON_REL:4.0",
-                        "kind": "leaf",
-                        "label": "Mechanism and relevance matrix, change in gene regulation",
-                        "methodType": "exon-relevance-assessment",
-                        "outputKind": "multiplier",
-                        "parent": "REG_PRD",
-                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                        "provisional": true
+                        "provisional": true,
+                        "usedUnder": []
                       }
                     ],
                     "code": "REG_PRD",
@@ -3756,7 +3637,8 @@
                     "outputKind": "points",
                     "parent": "REG_PRD_FXN",
                     "patternTitle": "Regulatory prediction roll-up (REG_PRD)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -3785,7 +3667,8 @@
                     "outputKind": "points",
                     "parent": "REG_PRD_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "REG_PRD_FXN",
@@ -3800,7 +3683,8 @@
                 "outputKind": "points",
                 "parent": "REG",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": true
+                "provisional": true,
+                "usedUnder": []
               },
               {
                 "children": [],
@@ -3853,7 +3737,8 @@
                 "outputKind": "points",
                 "parent": "REG",
                 "patternTitle": "Informative variants (generic)",
-                "provisional": true
+                "provisional": true,
+                "usedUnder": []
               }
             ],
             "code": "REG",
@@ -3868,7 +3753,8 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Regulatory change (REG)",
-            "provisional": true
+            "provisional": true,
+            "usedUnder": []
           },
           {
             "children": [
@@ -3897,54 +3783,8 @@
                         "outputKind": "points",
                         "parent": "NCG_PRD",
                         "patternTitle": "Initial points by path (the first table row that applies)",
-                        "provisional": true
-                      },
-                      {
-                        "children": [],
-                        "code": "NCG_PRD_EXON_REL",
-                        "dataItems": [
-                          {
-                            "example": "the points being scaled",
-                            "key": "initial_points",
-                            "path": "line:NCG_PRD_INIT.score",
-                            "role": "input"
-                          },
-                          {
-                            "example": "All/Most/Few",
-                            "key": "exon_relevance",
-                            "path": "transcriptRelevance.exonRelevanceTier",
-                            "role": "input"
-                          },
-                          {
-                            "example": null,
-                            "key": "mane_status",
-                            "path": "transcriptRelevance.maneStatus",
-                            "role": "gate"
-                          },
-                          {
-                            "example": "optional — e.g. loss of function",
-                            "key": "mechanism_type",
-                            "path": "evidence:molecularMechanismRecord.mechanism",
-                            "role": "input"
-                          },
-                          {
-                            "example": "optional — the classification value for that type",
-                            "key": "mechanism_class",
-                            "path": "transcriptRelevance.mechanismClass",
-                            "role": "input"
-                          }
-                        ],
-                        "depth": 5,
-                        "description": "The fraction of the initial points carried forward, positive points only",
-                        "group": "adjuster",
-                        "id": "svcv4:NCG_PRD_EXON_REL:4.0",
-                        "kind": "leaf",
-                        "label": "Mechanism and relevance matrix, impact to a non-coding RNA gene",
-                        "methodType": "exon-relevance-assessment",
-                        "outputKind": "multiplier",
-                        "parent": "NCG_PRD",
-                        "patternTitle": "Exon / transcript relevance adjuster (_EXON_REL)",
-                        "provisional": true
+                        "provisional": true,
+                        "usedUnder": []
                       }
                     ],
                     "code": "NCG_PRD",
@@ -3959,7 +3799,8 @@
                     "outputKind": "points",
                     "parent": "NCG_PRD_FXN",
                     "patternTitle": "Non-coding gene prediction roll-up (NCG_PRD)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   },
                   {
                     "children": [],
@@ -3988,7 +3829,8 @@
                     "outputKind": "points",
                     "parent": "NCG_PRD_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": true
+                    "provisional": true,
+                    "usedUnder": []
                   }
                 ],
                 "code": "NCG_PRD_FXN",
@@ -4003,7 +3845,8 @@
                 "outputKind": "points",
                 "parent": "NCG",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": true
+                "provisional": true,
+                "usedUnder": []
               },
               {
                 "children": [],
@@ -4056,7 +3899,8 @@
                 "outputKind": "points",
                 "parent": "NCG",
                 "patternTitle": "Informative variants (generic)",
-                "provisional": true
+                "provisional": true,
+                "usedUnder": []
               }
             ],
             "code": "NCG",
@@ -4071,7 +3915,162 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Non-coding gene (NCG)",
-            "provisional": true
+            "provisional": true,
+            "usedUnder": []
+          },
+          {
+            "children": [],
+            "code": "PRD_MECH_EXON_REL",
+            "dataItems": [
+              {
+                "example": "the points being scaled",
+                "key": "initial_points",
+                "path": "line:*_PRD_INIT.score",
+                "role": "input"
+              },
+              {
+                "example": "All/Most/Few",
+                "key": "exon_relevance",
+                "path": "transcriptRelevance.exonRelevanceTier",
+                "role": "input"
+              },
+              {
+                "example": null,
+                "key": "mane_status",
+                "path": "transcriptRelevance.maneStatus",
+                "role": "gate"
+              },
+              {
+                "example": "optional — e.g. loss of function",
+                "key": "mechanism_type",
+                "path": "evidence:molecularMechanismRecord.mechanism",
+                "role": "input"
+              },
+              {
+                "example": "optional — the classification value for that type",
+                "key": "mechanism_class",
+                "path": "transcriptRelevance.mechanismClass",
+                "role": "input"
+              }
+            ],
+            "depth": 2,
+            "description": "Exon relevance crossed with mechanism: the fraction of the initial points carried forward",
+            "group": "adjuster",
+            "id": "svcv4:PRD_MECH_EXON_REL:4.0",
+            "kind": "leaf",
+            "label": "Molecular mechanism and exon relevance",
+            "methodType": "exon-relevance-assessment",
+            "outputKind": "multiplier",
+            "parent": "PFD",
+            "patternTitle": "Mechanism and exon relevance adjuster (PRD_MECH_EXON_REL, PRD_EXON_REL, PRD_MECH)",
+            "provisional": true,
+            "usedUnder": [
+              "NUL_PRD",
+              "CDS_PRD",
+              "SPL_PRD",
+              "REG_PRD",
+              "NCG_PRD"
+            ]
+          },
+          {
+            "children": [],
+            "code": "PRD_EXON_REL",
+            "dataItems": [
+              {
+                "example": "the points being scaled",
+                "key": "initial_points",
+                "path": "line:*_PRD_INIT.score",
+                "role": "input"
+              },
+              {
+                "example": "All/Most/Few",
+                "key": "exon_relevance",
+                "path": "transcriptRelevance.exonRelevanceTier",
+                "role": "input"
+              },
+              {
+                "example": null,
+                "key": "mane_status",
+                "path": "transcriptRelevance.maneStatus",
+                "role": "gate"
+              },
+              {
+                "example": "optional — e.g. loss of function",
+                "key": "mechanism_type",
+                "path": "evidence:molecularMechanismRecord.mechanism",
+                "role": "input"
+              },
+              {
+                "example": "optional — the classification value for that type",
+                "key": "mechanism_class",
+                "path": "transcriptRelevance.mechanismClass",
+                "role": "input"
+              }
+            ],
+            "depth": 2,
+            "description": "Exon relevance alone (missense): the fraction of the initial points carried forward",
+            "group": "adjuster",
+            "id": "svcv4:PRD_EXON_REL:4.0",
+            "kind": "leaf",
+            "label": "Exon relevance",
+            "methodType": "exon-relevance-assessment",
+            "outputKind": "multiplier",
+            "parent": "PFD",
+            "patternTitle": "Mechanism and exon relevance adjuster (PRD_MECH_EXON_REL, PRD_EXON_REL, PRD_MECH)",
+            "provisional": true,
+            "usedUnder": [
+              "MIS_PRD"
+            ]
+          },
+          {
+            "children": [],
+            "code": "PRD_MECH",
+            "dataItems": [
+              {
+                "example": "the points being scaled",
+                "key": "initial_points",
+                "path": "line:*_PRD_INIT.score",
+                "role": "input"
+              },
+              {
+                "example": "All/Most/Few",
+                "key": "exon_relevance",
+                "path": "transcriptRelevance.exonRelevanceTier",
+                "role": "input"
+              },
+              {
+                "example": null,
+                "key": "mane_status",
+                "path": "transcriptRelevance.maneStatus",
+                "role": "gate"
+              },
+              {
+                "example": "optional — e.g. loss of function",
+                "key": "mechanism_type",
+                "path": "evidence:molecularMechanismRecord.mechanism",
+                "role": "input"
+              },
+              {
+                "example": "optional — the classification value for that type",
+                "key": "mechanism_class",
+                "path": "transcriptRelevance.mechanismClass",
+                "role": "input"
+              }
+            ],
+            "depth": 2,
+            "description": "Mechanism alone (whole-gene deletions): the fraction of the initial points carried forward",
+            "group": "adjuster",
+            "id": "svcv4:PRD_MECH:4.0",
+            "kind": "leaf",
+            "label": "Molecular mechanism",
+            "methodType": "exon-relevance-assessment",
+            "outputKind": "multiplier",
+            "parent": "PFD",
+            "patternTitle": "Mechanism and exon relevance adjuster (PRD_MECH_EXON_REL, PRD_EXON_REL, PRD_MECH)",
+            "provisional": true,
+            "usedUnder": [
+              "NUL_PRD"
+            ]
           }
         ],
         "code": "PFD",
@@ -4171,7 +4170,8 @@
         "outputKind": "points",
         "parent": "SVCV4",
         "patternTitle": "Predictive & Functional Data (PRD)",
-        "provisional": false
+        "provisional": false,
+        "usedUnder": []
       }
     ],
     "code": "SVCV4",
@@ -4186,7 +4186,8 @@
     "outputKind": "points",
     "parent": null,
     "patternTitle": "SVCv4 classification method",
-    "provisional": false
+    "provisional": false,
+    "usedUnder": []
   },
-  "treeFormat": "0.2.0"
+  "treeFormat": "0.3.0"
 }
