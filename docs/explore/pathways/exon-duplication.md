@@ -35,7 +35,10 @@ flowchart TD
     D1 -->|No or unknown| SEX{Within a<br/>single exon?}
     SEX -->|Yes| INDEL[/In-Frame InDel · SM 10<br/>out of scope/]:::escape
     SEX -->|No| D2{Whole gene?}
-    D2 -->|Yes| WGN[WHOLE_GENE<br/>CDS_ · NA]:::na
+    D2 -->|Yes| WGN{Triplosensitivity?}
+    WGN -->|Shown not to be| WGNOT[WHOLE_GENE<br/>CDS_ · PRD −1.0 to −4.0]
+    WGN -->|Known| WGEXP[WHOLE_GENE<br/>CDS_ · expert]
+    WGN -->|No evidence| WGNA[WHOLE_GENE<br/>CDS_ · NA, open]:::na
     D2 -->|No — subgenic| D3{Molecularly<br/>proven tandem?}
     D3 -->|Yes · tandem| D4{Both breakpoints<br/>inside the CDS?}
     D3 -->|No · gain| D5{Both breakpoints<br/>inside the CDS?}
@@ -66,7 +69,7 @@ flowchart TD
 | `GAIN_NMD` (blue) | not proven | `NUL_` | `+4.0` | `NA` | `−1.0 to +6.0` |
 | `GAIN_NO_NMD` (violet) | not proven | `CDS_` | `0.0 to +2.0` | `NA` | `−1.0 to +6.0` |
 | `BREAKPOINT_OUTSIDE_CDS` (green; lower orange goes here) | either | analyst | analyst-assigned | analyst-assigned | not stated |
-| `WHOLE_GENE` | — | `CDS_` | `NA` | `NA` | `NA` |
+| `WHOLE_GENE` | — | `CDS_` | not triplosensitive: `−1.0 to −4.0` (analyst); known triplosensitive: expert; no evidence: `NA` (open) | not stated | not stated |
 
 The parent code reuses `PfdParentCode` (`NUL` / `CDS`). The `molecularly_tandem`,
 `nmd_predicted`, and `both_breakpoints_in_cds` predictive fields record the three
@@ -100,7 +103,9 @@ lets an exon duplication reach `SPL` when `bothBreakpointsInCds` is false.
 `CDS_PRD_NA` and that it scores `CDS_PRD_0.0` with no evidence of triplosensitivity, `−1.0`
 to `−4.0` (by the analyst) with evidence the gene is not triplosensitive, and is left to an
 expert for a known triplosensitive gene. Which applies with no evidence is open with the
-authors; the `CDS_PRD_INIT` path table holds the `−1.0` to `−4.0` and expert rows.
+authors; the `CDS_PRD_INIT` path table holds the `−1.0` to `−4.0` and expert rows. The
+`triplosensitivity` field records which case applies; the reference scorer keeps `CDS_NA` when
+there is no evidence either way.
 
 ## Functional (`*_FXN_`) and informative (`*_INF_`)
 
@@ -138,11 +143,11 @@ not applicable.
 
 ## Out of scope
 
-Three situations are handled elsewhere and are **not** scored here: **multi-gene
-duplications** (→ the CNV recommendations, PMID 31690835), **duplications beginning and
-ending within a single exon** (→ [In-Frame InDel](inframe-indel.md) SM 10), and **whole-gene
-duplications** (recorded as `WHOLE_GENE`; few genes have curated triplosensitivity, so
-classification is deferred to the CNV recommendations / expert judgment). Gain-of-function
+Two situations are handled elsewhere and are **not** scored here: **multi-gene
+duplications** (→ the CNV recommendations, PMID 31690835) and **duplications beginning and
+ending within a single exon** (→ [In-Frame InDel](inframe-indel.md) SM 10). Few genes have
+curated triplosensitivity, so most **whole-gene duplications** score little or nothing here
+(see above). Gain-of-function
 effects are not addressed. Analytic validity matters: laboratories should calibrate their
 platform's positive predictive value for detecting a gain and adjust the recommended points
 downward (toward 0.0) when PPV is low or orthogonal confirmation is absent.
