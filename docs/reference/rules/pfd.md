@@ -258,10 +258,11 @@ NCG = (NCG_PRD + NCG_FXN → NCG_PRD_FXN) + NCG_INF      NCG_PRD = NCG_PRD_INIT 
 
 No prediction row is negative: no predictor is yet calibrated for these variants. Manuscript
 Table 3 gives `REG_PRD` a −1 floor, and the code list takes that range; whether a −1 row is
-intended is open with the authors. In the mechanism step, the MDE's mechanism must be consistent
-with the predicted direction of effect (a VBC predicted to lower the gene's product is weighed
-against loss of function); the code list gives `PRD_MECH_EXON_REL` a second mechanism type,
-`CONSISTENT_WITH_EFFECT`, for `REG` and `NCG`.
+intended is open with the authors; the reference scorer holds `REG_PRD` at 0 or above meanwhile.
+In the mechanism step, the MDE's mechanism must be consistent with the predicted direction of
+effect (a VBC predicted to lower the gene's product is weighed against loss of function); the
+code list gives `PRD_MECH_EXON_REL` a second mechanism type, `CONSISTENT_WITH_EFFECT`, for `REG`
+and `NCG`.
 
 A VBC that reaches the coding sequence is also scored on its coding path, and the higher result
 is kept. A deletion of a whole non-coding RNA gene, and no other gene, is scored on `NUL`, not

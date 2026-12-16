@@ -156,6 +156,13 @@ from svcv4_model.population import (
     PopulationEvidence,
 )
 from svcv4_model.proposition import Predicate, Proposition
+from svcv4_model.regulatory_noncoding import (
+    RegulatoryImpactCriterion,
+    RegulatoryNoncodingAssessment,
+    RegulatoryNoncodingOutcome,
+    RegulatoryNoncodingPredictiveEvidence,
+    regulatory_noncoding_parent_code,
+)
 from svcv4_model.splice import (
     SpliceAssayEvidence,
     SpliceAssayResult,
@@ -231,6 +238,11 @@ __all__ = [
     "ExpertAssignedCode",
     "ExpertCode",
     "Triplosensitivity",
+    "RegulatoryImpactCriterion",
+    "RegulatoryNoncodingAssessment",
+    "RegulatoryNoncodingOutcome",
+    "RegulatoryNoncodingPredictiveEvidence",
+    "regulatory_noncoding_parent_code",
     "ExonRelevance",
     "ExonRelevanceConfig",
     "FrameshiftAssessment",
