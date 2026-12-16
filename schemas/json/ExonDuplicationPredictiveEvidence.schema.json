@@ -1,6 +1,6 @@
 {
   "additionalProperties": false,
-  "description": "The duplication/gain predictive (PRD) step of a branch (SM 14).\n\nTandem NMD starts at +6.0; gain NMD at +4.0; the tandem/gain no-NMD branches derive\ninitial points from the fraction of ORF duplicated (upper orange) or protein disrupted\n(violet) or the criticality of the duplicated amino acids; the terminal-exon branches\naward no initial points (SM 18 not applicable). Positive points are reduced by the\nSM 18 matrix on the branches that award them.",
+  "description": "The duplication/gain predictive (PRD) step of a branch (SM 14).\n\nTandem NMD starts at +6.0; gain NMD at +4.0; the tandem/gain no-NMD branches derive\ninitial points from the fraction of ORF duplicated (upper orange) or protein disrupted\n(violet) or the criticality of the duplicated amino acids; the green path has no table.\nPositive points are reduced by the SM 18 matrix on the branches that award them.",
   "properties": {
     "adjusted_points": {
       "anyOf": [
@@ -28,6 +28,19 @@
       "description": "Predictive basis (e.g. tandem NMD; % ORF duplicated; critical domain).",
       "title": "Basis"
     },
+    "both_breakpoints_in_cds": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Both breakpoints of the VBC lie inside the start and end points of the CDS. False sends tandem and gain alike to the green path.",
+      "title": "Both Breakpoints In Cds"
+    },
     "duplicated_domain_critical": {
       "anyOf": [
         {
@@ -40,19 +53,6 @@
       "default": null,
       "description": "Duplicated amino acids alter a proven critical disease-relevant domain.",
       "title": "Duplicated Domain Critical"
-    },
-    "includes_terminal_exon_or_utr": {
-      "anyOf": [
-        {
-          "type": "boolean"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "description": "Duplication includes the first exon, last exon, or either UTR.",
-      "title": "Includes Terminal Exon Or Utr"
     },
     "initial_points": {
       "anyOf": [

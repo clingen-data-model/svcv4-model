@@ -2,7 +2,7 @@
 
 !!! warning "Rules as documented"
 
-    SVCv4 rules as documented in the October 2026 drafts; the rules are owned by the
+    SVCv4 rules as documented in the November 2026 review version; the rules are owned by the
     specification (CSpec), not this model.
 
 The scoring rules shared by the Predictive & Functional Data (PFD) codes —
@@ -26,8 +26,8 @@ code workflows. (Figure provided by the SVCv4 Standards group.)*
 
 | Parent | Meaning | Parent total range |
 |---|---|---|
-| **`NUL`** | Null / loss-of-function with NMD | −8.0 … +10.0 |
-| **`CDS`** | Coding-sequence LoF that escapes NMD (rescue / no-NMD) | −8.0 … +10.0 |
+| **`NUL`** | Null effect: no protein from the allele (NMD, non-stop decay, whole-gene deletion, start loss with no usable alternative start) | −8.0 … +10.0 |
+| **`CDS`** | Coding-sequence alteration: the protein altered, shortened or extended without losing the transcript (alternative-start rescue, no NMD, in-frame indels, extensions, in-CDS duplications) | −8.0 … +10.0 |
 | **`SPL`** | Splice effect | −8.0 … +10.0 |
 | **`MIS`** | Missense (amino-acid effect) | −8.0 … +9.0 |
 | `REG` | Regulatory change (SM 17; provisional, [below](#reg-ncg-regulatory-and-non-coding-gene-sm-17)) | −8.0 … +10.0 |
@@ -42,7 +42,7 @@ PRD  →  (SPA, splice only)  →  FXN  →  [held]  →  INF  →  parent total
 
 | Sub-code | Source | Computed or analyst-coded? |
 |---|---|---|
-| **`_PRD`** | in-silico prediction, reduced by **SM 18** (mechanism × exon relevance × GDV gate) | **computed** |
+| **`_PRD`** | initial points (a path table or an in-silico predictor), reduced by **SM 18** when positive (mechanism × exon relevance × GDV gate) | **computed** |
 | **`_SPA`** | splice assay (SPL path only) | analyst-coded (consumed raw) |
 | **`_FXN`** | functional assay, calibrated to points (**SM 20** / Brnich OddsPath) | analyst-coded (consumed raw) |
 | **`_INF`** | informative variants at the locus (**SM 19**) | **computed** tally |
@@ -58,11 +58,25 @@ these combination lines, e.g. `NUL_PRD_FXN`; see their code pages.)
 
 | Step | LoF (`NUL`/`CDS`) | Splice (`SPL`) | Missense (`MIS`) |
 |---|---|---|---|
-| `_PRD` | branch `[0/−1, +6]` | branch | `[−4, +4]` |
+| `_PRD` | `NUL` `[0, +6]` (`+10` whole-gene deletion only); `CDS` `[−1, +6]` (`−4` whole-gene duplication only); narrower on some paths, below | branch | `[−4, +4]` |
 | held `PRD+SPA` | — | branch `[−8, +10]` | — |
-| held `PRD(+SPA)+FXN` | `[−8, +9/+10]` | `[−8, +9]` | `[−8, +6]` |
+| held `PRD(+SPA)+FXN` | `[−8, +9/+10]`; `+8` on the SM 10 repeat path, `0` on SM 13 grey and SM 15 violet | `[−8, +9]` | `[−8, +6]` |
 | `_INF` | `[−8, +8]` | `[−8, +8]` | `[−8, +8]` |
-| **parent total** | `[−8, +10]` | `[−8, +10]` | `[−8, +9]` |
+| **parent total** | `[−8, +10]`; `[−8, 0]` on SM 13 grey and SM 15 violet, `[−1, +6]` on SM 14 blue and violet | `[−8, +10]` | `[−8, +9]` |
+
+The manuscript's Table 3 allows a path to cap narrower than the code's range. The `NUL` and `CDS`
+paths that do:
+
+| Path | `_PRD` | held `PRD+FXN` | parent |
+|---|---|---|---|
+| SM 9 non-stop decay, SM 16 yellow (`NUL`) | `[0, +4]` | `[−8, +9]` | `[−8, +10]` |
+| SM 14 blue (`NUL`, gain with NMD) | `[0, +4]` | none (FXN NA) | `[−1, +6]` |
+| SM 9 extension, SM 16 orange (`CDS`) | `[0, +4]` | `[−8, +9]` | `[−8, +10]` |
+| SM 10 repeat (`CDS`) | `[−1, 0]` | `[−8, +8]` | `[−8, +10]` |
+| SM 13 grey, SM 15 violet (`CDS`, functional alternative start) | `−1` | `[−8, 0]` | `[−8, 0]` |
+| SM 14 upper orange (`CDS`, tandem, no NMD) | `[0, +3]` | `[−8, +9]` | `[−8, +10]` |
+| SM 14 violet (`CDS`, gain, no NMD) | `[0, +2]` | none (FXN NA) | `[−1, +6]` |
+| SM 14 whole-gene duplication (`CDS`) | `[−4, −1]` when the gene is shown not triplosensitive (with no evidence either way, `0.0` or NA: open with the authors) | not stated | not stated |
 
 ## `NUL` / `CDS` — loss of function
 
@@ -74,7 +88,7 @@ parent code**:
 |---|---|---|---|
 | NMD predicted, **no** rescue *(yellow)* | **`NUL`** | +6.0 | `[0, +6]` |
 | NMD predicted, **rescue** by alt-Met *(orange)* | **`CDS`** | −1.0 … +6.0 | `[−1, +6]` |
-| **No** NMD *(escapes; downstream loss)* | **`CDS`** | +6.0 | `[0, +6]` |
+| **No** NMD *(escapes; downstream loss; violet)* | **`CDS`** | 0.0 … +6.0 (first row that applies) | `[0, +6]` |
 
 1. **`_PRD`** — initial points (from the NMD prediction) **× SM 18**, capped to the branch range.
    The initial points are one leaf code, `NUL_PRD_INIT` or `CDS_PRD_INIT`: a fixed award on a
@@ -86,8 +100,14 @@ parent code**:
 4. **`_INF`** — informative NMD variants in the same exon (SM 19), capped `[−8, +8]`.
 5. **parent** — `cap(held + INF, [−8, +10])`.
 
-The `CDS` branches (rescue / no-NMD) run the identical pipeline with a `−1.0`-floored `_PRD` and a
-`+9.0` held cap.
+The `CDS` branches run the identical pipeline with a `+9.0` held cap. Their `_PRD` floor is set by
+the path: `0.0` on the violet (no-NMD) paths of SM 8 and 9, `−1.0` on the orange (rescue) paths,
+where a proven functional alternative start scores `−1.0`. The paths that cap narrower are in the
+table above.
+
+For a **frameshift whose new stop lies past the native stop** (SM 9), the violet `CDS` path and
+the non-stop decay (`NUL`) or extension (`CDS`) path are both assessed, and the higher applies;
+the two are never summed.
 
 ## `SPL` — splice
 

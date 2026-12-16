@@ -1366,6 +1366,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
+                "spliceImpactPredicted": false,
                 "entryWorkflows": [
                   "in-frame indel"
                 ],

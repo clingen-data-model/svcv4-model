@@ -320,8 +320,9 @@
       "type": "object"
     },
     "InframeIndelBranch": {
-      "description": "Which of the two in-frame InDel branches applies to the VBC (SM 10).",
+      "description": "Which in-frame InDel branch applies to the VBC (SM 10).\n\n``REPEAT_MDE_GUIDANCE`` is a repeat for which the MDE has its own repeat-length\nguidance: the analyst follows that guidance and this flow awards no points (the CDS\nlines are NA, reason \"MDE-specific repeat guidance\").",
       "enum": [
+        "REPEAT_MDE_GUIDANCE",
         "SIMPLE_SEQUENCE_REPEAT",
         "NON_REPEAT"
       ],
@@ -689,7 +690,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "An in-frame InDel (CDS_) assessment (SM 10).\n\nOne entity for both branches, parameterized by ``branch``; reuses the SM 18/19/20\nsubmodules and the shared ``PfdParentCode`` (always CDS here). Permissive\nsuperset; the per-branch pipeline and its caps are documented, not computed.",
+  "description": "An in-frame InDel (CDS_) assessment (SM 10).\n\nOne entity for every branch, parameterized by ``branch``; reuses the SM 18/19/20\nsubmodules and the shared ``PfdParentCode`` (always CDS here). Permissive\nsuperset; the per-branch pipeline and its caps are documented, not computed.",
   "properties": {
     "branch": {
       "anyOf": [

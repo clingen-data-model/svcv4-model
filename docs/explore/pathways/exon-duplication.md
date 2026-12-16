@@ -7,10 +7,12 @@ Material 14) carries a decision axis the other LoF workflows do not: whether the
 is **molecularly proven to be a tandem duplication** ("duplication") or is an **unproven
 copy-number gain** ("gain"). Only ~80% of subgenic gains are actually tandem, which sits
 in the VUS-High posterior range — so gains accrue fewer points than proven tandem
-duplications. Each group then splits on NMD-predicted and on whether a terminal (first or
-last) exon/UTR is included, routing the VBC to a `NUL_` or `CDS_` parent code through the
-shared pipeline: **PRD** (predictive) → **FXN** (functional, SM 20; not considered on the
-gain paths) → **INF** (informative, SM 19) → the capped parent total. Modeled as one
+duplications. Tandem and gain alike then split on whether **both breakpoints of the VBC lie
+inside the start and end points of the CDS**. If they do, NMD-predicted routes the VBC to a
+`NUL_` or `CDS_` parent code through the shared pipeline: **PRD** (predictive) → **FXN**
+(functional, SM 20; not considered on the gain paths) → **INF** (informative, SM 19) → the
+capped parent total. If a breakpoint lies outside the CDS, the VBC goes to the green path,
+which has no table: the analyst assigns codes and points. Modeled as one
 `ExonDuplicationAssessment` (`prediction_outcome` = `ExonDuplicationOutcome`); each step is
 **documented, not computed**.
 
@@ -22,9 +24,9 @@ gain paths) → **INF** (informative, SM 19) → the capped parent total. Modele
 ## Decision tree
 
 The branch is selected by a decision tree over three axes — molecularly proven tandem vs
-an unproven gain, whether a terminal (first/last) exon/UTR is included, and NMD-predicted.
-Each terminal node is tinted its SM 14 color-path. (Diagram derived from the SM 14 flow
-logic; not the source figure.)
+an unproven gain, whether both breakpoints lie inside the CDS, and NMD-predicted. Each
+terminal node is tinted its SM 14 color-path. (Diagram derived from the SM 14 flow logic;
+not the source figure.)
 
 ```mermaid
 flowchart TD
@@ -35,14 +37,14 @@ flowchart TD
     SEX -->|No| D2{Whole gene?}
     D2 -->|Yes| WGN[WHOLE_GENE_NA<br/>CDS_ · NA]:::na
     D2 -->|No — subgenic| D3{Molecularly<br/>proven tandem?}
-    D3 -->|Yes · tandem| D4{First / last<br/>exon or UTR?}
-    D3 -->|No · gain| D5{First / last<br/>intron or UTR?}
-    D4 -->|Yes| LO[TANDEM_TERMINAL_EXON<br/>lower orange · CDS_]:::orange
-    D4 -->|No| D6{NMD predicted?}
+    D3 -->|Yes · tandem| D4{Both breakpoints<br/>inside the CDS?}
+    D3 -->|No · gain| D5{Both breakpoints<br/>inside the CDS?}
+    D4 -->|No · lower orange| GRN[BREAKPOINT_OUTSIDE_CDS<br/>green · analyst-assigned codes]:::green
+    D4 -->|Yes| D6{NMD predicted?}
     D6 -->|Yes| YEL[TANDEM_NMD<br/>yellow · NUL_ · PRD +6.0]:::yellow
     D6 -->|No| UO[TANDEM_NO_NMD<br/>upper orange · CDS_ · PRD 0..+3]:::orange
-    D5 -->|Yes| GRN[GAIN_TERMINAL_EXON<br/>green · CDS_ · INF benignity-only]:::green
-    D5 -->|No| D7{NMD predicted?}
+    D5 -->|No| GRN
+    D5 -->|Yes| D7{NMD predicted?}
     D7 -->|Yes| BLU[GAIN_NMD<br/>blue · NUL_ · PRD +4.0 · FXN NA]:::blue
     D7 -->|No| VIO[GAIN_NO_NMD<br/>violet · CDS_ · PRD 0..+2 · FXN NA]:::violet
 
@@ -61,47 +63,52 @@ flowchart TD
 |---|---|---|---|---|---|
 | `TANDEM_NMD` (yellow) | proven | `NUL_` | `+6.0` | SM 20 | `−8.0 to +10.0` |
 | `TANDEM_NO_NMD` (upper orange) | proven | `CDS_` | `0.0 to +3.0` | SM 20 | `−8.0 to +10.0` |
-| `TANDEM_TERMINAL_EXON` (lower orange) | proven | `CDS_` | `0.0` (no SM 18) | SM 20 | `−8.0 to +10.0` |
 | `GAIN_NMD` (blue) | not proven | `NUL_` | `+4.0` | `NA` | `−1.0 to +6.0` |
 | `GAIN_NO_NMD` (violet) | not proven | `CDS_` | `0.0 to +2.0` | `NA` | `−1.0 to +6.0` |
-| `GAIN_TERMINAL_EXON` (green) | not proven | `CDS_` | `0.0` (no SM 18) | `NA` | `−8.0 to 0.0` |
+| `BREAKPOINT_OUTSIDE_CDS` (green; lower orange goes here) | either | analyst | analyst-assigned | analyst-assigned | not stated |
 | `WHOLE_GENE_NA` | — | `CDS_` | `NA` | `NA` | `NA` |
 
 The parent code reuses `PfdParentCode` (`NUL` / `CDS`). The `molecularly_tandem`,
-`nmd_predicted`, and `includes_terminal_exon_or_utr` predictive fields record the three
-decision-tree axes that select the branch. (SM 14 phrases the terminal-region test as
-first/last *exon* or UTR for the tandem group and first/last *intron* or UTR for the gain
-group; the single `includes_terminal_exon_or_utr` field captures either.)
+`nmd_predicted`, and `both_breakpoints_in_cds` predictive fields record the three
+decision-tree axes that select the branch; on the PFD line they are the gates
+`molecularlyTandem`, `nmdPredicted` and `bothBreakpointsInCds`.
 
 ## Predictive (`*_PRD_`)
 
-**Tandem-proven, subgenic, no terminal exon:** the **yellow** branch (NMD predicted)
+**Tandem-proven, both breakpoints in the CDS:** the **yellow** branch (NMD predicted)
 awards a fixed **+6.0**; the **upper-orange** branch (no NMD → in-frame elongated protein)
 reads **0.0 to +3.0** from the fraction of ORF duplicated (>50% → `+3.0`; <10% → `0.0`) or,
 alternatively, the criticality of the duplicated amino acids (an entire proven
 disease-relevant domain → `+3.0`). Both then apply the SM 18 mechanism/exon matrix.
 
-**Not-tandem "gain", subgenic, no terminal exon:** the **blue** branch (NMD predicted)
+**Not-tandem "gain", both breakpoints in the CDS:** the **blue** branch (NMD predicted)
 awards a fixed **+4.0** — lower than the tandem `+6.0` for the ~80% tandem uncertainty; the
 **violet** branch (no NMD) reads **0.0 to +2.0** from predicted protein disruption (>50% or
 an entire experimentally-implicated critical domain → `+2.0`; <10% or unknown role → `0.0`;
 low analyst confidence → `0.0`). Both then apply the SM 18 matrix.
 
-**Terminal-exon branches (lower orange, green):** a duplication that includes the first
-exon, last exon, or either UTR is unlikely to be LoF, so **no initial points** are awarded
-and the SM 18 matrix is **not applicable**. (Per SM 14, the tandem lower-orange path follows
-the green-path predictive logic.)
+**A breakpoint outside the CDS (green; the tandem lower-orange path goes here too):** each end
+may be exonic or intronic, or reach into a UTR or regulatory element, so SM 14 gives **no
+table**. An experienced analyst assigns predictive evidence as `CDS_PRD`, `NUL_PRD` or
+`SPL_PRD` (by whether a protein is made, NMD or non-stop decay is predicted, or splicing is
+affected), splice data as `SPL_SPA`, other functional data as `NUL_FXN` or `CDS_FXN`, and
+informative variants as `NUL_INF` or `CDS_INF`, erring toward zero on both sides. The model
+records these as `expert_assigned` codes; because `SPL` codes may be used here, the route map
+lets an exon duplication reach `SPL` when `bothBreakpointsInCds` is false.
 
-**Whole-gene duplication:** awarded `CDS_PRD_NA` — few genes have documented
-triplosensitivity (see [Out of scope](#out-of-scope)).
+**Whole-gene duplication:** recorded as `WHOLE_GENE_NA`. SM 14 says both that it is coded
+`CDS_PRD_NA` and that it scores `CDS_PRD_0.0` with no evidence of triplosensitivity, `−1.0`
+to `−4.0` (by the analyst) with evidence the gene is not triplosensitive, and is left to an
+expert for a known triplosensitive gene. Which applies with no evidence is open with the
+authors; the `CDS_PRD_INIT` path table holds the `−1.0` to `−4.0` and expert rows.
 
 ## Functional (`*_FXN_`) and informative (`*_INF_`)
 
-On the **tandem** paths (yellow, upper orange, lower orange) `FXN` reuses the generic
+On the **tandem** table paths (yellow, upper orange) `FXN` reuses the generic
 [Functional Assays](../../reference/rules/pfd.md#functional-assays-sm-20) module
 (`FunctionalAssayEvidence`, `−8.0 to +8.0`) — the assay must confirm the *predicted*
 consequence (transcript/protein loss for NMD; protein elongation for the in-frame paths),
-not a truncated-protein effect. On the **gain** paths (blue, violet, green) functional data
+not a truncated-protein effect. On the **gain** table paths (blue, violet) functional data
 are **not considered** — coded `*_FXN_NA` — because these genomic consequences are unique
 per occurrence and rarely assayed.
 
@@ -111,21 +118,21 @@ module (`InformativeVariantsEvidence`, SM 19): variants duplicating a similar re
 be same-or-less-damaging than the VBC (and ≤ VBC ORF size); for benignity a B/LB variant's
 effect should be same-or-more-damaging — +2.0 first P / +1.0 first LP / +1.0 each additional
 distinct variant. The tandem paths code `INF −8.0 to +8.0`; the blue/violet gain paths code
-`INF −8.0 to +6.0`. The **green** path is **benignity-only**: `−2.0` first B / `−1.0` first
-LB / `−1.0` each additional — and if any P/LP informative variant exists, the analyst should
-reconsider whether the green path is correct.
+`INF −8.0 to +6.0`. On the **green** path the analyst scores informative variants as
+`NUL_INF` or `CDS_INF`; individuals with the same breakpoints as the VBC count as case
+evidence (`CLN_AFF`, `CLN_UAF`, `CLN_DNV`), not as informative variants.
 
 ## Held combined value and the parent total
 
 On the two tandem branches that award functional points, the model records **both** the
 separate coded values and the one held `PRD + FXN` combined value (`prd_fxn_combined`, no
 distinct code) — capped `−8.0 to +10.0` (yellow `NUL_`) or `−8.0 to +9.0` (upper-orange
-`CDS_`). The lower-orange path merges its functional and informative steps with the
-upper-orange path, and its parent follows the upper-orange coding (`CDS_ −8.0 to +10.0`).
+`CDS_`).
 
 The parent total (`parent_total`) is coded `NUL_ −8.0 to +10.0` (yellow), `CDS_ −8.0 to
-+10.0` (upper/lower orange), `NUL_ −1.0 to +6.0` (blue), `CDS_ −1.0 to +6.0` (violet), or
-`CDS_ −8.0 to 0.0` (green). The whole-gene NA outcome is coded `CDS_NA` (with `CDS_PRD_NA`,
++10.0` (upper orange), `NUL_ −1.0 to +6.0` (blue), or `CDS_ −1.0 to +6.0` (violet). SM 14
+states no cap for the green path; the analyst sums the assigned codes, and the reference
+scorer holds the sum in the generic `−8.0 to +10.0`. The whole-gene NA outcome is coded `CDS_NA` (with `CDS_PRD_NA`,
 `CDS_FXN_NA`, `CDS_INF_NA`) to document that the recommendations were evaluated and found
 not applicable.
 

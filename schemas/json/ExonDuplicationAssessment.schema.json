@@ -117,14 +117,13 @@
       "type": "string"
     },
     "ExonDuplicationOutcome": {
-      "description": "Which of the six scored duplication/gain branches (or whole-gene NA) applies (SM 14).",
+      "description": "Which duplication/gain path applies (SM 14).\n\n``BREAKPOINT_OUTSIDE_CDS`` is the green path, reached by tandem and unproven gains alike\nwhen at least one breakpoint lies outside the CDS start and end points.",
       "enum": [
         "TANDEM_NMD",
         "TANDEM_NO_NMD",
-        "TANDEM_TERMINAL_EXON",
         "GAIN_NMD",
         "GAIN_NO_NMD",
-        "GAIN_TERMINAL_EXON",
+        "BREAKPOINT_OUTSIDE_CDS",
         "WHOLE_GENE_NA"
       ],
       "title": "ExonDuplicationOutcome",
@@ -132,7 +131,7 @@
     },
     "ExonDuplicationPredictiveEvidence": {
       "additionalProperties": false,
-      "description": "The duplication/gain predictive (PRD) step of a branch (SM 14).\n\nTandem NMD starts at +6.0; gain NMD at +4.0; the tandem/gain no-NMD branches derive\ninitial points from the fraction of ORF duplicated (upper orange) or protein disrupted\n(violet) or the criticality of the duplicated amino acids; the terminal-exon branches\naward no initial points (SM 18 not applicable). Positive points are reduced by the\nSM 18 matrix on the branches that award them.",
+      "description": "The duplication/gain predictive (PRD) step of a branch (SM 14).\n\nTandem NMD starts at +6.0; gain NMD at +4.0; the tandem/gain no-NMD branches derive\ninitial points from the fraction of ORF duplicated (upper orange) or protein disrupted\n(violet) or the criticality of the duplicated amino acids; the green path has no table.\nPositive points are reduced by the SM 18 matrix on the branches that award them.",
       "properties": {
         "adjusted_points": {
           "anyOf": [
@@ -160,6 +159,19 @@
           "description": "Predictive basis (e.g. tandem NMD; % ORF duplicated; critical domain).",
           "title": "Basis"
         },
+        "both_breakpoints_in_cds": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Both breakpoints of the VBC lie inside the start and end points of the CDS. False sends tandem and gain alike to the green path.",
+          "title": "Both Breakpoints In Cds"
+        },
         "duplicated_domain_critical": {
           "anyOf": [
             {
@@ -172,19 +184,6 @@
           "default": null,
           "description": "Duplicated amino acids alter a proven critical disease-relevant domain.",
           "title": "Duplicated Domain Critical"
-        },
-        "includes_terminal_exon_or_utr": {
-          "anyOf": [
-            {
-              "type": "boolean"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Duplication includes the first exon, last exon, or either UTR.",
-          "title": "Includes Terminal Exon Or Utr"
         },
         "initial_points": {
           "anyOf": [
@@ -250,6 +249,55 @@
         "FEW"
       ],
       "title": "ExonRelevance",
+      "type": "string"
+    },
+    "ExpertAssignedCode": {
+      "additionalProperties": false,
+      "description": "One analyst-assigned code and its points on the SM 14 green path.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ExpertCode",
+          "description": "The code assigned."
+        },
+        "points": {
+          "description": "The points the analyst assigned.",
+          "title": "Points",
+          "type": "number"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why these points were assigned.",
+          "title": "Rationale"
+        }
+      },
+      "required": [
+        "code",
+        "points"
+      ],
+      "title": "ExpertAssignedCode",
+      "type": "object"
+    },
+    "ExpertCode": {
+      "description": "Codes an analyst may assign on the SM 14 green path (a breakpoint outside the CDS).\nIndividuals with the same breakpoints are captured as Cases (CLN_*), not here.",
+      "enum": [
+        "CDS_PRD",
+        "NUL_PRD",
+        "SPL_PRD",
+        "SPL_SPA",
+        "CDS_FXN",
+        "NUL_FXN",
+        "CDS_INF",
+        "NUL_INF"
+      ],
+      "title": "ExpertCode",
       "type": "string"
     },
     "FunctionalAssayEvidence": {
@@ -707,8 +755,16 @@
     }
   },
   "additionalProperties": false,
-  "description": "A single/multi-exon duplication/gain (NUL_/CDS_) assessment (SM 14).\n\nOne entity for all six scored branches plus the whole-gene NA outcome, parameterized by\n``prediction_outcome``; reuses the SM 18/19/20 submodules and the shared ``PfdParentCode``\n(NUL/CDS). Permissive superset; the per-branch pipeline and its caps are documented, not\ncomputed. ``functional`` is left unset on the gain paths (blue/violet/green), where SM 14\ncodes functional data as NA.",
+  "description": "A single/multi-exon duplication/gain (NUL_/CDS_) assessment (SM 14).\n\nOne entity for every path, parameterized by ``prediction_outcome``; reuses the SM 18/19/20\nsubmodules and the shared ``PfdParentCode`` (NUL/CDS). Permissive superset; the per-path\npipeline and its caps are documented, not computed. ``functional`` is left unset on the\ngain table paths (blue/violet), where SM 14 codes functional data as NA. The green path\nrecords ``expert_assigned`` codes instead of a table value.",
   "properties": {
+    "expert_assigned": {
+      "description": "Analyst-assigned codes and points on the green path (no table).",
+      "items": {
+        "$ref": "#/$defs/ExpertAssignedCode"
+      },
+      "title": "Expert Assigned",
+      "type": "array"
+    },
     "functional": {
       "anyOf": [
         {
@@ -832,7 +888,7 @@
         }
       ],
       "default": null,
-      "description": "Which of the six scored branches (or whole-gene NA) applies."
+      "description": "Which duplication path applies."
     },
     "predictive": {
       "anyOf": [

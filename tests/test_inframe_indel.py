@@ -103,6 +103,11 @@ def test_branch_values_round_trip() -> None:
         assert InframeIndelAssessment(branch=branch).branch is branch
 
 
+def test_repeat_with_mde_guidance_is_its_own_branch() -> None:
+    # SM 10: a repeat with disease-specific length guidance follows that guidance
+    assert InframeIndelBranch.REPEAT_MDE_GUIDANCE.value == "REPEAT_MDE_GUIDANCE"
+
+
 def test_parent_code_accepts_cds() -> None:
     assert InframeIndelAssessment(parent_code=PfdParentCode.CDS).parent_code is PfdParentCode.CDS
 

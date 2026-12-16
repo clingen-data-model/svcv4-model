@@ -65,10 +65,12 @@ the entire gene. The **NMD (orange)** and **start-exon-no-alt (green)** branches
 award a fixed **+6.0**, then the full SM 18 matrix. The **no-NMD (violet)** and
 **unproven-alt-start (blue)** branches read `0.0 to +6.0` from a table keyed on the
 fraction of protein removed (`protein_fraction_removed`) or critical-domain loss —
-violet applies the criteria strictly in order, blue may take the highest applicable —
+both read the criteria in order, top to bottom, and the first that applies scores —
 then the SM 18 matrix. The **functional-alt-start (grey)** branch awards a fixed
 **−1.0** (the alternative start yields normal function, `alternative_start_functional`)
-and **skips** the SM 18 matrix.
+and **skips** the SM 18 matrix. Two figure rows are open with the authors: SM 13 Figure 8
+(violet) opens with a `−1.0` and a `0.0` row although its output reads `0.0 to +6.0`, and
+Figure 17 (grey) has a `0.0` row for no functional data where the text gives `−1.0` only.
 
 ## Functional (`*_FXN_`) and informative (`*_INF_`)
 

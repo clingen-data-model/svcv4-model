@@ -365,7 +365,8 @@ def test_pfd_routes_by_variant_consequence() -> None:
     assert route is PFD_ROUTE_MAP
     assert route["missense"] == ["MIS", "SPL"]  # both assessed, one applies
     assert route["canonical splice"] == ["SPL"]
-    assert route["in-frame indel"] == ["CDS"]
+    assert route["in-frame indel"] == ["CDS", "SPL"]  # SM 10: splice effect -> SPL too
+    assert route["exon duplication"] == ["NUL", "CDS", "SPL"]  # SM 14 expert path
     assert set(route["frameshift"]) == {"NUL", "CDS"}  # resolved by a within-workflow branch
     # one entry type per variant-type value, in the bundle vocabulary
     assert len(route) == len(MolecularConsequence)
@@ -402,6 +403,15 @@ def test_required_gates_follow_their_conditions() -> None:
     assert required_gates(
         "exon deletion", {"wholeGene": False, "firstCodingExonDeleted": False}
     ) == ["wholeGene", "firstCodingExonDeleted", "nmdPredicted"]
+    assert required_gates("in-frame indel", {}) == ["framePreserved", "spliceImpactPredicted"]
+    assert required_gates("exon duplication", {"wholeGene": False}) == [
+        "wholeGene",
+        "molecularlyTandem",
+        "bothBreakpointsInCds",
+    ]
+    assert required_gates(
+        "exon duplication", {"wholeGene": False, "bothBreakpointsInCds": True}
+    ) == ["wholeGene", "molecularlyTandem", "bothBreakpointsInCds", "nmdPredicted"]
     with pytest.raises(KeyError):
         required_gates("single- or multi-exon deletion", {})
 

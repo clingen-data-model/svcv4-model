@@ -437,6 +437,223 @@ MIS_PRD_INIT_V4 = InsilicoPredictorConfig(
 
 
 # --------------------------------------------------------------------------- #
+# Initial points by path (svcv4:NUL_PRD_INIT and CDS_PRD_INIT, 4.0)
+#
+# Each NUL or CDS path of SM 8, 9, 10 and 13-16 has an ordered initial-points table:
+# the analyst reads it top to bottom and the first row that applies gives the points.
+# Paths are keyed `<workflow>.<path>`, the path named by its SM figure colour
+# (`nonsense.orange`, `exon_duplication.upper_orange`) or its branch
+# (`frameshift.nsd`, `inframe_indel.repeat`).
+# --------------------------------------------------------------------------- #
+
+
+class PathRow(BaseModel):
+    """One row of an initial-points table: when it applies and what it awards.
+
+    A row awards fixed ``points``, or a range the analyst scores within
+    (``points_min`` .. ``points_max``), or is ``expert``: no table value, the analyst
+    assigns codes and points.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    when: str
+    points: float | None = None
+    points_min: float | None = None
+    points_max: float | None = None
+    expert: bool = False
+
+    @model_validator(mode="after")
+    def _one_kind_of_value(self) -> PathRow:
+        ranged = self.points_min is not None or self.points_max is not None
+        kinds = [self.points is not None, ranged, self.expert]
+        if sum(kinds) != 1:
+            raise ValueError(f"row {self.when!r}: give points, a points range, or expert")
+        if ranged and (
+            self.points_min is None or self.points_max is None or self.points_min > self.points_max
+        ):
+            raise ValueError(f"row {self.when!r}: a points range needs points_min <= points_max")
+        return self
+
+    def span(self) -> tuple[float, float] | None:
+        """The row's ``(min, max)`` points, or None for an expert row."""
+        if self.points is not None:
+            return self.points, self.points
+        if self.points_min is not None and self.points_max is not None:
+            return self.points_min, self.points_max
+        return None
+
+
+class IndelPredictorConfig(BaseModel):
+    """The in-silico indel predictor read on the SM 10 non-repeat path.
+
+    The analyst uses one lab-approved tool from ``selectable_tools``. A calibrated
+    tool awards up to ``calibrated_max``; an uncalibrated one awards
+    ``uncalibrated_points`` by its call.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    selectable_tools: list[str]
+    calibrated_max: float
+    uncalibrated_points: dict[str, float]
+
+
+class InitialPointsConfig(BaseModel):
+    """Configuration behind an initial-points-by-path code (``NUL_PRD_INIT``,
+    ``CDS_PRD_INIT``).
+
+    ``path_tables[path]`` is the ordered table for one path; the first row that
+    applies gives the points. ``indel_predictor`` configures the in-silico indel
+    predictor some rows read (CDS only).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    path_tables: dict[str, list[PathRow]]
+    indel_predictor: IndelPredictorConfig | None = None
+
+    def span(self) -> tuple[float, float]:
+        """The lowest and highest points any table row awards."""
+        spans = [s for rows in self.path_tables.values() for r in rows if (s := r.span())]
+        return min(s[0] for s in spans), max(s[1] for s in spans)
+
+
+class ScoreRange(BaseModel):
+    """A closed points range ``[min, max]``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    min: float
+    max: float
+
+
+def _rows(*rows: tuple[float, str]) -> list[PathRow]:
+    return [PathRow(points=p, when=w) for p, w in rows]
+
+
+# SM 8 Fig 5, SM 9 Fig 6 (orange), SM 8 Fig 9 and SM 9 Fig 9 (violet), SM 15 Fig 5 and
+# SM 13 Fig 14 (alternative start not proven): the fraction of the protein lost, or the
+# criticality of the lost amino acids (SM 7).
+_FRACTION_LOST = (
+    (6.0, ">50% of the protein lost, or an entire critical domain"),
+    (4.0, ">25% lost, or a portion of a critical domain"),
+    (2.0, ">10% lost, or a functional region with some evidence"),
+    (0.0, "<10% lost, or a region of unknown function"),
+)
+_ALT_START_FUNCTIONAL = "the protein from the alternative start is shown to function normally"
+# SM 9 Fig 15 (extension) and SM 16 Fig 5: functional evidence from similar variants
+# and the length of the extension.
+_EXTENSION = (
+    (4.0, "similar variants shown to cause loss of function"),
+    (3.0, "some evidence similar variants interfere with function, and an extension of >=30 aa"),
+    (2.0, "some evidence similar variants interfere with function, or an extension of >=30 aa"),
+    (0.0, "neither"),
+)
+
+NUL_PRD_INIT_V4 = InitialPointsConfig(
+    path_tables={
+        "nonsense.yellow": _rows((6.0, "NMD predicted, no alternative start rescue")),
+        "frameshift.yellow": _rows((6.0, "NMD predicted, no alternative start rescue")),
+        "frameshift.nsd": _rows((4.0, "non-stop decay predicted")),
+        "exon_deletion.whole_gene": _rows((10.0, "the whole gene is deleted")),
+        "exon_deletion.orange": _rows((6.0, "first coding exon kept, NMD predicted")),
+        "exon_deletion.green": _rows((6.0, "first coding exon deleted, no alternative start")),
+        "exon_duplication.yellow": _rows(
+            (6.0, "proven tandem, both breakpoints in the CDS, NMD predicted")
+        ),
+        "exon_duplication.blue": _rows(
+            (4.0, "not proven tandem, both breakpoints in the CDS, NMD predicted")
+        ),
+        "start_lost.yellow": _rows(
+            (6.0, "no alternative start, or P/LP PTC variants between it and the VBC")
+        ),
+        "stop_lost.yellow": _rows((4.0, "non-stop decay predicted")),
+    }
+)
+
+CDS_PRD_INIT_V4 = InitialPointsConfig(
+    path_tables={
+        "nonsense.orange": _rows((-1.0, _ALT_START_FUNCTIONAL), *_FRACTION_LOST),
+        "frameshift.orange": _rows((-1.0, _ALT_START_FUNCTIONAL), *_FRACTION_LOST),
+        "nonsense.violet": _rows(*_FRACTION_LOST),
+        "frameshift.violet": _rows(*_FRACTION_LOST),
+        "frameshift.extension": _rows(*_EXTENSION),
+        "stop_lost.orange": _rows(*_EXTENSION),
+        "inframe_indel.repeat": _rows(
+            (0.0, "repeat length stable in large control sets, or a novel length"),
+            (-1.0, "repeat length polymorphic in controls"),
+        ),
+        "inframe_indel.non_repeat": _rows(
+            (6.0, ">50% of the protein removed, or an entire critical domain"),
+            (4.0, ">25% removed, or a portion of a critical domain"),
+            (2.0, ">10% removed, or a calibrated indel predictor supports it (up to +2.0)"),
+            (1.0, "an uncalibrated indel predictor calls it damaging"),
+            (0.0, "<10% removed; the uncalibrated predictor is indeterminate or not used"),
+            (-1.0, "an uncalibrated indel predictor calls it benign"),
+        ),
+        # SM 13 Fig 8: the figure's -1.0 and 0.0 rows are with the authors (Q76)
+        "exon_deletion.violet": _rows(*_FRACTION_LOST),
+        "exon_deletion.blue": _rows(*_FRACTION_LOST),
+        # SM 13 Fig 17, SM 15 Fig 8: the figures' 0.0 row is with the authors (Q77)
+        "exon_deletion.grey": _rows((-1.0, _ALT_START_FUNCTIONAL)),
+        "start_lost.violet": _rows((-1.0, _ALT_START_FUNCTIONAL)),
+        "start_lost.orange": _rows(*_FRACTION_LOST),
+        "exon_duplication.upper_orange": _rows(
+            (3.0, ">50% of the ORF duplicated, or an entire critical domain"),
+            (2.0, ">25% duplicated, or a portion of a critical domain"),
+            (1.0, ">10% duplicated"),
+            (0.0, "<10% duplicated"),
+        ),
+        "exon_duplication.violet": _rows(
+            (2.0, ">50% of the protein disrupted, or an entire critical domain"),
+            (1.0, ">10% disrupted"),
+            (0.0, "<10% disrupted, or the role of the amino acids unknown"),
+            (0.0, "low analyst confidence"),
+        ),
+        # SM 14 text; whether no triplosensitivity evidence is 0.0 or NA is with the
+        # authors (Q78)
+        "exon_duplication.whole_gene": [
+            PathRow(
+                when="evidence the gene is not triplosensitive (analyst, by strength)",
+                points_min=-4.0,
+                points_max=-1.0,
+            ),
+            PathRow(when="the gene is known to be triplosensitive", expert=True),
+        ],
+    },
+    indel_predictor=IndelPredictorConfig(
+        selectable_tools=[
+            "CADD",
+            "CAPICE",
+            "PROVEAN",
+            "FATHMM-indel",
+            "MutationTaster2021",
+            "MutPred-Indel",
+            "SIFT-indel",
+            "VEST-indel",
+            "VVP",
+        ],
+        calibrated_max=2.0,
+        uncalibrated_points={"damaging": 1.0, "indeterminate_or_none": 0.0, "benign": -1.0},
+    ),
+)
+
+# Per-path _PRD caps narrower than the code's own range (manuscript Table 3 footnote).
+NUL_PRD_PATH_CAPS_V4 = {
+    path: ScoreRange(min=0.0, max=4.0)
+    for path in ("frameshift.nsd", "exon_duplication.blue", "stop_lost.yellow")
+}
+CDS_PRD_PATH_CAPS_V4 = {
+    "inframe_indel.repeat": ScoreRange(min=-1.0, max=0.0),
+    "exon_duplication.upper_orange": ScoreRange(min=0.0, max=3.0),
+    "exon_duplication.violet": ScoreRange(min=0.0, max=2.0),
+    "frameshift.extension": ScoreRange(min=0.0, max=4.0),
+    "stop_lost.orange": ScoreRange(min=0.0, max=4.0),
+}
+
+
+# --------------------------------------------------------------------------- #
 # Master configuration for the shared PRD step codes (svcv4:PRD_MECH_EXON_REL,
 # PRD_EXON_REL and PRD_MECH, 4.0)
 #

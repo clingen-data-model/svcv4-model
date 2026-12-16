@@ -23,7 +23,9 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
 5. Routing: each ``variantConsequence`` on a ``PFD`` line carries the core fields and,
    for each of its ``entryWorkflows`` (an entry type of PFD's route map), the gate
    fields that entry type branches on (``PFD_ENTRY_GATES`` in the registry); the
-   ``PFD`` line's family lines are among the families its entry types route to.
+   ``PFD`` line's family lines are among the families its entry types route to, given
+   its gate values (``routed_families``: some families are reached only when a gate
+   says so, ``PFD_ROUTE_CONDITIONS``).
 6. Record shapes: no retired field names (``RETIRED_FIELDS``); a case record's
    ``excludedPhenotypes`` holds features (HPO), and diseases ruled out go in
    ``excludedDiagnoses``; a ``variantCooccurrenceRecord`` holds the one gnomAD row a
@@ -67,6 +69,7 @@ from svcv4_model.assessment import (
     RULESETS,
     VARIANT_CONSEQUENCE_CORE_FIELDS,
     required_gates,
+    routed_families,
 )
 from svcv4_model.scoring.classification import reference_classify
 
@@ -248,7 +251,7 @@ def check_routing(
                         f"{sorted(PFD_ROUTE_MAP)}"
                     )
                     continue
-                routed |= set(PFD_ROUTE_MAP[entry])
+                routed |= set(routed_families(entry, value))
                 asked = required_gates(entry, value)
                 for field in asked:
                     if field in value:
