@@ -420,7 +420,11 @@ def test_missense_caps() -> None:
     """SM 6 and manuscript Table 3: MIS −8..+9; MIS_PRD + MIS_FXN held at −8..+6."""
     mis = ASSESSMENT_TYPES[resolve("svcv4:MIS:4.0").method_type]
     assert (mis.score_min, mis.score_max) == (-8.0, 9.0)
-    assert resolve("svcv4:MIS_PRD_FXN:4.0").params == {"cap_min": -8.0, "cap_max": 6.0}
+    assert resolve("svcv4:MIS_PRD_FXN:4.0").params == {
+        "cap_min": -8.0,
+        "cap_max": 6.0,
+        "path_caps": {},
+    }
 
 
 def test_reg_and_ncg_inf_have_case_types() -> None:
@@ -462,3 +466,122 @@ def test_missense_only_inf_items_sit_on_mis_inf() -> None:
         if code != "MIS_INF":
             assert not mis_only & keys(code), code
     assert "effect_mechanism" in keys("MIS_INF") & keys("SPL_INF")
+
+
+def test_held_caps_by_family_and_path() -> None:
+    """Manuscript Table 3 held caps, with the paths that cap more narrowly (SPLFXN-4..11)."""
+
+    def caps(code: str) -> tuple[float, float, dict]:
+        p = resolve(f"svcv4:{code}:4.0").params
+        return p["cap_min"], p["cap_max"], p["path_caps"]
+
+    assert caps("MIS_PRD_FXN")[:2] == (-8.0, 6.0)
+    nul = caps("NUL_PRD_FXN")
+    assert nul[:2] == (-8.0, 10.0)
+    assert nul[2]["frameshift.nsd"] == nul[2]["stop_lost.yellow"] == (-8.0, 9.0)
+    cds = caps("CDS_PRD_FXN")
+    assert cds[:2] == (-8.0, 9.0)
+    assert cds[2]["inframe_indel.repeat"] == (-8.0, 8.0)
+    assert cds[2]["start_lost.violet"] == (-8.0, 0.0)
+    assert caps("REG_PRD_FXN")[:2] == caps("NCG_PRD_FXN")[:2] == (-8.0, 9.0)
+    spa = caps("SPL_PRD_SPA")
+    assert spa[:2] == (-6.0, 6.0)
+    assert spa[2]["canonical_splice.yellow"] == (0.0, 6.0)
+    assert spa[2]["missense.upper_orange"] == (-1.0, 6.0)
+    assert spa[2]["intronic_synonymous.blue"] == (-2.0, 2.0)
+    assert spa[2]["intronic_synonymous.lilac"] == (-3.0, 0.0)
+    held = caps("SPL_PRD_SPA_FXN")
+    assert held[:2] == (-8.0, 9.0)
+    assert held[2]["canonical_splice.violet"] == (-8.0, 0.0)
+
+
+def test_family_rollup_ranges_and_path_caps() -> None:
+    """NUL, CDS and SPL −8..+10 (Table 3); narrower on some paths (SM 13-15, SM 6/11/12)."""
+    for fam in ("NUL", "CDS", "SPL"):
+        pat = ASSESSMENT_TYPES[resolve(f"svcv4:{fam}:4.0").method_type]
+        assert (pat.score_min, pat.score_max) == (-8.0, 10.0), fam
+    assert resolve("svcv4:NUL:4.0").params["path_caps"] == {"exon_duplication.blue": (-1.0, 6.0)}
+    assert resolve("svcv4:CDS:4.0").params["path_caps"]["exon_deletion.grey"] == (-8.0, 0.0)
+    assert resolve("svcv4:SPL:4.0").params["path_caps"]["missense.violet"] == (-8.0, 0.0)
+
+
+def test_splice_ranges() -> None:
+    """Table 3: SPL_PRD −1..+6, SPL_SPA −6..+3, held SPL_PRD + SPL_SPA −6..+6."""
+
+    def rng(code: str) -> tuple[float | None, float | None]:
+        pat = ASSESSMENT_TYPES[resolve(f"svcv4:{code}:4.0").method_type]
+        return pat.score_min, pat.score_max
+
+    assert rng("SPL_PRD") == (-1.0, 6.0)
+    assert rng("SPL_PRD_INIT") == (-1.0, 6.0)
+    assert rng("SPL_SPA") == (-6.0, 3.0)
+    assert rng("SPL_PRD_SPA") == (-6.0, 6.0)
+
+
+def test_spl_prd_init_reads_path_tables() -> None:
+    init = resolve("svcv4:SPL_PRD_INIT:4.0")
+    assert init.method_type == "initial-points-by-path-assessment"
+    routing = init.params["splice_routing"]
+    assert (routing["likely_above"], routing["unlikely_below"]) == (0.2, 0.1)
+    tables = init.params["path_tables"]
+    assert [r["points"] for r in tables["canonical_splice.yellow"]] == [6.0]
+    assert [r["points"] for r in tables["missense.upper_orange"]] == [-1.0, 3.0, 2.0, 1.0, 0.0]
+    keys = {di.key: di for di in node_data_items(init)}
+    assert keys["predicted_outcome"].role == "router"
+    assert keys["predicted_outcome"].path == "splicePrediction.predictedOutcome"
+    assert {"workflow_path", "splice_prediction", "alternative_start"} <= set(keys)
+
+
+def test_spl_spa_params_and_gates() -> None:
+    spa = resolve("svcv4:SPL_SPA:4.0")
+    p = spa.params
+    assert p["zero_when_prd_not_positive"] == [
+        "canonical_splice.upper_orange",
+        "canonical_splice.lower_orange",
+    ]
+    assert "canonical_splice.violet" in p["construct_only_paths"]
+    assert "missense.violet" not in p["construct_only_paths"]  # SM 6 allows patient RNA
+    fractions = [r["prd_fraction"] for r in p["path_tables"]["canonical_splice.yellow"]]
+    assert fractions == [0.0, -0.25, -1.0]
+    keys = {di.key: di.path for di in node_data_items(spa)}
+    assert keys["sample_source"] == "spliceAssayResult.sampleSource"
+    assert keys["concordant_with_prediction"] == "spliceAssayResult.concordantWithPrediction"
+
+
+def test_functional_assay_gates_and_params() -> None:
+    """SM 20 Fig 1 gates and the shared FXN config on all six x_FXN codes."""
+    for fam in ("MIS", "NUL", "CDS", "SPL", "REG", "NCG"):
+        node = resolve(f"svcv4:{fam}_FXN:4.0")
+        keys = {di.key: di for di in node_data_items(node)}
+        assert keys["mechanism_consistent"].role == "gate"
+        assert keys["measures_vbc_consequence"].path == (
+            "functionalAssayResult.measuresVbcConsequence"
+        )
+        assert {"controls", "calibration_source", "odds_path", "functional_score"} <= set(keys)
+        assert node.params["excluded_assays"] == {
+            "rna_splicing": "SPL_SPA",
+            "patient_derived": "LOC_PHE",
+        }
+        assert "LOC_PHE" in (node.description or ""), fam
+    limits = resolve("svcv4:SPL_FXN:4.0").params["path_limits"]
+    assert limits["canonical_splice.violet"]["max"] == 0.0
+    cds = resolve("svcv4:CDS_FXN:4.0").params["path_limits"]
+    assert cds["start_lost.violet"]["max"] == 0.0
+    assert cds["exon_duplication.violet"]["not_applicable"]
+    assert cds["inframe_indel.repeat"]["readouts"]
+    nul = resolve("svcv4:NUL_FXN:4.0").params["path_limits"]
+    assert nul["exon_duplication.blue"]["not_applicable"]
+    assert "SPL_FXN_NA" in (resolve("svcv4:SPL_FXN:4.0").description or "")
+
+
+def test_held_values_say_they_are_not_codes() -> None:
+    for code in (
+        "MIS_PRD_FXN",
+        "NUL_PRD_FXN",
+        "CDS_PRD_FXN",
+        "SPL_PRD_SPA",
+        "SPL_PRD_SPA_FXN",
+        "REG_PRD_FXN",
+        "NCG_PRD_FXN",
+    ):
+        assert "not an SVCv4 evidence code" in (resolve(f"svcv4:{code}:4.0").description or "")

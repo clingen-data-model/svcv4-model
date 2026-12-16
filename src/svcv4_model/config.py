@@ -17,6 +17,7 @@ value, or raises if the tool is unknown or the score is out of range.
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -898,25 +899,543 @@ def _inf_generic(**caps: Any) -> InformativeVariantsConfig:
 
 
 # Paths that cap INF more narrowly than the family (the manuscript Table 3 footnote
-# allows this). On a benignity-only path, only B/LB variants count.
-NUL_INF_V4 = _inf_generic(path_caps={"exon-dup-tandem": (-8.0, 6.0)})  # SM 14
+# allows this). On a benignity-only path, only B/LB variants count. Paths are keyed
+# `<workflow>.<path>`, the path named by its SM figure colour (`exon_duplication.blue`).
+NUL_INF_V4 = _inf_generic(path_caps={"exon_duplication.blue": (-8.0, 6.0)})  # SM 14
 CDS_INF_V4 = _inf_generic(
     path_caps={
-        "exon-del-grey": (-8.0, 0.0),  # SM 13
-        "start-lost-rescue-proven": (-8.0, 0.0),  # SM 15
-        "exon-dup-tandem": (-8.0, 6.0),  # SM 14
+        "exon_deletion.grey": (-8.0, 0.0),  # SM 13
+        "start_lost.violet": (-8.0, 0.0),  # SM 15
+        "exon_duplication.violet": (-8.0, 6.0),  # SM 14
     },
-    benign_only_paths=["exon-del-grey", "start-lost-rescue-proven"],
+    benign_only_paths=["exon_deletion.grey", "start_lost.violet"],
 )
 SPL_INF_V4 = _inf_generic(
     path_caps={
-        "missense-violet": (-8.0, 0.0),  # SM 6 Fig 22
-        "canonical-violet": (-8.0, 0.0),  # SM 11
-        "intronic-violet": (-8.0, 0.0),  # SM 12
+        "missense.violet": (-8.0, 0.0),  # SM 6 Fig 22
+        "canonical_splice.violet": (-8.0, 0.0),  # SM 11
+        "intronic_synonymous.lilac": (-8.0, 0.0),  # SM 12
     },
-    benign_only_paths=["missense-violet", "canonical-violet", "intronic-violet"],
+    benign_only_paths=["missense.violet", "canonical_splice.violet", "intronic_synonymous.lilac"],
 )
 # SM 17: REG_INF caps at ±8 (B/LB count when the motif disruption is the same or
 # greater); NCG_INF caps at ±3.
 REG_INF_V4 = _inf_generic()
 NCG_INF_V4 = _inf_generic(cap_min=-3.0, cap_max=3.0)
+
+
+# --------------------------------------------------------------------------- #
+# Held sums and family caps (manuscript Table 3; SM 6, 8-17).
+#
+# The held sums (x_PRD_FXN, SPL_PRD_SPA, SPL_PRD_SPA_FXN) have no SVCv4 evidence code
+# of their own; the code list names them so the held value can be recorded. Each
+# carries its cap as params, with the paths that cap more narrowly (the Table 3
+# footnote allows this). Paths are keyed `<workflow>.<path>`, as the INF path caps.
+# --------------------------------------------------------------------------- #
+
+_Range = tuple[float, float]
+
+
+class CapConfig(BaseModel):
+    """The cap on a held sum: ``[cap_min, cap_max]``, or the path's own in ``path_caps``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    cap_min: float
+    cap_max: float
+    path_caps: dict[str, _Range] = Field(
+        default_factory=dict,
+        description="Paths that cap these points more narrowly, as [min, max].",
+    )
+
+    @model_validator(mode="after")
+    def _paths_within_the_cap(self) -> CapConfig:
+        if self.cap_min > self.cap_max:
+            raise ValueError("cap_min must not exceed cap_max")
+        for path, (lo, hi) in self.path_caps.items():
+            if not self.cap_min <= lo <= hi <= self.cap_max:
+                raise ValueError(f"path cap {path} [{lo}, {hi}] is outside the cap")
+        return self
+
+    def bounds(self, path: str | None = None) -> _Range:
+        """The cap that applies on ``path`` (the code's own cap when the path has none)."""
+        return self.path_caps.get(path or "", (self.cap_min, self.cap_max))
+
+    def cap(self, points: float, path: str | None = None) -> float:
+        """``points`` held within the cap that applies on ``path``."""
+        lo, hi = self.bounds(path)
+        return min(max(points, lo), hi)
+
+
+def cap_config(params: dict) -> CapConfig:
+    """Read a ruleset's ``params`` dict back into the typed config."""
+    return CapConfig.model_validate(params)
+
+
+def _splice_paths(*paths: str) -> list[str]:
+    """``<workflow>.<path>`` for each SM 6, SM 11 and SM 12 splice path given; SM 12
+    names its violet path lilac."""
+    out = []
+    for wf in ("missense", "canonical_splice", "intronic_synonymous"):
+        for p in paths:
+            out.append(f"{wf}.{'lilac' if wf == 'intronic_synonymous' and p == 'violet' else p}")
+    return out
+
+
+_SPLICE_VIOLET = _splice_paths("violet")
+
+MIS_PRD_FXN_V4 = CapConfig(cap_min=-8.0, cap_max=6.0)  # SM 6, SM 20 Fig 1
+NUL_PRD_FXN_V4 = CapConfig(
+    cap_min=-8.0,
+    cap_max=10.0,
+    path_caps={
+        "frameshift.nsd": (-8.0, 9.0),  # SM 9, the second NUL path
+        "stop_lost.yellow": (-8.0, 9.0),  # SM 16
+    },
+)
+CDS_PRD_FXN_V4 = CapConfig(
+    cap_min=-8.0,
+    cap_max=9.0,
+    path_caps={
+        "inframe_indel.repeat": (-8.0, 8.0),  # SM 10
+        "exon_deletion.grey": (-8.0, 0.0),  # SM 13
+        "start_lost.violet": (-8.0, 0.0),  # SM 15, alternative start shown functional
+    },
+)
+# SM 17 Figs 5 and 13 (the text gives +10 in places; the figures govern).
+REG_PRD_FXN_V4 = CapConfig(cap_min=-8.0, cap_max=9.0)
+NCG_PRD_FXN_V4 = CapConfig(cap_min=-8.0, cap_max=9.0)
+# Held SPL_PRD + SPL_SPA: yellow 0..+6, orange -1..+6, blue -2..+2, violet -3..0
+# (SM 6 text; SM 11 Figs 1, 3; SM 12 text).
+SPL_PRD_SPA_V4 = CapConfig(
+    cap_min=-6.0,
+    cap_max=6.0,
+    path_caps={
+        **dict.fromkeys(_splice_paths("yellow"), (0.0, 6.0)),
+        **dict.fromkeys(_splice_paths("upper_orange", "lower_orange"), (-1.0, 6.0)),
+        **dict.fromkeys(_splice_paths("blue"), (-2.0, 2.0)),
+        **dict.fromkeys(_SPLICE_VIOLET, (-3.0, 0.0)),
+    },
+)
+SPL_PRD_SPA_FXN_V4 = CapConfig(
+    cap_min=-8.0, cap_max=9.0, path_caps=dict.fromkeys(_SPLICE_VIOLET, (-8.0, 0.0))
+)
+
+# Family roll-ups: the range is on the pattern (Table 3); these paths cap more narrowly.
+NUL_PATH_CAPS_V4: dict[str, _Range] = {"exon_duplication.blue": (-1.0, 6.0)}  # SM 14
+CDS_PATH_CAPS_V4: dict[str, _Range] = {
+    "exon_deletion.grey": (-8.0, 0.0),  # SM 13
+    "start_lost.violet": (-8.0, 0.0),  # SM 15
+    "exon_duplication.violet": (-1.0, 6.0),  # SM 14
+}
+SPL_PATH_CAPS_V4: dict[str, _Range] = dict.fromkeys(_SPLICE_VIOLET, (-8.0, 0.0))
+
+
+# --------------------------------------------------------------------------- #
+# Splice prediction and splice assay (svcv4:SPL_PRD_INIT, SPL_SPA; SM 6, 11, 12)
+# --------------------------------------------------------------------------- #
+
+
+class SpliceAiBand(StrEnum):
+    """The SpliceAI routing band that selects a splice path."""
+
+    LIKELY = "LIKELY"  # yellow / orange by the predicted consequence
+    INDETERMINATE = "INDETERMINATE"  # blue
+    UNLIKELY = "UNLIKELY"  # violet (lilac in SM 12)
+
+
+class SpliceRoutingConfig(BaseModel):
+    """SpliceAI thresholds behind the splice path choice (SM 6, 11, 12).
+
+    The SMs give ">0.2" likely, ">0.1 and <0.2" indeterminate and "<0.1" unlikely, so
+    exactly 0.1 and 0.2 fall in no band. The model treats both as indeterminate
+    (``edges``); this is an open question.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    predictor: str = "SpliceAI"
+    likely_above: float = 0.2
+    unlikely_below: float = 0.1
+    edges: Literal["indeterminate"] = "indeterminate"
+
+    def band(self, score: float | None) -> SpliceAiBand | None:
+        """The band for a SpliceAI delta score (None when no score is captured)."""
+        if score is None:
+            return None
+        if score > self.likely_above:
+            return SpliceAiBand.LIKELY
+        if score < self.unlikely_below:
+            return SpliceAiBand.UNLIKELY
+        return SpliceAiBand.INDETERMINATE
+
+
+class SpliceRow(BaseModel):
+    """One row of a splice path table: when it applies and what it gives.
+
+    A row gives fixed ``points``, or a fraction of the path's SPL_PRD points
+    (``prd_fraction``; SPL_SPA only), or says the path should be reconsidered
+    (``reconsider``): the result contradicts the prediction.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    when: str
+    points: float | None = None
+    prd_fraction: float | None = None
+    reconsider: bool = False
+
+    @model_validator(mode="after")
+    def _one_kind_of_value(self) -> SpliceRow:
+        kinds = [self.points is not None, self.prd_fraction is not None, self.reconsider]
+        if sum(kinds) != 1:
+            raise ValueError(f"row {self.when!r}: give points, a PRD fraction, or reconsider")
+        return self
+
+    def value(self, prd_points: float = 0.0) -> float | None:
+        """The row's points (None for a reconsider row)."""
+        if self.points is not None:
+            return self.points
+        if self.prd_fraction is not None:
+            return self.prd_fraction * prd_points
+        return None
+
+
+def _srows(*rows: tuple[float, str]) -> list[SpliceRow]:
+    return [SpliceRow(points=p, when=w) for p, w in rows]
+
+
+class SplicePredictionConfig(BaseModel):
+    """Configuration behind ``SPL_PRD_INIT``: the routing thresholds that pick a splice
+    path, and each path's ordered initial-points table (the first row that applies)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    splice_routing: SpliceRoutingConfig = Field(default_factory=SpliceRoutingConfig)
+    path_tables: dict[str, list[SpliceRow]]
+
+
+def splice_prediction_config(params: dict) -> SplicePredictionConfig:
+    """Read a ruleset's ``params`` dict back into the typed config."""
+    return SplicePredictionConfig.model_validate(params)
+
+
+_ALT_START = (-1.0, "an alternative in-frame start downstream has shown protein function")
+
+
+def _orange(top: float) -> tuple[tuple[float, str], ...]:
+    """The orange rows after the alternative start, from ``top`` (+6 or +3) down."""
+    step = top / 3
+    return (
+        (top, ">50% of the protein removed or altered, or an entire critical domain"),
+        (2 * step, ">25% removed or altered, or a portion of a critical domain"),
+        (step, ">10% removed or altered, or a region with some evidence in the mechanism"),
+    )
+
+
+def _lower_orange_tail(damaging: float) -> tuple[tuple[float, str], ...]:
+    """The lower-orange rows for <=10% of the protein: an in-frame deletion predictor.
+    The damaging award is an open question (SM 6 and SM 11 text and figures differ);
+    the figures' values are used."""
+    return (
+        (damaging, "<=10% removed or altered, and an in-frame predictor calls it damaging"),
+        (0.0, "<=10% removed or altered, and no in-frame predictor score or indeterminate"),
+        (-0.5, "<=10% removed or altered, and an in-frame predictor calls it benign"),
+    )
+
+
+_UNDER_TEN = (0.0, "<10% removed or altered, or the region's role is unknown")
+
+
+def _prd_tables(wf: str, yellow: float, damaging: float) -> dict[str, list[SpliceRow]]:
+    violet = "lilac" if wf == "intronic_synonymous" else "violet"
+    return {
+        f"{wf}.yellow": _srows((yellow, "frameshift with NMD predicted")),
+        f"{wf}.upper_orange": _srows(_ALT_START, *_orange(yellow), _UNDER_TEN),
+        f"{wf}.lower_orange": _srows(_ALT_START, *_orange(yellow), *_lower_orange_tail(damaging)),
+        f"{wf}.blue": _srows((0.0, "splice effect indeterminate")),
+        f"{wf}.{violet}": _srows((-1.0, "splice effect unlikely")),
+    }
+
+
+# SM 6 Figs 6, 10, 14, 15, 19; SM 11 Figs 2, 6, 10, 11, 15; SM 12 Figs 2, 6, 10.
+SPL_PRD_INIT_V4 = SplicePredictionConfig(
+    path_tables={
+        **_prd_tables("missense", 3.0, 0.5),
+        **_prd_tables("canonical_splice", 6.0, 1.0),
+        **_prd_tables("intronic_synonymous", 3.0, 0.5),
+    }
+)
+
+
+class SpliceAssayConfig(BaseModel):
+    """Configuration behind ``SPL_SPA`` (SM 6, 11, 12).
+
+    ``path_tables[path]`` is the path's ordered table: fixed points, a fraction of the
+    path's SPL_PRD points, or reconsider the path. On ``construct_only_paths`` only
+    controlled experiments (a minigene or an edited construct) count; elsewhere patient
+    RNA counts too. On ``zero_when_prd_not_positive`` paths the assay gives 0.0 when
+    SPL_PRD is 0.0 or below. ``calibrated_override``: a calibrated assay may adjust
+    the table. A result that differs from the predicted product sends the analyst
+    back to the path choice.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    path_tables: dict[str, list[SpliceRow]]
+    construct_only_paths: list[str] = Field(default_factory=list)
+    zero_when_prd_not_positive: list[str] = Field(default_factory=list)
+    calibrated_override: bool = True
+    near_complete: str = (
+        "100% aberrant product in vitro, or 50% in a patient sample with a second, "
+        "transcriptionally functional allele"
+    )
+
+
+def splice_assay_config(params: dict) -> SpliceAssayConfig:
+    """Read a ruleset's ``params`` dict back into the typed config."""
+    return SpliceAssayConfig.model_validate(params)
+
+
+def _spa_tables(wf: str, fractions: tuple[float, float, float]) -> dict[str, list[SpliceRow]]:
+    violet = "lilac" if wf == "intronic_synonymous" else "violet"
+    near, substantial, low = fractions
+    likely = [
+        SpliceRow(when="near-complete or complete aberrant product", prd_fraction=near),
+        SpliceRow(when="substantial aberrant product", prd_fraction=substantial),
+        SpliceRow(when="incomplete or no aberrant product", prd_fraction=low),
+    ]
+    return {
+        f"{wf}.yellow": likely,
+        f"{wf}.upper_orange": likely,
+        f"{wf}.lower_orange": likely,
+        f"{wf}.blue": _srows(
+            (2.0, "clear presence of an aberrant product"),
+            (1.0, "some, not fully convincing, evidence of an aberrant product"),
+            (0.0, "inconclusive"),
+            (-1.0, "some, not fully convincing, evidence of no aberrant product"),
+            (-2.0, "clear absence of an aberrant product"),
+        ),
+        # SM 11 Fig 16 reads "no significant presence" for -2.0; the figure governs
+        f"{wf}.{violet}": [
+            SpliceRow(when="near-complete or complete aberrant product", reconsider=True),
+            *_srows(
+                (0.0, "low-level aberrant splicing"),
+                (-2.0, "no significant aberrant product"),
+            ),
+        ],
+    }
+
+
+# SM 11 Figs 3, 7, 12, 16 (canonical yellow/orange reduce SPL_PRD); SM 6 Figs 7, 11,
+# 16, 20 and SM 12 Figs 3, 7, 12, 16 (yellow/orange add to it).
+SPL_SPA_V4 = SpliceAssayConfig(
+    path_tables={
+        **_spa_tables("missense", (1.0, 0.5, 0.0)),
+        **_spa_tables("canonical_splice", (0.0, -0.25, -1.0)),
+        **_spa_tables("intronic_synonymous", (1.0, 0.5, 0.0)),
+    },
+    # SM 6 violet allows patient RNA, with a caution (an open question)
+    construct_only_paths=[
+        "missense.blue",
+        "canonical_splice.blue",
+        "canonical_splice.violet",
+        "intronic_synonymous.lilac",
+    ],
+    zero_when_prd_not_positive=["canonical_splice.upper_orange", "canonical_splice.lower_orange"],
+)
+
+
+# --------------------------------------------------------------------------- #
+# Functional assays (svcv4:MIS_FXN, NUL_FXN, CDS_FXN, SPL_FXN, REG_FXN, NCG_FXN; SM 20)
+# --------------------------------------------------------------------------- #
+
+# SM 20 Tables 1 and 2: points for a test variant in the pathogenic (Table 1) or
+# benign (Table 2) control range of a small experiment with no false positives or
+# negatives. Row = number of benign controls (0-10); column = number of pathogenic
+# controls (0-10).
+_TABLE_1 = [
+    [0.0] * 11,
+    [0.0] * 11,
+    [0.0, 0.0, 0.0] + [1.0] * 8,
+    [0.0, 0.0] + [1.0] * 9,
+    [0.0] + [1.0] * 6 + [2.0] * 4,
+    [0.0, 1.0, 1.0] + [2.0] * 8,
+    [0.0, 1.0] + [2.0] * 9,
+    [0.0, 1.0] + [2.0] * 9,
+    [0.0] + [2.0] * 10,
+    [0.0] + [2.0] * 8 + [3.0] * 2,
+    [0.0] + [2.0] * 4 + [3.0] * 6,
+]
+_TABLE_2 = [
+    [0.0] * 11,
+    [0.0] * 4 + [-1.0] * 4 + [-2.0] * 3,
+    [0.0] * 3 + [-1.0] * 3 + [-2.0] * 5,
+    [0.0] * 2 + [-1.0] * 3 + [-2.0] * 6,
+    [0.0] * 2 + [-1.0] * 3 + [-2.0] * 6,
+    [0.0] * 2 + [-1.0] * 3 + [-2.0] * 5 + [-3.0],
+    [0.0] * 2 + [-1.0] * 3 + [-2.0] * 5 + [-3.0],
+    [0.0] * 2 + [-1.0] * 2 + [-2.0] * 6 + [-3.0],
+    [0.0] * 2 + [-1.0] * 2 + [-2.0] * 6 + [-3.0],
+    [0.0] * 2 + [-1.0] * 2 + [-2.0] * 5 + [-3.0] * 2,
+    [0.0] * 2 + [-1.0] * 2 + [-2.0] * 5 + [-3.0] * 2,
+]
+
+
+class AnimalModelRow(BaseModel):
+    """One row of SM 20 Table 3 (engineered animal models)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    phenotype: str
+    inheritance: str
+    similarity: str
+    points: float
+
+
+class OrthologIdentity(BaseModel):
+    """Protein identity bands for a species' ortholog (SM 20); percent identity."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    high_above: float
+    low_below: float | None = None
+
+
+class FxnPathLimit(BaseModel):
+    """What a path allows on an x_FXN line: a narrower points range, only some assay
+    readouts, or nothing (``not_applicable``: the line is x_FXN_NA)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    min: float | None = None
+    max: float | None = None
+    readouts: list[str] = Field(default_factory=list)
+    not_applicable: bool = False
+
+
+class FunctionalAssayConfig(BaseModel):
+    """Configuration behind a ``functional-assay-assessment`` code (SM 20).
+
+    Gates (SM 20 Fig 1): no data is ND; an assay whose mechanism is not consistent with
+    the MDE's pathogenic variants, or that cannot measure the VBC's molecular
+    consequence, is NA. Strength comes from ``strength_sources``; small experiments
+    with no false results read ``control_tables`` (indexed [benign controls][pathogenic
+    controls]). Engineered animal models read ``animal_model_points`` (points only with
+    high protein-level similarity; ``ortholog_identity`` bands). Several assays combine
+    by ``combining``. ``excluded_assays`` names assays recorded elsewhere; patient
+    samples count here only when ``patient_sample_min_unrelated`` or more unrelated
+    carriers show the same abnormality. ``path_limits`` narrows the line on some paths.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    strength_sources: list[str]
+    control_tables: dict[Literal["pathogenicity", "benignity"], list[list[float]]]
+    animal_model_points: list[AnimalModelRow]
+    ortholog_identity: dict[str, OrthologIdentity]
+    combining: dict[str, str]
+    excluded_assays: dict[str, str]
+    patient_sample_min_unrelated: int = 3
+    path_limits: dict[str, FxnPathLimit] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _tables_are_eleven_by_eleven(self) -> FunctionalAssayConfig:
+        for name, grid in self.control_tables.items():
+            if len(grid) != 11 or any(len(row) != 11 for row in grid):
+                raise ValueError(f"control table {name} must be 11 x 11 (0-10 controls)")
+        return self
+
+    def control_points(
+        self, direction: Literal["pathogenicity", "benignity"], benign: int, pathogenic: int
+    ) -> float | None:
+        """Table 1 or 2 points for the control counts; None beyond 10 controls."""
+        if not (0 <= benign <= 10 and 0 <= pathogenic <= 10):
+            return None
+        return self.control_tables[direction][benign][pathogenic]
+
+    def ortholog_band(self, species: str, identity_percent: float) -> str | None:
+        """``high`` / ``low`` / ``intermediate`` for a species with bands, else None."""
+        band = self.ortholog_identity.get(species)
+        if band is None:
+            return None
+        if identity_percent > band.high_above:
+            return "high"
+        if band.low_below is not None and identity_percent < band.low_below:
+            return "low"
+        return "intermediate"
+
+
+def functional_config(params: dict) -> FunctionalAssayConfig:
+    """Read a ruleset's ``params`` dict back into the typed config."""
+    return FunctionalAssayConfig.model_validate(params)
+
+
+_SAME_MDE, _DISTINCT_MDE = "same as the human MDE", "distinct from the human MDE"
+FXN_V4 = FunctionalAssayConfig(
+    strength_sources=[
+        "likelihood ratio (Brnich et al.)",
+        "MaveMD calibration",
+        "SM 20 Tables 1-2 (small experiments with no false results)",
+        "other published calibration",
+    ],
+    control_tables={"pathogenicity": _TABLE_1, "benignity": _TABLE_2},
+    animal_model_points=[
+        AnimalModelRow(
+            phenotype="high replication", inheritance=_SAME_MDE, similarity="high", points=4.0
+        ),
+        AnimalModelRow(
+            phenotype="high replication", inheritance=_DISTINCT_MDE, similarity="high", points=3.0
+        ),
+        AnimalModelRow(
+            phenotype="key features", inheritance=_SAME_MDE, similarity="high", points=2.0
+        ),
+        AnimalModelRow(
+            phenotype="key features", inheritance=_DISTINCT_MDE, similarity="high", points=1.0
+        ),
+        AnimalModelRow(
+            phenotype="similar phenotype", inheritance=_SAME_MDE, similarity="high", points=1.0
+        ),
+        AnimalModelRow(
+            phenotype="no consistency", inheritance="any", similarity="not high", points=0.0
+        ),
+    ],
+    ortholog_identity={
+        "mouse": OrthologIdentity(high_above=90.0, low_below=70.0),
+        "zebrafish": OrthologIdentity(high_above=80.0),
+    },
+    combining={
+        "same readout, same direction": "the strongest assay only",
+        "same readout, opposite directions": "sum",
+        "distinct functions": "the assay most relevant to the disease mechanism",
+    },
+    excluded_assays={"rna_splicing": "SPL_SPA", "patient_derived": "LOC_PHE"},
+)
+_PROTEIN_FUNCTION = FxnPathLimit(readouts=["the amino-acid change's effect on protein function"])
+_NA = FxnPathLimit(not_applicable=True)
+_BENIGN_ONLY = FxnPathLimit(min=-8.0, max=0.0)
+MIS_FXN_V4 = FXN_V4
+NUL_FXN_V4 = FXN_V4.model_copy(
+    update={
+        "path_limits": {
+            "exon_duplication.blue": _NA,  # SM 14: consequences unique to each event
+            "noncoding_gene.whole_gene": FxnPathLimit(
+                readouts=["complete loss of the gene"]
+            ),  # SM 17
+        }
+    }
+)
+CDS_FXN_V4 = FXN_V4.model_copy(
+    update={
+        "path_limits": {
+            "exon_duplication.violet": _NA,  # SM 14
+            "inframe_indel.repeat": _PROTEIN_FUNCTION,  # SM 10
+            "inframe_indel.non_repeat": _PROTEIN_FUNCTION,  # SM 10
+            "start_lost.violet": _BENIGN_ONLY,  # SM 15
+        }
+    }
+)
+# Violet (lilac): benignity only; a pathogenic result sends the analyst back to the path.
+SPL_FXN_V4 = FXN_V4.model_copy(update={"path_limits": dict.fromkeys(_SPLICE_VIOLET, _BENIGN_ONLY)})
+REG_FXN_V4 = FXN_V4
+NCG_FXN_V4 = FXN_V4

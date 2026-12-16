@@ -59,16 +59,25 @@ these combination lines, e.g. `NUL_PRD_FXN`; see their code pages.)
 | Step | LoF (`NUL`/`CDS`) | Splice (`SPL`) | Missense (`MIS`) |
 |---|---|---|---|
 | `_PRD` | branch `[0/−1, +6]` | branch | `[−4, +4]` |
-| held `PRD+SPA` | — | branch `[−8, +10]` | — |
-| held `PRD(+SPA)+FXN` | `[−8, +9/+10]` | `[−8, +9]` | `[−8, +6]` |
+| held `PRD+SPA` | — | `[−6, +6]`² | — |
+| held `PRD(+SPA)+FXN` | `[−8, +9/+10]`² | `[−8, +9]`² | `[−8, +6]` |
 | `_INF` | `[−8, +8]`¹ | `[−8, +8]`¹ | `[−8, +8]` |
 | **parent total** | `[−8, +10]` | `[−8, +10]` | `[−8, +9]` |
 
 ¹ Some paths cap `_INF` more narrowly, as the manuscript Table 3 footnote allows: `SPL_INF`
 `[−8, 0]` on the violet paths (SM 6 Figure 22, SM 11, SM 12); `CDS_INF` `[−8, 0]` on the
 grey exon-deletion path (SM 13) and the proven-rescue start-lost path (SM 15); `NUL_INF` and
-`CDS_INF` `[−8, +6]` on the tandem exon-duplication paths (SM 14). On the `[−8, 0]` paths only
-B/LB variants count. The registry records these as `path_caps` on each `_INF` code.
+`CDS_INF` `[−8, +6]` on the blue and violet exon-duplication paths (SM 14). On the `[−8, 0]`
+paths only B/LB variants count. The registry records these as `path_caps` on each `_INF` code.
+
+² The held caps are narrower on some paths. Held `PRD+SPA`: yellow `[0, +6]`, orange `[−1, +6]`,
+blue `[−2, +2]`, violet `[−3, 0]` (SM 6, 11, 12; manuscript Table 3 gives `[−6, +6]`). Held
+`PRD+FXN`: `NUL` `+10`, but `+9` on the frameshift non-stop-decay path (SM 9) and stop-lost
+(SM 16); `CDS` `+9`, but `+8` on the in-frame repeat path (SM 10) and `0` on the grey
+exon-deletion path (SM 13) and the start-lost path with a functional alternative start (SM 15).
+Held `PRD+SPA+FXN` and the `SPL` parent: `[−8, 0]` on the violet paths. The parent `NUL` and `CDS`
+take `[−1, +6]` on the SM 14 blue and violet exon-duplication paths, and `CDS` `[−8, 0]` on the
+two paths above. The registry records these as `path_caps` on each code.
 
 ## `NUL` / `CDS` — loss of function
 
@@ -86,7 +95,7 @@ parent code**:
    The initial points are one leaf code, `NUL_PRD_INIT` or `CDS_PRD_INIT`: a fixed award on a
    `NUL` path, or on a `CDS` path the first row of the path's ordered table that applies (the
    rows are on each [variant-type pathway](../../explore/pathways/index.md) page).
-2. **`_FXN`** — a calibrated functional assay confirming loss of transcript/protein (SM 20), raw;
+2. **`_FXN`** — a calibrated functional assay (SM 20; mechanism and capability gates), raw;
    `_ND` if none. *(NA on gain paths.)*
 3. **held `PRD+FXN`** — `cap(PRD + FXN, [−8, +9/+10])`; **recorded, no code.**
 4. **`_INF`** — informative NMD variants in the same exon (SM 19), capped `[−8, +8]`.
@@ -120,10 +129,31 @@ The splice **prediction outcome** sets the caps (Canonical splice, SM 11):
 | NMD predicted | `[0, +6]` | strongest LoF splice |
 | Frameshift, no NMD | `[−1, +6]` | |
 | Splice change, no frameshift (in-frame) | `[−1, +6]` | |
-| Uncertain | `[0, 0]` | PRD 0; parent capped `+8` |
+| Uncertain | `[0, 0]` | PRD 0; parent `[−8, +10]`, held PRD+SPA+FXN `+9` |
 | Unlikely *(violet)* | `[−1, 0]` | **benignity-only** — every cap `≤ 0` |
 
 *(Intronic/Synonymous, SM 12, runs the same pipeline with its own path set.)*
+
+**Choosing the path.** The pre-selected splice predictor sorts the VBC. For SpliceAI, a score
+above 0.2 is likely, below 0.1 unlikely, and between them indeterminate (blue); SM 12 also sends a
+high score with an ambiguous product to blue. Scores of exactly 0.1 and 0.2 fall in no band; the
+model treats them as indeterminate. A likely effect takes yellow or orange by the predicted
+product.
+
+**Splice assay by path** (`SPL_SPA`, coded `−6` to `+3`):
+
+| Path | Canonical splice (SM 11) | Missense (SM 6), intronic / synonymous (SM 12) |
+|---|---|---|
+| yellow, orange | near-complete `0`; substantial `−25%` of `SPL_PRD`; incomplete or none `−100%` | near-complete `+100%` of `SPL_PRD`; substantial `+50%`; incomplete or none `0` |
+| blue | `+2` … `−2` by how clearly the product is present or absent | the same |
+| violet | near-complete: reconsider the path; low-level `0`; none `−2` | the same |
+
+On the SM 11 orange paths, when `SPL_PRD` is `0.0` or below the assay gives `0.0` (Figure 7
+prints "≤0.0"; the text says "−1.0 or 0.0"). "Near-complete" means 100% aberrant product in vitro,
+or 50% in a patient sample with a second working allele. Patient RNA counts on the canonical
+yellow and orange paths; SM 6 blue, SM 11 blue and violet, and SM 12 violet take controlled
+constructs only (SM 6 violet allows patient RNA with a caution). A product that differs from the
+prediction sends the analyst back to the path choice. A calibrated assay may adjust the table.
 
 ## `MIS` — missense (dual path, take-higher)
 
@@ -291,18 +321,31 @@ Functional evidence comes in two kinds
   replication, inheritance match, local sequence similarity, and fidelity to the disease
   mechanism.
 
-Protein/cellular assays are calibrated by an **OddsPath** (likelihood ratio) that **requires both
-pathogenic and benign variant controls**; small experiments with no false positives/negatives read
-points from lookup Tables 1/2. MAVE data may use published calibrations (e.g. MaveMD); other
-experiments with FP/FN or trichotomized data need expert calibration (out of scope). Animal-model evidence ranges **`_FXN_0.0` to `+4.0`** per
-Table 3, weighted by phenotype replication, inheritance match, and local sequence similarity.
+The steps (SM 20 Figure 1): no data is `*_FXN_ND`. An assay that does **not** measure a mechanism
+consistent with the MDE's pathogenic variants, or **cannot measure the VBC's molecular
+consequence**, is **not applicable** (`*_FXN_NA`). Otherwise the strength is set or read.
 
-Two gates apply: an assay that does **not** faithfully recapitulate the disease molecular mechanism
-is **not applicable** (`*_FXN_NA`); and multiple assays combine by rule (same readout + same direction → strongest
-only; opposite directions → sum; distinct functions → the most disease-relevant). Functional
-(`*_FXN`) points **add to** predictive (`*_PRD`) points. **Carve-out:** RNA splicing assays
-(RT-PCR / RNAseq / minigene) are **not** `*_FXN` — they are `SPL_SPA`, handled in the splice flow
-diagrams (SM 6/11/12).
+Strength comes from a likelihood ratio (Brnich et al.), a published MaveMD calibration, or
+Tables 1–2 for small experiments with no false results. Protein/cellular assays are calibrated by
+an **OddsPath** that **requires both pathogenic and benign variant controls** (text rule; Figure 1
+has no controls step; the outcome on failure is open). Table 1 (pathogenicity) and Table 2
+(benignity) read the points from the numbers of benign and pathogenic controls, up to `+3` and
+`−3`. Animal-model evidence ranges **`_FXN_0.0` to `+4.0`** per Table 3, weighted by phenotype
+replication and inheritance match, and awarded only when protein-level similarity is high. For an
+ortholog, mouse protein identity above 90% is high and below 70% low; zebrafish above 80% is high.
+
+Multiple assays combine by rule (same readout + same direction → strongest only; opposite
+directions → sum; distinct functions → the most disease-relevant). Functional (`*_FXN`) points
+**add to** predictive (`*_PRD`) points. **Carve-outs:** RNA splicing assays (RT-PCR / RNAseq /
+minigene / edited splice sites) are **not** `*_FXN` — they are `SPL_SPA`, handled in the splice
+flow diagrams (SM 6/11/12). Assays of samples from affected individuals are phenotype evidence
+(`LOC_PHE`, SM 5), unless three or more unrelated individuals with the VBC show the same
+abnormality.
+
+Some paths narrow the line: violet `SPL_FXN` and the SM 15 functional-alternative-start
+`CDS_FXN` take benign points only (`−8` to `0`); SM 10 in-frame indels take only assays of the
+amino-acid change's effect on protein function; the SM 14 blue and violet exon-duplication paths
+are `NA`; an SM 17 whole-gene deletion needs an assay confirming complete loss of the gene.
 
 ## Determining Critical Amino Acids (SM 7)
 

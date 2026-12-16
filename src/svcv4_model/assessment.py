@@ -34,16 +34,34 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from svcv4_model.config import (
+    CDS_FXN_V4,
     CDS_INF_V4,
+    CDS_PATH_CAPS_V4,
+    CDS_PRD_FXN_V4,
+    MIS_FXN_V4,
     MIS_INF_V4,
+    MIS_PRD_FXN_V4,
     MIS_PRD_INIT_V4,
+    NCG_FXN_V4,
     NCG_INF_V4,
+    NCG_PRD_FXN_V4,
+    NUL_FXN_V4,
     NUL_INF_V4,
+    NUL_PATH_CAPS_V4,
+    NUL_PRD_FXN_V4,
     PRD_EXON_REL_V4,
     PRD_MECH_EXON_REL_V4,
     PRD_MECH_V4,
+    REG_FXN_V4,
     REG_INF_V4,
+    REG_PRD_FXN_V4,
+    SPL_FXN_V4,
     SPL_INF_V4,
+    SPL_PATH_CAPS_V4,
+    SPL_PRD_INIT_V4,
+    SPL_PRD_SPA_FXN_V4,
+    SPL_PRD_SPA_V4,
+    SPL_SPA_V4,
 )
 
 GROUP = Literal["rollup", "initial", "adjuster", "module"]
@@ -698,7 +716,15 @@ _pat(
 
 # PFD — rollups + MIS_PRD (named by the team) + shared/proposed patterns
 _pat("missense-variant-assessment", "Missense variant (MIS)", "rollup", "points", -8.0, 9.0)
-_pat("null-variant-assessment", "Null / nonsense variant (NUL)", "rollup", "points")
+_pat(
+    "null-variant-assessment",
+    "Null / nonsense variant (NUL)",
+    "rollup",
+    "points",
+    -8.0,
+    10.0,
+    ("path_caps",),
+)
 _pat(
     "single-aa-change-prediction-assessment",
     "Single-AA-change prediction (MIS_PRD)",
@@ -921,24 +947,34 @@ _MECH_ITEMS: tuple[DataItemSpec, ...] = (
     ),
 )
 _pat(
-    "splice-prediction-assessment",
-    "Splice prediction",
-    "initial",
-    "points",
-    0.0,
-    3.0,
-    ("predictor", "calibration_thresholds"),
-    (_di("splice_prediction", "input", "SpliceAI Δ 0.82", path="splicePrediction.scores"),),
-)
-_pat(
     "splice-assay-assessment",
     "Splice assay",
     "module",
     "points",
-    0.0,
-    6.0,
-    ("calibration",),
-    (_di("aberrant_product_level", "input", path="spliceAssayResult.aberrantProductLevel"),),
+    -6.0,
+    3.0,
+    (
+        "path_tables",
+        "construct_only_paths",
+        "zero_when_prd_not_positive",
+        "calibrated_override",
+        "near_complete",
+    ),
+    (
+        _di("aberrant_product_level", "input", path="spliceAssayResult.aberrantProductLevel"),
+        _di(
+            "sample_source",
+            "gate",
+            "patient RNA or a controlled construct; some paths take constructs only",
+            path="spliceAssayResult.sampleSource",
+        ),
+        _di(
+            "concordant_with_prediction",
+            "router",
+            "false: the product differs from the prediction; reconsider the path",
+            path="spliceAssayResult.concordantWithPrediction",
+        ),
+    ),
 )
 _pat(
     "functional-assay-assessment",
@@ -947,14 +983,62 @@ _pat(
     "points",
     -8.0,
     8.0,
-    ("calibration",),
     (
+        "calibration",
+        "strength_sources",
+        "control_tables",
+        "animal_model_points",
+        "ortholog_identity",
+        "combining",
+        "excluded_assays",
+        "patient_sample_min_unrelated",
+        "path_limits",
+    ),
+    (
+        _di(
+            "mechanism_consistent",
+            "gate",
+            "the assay measures a mechanism consistent with the MDE's pathogenic variants; "
+            "false: NA",
+            path="functionalAssayResult.fidelityToMechanism",
+        ),
+        _di(
+            "measures_vbc_consequence",
+            "gate",
+            "the assay can measure the VBC's molecular consequence; false: NA",
+            path="functionalAssayResult.measuresVbcConsequence",
+        ),
+        _di(
+            "assay_type",
+            "gate",
+            "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+            path="functionalAssayResult.assayType",
+        ),
         _di("assay_result", "input", path="functionalAssayResult.result"),
         _di(
             "calibrated_weight",
             "input",
-            "OddsPath/MaveDB",
+            "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
             path="functionalAssayResult.calibratedStrength",
+        ),
+        _di(
+            "controls",
+            "input",
+            "pathogenic and benign control counts",
+            path="functionalAssayResult.controls",
+        ),
+        _di(
+            "calibration_source",
+            "input",
+            "where the calibration comes from",
+            path="functionalAssayResult.calibrationSource",
+        ),
+        _di("odds_path", "input", "e.g. 0.043", path="functionalAssayResult.oddsPath"),
+        _di(
+            "functional_score",
+            "input",
+            "the VBC's score in the assay",
+            path="functionalAssayResult.functionalScore",
         ),
     ),
 )
@@ -1036,7 +1120,15 @@ _pat(
         ),
     ),
 )
-_pat("coding-sequence-variant-assessment", "Coding-sequence variant (CDS)", "rollup", "points")
+_pat(
+    "coding-sequence-variant-assessment",
+    "Coding-sequence variant (CDS)",
+    "rollup",
+    "points",
+    -8.0,
+    10.0,
+    ("path_caps",),
+)
 _pat(
     "coding-sequence-prediction-assessment",
     "Coding-sequence prediction (CDS_PRD)",
@@ -1045,13 +1137,21 @@ _pat(
     -1.0,
     6.0,
 )
-_pat("splice-variant-assessment", "Splice variant (SPL)", "rollup", "points")
+_pat(
+    "splice-variant-assessment",
+    "Splice variant (SPL)",
+    "rollup",
+    "points",
+    -8.0,
+    10.0,
+    ("path_caps",),
+)
 _pat(
     "splice-predictive-assessment",
     "Splice predictive roll-up (SPL_PRD)",
     "rollup",
     "points",
-    0.0,
+    -1.0,
     6.0,
 )
 
@@ -1061,14 +1161,17 @@ _pat(
     "Predictive + functional combination cap (x_PRD_FXN)",
     "rollup",
     "points",
-    # the cap differs by family, so each combination code carries its own
-    params=("cap_min", "cap_max"),
+    # the cap differs by family and by path, so each combination code carries its own
+    params=("cap_min", "cap_max", "path_caps"),
 )
 _pat(
     "predictive-spliceassay-combination-assessment",
     "Splice prediction + assay combination cap (SPL_PRD_SPA)",
     "rollup",
     "points",
+    -6.0,
+    6.0,
+    ("cap_min", "cap_max", "path_caps"),
 )
 
 
@@ -1100,7 +1203,8 @@ _pat(
     "points",
     -1.0,
     6.0,
-    ("path_tables",),
+    # splice_routing: SPL_PRD_INIT only (the thresholds that pick a splice path)
+    ("path_tables", "splice_routing"),
     (
         _di(
             "workflow_path",
@@ -1672,6 +1776,18 @@ for _c, _p, _lab, *_desc in _CASE_TYPES:
         paths=_CASE_COUNT_PATHS.get(_p),
         data_items=_CASE_COUNT_ITEMS.get(_p, ()),
     )
+# The x_FXN lines share the SM 20 gates and exclusions (SPLFXN-25, 28).
+_FXN_GATES = (
+    "Not applicable when the assay does not measure a mechanism consistent with the MDE, "
+    "or cannot measure the VBC's molecular consequence."
+)
+_FXN_EXCLUDED = (
+    "RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE "
+    "unless three or more unrelated carriers show the same abnormality."
+)
+_HELD = (
+    "A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded."
+)
 # MIS: MIS = (MIS_PRD + MIS_FXN -> MIS_PRD_FXN) + MIS_INF
 ruleset(
     "MIS",
@@ -1685,9 +1801,9 @@ ruleset(
     "Missense predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="MIS",
-    params={"cap_min": -8.0, "cap_max": 6.0},
+    params=MIS_PRD_FXN_V4.model_dump(),
     provisional=True,
-    description="Missense predictive + functional evidence, under a combination cap",
+    description=f"Missense predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "MIS_PRD",
@@ -1720,10 +1836,11 @@ ruleset(
     "Functional Assessment, missense",
     "functional-assay-assessment",
     parent="MIS_PRD_FXN",
+    params=MIS_FXN_V4.model_dump(),
     description=(
-        "Functional assays of the missense VBC. Not applicable when the assay cannot "
-        "measure the disease mechanism, or cannot assess an amino-acid change. "
-        "Calibrations may come from OddsPath or MaveMD."
+        "Functional assays of the missense VBC. Not applicable when the assay does not "
+        "measure a mechanism consistent with the MDE, or cannot assess an amino-acid change. "
+        f"Calibrations may come from OddsPath or MaveMD. {_FXN_EXCLUDED}"
     ),
 )
 ruleset(
@@ -1813,6 +1930,7 @@ ruleset(
     "Null",
     "null-variant-assessment",
     parent="PFD",
+    params={"path_caps": NUL_PATH_CAPS_V4},
     description="A null or nonsense VBC",
 )
 ruleset(
@@ -1820,8 +1938,9 @@ ruleset(
     "Null predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="NUL",
+    params=NUL_PRD_FXN_V4.model_dump(),
     provisional=True,
-    description="Null predictive + functional evidence, under a combination cap",
+    description=f"Null predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "NUL_PRD",
@@ -1845,7 +1964,8 @@ ruleset(
     "Functional Assessment, null",
     "functional-assay-assessment",
     parent="NUL_PRD_FXN",
-    description="Functional assays of the null VBC",
+    params=NUL_FXN_V4.model_dump(),
+    description=f"Functional assays of the null VBC. {_FXN_GATES} {_FXN_EXCLUDED}",
 )
 ruleset(
     "NUL_INF",
@@ -1884,6 +2004,7 @@ ruleset(
     "Coding sequence",
     "coding-sequence-variant-assessment",
     parent="PFD",
+    params={"path_caps": CDS_PATH_CAPS_V4},
     description="A coding-sequence VBC",
 )
 ruleset(
@@ -1891,8 +2012,9 @@ ruleset(
     "CDS predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="CDS",
+    params=CDS_PRD_FXN_V4.model_dump(),
     provisional=True,
-    description="CDS predictive + functional evidence, under a combination cap",
+    description=f"CDS predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "CDS_PRD",
@@ -1918,7 +2040,8 @@ ruleset(
     "Functional Assessment, coding sequence",
     "functional-assay-assessment",
     parent="CDS_PRD_FXN",
-    description="Functional assays of the CDS VBC",
+    params=CDS_FXN_V4.model_dump(),
+    description=f"Functional assays of the CDS VBC. {_FXN_GATES} {_FXN_EXCLUDED}",
 )
 ruleset(
     "CDS_INF",
@@ -1957,22 +2080,30 @@ ruleset(
     "Splice",
     "splice-variant-assessment",
     parent="PFD",
-    description="A splice VBC",
+    params={"path_caps": SPL_PATH_CAPS_V4},
+    description=(
+        "A VBC's effect on splicing: canonical splice, intronic and synonymous VBCs, and the "
+        "splice path of missense and in-frame indel VBCs"
+    ),
 )
 ruleset(
     "SPL_PRD_SPA_FXN",
     "Splice (pred+assay) + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="SPL",
+    params=SPL_PRD_SPA_FXN_V4.model_dump(),
     provisional=True,
-    description="Splice prediction + splice assay + functional evidence, under a combination cap",
+    description=(
+        f"Splice prediction + splice assay + functional evidence, under a combination cap. {_HELD}"
+    ),
 )
 ruleset(
     "SPL_PRD_SPA",
     "Splice prediction + assay (combination cap)",
     "predictive-spliceassay-combination-assessment",
     parent="SPL_PRD_SPA_FXN",
-    description="Splice prediction + splice assay, under a combination cap",
+    params=SPL_PRD_SPA_V4.model_dump(),
+    description=f"Splice prediction + splice assay, under a combination cap. {_HELD}",
 )
 ruleset(
     "SPL_PRD",
@@ -1981,21 +2112,50 @@ ruleset(
     parent="SPL_PRD_SPA",
     description="Splice predictive evidence, scaled by exon relevance",
 )
-# SPL initial points: the predicted splice outcome, read against the protein region it
-# alters (SM 11, 12).
+# SPL initial points: the splice predictor's band picks the path; one ordered table per
+# path (SM 6, 11, 12), the first row that applies.
 ruleset(
     "SPL_PRD_INIT",
     "Prediction for alteration to splicing",
-    "splice-prediction-assessment",
+    "initial-points-by-path-assessment",
     parent="SPL_PRD",
+    params=SPL_PRD_INIT_V4.model_dump(),
     provisional=True,
     description="Initial points from the predicted splice outcome and the region it alters",
+    data_items=[
+        _di("splice_prediction", "input", "SpliceAI Δ 0.82", path="splicePrediction.scores"),
+        _di(
+            "predicted_outcome",
+            "router",
+            "likely, indeterminate or unlikely; for a likely effect, the predicted product",
+            path="splicePrediction.predictedOutcome",
+        ),
+        _di(
+            "protein_fraction_altered",
+            "input",
+            "the fraction of the protein removed or altered (orange paths)",
+            path="proteinConsequencePrediction.proteinFractionAltered",
+        ),
+        _di(
+            "alternative_start",
+            "input",
+            "an alternative in-frame start shown to function (orange paths)",
+            path="proteinConsequencePrediction.alternativeStart",
+        ),
+        _di(
+            "critical_region_affected",
+            "input",
+            "a critical domain, or a region with some evidence in the mechanism, altered",
+            path="proteinConsequencePrediction.criticalDomainAffected",
+        ),
+    ],
 )
 ruleset(
     "SPL_SPA",
     "Observation of alteration to splicing",
     "splice-assay-assessment",
     parent="SPL_PRD_SPA",
+    params=SPL_SPA_V4.model_dump(),
     description="RNA or minigene assays of the VBC's effect on splicing",
 )
 ruleset(
@@ -2003,7 +2163,12 @@ ruleset(
     "Functional Assessment, splice",
     "functional-assay-assessment",
     parent="SPL_PRD_SPA_FXN",
-    description="Functional assays of the splice VBC's protein",
+    params=SPL_FXN_V4.model_dump(),
+    description=(
+        "Functional assays of the splice VBC's protein. Distinct from splice assays (SPL_SPA). "
+        "An assay that cannot detect the splice consequence, such as a protein-level MAVE on "
+        f"the missense splice path, is SPL_FXN_NA. {_FXN_GATES} {_FXN_EXCLUDED}"
+    ),
 )
 ruleset(
     "SPL_INF",
@@ -2061,8 +2226,9 @@ ruleset(
     "REG predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="REG",
+    params=REG_PRD_FXN_V4.model_dump(),
     provisional=True,
-    description="REG predictive + functional evidence, under a combination cap",
+    description=f"REG predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "REG_PRD",
@@ -2085,8 +2251,14 @@ ruleset(
     "Functional assessment, change in gene regulation",
     "functional-assay-assessment",
     parent="REG_PRD_FXN",
+    params=REG_FXN_V4.model_dump(),
     provisional=True,
-    description="Functional assays of the VBC's effect (change in gene regulation)",
+    description=(
+        "Functional assays of the VBC's effect (change in gene regulation). For a hypomorphic "
+        "VBC, reduce or remove the points unless P/LP variants with a similar or lower effect "
+        "were tested the same way. Take care with negative points: the VBC may act through "
+        f"another mechanism, such as RNA stability. {_FXN_GATES} {_FXN_EXCLUDED}"
+    ),
 )
 ruleset(
     "REG_INF",
@@ -2131,8 +2303,9 @@ ruleset(
     "NCG predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="NCG",
+    params=NCG_PRD_FXN_V4.model_dump(),
     provisional=True,
-    description="NCG predictive + functional evidence, under a combination cap",
+    description=f"NCG predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "NCG_PRD",
@@ -2157,8 +2330,12 @@ ruleset(
     "Functional assessment, impact to a non-coding RNA gene",
     "functional-assay-assessment",
     parent="NCG_PRD_FXN",
+    params=NCG_FXN_V4.model_dump(),
     provisional=True,
-    description="Functional assays of the VBC's effect (impact to a non-coding RNA gene)",
+    description=(
+        "Functional assays of the VBC's effect (impact to a non-coding RNA gene). "
+        f"{_FXN_GATES} {_FXN_EXCLUDED}"
+    ),
 )
 ruleset(
     "NCG_INF",

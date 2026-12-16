@@ -2501,20 +2501,62 @@
                     "code": "MIS_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the missense VBC. Not applicable when the assay cannot measure the disease mechanism, or cannot assess an amino-acid change. Calibrations may come from OddsPath or MaveMD.",
+                    "description": "Functional assays of the missense VBC. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot assess an amino-acid change. Calibrations may come from OddsPath or MaveMD. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:MIS_FXN:4.0",
                     "kind": "leaf",
@@ -2530,7 +2572,7 @@
                 "code": "MIS_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "Missense predictive + functional evidence, under a combination cap",
+                "description": "Missense predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:MIS_PRD_FXN:4.0",
                 "kind": "combining",
@@ -2892,20 +2934,62 @@
                     "code": "NUL_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the null VBC",
+                    "description": "Functional assays of the null VBC. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:NUL_FXN:4.0",
                     "kind": "leaf",
@@ -2921,7 +3005,7 @@
                 "code": "NUL_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "Null predictive + functional evidence, under a combination cap",
+                "description": "Null predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:NUL_PRD_FXN:4.0",
                 "kind": "combining",
@@ -3163,20 +3247,62 @@
                     "code": "CDS_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the CDS VBC",
+                    "description": "Functional assays of the CDS VBC. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:CDS_FXN:4.0",
                     "kind": "leaf",
@@ -3192,7 +3318,7 @@
                 "code": "CDS_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "CDS predictive + functional evidence, under a combination cap",
+                "description": "CDS predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:CDS_PRD_FXN:4.0",
                 "kind": "combining",
@@ -3396,9 +3522,39 @@
                             "code": "SPL_PRD_INIT",
                             "dataItems": [
                               {
+                                "example": "the path through the variant-type workflow",
+                                "key": "workflow_path",
+                                "path": "proteinConsequencePrediction.workflowPath",
+                                "role": "input"
+                              },
+                              {
                                 "example": "SpliceAI Δ 0.82",
                                 "key": "splice_prediction",
                                 "path": "splicePrediction.scores",
+                                "role": "input"
+                              },
+                              {
+                                "example": "likely, indeterminate or unlikely; for a likely effect, the predicted product",
+                                "key": "predicted_outcome",
+                                "path": "splicePrediction.predictedOutcome",
+                                "role": "router"
+                              },
+                              {
+                                "example": "the fraction of the protein removed or altered (orange paths)",
+                                "key": "protein_fraction_altered",
+                                "path": "proteinConsequencePrediction.proteinFractionAltered",
+                                "role": "input"
+                              },
+                              {
+                                "example": "an alternative in-frame start shown to function (orange paths)",
+                                "key": "alternative_start",
+                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "role": "input"
+                              },
+                              {
+                                "example": "a critical domain, or a region with some evidence in the mechanism, altered",
+                                "key": "critical_region_affected",
+                                "path": "proteinConsequencePrediction.criticalDomainAffected",
                                 "role": "input"
                               }
                             ],
@@ -3408,10 +3564,10 @@
                             "id": "svcv4:SPL_PRD_INIT:4.0",
                             "kind": "leaf",
                             "label": "Prediction for alteration to splicing",
-                            "methodType": "splice-prediction-assessment",
+                            "methodType": "initial-points-by-path-assessment",
                             "outputKind": "points",
                             "parent": "SPL_PRD",
-                            "patternTitle": "Splice prediction",
+                            "patternTitle": "Initial points by path (the first table row that applies)",
                             "provisional": true,
                             "usedUnder": []
                           }
@@ -3440,6 +3596,18 @@
                             "key": "aberrant_product_level",
                             "path": "spliceAssayResult.aberrantProductLevel",
                             "role": "input"
+                          },
+                          {
+                            "example": "patient RNA or a controlled construct; some paths take constructs only",
+                            "key": "sample_source",
+                            "path": "spliceAssayResult.sampleSource",
+                            "role": "gate"
+                          },
+                          {
+                            "example": "false: the product differs from the prediction; reconsider the path",
+                            "key": "concordant_with_prediction",
+                            "path": "spliceAssayResult.concordantWithPrediction",
+                            "role": "router"
                           }
                         ],
                         "depth": 5,
@@ -3459,7 +3627,7 @@
                     "code": "SPL_PRD_SPA",
                     "dataItems": [],
                     "depth": 4,
-                    "description": "Splice prediction + splice assay, under a combination cap",
+                    "description": "Splice prediction + splice assay, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                     "group": "rollup",
                     "id": "svcv4:SPL_PRD_SPA:4.0",
                     "kind": "combining",
@@ -3476,20 +3644,62 @@
                     "code": "SPL_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the splice VBC's protein",
+                    "description": "Functional assays of the splice VBC's protein. Distinct from splice assays (SPL_SPA). An assay that cannot detect the splice consequence, such as a protein-level MAVE on the missense splice path, is SPL_FXN_NA. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:SPL_FXN:4.0",
                     "kind": "leaf",
@@ -3505,7 +3715,7 @@
                 "code": "SPL_PRD_SPA_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "Splice prediction + splice assay + functional evidence, under a combination cap",
+                "description": "Splice prediction + splice assay + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:SPL_PRD_SPA_FXN:4.0",
                 "kind": "combining",
@@ -3690,7 +3900,7 @@
             "code": "SPL",
             "dataItems": [],
             "depth": 2,
-            "description": "A splice VBC",
+            "description": "A VBC's effect on splicing: canonical splice, intronic and synonymous VBCs, and the splice path of missense and in-frame indel VBCs",
             "group": "rollup",
             "id": "svcv4:SPL:4.0",
             "kind": "combining",
@@ -3753,20 +3963,62 @@
                     "code": "REG_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the VBC's effect (change in gene regulation)",
+                    "description": "Functional assays of the VBC's effect (change in gene regulation). For a hypomorphic VBC, reduce or remove the points unless P/LP variants with a similar or lower effect were tested the same way. Take care with negative points: the VBC may act through another mechanism, such as RNA stability. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:REG_FXN:4.0",
                     "kind": "leaf",
@@ -3782,7 +4034,7 @@
                 "code": "REG_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "REG predictive + functional evidence, under a combination cap",
+                "description": "REG predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:REG_PRD_FXN:4.0",
                 "kind": "combining",
@@ -4024,20 +4276,62 @@
                     "code": "NCG_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the VBC's effect (impact to a non-coding RNA gene)",
+                    "description": "Functional assays of the VBC's effect (impact to a non-coding RNA gene). Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:NCG_FXN:4.0",
                     "kind": "leaf",
@@ -4053,7 +4347,7 @@
                 "code": "NCG_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "NCG predictive + functional evidence, under a combination cap",
+                "description": "NCG predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:NCG_PRD_FXN:4.0",
                 "kind": "combining",

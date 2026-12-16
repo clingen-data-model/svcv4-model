@@ -650,13 +650,13 @@ class TestInformativeVariantsConfig:
 
         many_p = [self._v(C.PATHOGENIC, vid=f"p{i}") for i in range(8)]
         assert NUL_INF_V4.evaluate(many_p) == 8.0
-        assert NUL_INF_V4.evaluate(many_p, path="exon-dup-tandem") == 6.0  # SM 14
-        assert CDS_INF_V4.evaluate(many_p, path="exon-dup-tandem") == 6.0
+        assert NUL_INF_V4.evaluate(many_p, path="exon_duplication.blue") == 6.0  # SM 14
+        assert CDS_INF_V4.evaluate(many_p, path="exon_duplication.violet") == 6.0
         # benignity-only paths: P/LP do not count, B/LB do
         for cfg, path in (
-            (SPL_INF_V4, "canonical-violet"),
-            (CDS_INF_V4, "exon-del-grey"),
-            (CDS_INF_V4, "start-lost-rescue-proven"),
+            (SPL_INF_V4, "canonical_splice.violet"),
+            (CDS_INF_V4, "exon_deletion.grey"),
+            (CDS_INF_V4, "start_lost.violet"),
         ):
             assert cfg.evaluate(many_p, path=path) is None
             assert cfg.evaluate([self._v(C.BENIGN, vid="b")], path=path) == -2.0
@@ -667,3 +667,94 @@ class TestInformativeVariantsConfig:
         for cfg in (NUL_INF_V4, CDS_INF_V4, SPL_INF_V4):
             assert cfg.motif_points == 0.0
             assert cfg.evaluate([], motif_qualifying=True) is None
+
+
+class TestHeldCaps:
+    def test_cap_uses_the_path_cap_when_there_is_one(self):
+        from svcv4_model.config import CDS_PRD_FXN_V4, SPL_PRD_SPA_V4
+
+        assert CDS_PRD_FXN_V4.cap(12.0) == 9.0
+        assert CDS_PRD_FXN_V4.cap(12.0, path="inframe_indel.repeat") == 8.0
+        assert CDS_PRD_FXN_V4.cap(3.0, path="start_lost.violet") == 0.0
+        assert SPL_PRD_SPA_V4.cap(-5.0, path="canonical_splice.violet") == -3.0
+        assert SPL_PRD_SPA_V4.cap(-5.0) == -5.0
+
+    def test_path_cap_must_sit_inside_the_cap(self):
+        from svcv4_model.config import CapConfig
+
+        with pytest.raises(ValueError, match="outside the cap"):
+            CapConfig(cap_min=-8.0, cap_max=6.0, path_caps={"x.y": (-8.0, 9.0)})
+
+
+class TestSplice:
+    def test_spliceai_bands_put_the_edges_in_indeterminate(self):
+        from svcv4_model.config import SPL_PRD_INIT_V4, SpliceAiBand
+
+        r = SPL_PRD_INIT_V4.splice_routing
+        assert r.band(0.21) is SpliceAiBand.LIKELY
+        assert r.band(0.2) is SpliceAiBand.INDETERMINATE
+        assert r.band(0.1) is SpliceAiBand.INDETERMINATE
+        assert r.band(0.09) is SpliceAiBand.UNLIKELY
+        assert r.band(None) is None
+
+    def test_lower_orange_rows_follow_the_figures(self):
+        from svcv4_model.config import SPL_PRD_INIT_V4
+
+        def pts(path):
+            return [r.points for r in SPL_PRD_INIT_V4.path_tables[path]]
+
+        assert pts("canonical_splice.lower_orange") == [-1.0, 6.0, 4.0, 2.0, 1.0, 0.0, -0.5]
+        assert pts("missense.lower_orange") == [-1.0, 3.0, 2.0, 1.0, 0.5, 0.0, -0.5]
+        assert pts("intronic_synonymous.lilac") == [-1.0]
+
+    def test_spa_rows_scale_or_add(self):
+        from svcv4_model.config import SPL_SPA_V4
+
+        canon = SPL_SPA_V4.path_tables["canonical_splice.upper_orange"]
+        assert [r.value(4.0) for r in canon] == [0.0, -1.0, -4.0]
+        intronic = SPL_SPA_V4.path_tables["intronic_synonymous.yellow"]
+        assert [r.value(3.0) for r in intronic] == [3.0, 1.5, 0.0]
+        violet = SPL_SPA_V4.path_tables["canonical_splice.violet"]
+        assert violet[0].reconsider and violet[0].value() is None
+        assert [r.value() for r in violet[1:]] == [0.0, -2.0]
+
+    def test_a_row_gives_one_kind_of_value(self):
+        from svcv4_model.config import SpliceRow
+
+        with pytest.raises(ValueError, match="give points"):
+            SpliceRow(when="x", points=1.0, prd_fraction=0.5)
+
+
+class TestFunctionalAssay:
+    def test_control_tables(self):
+        from svcv4_model.config import FXN_V4
+
+        assert FXN_V4.control_points("pathogenicity", benign=10, pathogenic=5) == 3.0
+        assert FXN_V4.control_points("pathogenicity", benign=4, pathogenic=7) == 2.0
+        assert FXN_V4.control_points("pathogenicity", benign=1, pathogenic=10) == 0.0
+        assert FXN_V4.control_points("benignity", benign=5, pathogenic=10) == -3.0
+        assert FXN_V4.control_points("benignity", benign=1, pathogenic=4) == -1.0
+        assert FXN_V4.control_points("benignity", benign=11, pathogenic=4) is None
+
+    def test_tables_must_be_eleven_by_eleven(self):
+        from svcv4_model.config import FXN_V4, FunctionalAssayConfig
+
+        bad = FXN_V4.model_dump()
+        bad["control_tables"]["benignity"] = [[0.0] * 10] * 11
+        with pytest.raises(ValueError, match="11 x 11"):
+            FunctionalAssayConfig.model_validate(bad)
+
+    def test_ortholog_bands(self):
+        from svcv4_model.config import FXN_V4
+
+        assert FXN_V4.ortholog_band("mouse", 92.0) == "high"
+        assert FXN_V4.ortholog_band("mouse", 65.0) == "low"
+        assert FXN_V4.ortholog_band("zebrafish", 60.0) == "intermediate"
+        assert FXN_V4.ortholog_band("dog", 97.0) is None
+
+    def test_animal_model_points_need_high_similarity(self):
+        from svcv4_model.config import FXN_V4
+
+        rows = FXN_V4.animal_model_points
+        assert [r.points for r in rows] == [4.0, 3.0, 2.0, 1.0, 1.0, 0.0]
+        assert all(r.similarity == "high" for r in rows if r.points > 0)
