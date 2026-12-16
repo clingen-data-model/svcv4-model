@@ -65,8 +65,8 @@ result.provenance        # the audit trail, step by step
   `scoring/hod/`). Two benignity-only codes: **POP_FRQ** (FAF/DAFT fold bands `<1.5×`/`5×`/`15×`
   → `0/−1/−3/−6`, each band's lower edge inclusive — a flagged SM 3 boundary gap) and **POP_HMZ**
   (`−0.5`/observation from the 2nd, **`−1.0` for AD** per SM 3 Table 7; X-linked counts
-  hemizygotes — needs the `moi`). `parent_code="POP"` is a grouping label (not an SVCv4 parent
-  code); `parent_total` sums the two.
+  hemizygotes — needs the `moi`). `parent_code="POP"` is the SVCv4 parent code; `parent_total` sums
+  the two (Table 3 caps POP at −10 to 0, which cannot bind).
 - **Clinical Observations** (SM 4) — `reference_score_cln_uaf` (Table 5) + `reference_score_cln_alt`
   (Table 4) benign codes, and the pathogenic **CLN_AFF**: `reference_score_cln_aff_mono` (Table 1,
   monoallelic — phenotype consistency × testing-thoroughness tier) + `reference_score_cln_aff_biallelic`
@@ -84,7 +84,7 @@ result.provenance        # the audit trail, step by step
   (see known-gaps); the exclusivity rule (other CLN NA except CLN_DNV) is deferred to aggregation.
   **This completes the CLN codes** (UAF, ALT, AFF, DNV, CCS).
 - **Locus specificity — phenotype** (SM 5) — `reference_score_loc_phe`, the first **LOC** code.
-  `parent_code="LOC"` is a grouping label; the single sub-code **LOC_PHE** bands
+  `parent_code="LOC"` is the SVCv4 parent code; the single sub-code **LOC_PHE** bands
   `testing.diagnostic_yield_for_phenotypes` (`<33→0 / 33-50→+1 / 51-67→+2 / 68-81→+3 / ≥82→+4`; the
   `+2` band and the `(81,82)` boundary are inferred — see known-gaps). An observed
   **non-segregation** zeroes the points (the two-case rule: an affected VBC-absent relative, or —

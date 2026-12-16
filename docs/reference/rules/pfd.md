@@ -2,8 +2,8 @@
 
 !!! warning "Rules as documented"
 
-    SVCv4 rules as documented in the October 2026 drafts; the rules are owned by the
-    specification (CSpec), not this model.
+    SVCv4 rules as documented in the October 2026 drafts and the November 2026 review version;
+    the rules are owned by the specification (CSpec), not this model.
 
 The scoring rules shared by the Predictive & Functional Data (PFD) codes —
 [`NUL`](../../explore/codes/NUL.md), [`CDS`](../../explore/codes/CDS.md),

@@ -36,7 +36,7 @@ when a higher one is added.
 |---|---|---|
 | 0 | `Statement`: proposition, classification, score, `specifiedBy` `svcv4:SVCV4:4.0` | What was concluded, about which variant and condition, by which specification? |
 | 1 | `HOD` and `PFD` lines | How much came from human observations vs predictive and functional data? |
-| 2 | family and code lines down to the leaf lines | Which codes contributed, and which were ND / NA? |
+| 2 | family and code lines down to the leaf lines | Which codes contributed, and which were ND / NA / NE? |
 | 3 | `DataItem`s on the leaf lines | What curated values was each leaf judged on? |
 | 4 | collected records in `evidence`, reached by `sourceRecords` | Where did each value come from? |
 
@@ -67,7 +67,7 @@ Statement  specifiedBy svcv4:SVCV4:4.0           rung 0
 - **Rung 1** splits the total between the two top-level categories of the
   Summary Table.
 - **Rung 2** fills in the code tree: each family (`POP`, `CLN`, `LOC`, `NUL`,
-  `MIS`, …) and each code down to the leaf codes, with a score or an ND / NA
+  `MIS`, …) and each code down to the leaf codes, with a score or an ND / NA / NE
   outcome on each line.
 - **Rung 3** adds the curated values each leaf line was judged on, as
   `DataItem`s: an allele frequency, a phenotype match, a functional assay

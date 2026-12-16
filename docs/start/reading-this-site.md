@@ -101,9 +101,9 @@ practice; the values are illustrative.
   its id. Other parts point to it with a JSON Pointer such as
   `#/concepts/MONDO:0000001` or `#/evidence/<record id>`. A data item's
   `sourceRecords` lists the records its value came from.
-- **ND and NA.** A line with no score is coded instead: **ND** means no data
-  was found for the code; **NA** means the code does not apply to this
-  variant. Each is an `evidenceOutcome` in the `SVCv4` coding system. A
+- **ND, NA and NE.** A line with no score is coded instead: **ND** means no
+  data was found for the code; **NA** means the code does not apply to this
+  variant; **NE** means the code was not evaluated. Each is an `evidenceOutcome` in the `SVCv4` coding system. A
   scored line carries no `evidenceOutcome`. Its `name` is its code with its
   score, such as `CLN_AFF_MONO_CONS_EXCL(0.5)`; it is a label, and the score
   and direction carry the result.

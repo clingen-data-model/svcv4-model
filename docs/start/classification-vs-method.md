@@ -42,8 +42,9 @@ rule. Point tables, thresholds, ranges, multipliers and caps are not on the
 code and building-block pages; they are collected under Reference › Rules as
 documented.
 
-A line that carries no score is coded instead: **ND** (no data) or **NA** (not
-applicable), as an `evidenceOutcome` in the `SVCv4` coding system. A scored
+A line that carries no score is coded instead: **ND** (no data), **NA** (not
+applicable) or **NE** (not evaluated), as an `evidenceOutcome` in the `SVCv4`
+coding system. A scored
 line carries no `evidenceOutcome`. Its `name` is its code with its score, such
 as `CLN_AFF_MONO_CONS_EXCL(0.5)`; it is a label, and the score and direction
 carry the result.
@@ -64,7 +65,7 @@ carry the result.
                                   │  Evidence line (result)     │
                                   │   - specifiedBy (method id) │
                                   │   - data items used         │
-                                  │   - score, or ND / NA       │
+                                  │   - score, or ND / NA / NE  │
                                   └─────────────────────────────┘
                                   Classification Model
 ```

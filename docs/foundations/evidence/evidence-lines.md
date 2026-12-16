@@ -44,13 +44,14 @@ names are not yet settled; each code page shows both the registry's pattern
 name and the `methodType` the bundles use. The rule itself belongs to the
 Method Model and is not restated here.
 
-## Results: scored, ND, NA, not selected
+## Results: scored, ND, NA, NE, not selected
 
 | Status | What the line carries |
 |---|---|
 | **scored** | `directionOfEvidenceProvided` and `scoreOfEvidenceProvided`, and no `evidenceOutcome` (except on `PFD`, below). Its `name` is its code with its score, such as `CLN_AFF_MONO_CONS_EXCL(0.5)`; it is a label, and the score and direction carry the result. |
-| **ND** (no data) | no score; an `evidenceOutcome` coded `ND` in the `SVCv4` system: no evidence was found for the code. |
-| **NA** (not applicable) | no score; an `evidenceOutcome` coded `NA` in the `SVCv4` system: the code does not apply to this variant. |
+| **ND** (no data) | no score; an `evidenceOutcome` coded `ND` in the `SVCv4` system: no evidence is available now, though some could arise. |
+| **NA** (not applicable) | no score; an `evidenceOutcome` coded `NA` in the `SVCv4` system: the code is not relevant to the variant and the MDE's mechanism. |
+| **NE** (not evaluated) | no score; an `evidenceOutcome` coded `NE` in the `SVCv4` system: the curator did not search for evidence for the code. |
 | **not selected** | a score, under a `PFD` line whose `evidenceOutcome` names a different family: the line was assessed, but `PFD` did not select it. |
 
 The **direction** is `supports` (towards pathogenic), `disputes` (towards
