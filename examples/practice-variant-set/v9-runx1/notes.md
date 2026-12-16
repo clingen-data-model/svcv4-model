@@ -206,7 +206,7 @@ The DAFT calculator inputs, a gene–disease record every RUNX1 classification f
 
 The annotation behind variantConsequence and proteinConsequencePrediction. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown. VEP gives no NMD or non-stop decay call; both were worked from the Ensembl cDNA.
 
-The SpliceAI deltas behind spliceImpactPredicted false: every delta is 0.002 or less.
+The SpliceAI deltas behind spliceImpactPredicted unlikely: every delta is 0.002 or less.
 
 The Pangolin scores, a second predictor agreeing with SpliceAI.
 

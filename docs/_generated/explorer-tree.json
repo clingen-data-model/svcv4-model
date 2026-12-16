@@ -4131,18 +4131,42 @@
                             "key": "workflow_path",
                             "path": "proteinConsequencePrediction.workflowPath",
                             "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "nmd_predicted",
+                            "path": "proteinConsequencePrediction.nmdPredicted",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "non_stop_decay_predicted",
+                            "path": "proteinConsequencePrediction.nonStopDecayPredicted",
+                            "role": "input"
+                          },
+                          {
+                            "example": "whether a downstream in-frame start is predicted to rescue the protein",
+                            "key": "alt_start_rescue_predicted",
+                            "path": "proteinConsequencePrediction.alternativeStart.rescuePredicted",
+                            "role": "input"
+                          },
+                          {
+                            "example": "P/LP PTC variants between the VBC and the alternative start",
+                            "key": "alt_start_blocking_variants",
+                            "path": "proteinConsequencePrediction.alternativeStart.candidateBlockingVariants",
+                            "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Initial points for a null VBC, from its path's table (first row that applies)",
+                        "description": "Initial points for a null VBC, from its path's table (first row that applies): nonsense or frameshift with NMD and no rescue, non-stop decay, start loss with no usable alternative start, an exon deletion with NMD or of the first coding exon, a whole-gene deletion, an exon duplication with NMD",
                         "group": "initial",
                         "id": "svcv4:NUL_PRD_INIT:4.0",
                         "kind": "leaf",
                         "label": "Initial evidence points (null)",
-                        "methodType": "initial-points-by-path-assessment",
+                        "methodType": "null-initial-points-assessment",
                         "outputKind": "points",
                         "parent": "NUL_PRD",
-                        "patternTitle": "Initial points by path (the first table row that applies)",
+                        "patternTitle": "Initial points by path, null (the first table row that applies)",
                         "provisional": true,
                         "usedUnder": []
                       }
@@ -4150,7 +4174,7 @@
                     "code": "NUL_PRD",
                     "dataItems": [],
                     "depth": 4,
-                    "description": "Null predictive evidence, scaled by exon relevance",
+                    "description": "Initial points, scaled by the mechanism and exon relevance step when positive (mechanism only for a whole-gene deletion, the one path that reaches the top of the range; not applied on paths that award zero or less)",
                     "group": "rollup",
                     "id": "svcv4:NUL_PRD:4.0",
                     "kind": "combining",
@@ -4417,7 +4441,7 @@
             "code": "NUL",
             "dataItems": [],
             "depth": 2,
-            "description": "A null or nonsense VBC",
+            "description": "A VBC predicted to make no protein from the allele (NMD, non-stop decay, whole-gene deletion, start loss with no usable alternative start)",
             "group": "rollup",
             "id": "svcv4:NUL:4.0",
             "kind": "combining",
@@ -4444,18 +4468,84 @@
                             "key": "workflow_path",
                             "path": "proteinConsequencePrediction.workflowPath",
                             "role": "input"
+                          },
+                          {
+                            "example": "the fraction of the protein removed, duplicated or disrupted",
+                            "key": "protein_fraction_altered",
+                            "path": "proteinConsequencePrediction.proteinFractionAltered",
+                            "role": "input"
+                          },
+                          {
+                            "example": "an entire or partial critical domain (SM 7)",
+                            "key": "critical_domain_affected",
+                            "path": "proteinConsequencePrediction.criticalDomainAffected",
+                            "role": "input"
+                          },
+                          {
+                            "example": "the protein from the alternative start is shown to function normally",
+                            "key": "alt_start_functional",
+                            "path": "proteinConsequencePrediction.alternativeStart.functional",
+                            "role": "input"
+                          },
+                          {
+                            "example": "the extension length in amino acids",
+                            "key": "extension_beyond_native_stop",
+                            "path": "proteinConsequencePrediction.extensionBeyondNativeStop",
+                            "role": "input"
+                          },
+                          {
+                            "example": "functional evidence from similar variants",
+                            "key": "similar_variant_interference",
+                            "path": "proteinConsequencePrediction.similarVariantInterference",
+                            "role": "input"
+                          },
+                          {
+                            "example": "repeat units on the VBC's allele",
+                            "key": "repeat_units",
+                            "path": "simpleSequenceRepeat.vbcRepeatUnits",
+                            "role": "input"
+                          },
+                          {
+                            "example": "repeat length polymorphic in large control sets",
+                            "key": "repeat_polymorphic",
+                            "path": "simpleSequenceRepeat.polymorphicInControls",
+                            "role": "input"
+                          },
+                          {
+                            "example": "disease-specific repeat-length guidance exists (SM 10 leaves the VBC to it)",
+                            "key": "repeat_length_guidance",
+                            "path": "simpleSequenceRepeat.knownRepeatLengthAssociation",
+                            "role": "gate"
+                          },
+                          {
+                            "example": "e.g. MutationTaster2021",
+                            "key": "indel_predictor",
+                            "path": "inSilicoPrediction.predictor",
+                            "role": "input"
+                          },
+                          {
+                            "example": null,
+                            "key": "indel_prediction_score",
+                            "path": "inSilicoPrediction.score",
+                            "role": "input"
+                          },
+                          {
+                            "example": "whole-gene duplication: evidence the gene is or is not triplosensitive",
+                            "key": "triplosensitivity",
+                            "path": "proteinConsequencePrediction.triplosensitivity",
+                            "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Initial points for a coding-sequence VBC, from its path's table (first row that applies)",
+                        "description": "Initial points for a coding-sequence VBC, from its path's table (first row that applies): nonsense or frameshift rescued by an alternative start or without NMD, an extension past the native stop, an in-frame indel in or outside a repeat, an exon deletion without NMD or with an alternative start, start loss with an alternative start, an exon duplication inside the CDS without NMD, a whole-gene duplication",
                         "group": "initial",
                         "id": "svcv4:CDS_PRD_INIT:4.0",
                         "kind": "leaf",
                         "label": "Initial evidence points (coding sequence)",
-                        "methodType": "initial-points-by-path-assessment",
+                        "methodType": "coding-sequence-initial-points-assessment",
                         "outputKind": "points",
                         "parent": "CDS_PRD",
-                        "patternTitle": "Initial points by path (the first table row that applies)",
+                        "patternTitle": "Initial points by path, coding sequence (the first table row that applies)",
                         "provisional": true,
                         "usedUnder": []
                       }
@@ -4463,7 +4553,7 @@
                     "code": "CDS_PRD",
                     "dataItems": [],
                     "depth": 4,
-                    "description": "Coding-sequence prediction, scaled by exon relevance",
+                    "description": "Initial points, scaled by the mechanism and exon relevance step when positive (not applied on paths that award zero or less); only a whole-gene duplication reaches the bottom of the range",
                     "group": "rollup",
                     "id": "svcv4:CDS_PRD:4.0",
                     "kind": "combining",
@@ -4730,7 +4820,7 @@
             "code": "CDS",
             "dataItems": [],
             "depth": 2,
-            "description": "A coding-sequence VBC",
+            "description": "A VBC predicted to alter, shorten or extend the protein without losing the transcript (alternative-start rescue, no NMD, in-frame indels, extensions, in-CDS duplications)",
             "group": "rollup",
             "id": "svcv4:CDS:4.0",
             "kind": "combining",
@@ -5158,12 +5248,12 @@
                           {
                             "example": "the path through the variant-type workflow",
                             "key": "workflow_path",
-                            "path": "proteinConsequencePrediction.workflowPath",
+                            "path": "regulatoryImpactPrediction.criterion",
                             "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Initial points for the change in gene regulation, from the first row that applies",
+                        "description": "Initial points for the change in gene regulation, 0.0 to +6.0, from the first row of the promoter or UTR table that applies; a distal regulatory element has no table, and an expert adapts those rows (SM 17)",
                         "group": "initial",
                         "id": "svcv4:REG_PRD_INIT:4.0",
                         "kind": "leaf",
@@ -5179,7 +5269,7 @@
                     "code": "REG_PRD",
                     "dataItems": [],
                     "depth": 4,
-                    "description": "Initial points scaled by the mechanism and relevance matrix",
+                    "description": "Initial points scaled by the mechanism and relevance matrix, where the mechanism must be consistent with the predicted direction of effect",
                     "group": "rollup",
                     "id": "svcv4:REG_PRD:4.0",
                     "kind": "combining",
@@ -5188,7 +5278,7 @@
                     "outputKind": "points",
                     "parent": "REG_PRD_FXN",
                     "patternTitle": "Regulatory prediction roll-up (REG_PRD)",
-                    "provisional": true,
+                    "provisional": false,
                     "usedUnder": []
                   },
                   {
@@ -5260,7 +5350,7 @@
                     "outputKind": "points",
                     "parent": "REG_PRD_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": true,
+                    "provisional": false,
                     "usedUnder": []
                   }
                 ],
@@ -5446,7 +5536,7 @@
             "code": "REG",
             "dataItems": [],
             "depth": 2,
-            "description": "A VBC with a predicted change in gene regulation",
+            "description": "A VBC with a predicted change in gene regulation: in a promoter or UTR, or in a distal regulatory element linked by experiment to a gene whose validity for the MDE is moderate or stronger",
             "group": "rollup",
             "id": "svcv4:REG:4.0",
             "kind": "combining",
@@ -5455,7 +5545,7 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Regulatory change (REG)",
-            "provisional": true,
+            "provisional": false,
             "usedUnder": []
           },
           {
@@ -5471,12 +5561,12 @@
                           {
                             "example": "the path through the variant-type workflow",
                             "key": "workflow_path",
-                            "path": "proteinConsequencePrediction.workflowPath",
+                            "path": "criticalRegion.kind",
                             "role": "input"
                           }
                         ],
                         "depth": 5,
-                        "description": "Initial points for the impact to a non-coding RNA gene, from the first row that applies",
+                        "description": "Initial points for the impact to a non-coding RNA gene, 0.0 or +2.0, from the first row that applies; there is no predictor row (SM 17)",
                         "group": "initial",
                         "id": "svcv4:NCG_PRD_INIT:4.0",
                         "kind": "leaf",
@@ -5492,7 +5582,7 @@
                     "code": "NCG_PRD",
                     "dataItems": [],
                     "depth": 4,
-                    "description": "Initial points scaled by the mechanism and relevance matrix",
+                    "description": "Initial points scaled by the mechanism and relevance matrix, where the mechanism must be consistent with the predicted direction of effect",
                     "group": "rollup",
                     "id": "svcv4:NCG_PRD:4.0",
                     "kind": "combining",
@@ -5501,7 +5591,7 @@
                     "outputKind": "points",
                     "parent": "NCG_PRD_FXN",
                     "patternTitle": "Non-coding gene prediction roll-up (NCG_PRD)",
-                    "provisional": true,
+                    "provisional": false,
                     "usedUnder": []
                   },
                   {
@@ -5573,7 +5663,7 @@
                     "outputKind": "points",
                     "parent": "NCG_PRD_FXN",
                     "patternTitle": "Functional assay (generic)",
-                    "provisional": true,
+                    "provisional": false,
                     "usedUnder": []
                   }
                 ],
@@ -5765,7 +5855,7 @@
             "code": "NCG",
             "dataItems": [],
             "depth": 2,
-            "description": "A VBC with a predicted impact to a non-coding RNA gene",
+            "description": "A VBC with a predicted impact to a non-coding RNA gene, other than a deletion of the whole gene",
             "group": "rollup",
             "id": "svcv4:NCG:4.0",
             "kind": "combining",
@@ -5774,7 +5864,7 @@
             "outputKind": "points",
             "parent": "PFD",
             "patternTitle": "Non-coding gene (NCG)",
-            "provisional": true,
+            "provisional": false,
             "usedUnder": []
           },
           {
@@ -5826,7 +5916,7 @@
               {
                 "example": "Moderate or above; Limited or below takes the Uncertain weight (x0)",
                 "key": "gene_disease_validity",
-                "path": "evidence:molecularMechanismRecord.geneDiseaseValidity",
+                "path": "evidence:geneDiseaseValidityRecord.classification",
                 "role": "gate"
               }
             ],
@@ -5924,7 +6014,7 @@
               {
                 "example": "Moderate or above; Limited or below takes the Uncertain weight (x0)",
                 "key": "gene_disease_validity",
-                "path": "evidence:molecularMechanismRecord.geneDiseaseValidity",
+                "path": "evidence:geneDiseaseValidityRecord.classification",
                 "role": "gate"
               }
             ],
@@ -5989,6 +6079,12 @@
             "role": "gate"
           },
           {
+            "example": "none | predicted | functional",
+            "key": "alternative_start",
+            "path": "variantConsequence.alternativeStart",
+            "role": "gate"
+          },
+          {
             "example": "false",
             "key": "whole_gene",
             "path": "variantConsequence.wholeGene",
@@ -6007,9 +6103,15 @@
             "role": "gate"
           },
           {
-            "example": "false",
-            "key": "includes_terminal_exon_or_utr",
-            "path": "variantConsequence.includesTerminalExonOrUtr",
+            "example": "true",
+            "key": "both_breakpoints_in_cds",
+            "path": "variantConsequence.bothBreakpointsInCds",
+            "role": "gate"
+          },
+          {
+            "example": "protein-coding",
+            "key": "gene_type",
+            "path": "variantConsequence.geneType",
             "role": "gate"
           },
           {
@@ -6025,14 +6127,44 @@
             "role": "gate"
           },
           {
-            "example": "false",
+            "example": "likely | indeterminate | unlikely",
             "key": "splice_impact_predicted",
             "path": "variantConsequence.spliceImpactPredicted",
+            "role": "gate"
+          },
+          {
+            "example": "promoter | UTR | UTR intron | distal CRE",
+            "key": "region_type",
+            "path": "variantConsequence.regionType",
+            "role": "gate"
+          },
+          {
+            "example": "false",
+            "key": "includes_coding_region",
+            "path": "variantConsequence.includesCodingRegion",
+            "role": "gate"
+          },
+          {
+            "example": "true",
+            "key": "cre_target_link_established",
+            "path": "variantConsequence.creTargetLinkEstablished",
+            "role": "gate"
+          },
+          {
+            "example": "true",
+            "key": "gdv_moderate_or_above",
+            "path": "variantConsequence.gdvModerateOrAbove",
+            "role": "gate"
+          },
+          {
+            "example": "true",
+            "key": "single_gene_only",
+            "path": "variantConsequence.singleGeneOnly",
             "role": "gate"
           }
         ],
         "depth": 1,
-        "description": "Predictive and functional data. The VBC's variantConsequence routes it to one or more families, each is assessed, and the selected family line supplies the PFD score. Where a VBC reaches both a native family (MIS, CDS or NUL) and SPL, both are assessed and the higher total applies; for missense, a negative splice total or a tie keeps MIS. For a mitochondrial VBC, splice and NMD evidence is NA.",
+        "description": "Predictive and functional data. The VBC's variantConsequence routes it to one or more families, each is assessed, and the selected family line supplies the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher total applies; a negative splice total or a tie keeps MIS. A missense VBC that changes the start codon is assessed as start lost. An in-frame indel with a likely splice effect is assessed on CDS and SPL by the same rule; a negative splice total or a tie keeps CDS. For a frameshift whose new stop lies past the native stop, the violet CDS path and the non-stop decay (NUL) or extension (CDS) path are both assessed and the higher applies; they are never summed. An exon duplication with a breakpoint outside the CDS has no table: the analyst may assign NUL, CDS or SPL codes. A VBC that reaches both coding sequence and a promoter or UTR is assessed on its coding workflow and on REG; the higher total applies. A whole-gene deletion of a non-coding RNA gene is assessed on NUL, and a regulatory or non-coding gene VBC with a likely splice effect on SPL instead (SM 17). Exon deletions and duplications in a non-coding RNA gene enter as non-coding gene; one that reaches more than one gene falls under the CNV standards. In the mitochondrial genome splicing and NMD do not apply: SPL is recorded NA and NMD is not asked (SM 22).",
         "group": "rollup",
         "id": "svcv4:PFD:4.0",
         "kind": "combining",

@@ -1,7 +1,7 @@
 {
   "$defs": {
     "MolecularConsequence": {
-      "description": "The VBC's predicted molecular consequence \u2014 the evidence that routes it to a\nPFD variant-impact family (MIS / NUL / CDS / SPL).\n\nEach value names one variant-type entry; in a bundle, the PFD line's\n``variantConsequence.entryWorkflows`` carries the same entry as a lowercase label\n(``INFRAME_INDEL`` is \"in-frame indel\", ``SPLICE`` is \"canonical splice\"). Several\nentries resolve to NUL *or* CDS via a branch inside their own variant-type\nworkflow (NMD / non-stop decay / alternative start / whole gene); PFD's route\nmap names the candidate family set and that branch picks the final one.",
+      "description": "The VBC's predicted molecular consequence \u2014 the evidence that routes it to a\nPFD variant-impact family (MIS / NUL / CDS / SPL / REG / NCG).\n\nEach value names one variant-type entry; in a bundle, the PFD line's\n``variantConsequence.entryWorkflows`` carries the same entry as a lowercase label\n(``INFRAME_INDEL`` is \"in-frame indel\", ``SPLICE`` is \"canonical splice\",\n``NONCODING_GENE`` is \"non-coding gene\"). Several\nentries resolve to NUL *or* CDS via a branch inside their own variant-type\nworkflow (NMD / non-stop decay / alternative start / whole gene); PFD's route\nmap names the candidate family set and that branch picks the final one.",
       "enum": [
         "MISSENSE",
         "NONSENSE",
@@ -13,7 +13,9 @@
         "EXON_DELETION",
         "EXON_DUPLICATION",
         "INTRONIC",
-        "SYNONYMOUS"
+        "SYNONYMOUS",
+        "REGULATORY",
+        "NONCODING_GENE"
       ],
       "title": "MolecularConsequence",
       "type": "string"

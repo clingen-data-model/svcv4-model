@@ -203,7 +203,7 @@ The DAFT calculator inputs, a gene–disease record every DICER1 classification 
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown. Every DICER1 protein-coding transcript gets start_lost.
 
-The SpliceAI deltas behind spliceImpactPredicted false: the largest is 0.03, far under SM 6's 0.2 threshold.
+The SpliceAI deltas behind spliceImpactPredicted unlikely: the largest is 0.03, far under SM 6's 0.2 threshold.
 
 The Pangolin scores, a second predictor agreeing with SpliceAI.
 

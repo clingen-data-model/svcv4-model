@@ -8,6 +8,8 @@ from svcv4_model.exon_duplication import (
     ExonDuplicationAssessment,
     ExonDuplicationOutcome,
     ExonDuplicationPredictiveEvidence,
+    ExpertAssignedCode,
+    ExpertCode,
 )
 from svcv4_model.functional import FunctionalAssayEvidence, ProteinFunctionalAssay
 from svcv4_model.informative import (
@@ -28,7 +30,7 @@ def _maximal_assessment() -> ExonDuplicationAssessment:
             initial_points=6.0,
             molecularly_tandem=True,
             nmd_predicted=True,
-            includes_terminal_exon_or_utr=False,
+            both_breakpoints_in_cds=True,
             orf_fraction_duplicated=0.4,
             duplicated_domain_critical=False,
             adjusted_points=6.0,
@@ -53,29 +55,21 @@ def _maximal_assessment() -> ExonDuplicationAssessment:
     )
 
 
-def _gain_terminal_exon_assessment() -> ExonDuplicationAssessment:
-    """The green (GAIN_TERMINAL_EXON) branch: CDS_, no SM 18, FXN-NA, benignity-only INF."""
+def _breakpoint_outside_cds_assessment() -> ExonDuplicationAssessment:
+    """The green (BREAKPOINT_OUTSIDE_CDS) path: no table, analyst-assigned codes and points."""
     return ExonDuplicationAssessment(
-        prediction_outcome=ExonDuplicationOutcome.GAIN_TERMINAL_EXON,
+        prediction_outcome=ExonDuplicationOutcome.BREAKPOINT_OUTSIDE_CDS,
         parent_code=PfdParentCode.CDS,
         predictive=ExonDuplicationPredictiveEvidence(
-            basis="Not proven tandem; includes first exon/UTR; no initial points",
-            initial_points=0.0,
+            basis="Not proven tandem; one breakpoint in the 5' UTR",
             molecularly_tandem=False,
-            includes_terminal_exon_or_utr=True,
-            adjusted_points=0.0,
+            both_breakpoints_in_cds=False,
         ),
-        informative=InformativeVariantsEvidence(
-            variants=[
-                InformativeVariant(
-                    id="clinvar:VCV000000132",
-                    classification=VariantClassification.BENIGN,
-                )
-            ]
-        ),
-        prd_points=0.0,
-        inf_points=-2.0,
-        parent_total=-2.0,
+        expert_assigned=[
+            ExpertAssignedCode(code=ExpertCode.CDS_PRD, points=1.0, rationale="in-frame gain"),
+            ExpertAssignedCode(code=ExpertCode.CDS_INF, points=-1.0),
+        ],
+        parent_total=0.0,
     )
 
 
@@ -89,7 +83,7 @@ def _tandem_no_nmd_assessment() -> ExonDuplicationAssessment:
             initial_points=3.0,
             molecularly_tandem=True,
             nmd_predicted=False,
-            includes_terminal_exon_or_utr=False,
+            both_breakpoints_in_cds=True,
             orf_fraction_duplicated=0.6,
             adjusted_points=3.0,
         ),
@@ -128,12 +122,19 @@ def test_tandem_no_nmd_assessment_round_trips_json() -> None:
     assert rehydrated.prd_fxn_combined == 5.0
 
 
-def test_gain_terminal_exon_assessment_round_trips_json() -> None:
-    original = _gain_terminal_exon_assessment()
+def test_breakpoint_outside_cds_assessment_round_trips_json() -> None:
+    original = _breakpoint_outside_cds_assessment()
     rehydrated = ExonDuplicationAssessment.model_validate(original.model_dump(mode="json"))
     assert rehydrated == original
     assert rehydrated.parent_code is PfdParentCode.CDS
-    assert rehydrated.functional is None
+    assert [c.code for c in rehydrated.expert_assigned] == [ExpertCode.CDS_PRD, ExpertCode.CDS_INF]
+
+
+def test_terminal_exon_outcomes_are_gone() -> None:
+    # SM 14: a breakpoint outside the CDS sends tandem and gain alike to the green path
+    names = {o.value for o in ExonDuplicationOutcome}
+    assert "BREAKPOINT_OUTSIDE_CDS" in names
+    assert not {"TANDEM_TERMINAL_EXON", "GAIN_TERMINAL_EXON"} & names
 
 
 def test_assessment_is_permissive_when_empty() -> None:
@@ -174,5 +175,7 @@ def test_importable_from_package_root() -> None:
         "ExonDuplicationAssessment",
         "ExonDuplicationOutcome",
         "ExonDuplicationPredictiveEvidence",
+        "ExpertAssignedCode",
+        "ExpertCode",
     ):
         assert name in svcv4_model.__all__

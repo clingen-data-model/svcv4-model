@@ -18,11 +18,16 @@ Which branch applies:
 
 What is lost:
 
-- `proteinFractionLost` — the fraction of the protein removed.
+- `proteinFractionAltered` — the fraction of the protein removed, duplicated
+  or disrupted (`proteinFractionLost` in some bundles).
 - `criticalDomainAffected`, `criticalRegionLost`, `criticalDomainExtent` —
   whether a critical domain or region is lost, and how much of it.
 - `regionWithSomeEvidenceAffected` — whether the change alters a region with
   some evidence of importance, read with the molecular mechanism.
+- `similarVariantInterference` — for an extended protein, functional evidence
+  that similar variants interfere with function.
+- `triplosensitivity` — for a whole-gene duplication, whether the gene is
+  known to be triplosensitive, or shown not to be.
 
 Rescue by another start codon, under `alternativeStart`:
 

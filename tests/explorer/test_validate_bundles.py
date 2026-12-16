@@ -162,6 +162,7 @@ def test_unscored_line_has_no_name(tmp_path: Path) -> None:
 CONSEQUENCE = {
     "genesAffected": "one",
     "geneType": "protein-coding",
+    "mitochondrial": False,
     "transcript": "#/concepts/NM_000001.1",
     "transcriptStatus": "MANE Select",
     "molecularConsequence": "SO:0001587",
@@ -220,10 +221,36 @@ def test_unknown_entry_type_fails(tmp_path: Path) -> None:
 
 def test_family_outside_the_route_fails(tmp_path: Path) -> None:
     result = run(
-        with_consequence(tmp_path, entryWorkflows=["missense"], spliceImpactPredicted=False)
+        with_consequence(
+            tmp_path,
+            entryWorkflows=["missense"],
+            spliceImpactPredicted="unlikely",
+            met1Affected=False,
+        )
     )
     assert result.returncode == 1
     assert "family line NUL is not routed by ['missense']" in result.stdout
+
+
+def test_gate_value_outside_its_set_fails(tmp_path: Path) -> None:
+    result = run(with_consequence(tmp_path, spliceImpactPredicted=False))
+    assert result.returncode == 1
+    assert "spliceImpactPredicted is False; expected one of" in result.stdout
+
+
+def test_mitochondrial_vbc_is_not_asked_nmd(tmp_path: Path) -> None:
+    result = run(
+        with_consequence(tmp_path, mitochondrial=True, nmdPredicted=None, rescuePredicted=None)
+    )
+    assert result.returncode == 0, result.stdout
+
+
+def test_whole_noncoding_gene_deletion_routes_to_nul(tmp_path: Path) -> None:
+    gates = {"nmdPredicted": None, "rescuePredicted": None, "singleGeneOnly": True}
+    whole = with_consequence(
+        tmp_path, entryWorkflows=["non-coding gene"], geneType="ncRNA", wholeGene=True, **gates
+    )
+    assert run(whole).returncode == 0, run(whole).stdout
 
 
 def test_listed_gate_is_pending(tmp_path: Path) -> None:

@@ -1021,13 +1021,14 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_001005242.3",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001627",
                 "changeType": "substitution",
                 "location": "intron",
                 "intron": "5/12",
-                "spliceImpactPredicted": true,
+                "spliceImpactPredicted": "likely",
                 "intronPosition": -2006,
                 "entryWorkflows": [
                   "intronic"
@@ -1045,6 +1046,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_004572.4",
                 "transcriptStatus": "RefSeq, not MANE",
                 "molecularConsequence": "SO:0001587",
@@ -1053,7 +1055,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": true,
+                "spliceImpactPredicted": "likely",
                 "nmdPredicted": true,
                 "rescuePredicted": false,
                 "entryWorkflows": [

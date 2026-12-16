@@ -7,4 +7,4 @@ It holds two child lines:
 
 The table used differs by variant type and branch.
 
-Read the score as the value after scaling. The adjustment applies to positive initial points only, so a negative initial value passes through unchanged. The workflow pages note branches where the mechanism and exon adjustment is not applied: in-frame indels in a simple sequence repeat, a proven functional alternative start, and duplications that include a terminal exon. ND means no predictive data were found; the whole-gene duplication branch codes `CDS_PRD` NA.
+Read the score as the value after scaling. The adjustment applies to positive initial points only, so a negative initial value passes through unchanged. The workflow pages note branches where the mechanism and exon adjustment is not applied: in-frame indels in a simple sequence repeat, a proven functional alternative start, and a whole-gene duplication. A duplication with a breakpoint outside the CDS has no table: the analyst assigns its codes and points. ND means no predictive data were found; the whole-gene duplication branch codes `CDS_PRD` NA.

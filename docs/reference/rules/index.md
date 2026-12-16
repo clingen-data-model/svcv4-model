@@ -17,7 +17,7 @@ instead.
 | [POP](pop.md) | `POP_FRQ`, `POP_HMZ` | SM 3 |
 | [CLN](cln.md) | `CLN_AFF`, `CLN_DNV`, `CLN_ALT`, `CLN_UAF`, `CLN_CCS` | SM 4 |
 | [LOC](loc.md) | `LOC_PHE`, `LOC_SEG` | SM 5 |
-| [PFD](pfd.md) | `NUL`, `CDS`, `SPL`, `MIS` and their sub-codes; provisional `REG`, `NCG` | SM 6–17, SM 7, 18, 19, 20 |
+| [PFD](pfd.md) | `NUL`, `CDS`, `SPL`, `MIS`, `REG`, `NCG` and their sub-codes | SM 6–17, SM 7, 18, 19, 20 |
 
 The [reference scorer](../scoring.md) implements these tables to re-check the practice examples.
 It is not authoritative.

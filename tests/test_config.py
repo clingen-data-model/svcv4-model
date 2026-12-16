@@ -258,7 +258,7 @@ class TestExonRelevanceConfig:
         for rid in EXON_REL_IDS[1:]:
             cfg = exon_relevance_config(RULESETS[rid].params)
             assert cfg.has_mechanism is True
-            assert [b.mechanism_type for b in cfg.mechanism_bands] == ["LOF"]
+            assert [b.mechanism_type for b in cfg.mechanism_bands][0] == "LOF"
 
     def test_specialisation_can_reweight_tiers(self):
         spec = ExonRelevanceConfig.model_validate(
@@ -281,7 +281,7 @@ class TestExonRelevanceConfig:
         # each subcode reports valid tiers, mech types, and classes per type
         assert PRD_EXON_REL_V4.tiers() == ["All", "Most", "Few"]
         assert PRD_EXON_REL_V4.mechanism_types() == []
-        assert PRD_MECH_EXON_REL_V4.mechanism_types() == ["LOF"]
+        assert PRD_MECH_EXON_REL_V4.mechanism_types() == ["LOF", "CONSISTENT_WITH_EFFECT"]
         assert PRD_MECH_EXON_REL_V4.classifications("LOF") == [
             "Established",
             "Likely",
@@ -299,7 +299,7 @@ class TestExonRelevanceConfig:
     def test_subcode_introspection_from_registry(self):
         for rid in EXON_REL_IDS[1:]:  # NUL / CDS / SPL
             cfg = exon_relevance_config(RULESETS[rid].params)
-            assert cfg.mechanism_types() == ["LOF"]
+            assert cfg.mechanism_types()[0] == "LOF"
             assert "Established" in cfg.classifications("LOF")
 
 

@@ -48,12 +48,17 @@ x_PRD_INIT (initial points)  ─×─  SM 18 mechanism/exon matrix  ──▶  x
 | **Canonical splice** (SM 11) | canonical splice | **SPL** | 5 splice paths: NMD / FS-no-NMD / no-FS / uncertain / unlikely | similar **splice effect** — TBD |
 | **Intronic / synonymous** (SM 12) | intronic · synonymous | **SPL** | same 5 splice paths (field-identical to SM 11) | similar **splice effect** — TBD |
 | **Nonsense** (SM 8) | nonsense | **NUL** \| **CDS** | `NMD_NO_RESCUE`→NUL · `NMD_WITH_RESCUE`→CDS · `NO_NMD`→CDS | **same exon** premature termination — TBD |
-| **Frameshift** (SM 9) | frameshift | **NUL** \| **CDS** | +`NON_STOP_DECAY`→NUL · +`PROTEIN_EXTENSION`→CDS (5 total) | same exon / similar consequence — TBD |
-| **In-frame indel** (SM 10) | in-frame indel | **CDS** | `SIMPLE_SEQUENCE_REPEAT` · `NON_REPEAT` | in-frame length change — TBD |
+| **Frameshift** (SM 9) | frameshift | **NUL** \| **CDS** | +`NON_STOP_DECAY`→NUL · +`PROTEIN_EXTENSION`→CDS (5 total); a new stop past the native stop compares violet with NSD or extension, higher applies | same exon / similar consequence — TBD |
+| **In-frame indel** (SM 10) | in-frame indel | **CDS** *(+ SPL when a splice effect is predicted; higher applies)* | `SIMPLE_SEQUENCE_REPEAT` · `NON_REPEAT` · `REPEAT_MDE_GUIDANCE` *(out of flow)* | in-frame length change — TBD |
 | **Start-lost** (SM 15) | start lost | **NUL** \| **CDS** | `NO_ALT_START`→NUL · `ALT_START_UNPROVEN`→CDS · `ALT_START_FUNCTIONAL`→CDS *(fixed −1, benign-only)* | branch-restricted — TBD |
 | **Stop-lost** (SM 16) | stop lost | **NUL** \| **CDS** | `NSD_PREDICTED`→NUL · `NO_NSD`→CDS | extension length / similar variants — TBD |
 | **Exon deletion** (SM 13) | exon deletion | **NUL** \| **CDS** | `WHOLE_GENE`→NUL *(mechanism-only)* · `SUBGENIC_NMD`→NUL · `SUBGENIC_NO_NMD`→CDS · start-codon ×3 (alt-start logic) | **whole-gene deletion** (distinct breakpoints ok) — TBD |
-| **Exon duplication** (SM 14) | exon duplication | **NUL** \| **CDS** | `TANDEM_*` / `GAIN_*` × NMD × terminal-exon (6) · `WHOLE_GENE_NA`→NA | **tandem duplication** — TBD |
+| **Exon duplication** (SM 14) | exon duplication | **NUL** \| **CDS** *(+ SPL on the expert path)* | `TANDEM_*` / `GAIN_*` × NMD (4) · `BREAKPOINT_OUTSIDE_CDS` (expert) · `WHOLE_GENE_NA`→NA | **tandem duplication** — TBD |
+| **Regulatory** (SM 17) | regulatory | **REG** *(+ SPL when a UTR-intron splice effect is likely; + the coding workflow when the VBC reaches the CDS, higher applies)* | promoter or UTR (violet) · distal CRE (green, expert) | same region, binding site or motif, same mechanism |
+| **Non-coding gene** (SM 17) | non-coding gene | **NCG** \| **NUL** *(whole gene)* *(+ SPL when a splice effect is likely)* | whole gene (yellow, NUL) · other (orange) | independently shown same mechanistic effect |
+
+SM 17 has no pathway page here. Exon deletions and duplications in a non-coding RNA gene enter
+as non-coding gene. In the mitochondrial genome (SM 22) splicing and NMD do not apply.
 
 ## Families in detail
 
@@ -87,7 +92,7 @@ share the pathway, they can share a single `SPL_INF` rule set.
 | Start-lost (SM 15) | `NO_ALT_START` | `ALT_START_UNPROVEN`, `ALT_START_FUNCTIONAL` |
 | Stop-lost (SM 16) | `NSD_PREDICTED` | `NO_NSD` |
 | Exon deletion (SM 13) | `WHOLE_GENE`, `SUBGENIC_NMD`, `START_CODON_NO_ALT_START` | `SUBGENIC_NO_NMD`, `START_CODON_ALT_START_*` |
-| Exon duplication (SM 14) | `TANDEM_NMD`, `GAIN_NMD` | `TANDEM_NO_NMD`, `TANDEM_TERMINAL_EXON`, `GAIN_NO_NMD`, `GAIN_TERMINAL_EXON` |
+| Exon duplication (SM 14) | `TANDEM_NMD`, `GAIN_NMD` | `TANDEM_NO_NMD`, `GAIN_NO_NMD` (`BREAKPOINT_OUTSIDE_CDS`: analyst-assigned NUL, CDS or SPL codes) |
 
 (Branch→family assignments are read from the variant-type module docstrings and
 follow the NMD / alt-start / non-stop-decay logic; they should be confirmed

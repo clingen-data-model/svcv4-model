@@ -967,6 +967,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000314.8",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001630",
@@ -974,7 +975,7 @@
                 "location": "intron",
                 "intronPosition": -3,
                 "extent": "within one intron",
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "intronic"
                 ],

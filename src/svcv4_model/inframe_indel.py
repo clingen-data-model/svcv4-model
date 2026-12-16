@@ -1,12 +1,15 @@
 """SVCv4 In-Frame InDel variants workflow (SM 10).
 
 In-frame insertions, duplications, deletions, and insertion-deletions within a
-single exon (length change a multiple of three) always resolve to the CDS_ parent
-code via one of two branches: a simple sequence repeat (SSR / tandem repeat) or a
-non-repeat InDel. Both run the same pipeline — predictive (PRD) → functional (FXN,
-SM 20) → informative (INF, SM 19) → the CDS_ total — with the SM 18 mechanism/exon
-matrix applied to the non-repeat branch's predictive points. This module captures
-the analyst's inputs; the scoring is documented, not computed.
+single exon (length change a multiple of three) resolve to the CDS_ parent code via
+one of two branches: a simple sequence repeat (SSR / tandem repeat) or a non-repeat
+InDel. A repeat whose MDE has its own repeat-length guidance follows that guidance
+instead (``REPEAT_MDE_GUIDANCE``, no points here), and an InDel with a predicted splice
+effect is also assessed on the splice flow (SPL). Both branches run the same
+pipeline — predictive (PRD) → functional (FXN, SM 20) → informative (INF, SM 19) → the
+CDS_ total — with the SM 18 mechanism/exon matrix applied to the non-repeat branch's
+predictive points. This module captures the analyst's inputs; the scoring is
+documented, not computed.
 """
 
 from __future__ import annotations
@@ -22,8 +25,14 @@ from svcv4_model.pfd import PfdParentCode
 
 
 class InframeIndelBranch(StrEnum):
-    """Which of the two in-frame InDel branches applies to the VBC (SM 10)."""
+    """Which in-frame InDel branch applies to the VBC (SM 10).
 
+    ``REPEAT_MDE_GUIDANCE`` is a repeat for which the MDE has its own repeat-length
+    guidance: the analyst follows that guidance and this flow awards no points (the CDS
+    lines are NA, reason "MDE-specific repeat guidance").
+    """
+
+    REPEAT_MDE_GUIDANCE = "REPEAT_MDE_GUIDANCE"
     SIMPLE_SEQUENCE_REPEAT = "SIMPLE_SEQUENCE_REPEAT"
     NON_REPEAT = "NON_REPEAT"
 
@@ -68,7 +77,7 @@ class InframeIndelPredictiveEvidence(BaseModel):
 class InframeIndelAssessment(BaseModel):
     """An in-frame InDel (CDS_) assessment (SM 10).
 
-    One entity for both branches, parameterized by ``branch``; reuses the SM 18/19/20
+    One entity for every branch, parameterized by ``branch``; reuses the SM 18/19/20
     submodules and the shared ``PfdParentCode`` (always CDS here). Permissive
     superset; the per-branch pipeline and its caps are documented, not computed.
     """

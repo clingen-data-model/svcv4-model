@@ -179,5 +179,5 @@ def test_non_segregation_ends_the_count():
 
 def test_pfd_description_covers_take_higher_and_mitochondrial():
     text = _node("PFD").description
-    assert "native family (MIS, CDS or NUL) and SPL" in text
-    assert "mitochondrial VBC, splice and NMD evidence is NA" in text
+    assert "MIS and SPL are both assessed and the higher total applies" in text
+    assert "In the mitochondrial genome splicing and NMD do not apply" in text

@@ -7,8 +7,8 @@
 
 The scoring rules shared by the Predictive & Functional Data (PFD) codes —
 [`NUL`](../../explore/codes/NUL.md), [`CDS`](../../explore/codes/CDS.md),
-[`SPL`](../../explore/codes/SPL.md) and [`MIS`](../../explore/codes/MIS.md) and their sub-codes,
-with the provisional [`REG`](../../explore/codes/REG.md) and [`NCG`](../../explore/codes/NCG.md) —
+[`SPL`](../../explore/codes/SPL.md), [`MIS`](../../explore/codes/MIS.md),
+[`REG`](../../explore/codes/REG.md) and [`NCG`](../../explore/codes/NCG.md) and their sub-codes —
 as written in the SVCv4 Supplementary Materials: the pipeline and its caps, and the four shared
 submodules (SM 7, 18, 19, 20). The per-branch initial points of each variant type are on its
 [variant-type pathway](../../explore/pathways/index.md) page. The code pages say what each line
@@ -26,12 +26,12 @@ code workflows. (Figure provided by the SVCv4 Standards group.)*
 
 | Parent | Meaning | Parent total range |
 |---|---|---|
-| **`NUL`** | Null / loss-of-function with NMD | −8.0 … +10.0 |
-| **`CDS`** | Coding-sequence LoF that escapes NMD (rescue / no-NMD) | −8.0 … +10.0 |
+| **`NUL`** | Null effect: no protein from the allele (NMD, non-stop decay, whole-gene deletion, start loss with no usable alternative start) | −8.0 … +10.0 |
+| **`CDS`** | Coding-sequence alteration: the protein altered, shortened or extended without losing the transcript (alternative-start rescue, no NMD, in-frame indels, extensions, in-CDS duplications) | −8.0 … +10.0 |
 | **`SPL`** | Splice effect | −8.0 … +10.0 |
 | **`MIS`** | Missense (amino-acid effect) | −8.0 … +9.0 |
-| `REG` | Regulatory change (SM 17; provisional, [below](#reg-ncg-regulatory-and-non-coding-gene-sm-17)) | −8.0 … +10.0 |
-| `NCG` | Non-coding RNA gene (SM 17; provisional) | −8.0 … +10.0 |
+| **`REG`** | Regulatory change (SM 17, [below](#reg-ncg-regulatory-and-non-coding-gene-sm-17)) | −8.0 … +10.0 |
+| **`NCG`** | Non-coding RNA gene (SM 17) | −8.0 … +10.0 |
 
 **A pipeline, not cells × a multiplier.** Where the CLN counting codes multiply cases across cells,
 a PFD parent code is built by a **fixed sequence of sub-code steps**, each **capped**, then combined:
@@ -42,7 +42,7 @@ PRD  →  (SPA, splice only)  →  FXN  →  [held]  →  INF  →  parent total
 
 | Sub-code | Source | Computed or analyst-coded? |
 |---|---|---|
-| **`_PRD`** | in-silico prediction, reduced by **SM 18** (mechanism × exon relevance × GDV gate) | **computed** |
+| **`_PRD`** | initial points (a path table or an in-silico predictor), reduced by **SM 18** when positive (mechanism × exon relevance × GDV gate) | **computed** |
 | **`_SPA`** | splice assay (SPL path only) | analyst-coded (consumed raw) |
 | **`_FXN`** | functional assay, calibrated to points (**SM 20** / Brnich OddsPath) | analyst-coded (consumed raw) |
 | **`_INF`** | informative variants at the locus (**SM 19**) | **computed** tally |
@@ -58,11 +58,25 @@ these combination lines, e.g. `NUL_PRD_FXN`; see their code pages.)
 
 | Step | LoF (`NUL`/`CDS`) | Splice (`SPL`) | Missense (`MIS`) |
 |---|---|---|---|
-| `_PRD` | branch `[0/−1, +6]` | branch | `[−4, +4]` |
+| `_PRD` | `NUL` `[0, +6]` (`+10` whole-gene deletion only); `CDS` `[−1, +6]` (`−4` whole-gene duplication only); narrower on some paths, below | branch | `[−4, +4]` |
 | held `PRD+SPA` | — | `[−6, +6]`² | — |
-| held `PRD(+SPA)+FXN` | `[−8, +9/+10]`² | `[−8, +9]`² | `[−8, +6]` |
+| held `PRD(+SPA)+FXN` | `[−8, +9/+10]`; `+8` on the SM 10 repeat path, `0` on SM 13 grey and SM 15 violet | `[−8, +9]`² | `[−8, +6]` |
 | `_INF` | `[−8, +8]`¹ | `[−8, +8]`¹ | `[−8, +8]` |
-| **parent total** | `[−8, +10]` | `[−8, +10]` | `[−8, +9]` |
+| **parent total** | `[−8, +10]`; `[−8, 0]` on SM 13 grey and SM 15 violet, `[−1, +6]` on SM 14 blue and violet | `[−8, +10]` | `[−8, +9]` |
+
+The manuscript's Table 3 allows a path to cap narrower than the code's range. The `NUL` and `CDS`
+paths that do:
+
+| Path | `_PRD` | held `PRD+FXN` | parent |
+|---|---|---|---|
+| SM 9 non-stop decay, SM 16 yellow (`NUL`) | `[0, +4]` | `[−8, +9]` | `[−8, +10]` |
+| SM 14 blue (`NUL`, gain with NMD) | `[0, +4]` | none (FXN NA) | `[−1, +6]` |
+| SM 9 extension, SM 16 orange (`CDS`) | `[0, +4]` | `[−8, +9]` | `[−8, +10]` |
+| SM 10 repeat (`CDS`) | `[−1, 0]` | `[−8, +8]` | `[−8, +10]` |
+| SM 13 grey, SM 15 violet (`CDS`, functional alternative start) | `−1` | `[−8, 0]` | `[−8, 0]` |
+| SM 14 upper orange (`CDS`, tandem, no NMD) | `[0, +3]` | `[−8, +9]` | `[−8, +10]` |
+| SM 14 violet (`CDS`, gain, no NMD) | `[0, +2]` | none (FXN NA) | `[−1, +6]` |
+| SM 14 whole-gene duplication (`CDS`) | `[−4, −1]` when the gene is shown not triplosensitive (with no evidence either way, `0.0` or NA: open with the authors) | not stated | not stated |
 
 ¹ Some paths cap `_INF` more narrowly, as the manuscript Table 3 footnote allows: `SPL_INF`
 `[−8, 0]` on the violet paths (SM 6 Figure 22, SM 11, SM 12); `CDS_INF` `[−8, 0]` on the
@@ -89,7 +103,7 @@ parent code**:
 |---|---|---|---|
 | NMD predicted, **no** rescue *(yellow)* | **`NUL`** | +6.0 | `[0, +6]` |
 | NMD predicted, **rescue** by alt-Met *(orange)* | **`CDS`** | −1.0 … +6.0 | `[−1, +6]` |
-| **No** NMD *(escapes; downstream loss)* | **`CDS`** | +6.0 | `[0, +6]` |
+| **No** NMD *(escapes; downstream loss; violet)* | **`CDS`** | 0.0 … +6.0 (first row that applies) | `[0, +6]` |
 
 1. **`_PRD`** — initial points (from the NMD prediction) **× SM 18**, capped to the branch range.
    The initial points are one leaf code, `NUL_PRD_INIT` or `CDS_PRD_INIT`: a fixed award on a
@@ -101,8 +115,18 @@ parent code**:
 4. **`_INF`** — informative NMD variants in the same exon (SM 19), capped `[−8, +8]`.
 5. **parent** — `cap(held + INF, [−8, +10])`.
 
-The `CDS` branches (rescue / no-NMD) run the identical pipeline with a `−1.0`-floored `_PRD` and a
-`+9.0` held cap.
+The `CDS` branches run the identical pipeline with a `+9.0` held cap. Their `_PRD` floor is set by
+the path: `0.0` on the violet (no-NMD) paths of SM 8 and 9, `−1.0` on the orange (rescue) paths,
+where a proven functional alternative start scores `−1.0`. The paths that cap narrower are in the
+table above.
+
+For a **frameshift whose new stop lies past the native stop** (SM 9), the violet `CDS` path and
+the non-stop decay (`NUL`) or extension (`CDS`) path are both assessed, and the higher applies;
+the two are never summed.
+
+An **in-frame indel** whose splice prediction suggests an effect is also assessed on the missense
+splice path (SM 10), and the higher applies. In the **mitochondrial genome** there are no introns,
+so splicing and NMD do not apply (SM 22): the `SPL` line is NA and NMD is not asked.
 
 ## `SPL` — splice
 
@@ -209,10 +233,11 @@ table governs.
 
 ## `REG` / `NCG` — regulatory and non-coding gene (SM 17)
 
-!!! note "Provisional"
+!!! note "A first framework"
 
-    These two families are in the registry, but no practice variant reaches them, and SM 17
-    calls its rules a first framework. The codes and values below may change.
+    The manuscript names `REG`, `NCG` and their `_PRD`, `_FXN` and `_INF` as standard codes.
+    SM 17 calls its rules an initial framework that later versions may change substantially,
+    and no practice variant reaches either family yet.
 
 `REG` scores a VBC in a promoter or a 5′ or 3′ UTR that changes how much of a gene is made; `NCG`
 scores a VBC that damages a non-coding RNA gene. Both follow the pattern of the coding families:
@@ -231,9 +256,24 @@ NCG = (NCG_PRD + NCG_FXN → NCG_PRD_FXN) + NCG_INF      NCG_PRD = NCG_PRD_INIT 
 | `_INF` | `[−8, +8]` | `[−3, +3]` |
 | parent | `[−8, +10]` | `[−8, +10]` |
 
-No prediction row is negative: no predictor is yet calibrated for these variants. A VBC that
-reaches the coding sequence is also scored on its coding path, and the higher result is kept. A
-deletion of a whole non-coding RNA gene, and no other gene, is scored on `NUL`, not `NCG`.
+No prediction row is negative: no predictor is yet calibrated for these variants. Manuscript
+Table 3 gives `REG_PRD` a −1 floor, and the code list takes that range; whether a −1 row is
+intended is open with the authors. In the mechanism step, the MDE's mechanism must be consistent
+with the predicted direction of effect (a VBC predicted to lower the gene's product is weighed
+against loss of function); the code list gives `PRD_MECH_EXON_REL` a second mechanism type,
+`CONSISTENT_WITH_EFFECT`, for `REG` and `NCG`.
+
+A VBC that reaches the coding sequence is also scored on its coding path, and the higher result
+is kept. A deletion of a whole non-coding RNA gene, and no other gene, is scored on `NUL`, not
+`NCG`. Routing (SM 17):
+
+- a VBC in a UTR intron, or in a non-coding RNA gene, that is predicted to affect splicing takes
+  the canonical splice or intronic workflow (SM 11, 12) instead;
+- a VBC in a distal regulatory element is classified only when the element has a validated link
+  to the target gene and the gene's validity for the MDE is Moderate or stronger; an expert then
+  adapts the promoter and UTR rows (SM 17 gives no table, and says more guidance will follow);
+- a deletion that reaches more than one gene follows the CNV standards;
+- exon deletions and duplications in a non-coding RNA gene use SM 17, not SM 13 or 14.
 
 Informative variants follow the SM 19 schedule in both families, with two added rules (SM 17):
 

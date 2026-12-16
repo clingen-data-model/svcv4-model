@@ -217,6 +217,9 @@ LONG_DESCRIPTIONS = frozenset(
         # the SM 17 eligibility rules and caps, as the other INF codes state theirs
         "REG_INF",
         "NCG_INF",
+        "PFD",
+        "REG_PRD_INIT",
+        "NCG_PRD_INIT",
     }
 )
 MASTER = [rs for rs in RULESETS.values() if rs.namespace == "svcv4"]

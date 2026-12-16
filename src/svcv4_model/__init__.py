@@ -89,6 +89,8 @@ from svcv4_model.exon_duplication import (
     ExonDuplicationAssessment,
     ExonDuplicationOutcome,
     ExonDuplicationPredictiveEvidence,
+    ExpertAssignedCode,
+    ExpertCode,
 )
 from svcv4_model.frameshift import (
     FrameshiftAssessment,
@@ -223,6 +225,8 @@ __all__ = [
     "ExonDuplicationAssessment",
     "ExonDuplicationOutcome",
     "ExonDuplicationPredictiveEvidence",
+    "ExpertAssignedCode",
+    "ExpertCode",
     "ExonRelevance",
     "ExonRelevanceConfig",
     "FrameshiftAssessment",
