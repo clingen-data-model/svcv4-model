@@ -18,8 +18,7 @@ A `POP_HMZ` line carries one tally:
   expected among the database's participants. When they would be, the
   occurrences do not count.
 - `ageMatchedPenetranceNearComplete` — whether penetrance at the carriers' ages
-  is near complete, part of judging whether an unaffected carrier is
-  informative.
+  is near complete. The occurrences count only when it is.
 - `sourceRecords` — the `CohortAlleleFrequencyStudyResult` the tally came from,
   and the `epidemiologyRecord` behind the judgments about the disease.
 

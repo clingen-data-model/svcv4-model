@@ -23,6 +23,18 @@
                     "key": "daft",
                     "path": "daft.value",
                     "role": "input"
+                  },
+                  {
+                    "example": "1 (no FAF; scores 0.0)",
+                    "key": "allele_count",
+                    "path": "alleleFrequency.alleleCount",
+                    "role": "input"
+                  },
+                  {
+                    "example": null,
+                    "key": "allele_number",
+                    "path": "alleleFrequency.alleleNumber",
+                    "role": "gate"
                   }
                 ],
                 "depth": 3,
@@ -64,6 +76,12 @@
                     "example": null,
                     "key": "hmz_eligible",
                     "path": "homozygoteTally.affectedExpectedInDatabase",
+                    "role": "gate"
+                  },
+                  {
+                    "example": null,
+                    "key": "penetrance_near_complete",
+                    "path": "homozygoteTally.ageMatchedPenetranceNearComplete",
                     "role": "gate"
                   }
                 ],
@@ -1896,6 +1914,24 @@
                     "key": "testing.diagnostic_yield_for_phenotypes",
                     "path": "locusPhenotypeSpecificity.diagnosticYield",
                     "role": "input"
+                  },
+                  {
+                    "example": null,
+                    "key": "non_segregation",
+                    "path": "locusPhenotypeSpecificity.nonSegregationObserved",
+                    "role": "gate"
+                  },
+                  {
+                    "example": null,
+                    "key": "semantic_similarity",
+                    "path": "locusPhenotypeSpecificity.semanticSimilarity",
+                    "role": "input"
+                  },
+                  {
+                    "example": "an RNA-seq outlier or a validated episignature",
+                    "key": "patient_sample_assay",
+                    "path": "locusPhenotypeSpecificity.patientSampleAssay",
+                    "role": "input"
                   }
                 ],
                 "depth": 3,
@@ -1934,6 +1970,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "phenocopy_rate_low",
+                        "path": "segregationObservation.phenocopyRateLow",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -1970,6 +2012,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "segregationObservation.ageMatchedPenetrance",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2006,6 +2054,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "phenocopy_rate_low",
+                        "path": "segregationObservation.phenocopyRateLow",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2042,6 +2096,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "segregationObservation.ageMatchedPenetrance",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2078,6 +2138,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "phenocopy_rate_low",
+                        "path": "segregationObservation.phenocopyRateLow",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2114,6 +2180,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "phenocopy_rate_low",
+                        "path": "segregationObservation.phenocopyRateLow",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2150,6 +2222,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "segregationObservation.ageMatchedPenetrance",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2186,6 +2264,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "phenocopy_rate_low",
+                        "path": "segregationObservation.phenocopyRateLow",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2222,6 +2306,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "phenocopy_rate_low",
+                        "path": "segregationObservation.phenocopyRateLow",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2258,6 +2348,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "phenocopy_rate_low",
+                        "path": "segregationObservation.phenocopyRateLow",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2294,6 +2390,12 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "segregationObservation.ageMatchedPenetrance",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
@@ -2330,10 +2432,16 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "phenocopy_rate_low",
+                        "path": "segregationObservation.phenocopyRateLow",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
-                    "description": "Non-segregation: affected relative without the variant",
+                    "description": "Non-segregation: affected relative without the variant. A single one ends co-segregation counting: LOC_SEG takes the non-segregation score (dominant, recessive homozygous, X-linked) and LOC_PHE is zeroed. An affected relative counts only if the phenocopy rate is zero or very low.",
                     "group": "initial",
                     "id": "svcv4:LOC_SEG_NONSEG_AFF:4.0",
                     "kind": "leaf",
@@ -2366,10 +2474,16 @@
                         "key": "relatives",
                         "path": "segregationObservation.relative",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "segregationObservation.ageMatchedPenetrance",
+                        "role": "gate"
                       }
                     ],
                     "depth": 4,
-                    "description": "Non-segregation: unaffected relative with the variant, penetrance near complete",
+                    "description": "Non-segregation: unaffected relative with the variant, penetrance near complete. A single one ends co-segregation counting: LOC_SEG takes the non-segregation score (dominant, recessive homozygous, X-linked) and LOC_PHE is zeroed. An affected relative counts only if the phenocopy rate is zero or very low.",
                     "group": "initial",
                     "id": "svcv4:LOC_SEG_NONSEG_UNAFF:4.0",
                     "kind": "leaf",
@@ -2394,6 +2508,12 @@
                     "example": null,
                     "key": "non_segregation",
                     "path": "segregationObservation.affectedStatus",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "false for a single-locus trait (LOC_SEG NA)",
+                    "key": "multiple_loci",
+                    "path": "segregationObservation.multipleLoci",
                     "role": "gate"
                   }
                 ],
@@ -4161,7 +4281,7 @@
           }
         ],
         "depth": 1,
-        "description": "Predictive and functional data. The VBC's variantConsequence routes it to one or more families, each is assessed, and the selected family line supplies the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher total applies; a negative splice total or a tie keeps MIS.",
+        "description": "Predictive and functional data. The VBC's variantConsequence routes it to one or more families, each is assessed, and the selected family line supplies the PFD score. Where a VBC reaches both a native family (MIS, CDS or NUL) and SPL, both are assessed and the higher total applies; for missense, a negative splice total or a tie keeps MIS. For a mitochondrial VBC, splice and NMD evidence is NA.",
         "group": "rollup",
         "id": "svcv4:PFD:4.0",
         "kind": "combining",
@@ -4175,7 +4295,20 @@
       }
     ],
     "code": "SVCV4",
-    "dataItems": [],
+    "dataItems": [
+      {
+        "example": "Moderate",
+        "key": "gene_disease_validity",
+        "path": "evidence:geneDiseaseValidityRecord.classification",
+        "role": "gate"
+      },
+      {
+        "example": "the POP_FRQ line's score",
+        "key": "pop_frq_points",
+        "path": "line:POP_FRQ.score",
+        "role": "gate"
+      }
+    ],
     "depth": 0,
     "description": "The top-level SVCv4 classification of the VBC",
     "group": "rollup",

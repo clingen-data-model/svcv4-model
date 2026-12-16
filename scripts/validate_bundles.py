@@ -17,7 +17,7 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
    lines, the family it selected, and its score equals that child's. Every other
    scored line carries no ``evidenceOutcome``. A scored line's ``name`` is
    ``CODE(score)``, the score as its JSON text (``CLN_AFF_MONO_CONS_EXCL(0.5)``).
-   A line with no score carries an ``evidenceOutcome`` coded ``ND`` or ``NA`` in
+   A line with no score carries an ``evidenceOutcome`` coded ``ND``, ``NA`` or ``NE`` in
    ``SVCv4``, and no ``name``. No line carries a ``svcv4Contributing`` extension
    (dropped 2026-12-09; the selection is the ``select_one`` line's outcome).
 5. Routing: each ``variantConsequence`` on a ``PFD`` line carries the core fields and,
@@ -65,6 +65,7 @@ from referencing import Registry, Resource
 from svcv4_model.assessment import (
     PFD_ROUTE_MAP,
     RULESETS,
+    UNSCORED_OUTCOMES,
     VARIANT_CONSEQUENCE_CORE_FIELDS,
     required_gates,
 )
@@ -178,8 +179,8 @@ def check_scores(line: dict, path: str, errors: list[str], notes: list[str]) -> 
             errors.append(f"{path} ({code}): name {name!r}, expected {want!r}")
     if s is None:
         coding = line.get("evidenceOutcome", {}).get("primaryCoding", {})
-        if coding.get("system") != "SVCv4" or oc not in ("ND", "NA"):
-            errors.append(f"{path} ({code}): no score and no evidenceOutcome coded ND or NA")
+        if coding.get("system") != "SVCv4" or oc not in UNSCORED_OUTCOMES:
+            errors.append(f"{path} ({code}): no score and no evidenceOutcome coded ND, NA or NE")
         if "name" in line:
             errors.append(f"{path} ({code}): a line with no score carries a name")
     kids = child_lines(line)

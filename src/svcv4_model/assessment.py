@@ -48,6 +48,14 @@ GROUP = Literal["rollup", "initial", "adjuster", "module"]
 DATA_ROLE = Literal["input", "gate", "router", "provenance"]
 OUTPUT_KIND = Literal["points", "multiplier"]
 
+#: The coded results of a line with no score, each an ``evidenceOutcome`` in the ``SVCv4``
+#: system. Each counts 0 (manuscript).
+UNSCORED_OUTCOMES: dict[str, str] = {
+    "ND": "no data: none is available now, though some could arise",
+    "NA": "not applicable: not relevant to the variant and the MDE's mechanism",
+    "NE": "not evaluated: not searched",
+}
+
 MASTER_NAMESPACE = "svcv4"
 MASTER_VERSION = "4.0"
 # lowercase group tokens joined by single hyphens, ending in -svcv4 (e.g. vcep-hl-svcv4)
@@ -524,13 +532,30 @@ def roots(namespace: str = MASTER_NAMESPACE, version: str = MASTER_VERSION) -> l
 # patterns (methodType vocabulary)
 # --------------------------------------------------------------------------- #
 
-_pat("svcv4-method-assessment", "SVCv4 classification method", "rollup", "points")
+_pat(
+    "svcv4-method-assessment",
+    "SVCv4 classification method",
+    "rollup",
+    "points",
+    params=("classification_bands", "gdv_max_classification", "high_frequency_stop"),
+    data_items=(
+        _di(
+            "gene_disease_validity",
+            "gate",
+            "Moderate",
+            path="evidence:geneDiseaseValidityRecord.classification",
+        ),
+        _di("pop_frq_points", "gate", "the POP_FRQ line's score", path="line:POP_FRQ.score"),
+    ),
+)
 _pat("human-observational-data-assessment", "Human Observational Data (HOD)", "rollup", "points")
 _pat(
     "predictive-functional-data-assessment",
     "Predictive & Functional Data (PRD)",
     "rollup",
     "points",
+    -8.0,
+    10.0,
     params=("route_map", "entry_gates"),
     data_items=(
         _di(
@@ -565,7 +590,14 @@ _pat(
     ),
 )
 # HOD — names as specified by the SVCv4 team
-_pat("population-observation-assessment", "Population observations (POP)", "rollup", "points")
+_pat(
+    "population-observation-assessment",
+    "Population observations (POP)",
+    "rollup",
+    "points",
+    -10.0,
+    0.0,
+)
 _pat(
     "population-frequency-assessment",
     "Population allele frequency",
@@ -573,10 +605,12 @@ _pat(
     "points",
     -6.0,
     0.0,
-    ("fold_thresholds",),
+    ("fold_thresholds", "lower_edge_inclusive"),
     (
         _di("faf", "input", "gnomAD FAF 0.000072", path="alleleFrequency.faf"),
         _di("daft", "input", "0.0000118", path="daft.value"),
+        _di("allele_count", "input", "1 (no FAF; scores 0.0)", path="alleleFrequency.alleleCount"),
+        _di("allele_number", "gate", path="alleleFrequency.alleleNumber"),
     ),
 )
 _pat(
@@ -584,14 +618,19 @@ _pat(
     "Homozygote / hemizygote burden",
     "initial",
     "points",
-    -8.0,
+    -4.0,
     0.0,
-    ("per_obs_weight",),
+    ("per_obs_weight", "count_from"),
     (
         _di("homozygote_count", "input", path="homozygoteTally.count"),
         _di("hemizygote_count", "input", path="homozygoteTally.observations"),
         _di("moi", "input", path="proposition.modeOfInheritanceQualifier"),
         _di("hmz_eligible", "gate", path="homozygoteTally.affectedExpectedInDatabase"),
+        _di(
+            "penetrance_near_complete",
+            "gate",
+            path="homozygoteTally.ageMatchedPenetranceNearComplete",
+        ),
     ),
 )
 _pat("clinical-observation-assessment", "Clinical observations (CLN)", "rollup", "points")
@@ -658,15 +697,15 @@ _pat(
         _di("control_count", "input", path="caseControlStudyResult.controlCount"),
     ),
 )
-_pat("locus-specificity-assessment", "Locus specificity (LOC)", "rollup", "points")
+_pat("locus-specificity-assessment", "Locus specificity (LOC)", "rollup", "points", -4.0, 4.0)
 _pat(
     "specific-phenotype-assessment",
     "Phenotype specificity",
     "initial",
     "points",
-    -8.0,
-    8.0,
-    ("specificity_table",),
+    0.0,
+    4.0,
+    ("specificity_table", "semantic_similarity_max"),
     (
         _di(
             "gene_specificity_for_phenotypes",
@@ -678,6 +717,14 @@ _pat(
             "input",
             path="locusPhenotypeSpecificity.diagnosticYield",
         ),
+        _di("non_segregation", "gate", path="locusPhenotypeSpecificity.nonSegregationObserved"),
+        _di("semantic_similarity", "input", path="locusPhenotypeSpecificity.semanticSimilarity"),
+        _di(
+            "patient_sample_assay",
+            "input",
+            "an RNA-seq outlier or a validated episignature",
+            path="locusPhenotypeSpecificity.patientSampleAssay",
+        ),
     ),
 )
 _pat(
@@ -687,10 +734,16 @@ _pat(
     "points",
     -4.0,
     4.0,
-    ("seg_point_tiers", "nonseg_flip"),
+    ("seg_point_tiers", "nonseg_flip", "nonseg_flip_moi", "cap_max"),
     (
         _di("moi", "gate", path="proposition.modeOfInheritanceQualifier"),
         _di("non_segregation", "gate", path="segregationObservation.affectedStatus"),
+        _di(
+            "multiple_loci",
+            "gate",
+            "false for a single-locus trait (LOC_SEG NA)",
+            path="segregationObservation.multipleLoci",
+        ),
     ),
 )
 
@@ -1167,6 +1220,33 @@ ruleset(
     "SVCV4",
     "SVCv4 classification",
     "svcv4-method-assessment",
+    params={
+        # SM 1: B and LB include their upper edge; VUS-mid and above their lower edge.
+        # Rows are [class, min, max, min inclusive, max inclusive]; None is unbounded.
+        "classification_bands": [
+            ["B", None, -4.0, False, True],
+            ["LB", -4.0, -1.0, False, True],
+            ["VUS-low", -1.0, 2.0, False, False],
+            ["VUS-mid", 2.0, 4.0, True, False],
+            ["VUS-high", 4.0, 6.0, True, False],
+            ["LP", 6.0, 10.0, True, False],
+            ["P", 10.0, None, True, False],
+        ],
+        # Manuscript Table 2: the highest class each gene-disease validity allows;
+        # None = not classified under SVCv4 ("variant in a gene of uncertain significance").
+        "gdv_max_classification": {
+            "DEFINITIVE": "P",
+            "STRONG": "P",
+            "MODERATE": "LP",
+            "LIMITED": "VUS-high",
+            "DISPUTED": None,
+            "REFUTED": None,
+            "NOT_CLASSIFIED": None,
+        },
+        # SM 3 Figure 1: at 15x the DAFT or more, POP_FRQ -6.0 and every other code NA,
+        # unless another source calls the VBC P/LP. The prose makes the stop optional.
+        "high_frequency_stop": {"min_fold": 15, "optional": True, "unless_plp_elsewhere": True},
+    },
     description="The top-level SVCv4 classification of the VBC",
 )
 ruleset(
@@ -1185,8 +1265,9 @@ ruleset(
     description=(
         "Predictive and functional data. The VBC's variantConsequence routes it to one "
         "or more families, each is assessed, and the selected family line supplies "
-        "the PFD score. For a missense VBC, MIS and SPL are both assessed and the higher "
-        "total applies; a negative splice total or a tie keeps MIS."
+        "the PFD score. Where a VBC reaches both a native family (MIS, CDS or NUL) and SPL, "
+        "both are assessed and the higher total applies; for missense, a negative splice "
+        "total or a tie keeps MIS. For a mitochondrial VBC, splice and NMD evidence is NA."
     ),
 )
 # POP
@@ -1202,6 +1283,10 @@ ruleset(
     "Population Frequency",
     "population-frequency-assessment",
     parent="POP",
+    params={
+        "fold_thresholds": [[0, 1.5, 0.0], [1.5, 5, -1.0], [5, 15, -3.0], [15, None, -6.0]],
+        "lower_edge_inclusive": True,
+    },
     description="Population allele frequency: the VBC's FAF vs the DAFT",
 )
 ruleset(
@@ -1209,6 +1294,10 @@ ruleset(
     "Population Observations of Homozygotes/Hemizygotes",
     "population-observation-homo-hemizygote-assessment",
     parent="POP",
+    params={
+        "per_obs_weight": {"AD": -1.0, "SD": -0.5, "AR": -0.5, "XLD": -0.5, "XLR": -0.5},
+        "count_from": 2,
+    },
     description="Homozygous or hemizygous occurrences in a population database",
 )
 # CLN
@@ -1269,6 +1358,16 @@ ruleset(
     "Observation of Specific Phenotype",
     "specific-phenotype-assessment",
     parent="LOC",
+    params={
+        "specificity_table": [
+            [82, None, 4.0],
+            [68, 81, 3.0],
+            [51, 67, 2.0],
+            [33, 50, 1.0],
+            [None, 33, 0.0],
+        ],
+        "semantic_similarity_max": 2.0,
+    },
     description="Phenotype specificity, by diagnostic yield",
 )
 ruleset(
@@ -1276,6 +1375,21 @@ ruleset(
     "Segregation of variant with disease",
     "segregation-with-disease-assessment",
     parent="LOC",
+    params={
+        "seg_point_tiers": {
+            "LOC_SEG_AD_AFF_HET": 1.0,
+            "LOC_SEG_AD_UNAFF_WT": 1.0,
+            "LOC_SEG_AR_AFF_BIAL": 2.0,
+            "LOC_SEG_AR_UNAFF_NONBIAL": 0.4,
+            "LOC_SEG_SD_SEVERE_BIAL": 2.0,
+            "LOC_SEG_SD_AFF_HET": 1.0,
+            "LOC_SEG_SD_UNAFF_WT": 1.0,
+            "LOC_SEG_XL_*": 1.0,
+        },
+        "nonseg_flip": -4.0,
+        "nonseg_flip_moi": ["AD", "AR-homozygous", "XLD", "XLR"],
+        "cap_max": 4.0,
+    },
     description="Whether the VBC co-segregates with the MDE across a family",
 )
 
@@ -1336,6 +1450,11 @@ _CASE_COUNT_ITEMS: dict[str, tuple[DataItemSpec, ...]] = {
     ),
     "LOC_SEG": (_di("relatives", "input", path="segregationObservation.relative"),),
 }
+_NONSEG_ENDS_COUNT = (
+    "A single one ends co-segregation counting: LOC_SEG takes the non-segregation score "
+    "(dominant, recessive homozygous, X-linked) and LOC_PHE is zeroed. An affected relative "
+    "counts only if the phenocopy rate is zero or very low."
+)
 # No subtotal nodes (Q4): each counting code's cells sit directly under it. The mode of
 # inheritance in the Proposition picks CLN_AFF's monoallelic or biallelic cells (its `moi`
 # gate and tables). CLN_ALT's cells split by where the alternate variant lies, same gene
@@ -1583,18 +1702,32 @@ _CASE_TYPES: list[tuple[str, ...]] = [
     ),
     ("LOC_SEG_XL_AFF_FEMALE_HET", "LOC_SEG", "X-linked: affected female, heterozygous"),
     ("LOC_SEG_XL_UNAFF_MALE_WT", "LOC_SEG", "X-linked: unaffected male, wild type"),
+    # A non-segregation ends the counting (SM 5 Figure 2); its cell is not count x points.
     (
         "LOC_SEG_NONSEG_AFF",
         "LOC_SEG",
         "Non-segregation: affected relative without the variant",
+        "Non-segregation: affected relative without the variant. " + _NONSEG_ENDS_COUNT,
     ),
     (
         "LOC_SEG_NONSEG_UNAFF",
         "LOC_SEG",
         "Non-segregation: unaffected relative with the variant, penetrance near 100%",
-        "Non-segregation: unaffected relative with the variant, penetrance near complete",
+        "Non-segregation: unaffected relative with the variant, penetrance near complete. "
+        + _NONSEG_ENDS_COUNT,
     ),
 ]
+# SM 5 Figure 2: an affected row counts only at a zero or very low phenocopy rate, an
+# unaffected row only at near-100% age-matched penetrance; non-segregations alike.
+_CASE_TYPE_ITEMS: dict[str, tuple[DataItemSpec, ...]] = {
+    c: (
+        (_di("age_matched_penetrance", "gate", path="segregationObservation.ageMatchedPenetrance"),)
+        if "_UNAFF" in c
+        else (_di("phenocopy_rate_low", "gate", path="segregationObservation.phenocopyRateLow"),)
+    )
+    for c, p, *_ in _CASE_TYPES
+    if p == "LOC_SEG"
+}
 for _c, _p, _lab, *_desc in _CASE_TYPES:
     ruleset(
         _c,
@@ -1604,7 +1737,7 @@ for _c, _p, _lab, *_desc in _CASE_TYPES:
         provisional=True,
         description=_desc[0] if _desc else _lab,
         paths=_CASE_COUNT_PATHS.get(_p),
-        data_items=_CASE_COUNT_ITEMS.get(_p, ()),
+        data_items=(*_CASE_COUNT_ITEMS.get(_p, ()), *_CASE_TYPE_ITEMS.get(_c, ())),
     )
 # MIS: MIS = (MIS_PRD + MIS_FXN -> MIS_PRD_FXN) + MIS_INF
 ruleset(

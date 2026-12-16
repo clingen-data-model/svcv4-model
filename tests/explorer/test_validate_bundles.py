@@ -128,7 +128,25 @@ def test_unscored_line_needs_coded_outcome(tmp_path: Path) -> None:
 
     result = run(with_line(tmp_path, "LOC_PHE", uncode))
     assert result.returncode == 1
-    assert "(LOC_PHE): no score and no evidenceOutcome coded ND or NA" in result.stdout
+    assert "(LOC_PHE): no score and no evidenceOutcome coded ND, NA or NE" in result.stdout
+
+
+def test_unscored_line_may_be_not_evaluated(tmp_path: Path) -> None:
+    def not_evaluated(line: dict) -> None:
+        line["evidenceOutcome"]["primaryCoding"]["code"] = "NE"
+        line["evidenceOutcome"]["name"] = "not evaluated"
+
+    result = run(with_line(tmp_path, "LOC_PHE", not_evaluated))
+    assert result.returncode == 0, result.stdout
+
+
+def test_unscored_line_rejects_other_codes(tmp_path: Path) -> None:
+    def other(line: dict) -> None:
+        line["evidenceOutcome"]["primaryCoding"]["code"] = "XX"
+
+    result = run(with_line(tmp_path, "LOC_PHE", other))
+    assert result.returncode == 1
+    assert "(LOC_PHE): no score and no evidenceOutcome coded ND, NA or NE" in result.stdout
 
 
 def test_unscored_line_has_no_name(tmp_path: Path) -> None:

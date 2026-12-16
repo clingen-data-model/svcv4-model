@@ -9,6 +9,11 @@ benignity, never for pathogenicity.
   the VBC's frequency in the genetic ancestry group where that frequency is
   highest. It is a derived statistic, not the raw cohort frequency, so that a
   handful of chance observations in a small group does not count as common.
+- `alleleCount` — the number of copies of the VBC observed. gnomAD gives no FAF
+  for a single copy; an allele count of 1 scores `POP_FRQ` 0.0.
+- `alleleNumber` — the number of alleles genotyped at the site. A low allele
+  number, such as at a site with a gnomAD low-complexity-region flag, makes the
+  FAF unreliable.
 - `sourceRecords` — a pointer to the `CohortAlleleFrequencyStudyResult` record
   the FAF was read from, such as a gnomAD result. That record holds the
   frequency as published: the allele it is about, the allele and locus counts,
@@ -21,7 +26,8 @@ moderate, to strong.
 
 The `POP_FRQ` result also matters beyond its own line: `CLN_AFF` and
 `CLN_DNV` read it to decide whether affected and de novo observations can count
-for pathogenicity. Settling the frequency first keeps those codes from being
+for pathogenicity, and `SVCV4` reads it for the high-frequency stop, where a
+variant far above the threshold may need no other code. Settling the frequency first keeps those codes from being
 read on a variant that is too common.
 
 When no frequency is available for the VBC, for example because the database
