@@ -1596,11 +1596,11 @@
                             "variant": "#/variants/clinvar:376615",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "aminoAcid": "p.His214Arg",
-                            "grantham": 29,
-                            "vbcGrantham": 99,
+                            "granthamDistance": 29,
+                            "vbcGranthamDistance": 99,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV001142540.3",
                               "#/evidence/svcv4.record:PVS-V19-TP53.spliceai-c641AG"

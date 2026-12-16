@@ -277,14 +277,14 @@ class InformativeVariantsConfig:
     groups: list[InfGroup]              # ← per-family, ordered (the modifiable axis)
     cap_min = -8.0; cap_max = 8.0; min_star_rating = 3   # expert panel / 3-star
     motif_points = 0.0                                   # SM 7 motif award (MIS = 2.0)
-    def evaluate(variants, vbc_grantham=None, motif_qualifying=False) -> float | None
-    def classify(variant, vbc_grantham=None) -> str | None
+    def evaluate(variants, vbc_grantham_distance=None, motif_qualifying=False) -> float | None
+    def classify(variant, vbc_grantham_distance=None) -> str | None
 ```
 
 An informative variant is a **distinct, ranked-classified variant at the same
 codon** as the VBC but a different nucleotide change (equivalent transcript). Each
-supplies its `classification`, `aa` (same/distinct), raw `grantham` score, and
-`star_rating`; the VBC's Grantham is passed to `evaluate` as `vbc_grantham`.
+supplies its `classification`, `aa` (same/distinct), `grantham_distance`, and
+`star_rating`; the VBC's Grantham distance is passed to `evaluate` as `vbc_grantham_distance`.
 Duplicate classifications of one variant collapse to the highest-ranked, most
 clinically-significant call. **No qualifying variants → `evaluate` returns `None`
 and the code reads `*_INF_ND`.**

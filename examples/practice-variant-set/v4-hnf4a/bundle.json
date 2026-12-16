@@ -685,7 +685,7 @@
         "phenotypeDefinition": "Neonatal hypoglycemia responsive to diazoxide, or hyperinsulinemic hypoglycemia; other MODY genes negative",
         "testingMethod": "MODY gene panel",
         "diagnosticYield": {
-          "range": "35-50%",
+          "estimate": "35-50%",
           "low": 0.35,
           "high": 0.5
         }
@@ -1976,7 +1976,7 @@
                             "variant": "#/variants/clinvar:3068531",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "position": "exon 4, upstream of the VBC",
                             "predictedFate": "NMD",
@@ -1992,7 +1992,7 @@
                             "variant": "#/variants/clinvar:1457657",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "position": "exon 4, upstream of the VBC",
                             "predictedFate": "NMD",
@@ -2008,7 +2008,7 @@
                             "variant": "#/variants/clinvar:450787",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "position": "exon 4, upstream of the VBC",
                             "predictedFate": "NMD",

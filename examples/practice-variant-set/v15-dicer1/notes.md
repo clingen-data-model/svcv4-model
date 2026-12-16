@@ -211,7 +211,7 @@ The transcript facts behind transcriptRelevance: DICER1's 22 protein-coding tran
 
 The in-frame ATG codons behind alternativeStart: Met11, Met17 and Met24 in the first coding exon, then Met150. Worked from the Ensembl CDS; the share lost is what SM 15 Figure 5 reads.
 
-UniProt's features for the segment an alternative start would remove: none in residues 1 to 23. This is behind criticalRegionLost false, the SM 7 check.
+UniProt's features for the segment an alternative start would remove: none in residues 1 to 23. This is behind criticalDomainAffected false, the SM 7 check.
 
 ClinGen's dosage curation of DICER1: haploinsufficiency score 3, for the MDE itself (MONDO:0100216). It is behind mechanismClass Established on transcriptRelevance. Triplosensitivity (score 0) is not used here and is left out.
 

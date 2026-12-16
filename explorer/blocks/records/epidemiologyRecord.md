@@ -9,7 +9,7 @@ The record is a plain VA-Spec `DataItem` with `name` `epidemiologyRecord`. It be
 - `prevalence` — how common the disease is in the population;
 - `locusHeterogeneity` — the share of cases due to this gene;
 - `allelicHeterogeneity` — the share of cases due to any single variant;
-- `homozygotesExpectedInPopulationDatabases` — whether, given the disease's penetrance and severity, affected homozygous or hemizygous people would be expected in a population database.
+- `affectedExpectedInDatabase` — whether, given the disease's penetrance and severity, affected homozygous or hemizygous people would be expected in a population database.
 
 Inputs the source does not give are left out, not filled with placeholders.
 

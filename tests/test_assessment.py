@@ -480,10 +480,10 @@ def test_missense_only_inf_items_sit_on_mis_inf() -> None:
     def keys(code: str) -> set[str]:
         return {di.key for di in node_data_items(resolve(f"svcv4:{code}:4.0"))}
 
-    mis_only = {"aa", "grantham", "vbc_grantham", "motif_qualifying"}
+    mis_only = {"aa", "grantham_distance", "vbc_grantham_distance", "motif_qualifying"}
     assert mis_only <= keys("MIS_INF")
     gates = {"distinct_from_vbc", "classified_under_svcv4", "prediction_only"}
-    gates |= {"mde_mechanism", "in_path_window", "circularity_checked"}
+    gates |= {"mde_mechanism", "in_path_window", "circularity"}
     for code in ("MIS_INF", "NUL_INF", "CDS_INF", "SPL_INF", "REG_INF", "NCG_INF"):
         assert gates <= keys(code), code
         if code != "MIS_INF":

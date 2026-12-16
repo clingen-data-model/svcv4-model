@@ -19,8 +19,8 @@ Which branch applies:
 What is lost:
 
 - `proteinFractionAltered` — the fraction of the protein removed, duplicated
-  or disrupted (`proteinFractionLost` in some bundles).
-- `criticalDomainAffected`, `criticalRegionLost`, `criticalDomainExtent` —
+  or disrupted; for an alternative start, the part before it.
+- `criticalDomainAffected`, `criticalDomainExtent` —
   whether a critical domain or region is lost, and how much of it.
 - `regionWithSomeEvidenceAffected` — whether the change alters a region with
   some evidence of importance, read with the molecular mechanism.

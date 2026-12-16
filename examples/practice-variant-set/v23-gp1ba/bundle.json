@@ -485,7 +485,7 @@
                         "count": 0,
                         "dataset": "gnomAD",
                         "version": "4.1",
-                        "ageMatchedPenetranceNearComplete": true,
+                        "ageMatchedPenetrance": "near 100%",
                         "affectedExpectedInDatabase": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:PVS-V23-GP1BA.gnomad",

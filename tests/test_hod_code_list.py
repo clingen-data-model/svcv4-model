@@ -61,9 +61,9 @@ def test_pop_frq_bands_have_inclusive_lower_edges():
 
 def test_pop_hmz_needs_near_complete_penetrance():
     paths = _paths("POP_HMZ")
-    assert paths["penetrance_near_complete"] == (
+    assert paths["age_matched_penetrance"] == (
         "gate",
-        "homozygoteTally.ageMatchedPenetranceNearComplete",
+        "homozygoteTally.ageMatchedPenetrance",
     )
     assert paths["hmz_eligible"][0] == "gate"
 

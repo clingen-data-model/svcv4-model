@@ -664,7 +664,7 @@
         "condition": "#/concepts/MONDO:0018975",
         "phenotypeDefinition": "Clinical diagnosis of neurofibromatosis type 1",
         "diagnosticYield": {
-          "range": ">82%",
+          "estimate": ">82%",
           "low": 0.82
         }
       }
@@ -2107,10 +2107,11 @@
                             "variant": "#/variants/clinvar:651126",
                             "classification": "P",
                             "reviewStatus": "1 star",
-                            "circularityChecked": false,
+                            "circularity": "could not be checked",
                             "distinctFromVbc": true,
                             "position": "exon 26, last base (c.3496), the VBC's own base",
-                            "predictedSpliceImpact": "donor loss, exon 26 skipped",
+                            "spliceImpactPredicted": "likely",
+                            "predictedSpliceProduct": "exon 26 skipped (donor loss)",
                             "splicePredictionNotStrongerThanVbc": true,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV000946415.7",
@@ -2125,10 +2126,11 @@
                             "variant": "#/variants/clinvar:1042357",
                             "classification": "P",
                             "reviewStatus": "1 star",
-                            "circularityChecked": false,
+                            "circularity": "could not be checked",
                             "distinctFromVbc": true,
                             "position": "exon 26, last base (c.3496), the VBC's own base",
-                            "predictedSpliceImpact": "donor loss, exon 26 skipped",
+                            "spliceImpactPredicted": "likely",
+                            "predictedSpliceProduct": "exon 26 skipped (donor loss)",
                             "splicePredictionNotStrongerThanVbc": true,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV001540478.5",

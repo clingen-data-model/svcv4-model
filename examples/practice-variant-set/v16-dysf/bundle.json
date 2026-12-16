@@ -525,7 +525,7 @@
         ],
         "phenotypeDefinition": "Progressive limb-girdle weakness over at least 6 months, and reduced expression or membrane localization of full-length dysferlin in skeletal muscle (western blot or immunohistochemistry) or blood monocytes",
         "diagnosticYield": {
-          "range": ">82%",
+          "estimate": ">82%",
           "low": 0.82
         }
       }
@@ -1276,7 +1276,7 @@
                               "phase": "in trans",
                               "phaseConfidence": "HIGH",
                               "genotypeLikelihood": 7.95e-06,
-                              "circularityChecked": false
+                              "circularity": "could not be checked"
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V16-DYSF.proband-1",
@@ -1320,7 +1320,7 @@
                               "phase": "in trans",
                               "phaseConfidence": "LOW",
                               "genotypeLikelihood": 7.95e-06,
-                              "circularityChecked": false
+                              "circularity": "could not be checked"
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V16-DYSF.proband-2",
@@ -1728,12 +1728,11 @@
                             "variant": "#/variants/clinvar:2885593",
                             "classification": "LP",
                             "reviewStatus": "1 star",
-                            "circularityChecked": true,
-                            "circularityAvoided": false,
+                            "circularity": "found",
                             "distinctFromVbc": true,
                             "aminoAcid": "p.Asp1876His",
-                            "grantham": 81,
-                            "granthamVbc": 23,
+                            "granthamDistance": 81,
+                            "vbcGranthamDistance": 23,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV004511316.3",
                               "#/evidence/svcv4.record:PVS-V16-DYSF.spliceai-c5626GC"

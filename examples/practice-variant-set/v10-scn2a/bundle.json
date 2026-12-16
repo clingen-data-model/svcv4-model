@@ -208,7 +208,7 @@
         "condition": "#/concepts/MONDO:0100038",
         "phenotypeDefinition": "SCN2A-related epilepsy in children (onset up to 30 months)",
         "deNovoRate": {
-          "range": ">50%",
+          "band": ">50%",
           "value": 0.83,
           "deNovo": 60,
           "inherited": 12,
@@ -248,7 +248,7 @@
         ],
         "phenotypeDefinition": "Epileptic encephalopathy",
         "diagnosticYield": {
-          "range": "~1%"
+          "estimate": "~1%"
         }
       }
     },

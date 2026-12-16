@@ -1221,7 +1221,7 @@
                               "classification": "P",
                               "phase": "in trans",
                               "phaseConfidence": "HIGH",
-                              "circularityChecked": true
+                              "circularity": "none found"
                             },
                             "phenotypeSeverity": "MONO_EQ_EXPECTED",
                             "expectedIfBothContribute": "severe presentation or lethality",

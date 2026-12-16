@@ -1651,8 +1651,8 @@
                                     }
                                   ]
                                 },
-                                "proteinFractionLost": 0.012,
-                                "criticalRegionLost": false,
+                                "proteinFractionAltered": 0.012,
+                                "criticalDomainAffected": false,
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:PVS-V15-DICER1.vep",
                                   "#/evidence/svcv4.record:DICER1.alternative-starts",

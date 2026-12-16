@@ -16,8 +16,8 @@ often a variant has been observed does not.
   classification with enough review, such as one from an expert panel, counts.
 - `distinctFromVbc` — whether the variant reached its classification through
   evidence other than the VBC's, so the VBC is not counted through it.
-- `circularityChecked` — whether the curator confirmed the VBC was not used as
-  evidence for the variant's classification.
+- `circularity` — whether the variant's classification rests on the VBC:
+  `none found`, `found` or `could not be checked`. Only `none found` counts.
 - `predictiveEvidenceOnly` — whether the classification rests on predictive
   data alone. An LP so classified does not count.
 - Eligibility facts the rules ask about, recorded when the curator has them:
@@ -31,10 +31,12 @@ often a variant has been observed does not.
 - `position`, `consequence` — where it lies and its predicted effect.
 - `aminoAcid` — for a missense VBC, whether the informative variant makes the
   same amino-acid change as the VBC or a different one.
-- Grantham values — for a different amino-acid change, how drastic each
-  substitution is, for the informative variant and for the VBC. The field
-  naming varies between bundles (`grantham`, `granthamDistance`,
-  `vbcGrantham` and others).
+- `granthamDistance`, `vbcGranthamDistance` — for a different amino-acid
+  change, how drastic each substitution is: the Grantham distance from the
+  wild-type residue to the informative variant's amino acid, and to the VBC's.
+- `spliceImpactPredicted`, `predictedSpliceProduct` — for a splice variant,
+  whether a splice effect is predicted (`likely`, `indeterminate` or
+  `unlikely`) and, when one is, the product.
 - `countedReason` or `notCountedReason` — why the variant counts or does not.
   A variant the curator considered but did not count keeps its reason rather
   than being dropped.
