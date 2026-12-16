@@ -9,6 +9,7 @@ from svcv4_model.exon_duplication import (
     ExonDuplicationPredictiveEvidence,
     ExpertAssignedCode,
     ExpertCode,
+    Triplosensitivity,
 )
 from svcv4_model.informative import (
     InformativeVariant,
@@ -161,13 +162,47 @@ def test_outside_cds_parent_held_in_the_generic_range() -> None:
     assert r.parent_total == 10.0
 
 
-def test_whole_gene_na() -> None:
-    a = ExonDuplicationAssessment(prediction_outcome=ExonDuplicationOutcome.WHOLE_GENE_NA)
+def test_whole_gene_without_triplosensitivity_evidence_is_na() -> None:
+    for trip in (None, Triplosensitivity.NO_EVIDENCE):
+        a = ExonDuplicationAssessment(
+            prediction_outcome=ExonDuplicationOutcome.WHOLE_GENE,
+            predictive=ExonDuplicationPredictiveEvidence(triplosensitivity=trip),
+        )
+        r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
+        assert r.parent_code == "CDS"
+        assert r.parent_total is None
+        assert r.sub_code_points == {}
+        assert any("CDS_NA" in p for p in r.provenance)
+
+
+def test_whole_gene_not_triplosensitive_takes_the_analysts_points_in_range() -> None:
+    def score(pts: float | None) -> float | None:
+        a = ExonDuplicationAssessment(
+            prediction_outcome=ExonDuplicationOutcome.WHOLE_GENE,
+            predictive=ExonDuplicationPredictiveEvidence(
+                triplosensitivity=Triplosensitivity.NOT_TRIPLOSENSITIVE, initial_points=pts
+            ),
+        )
+        return reference_score_exon_duplication(a, gene_disease_validity=MOD).parent_total
+
+    assert score(-2.0) == -2.0
+    assert score(-6.0) == -4.0  # held to the code list's -4.0 to -1.0
+    assert score(0.0) == -1.0
+    assert score(None) is None  # the analyst's points not captured: _ND
+
+
+def test_whole_gene_known_triplosensitive_is_the_expert_path() -> None:
+    a = ExonDuplicationAssessment(
+        prediction_outcome=ExonDuplicationOutcome.WHOLE_GENE,
+        parent_code=PfdParentCode.CDS,
+        predictive=ExonDuplicationPredictiveEvidence(
+            triplosensitivity=Triplosensitivity.KNOWN_TRIPLOSENSITIVE
+        ),
+        expert_assigned=[ExpertAssignedCode(code=ExpertCode.CDS_PRD, points=2.0)],
+    )
     r = reference_score_exon_duplication(a, gene_disease_validity=MOD)
-    assert r.parent_code == "CDS"
-    assert r.parent_total is None
-    assert r.sub_code_points == {}
-    assert any("NA" in p for p in r.provenance)
+    assert r.sub_code_points == {"CDS_PRD": 2.0}
+    assert r.parent_total == 2.0
 
 
 def test_all_outcomes_score_without_error() -> None:

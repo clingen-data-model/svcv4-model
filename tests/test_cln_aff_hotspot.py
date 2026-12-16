@@ -1,4 +1,4 @@
-"""Tests for the SM 4 Table 1 cancer-hotspot row (October 2026 draft, non-authoritative).
+"""Tests for the SM 4 Table 1 cancer-hotspot row (November 2026 review version, non-authoritative).
 
 VBC reported >= 10 times in a cancer hotspot database: +2.0; 2-9 times: +1.0. The row is scored
 once per VBC (not per proband) and joins the CLN_AFF cross-proband sum.

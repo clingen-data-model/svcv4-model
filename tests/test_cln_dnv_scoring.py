@@ -55,9 +55,9 @@ def test_confirmed_ignores_de_novo_rate(rate: float | None) -> None:
     assert _dnv(_conf(CONS), rate=rate) == 4.0
 
 
-# SM 4 Table 3 (October 2026 draft), unconfirmed parentage, binned by the MDE's overall de novo
-# rate. The table's underlined ">" is ">=". Gaps between printed bands (49-50%, 9-10%) are closed
-# by treating each lower edge as inclusive and each band as running up to the next edge.
+# SM 4 Table 3 (November 2026 review version), unconfirmed parentage, binned by the MDE's overall
+# de novo rate. The table's underlined ">" is ">=". Gaps between printed bands (49-50%, 9-10%) are
+# closed by treating each lower edge as inclusive and each band as running up to the next edge.
 @pytest.mark.parametrize(
     ("rate", "expected"),
     [

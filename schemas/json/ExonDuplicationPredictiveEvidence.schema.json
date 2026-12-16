@@ -1,4 +1,16 @@
 {
+  "$defs": {
+    "Triplosensitivity": {
+      "description": "Dosage evidence for a whole-gene duplication (SM 14; e.g. the ClinGen dosage map).\n\n``NOT_TRIPLOSENSITIVE``: evidence the gene is not triplosensitive (CDS_PRD -1.0 to -4.0,\nby the analyst). ``KNOWN_TRIPLOSENSITIVE`` (e.g. PMP22, PLP1): an expert evaluates it.\n``NO_EVIDENCE``: neither; SM 14 gives both CDS_PRD 0.0 and NA, open with the authors.",
+      "enum": [
+        "NO_EVIDENCE",
+        "NOT_TRIPLOSENSITIVE",
+        "KNOWN_TRIPLOSENSITIVE"
+      ],
+      "title": "Triplosensitivity",
+      "type": "string"
+    }
+  },
   "additionalProperties": false,
   "description": "The duplication/gain predictive (PRD) step of a branch (SM 14).\n\nTandem NMD starts at +6.0; gain NMD at +4.0; the tandem/gain no-NMD branches derive\ninitial points from the fraction of ORF duplicated (upper orange) or protein disrupted\n(violet) or the criticality of the duplicated amino acids; the green path has no table.\nPositive points are reduced by the SM 18 matrix on the branches that award them.",
   "properties": {
@@ -105,6 +117,18 @@
       "default": null,
       "description": "Fraction of ORF duplicated / protein disrupted (the >50%..<10% table).",
       "title": "Orf Fraction Duplicated"
+    },
+    "triplosensitivity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Triplosensitivity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whole-gene duplication: evidence the gene is or is not triplosensitive. With NOT_TRIPLOSENSITIVE, ``initial_points`` holds the analyst's -1.0 to -4.0."
     }
   },
   "title": "ExonDuplicationPredictiveEvidence",

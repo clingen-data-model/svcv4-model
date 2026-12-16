@@ -134,7 +134,7 @@
         "GAIN_NMD",
         "GAIN_NO_NMD",
         "BREAKPOINT_OUTSIDE_CDS",
-        "WHOLE_GENE_NA"
+        "WHOLE_GENE"
       ],
       "title": "ExonDuplicationOutcome",
       "type": "string"
@@ -246,6 +246,18 @@
           "default": null,
           "description": "Fraction of ORF duplicated / protein disrupted (the >50%..<10% table).",
           "title": "Orf Fraction Duplicated"
+        },
+        "triplosensitivity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Triplosensitivity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whole-gene duplication: evidence the gene is or is not triplosensitive. With NOT_TRIPLOSENSITIVE, ``initial_points`` holds the analyst's -1.0 to -4.0."
         }
       },
       "title": "ExonDuplicationPredictiveEvidence",
@@ -799,6 +811,16 @@
         "GENE_DELETION"
       ],
       "title": "SimilarityBasis",
+      "type": "string"
+    },
+    "Triplosensitivity": {
+      "description": "Dosage evidence for a whole-gene duplication (SM 14; e.g. the ClinGen dosage map).\n\n``NOT_TRIPLOSENSITIVE``: evidence the gene is not triplosensitive (CDS_PRD -1.0 to -4.0,\nby the analyst). ``KNOWN_TRIPLOSENSITIVE`` (e.g. PMP22, PLP1): an expert evaluates it.\n``NO_EVIDENCE``: neither; SM 14 gives both CDS_PRD 0.0 and NA, open with the authors.",
+      "enum": [
+        "NO_EVIDENCE",
+        "NOT_TRIPLOSENSITIVE",
+        "KNOWN_TRIPLOSENSITIVE"
+      ],
+      "title": "Triplosensitivity",
       "type": "string"
     },
     "VariantClassification": {

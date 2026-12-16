@@ -1,4 +1,4 @@
-"""Tests for the SM 4 Tables 1-3 transcript gate (October 2026 draft, non-authoritative).
+"""Tests for the SM 4 Tables 1-3 transcript gate (November 2026 review version, non-authoritative).
 
 Points are assigned only when the exon(s) containing the VBC are in **all** clinically relevant
 transcripts, and are halved when the exon is in **most** of them. Any other presence means the

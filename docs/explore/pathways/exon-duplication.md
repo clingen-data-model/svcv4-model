@@ -35,7 +35,7 @@ flowchart TD
     D1 -->|No or unknown| SEX{Within a<br/>single exon?}
     SEX -->|Yes| INDEL[/In-Frame InDel · SM 10<br/>out of scope/]:::escape
     SEX -->|No| D2{Whole gene?}
-    D2 -->|Yes| WGN[WHOLE_GENE_NA<br/>CDS_ · NA]:::na
+    D2 -->|Yes| WGN[WHOLE_GENE<br/>CDS_ · NA]:::na
     D2 -->|No — subgenic| D3{Molecularly<br/>proven tandem?}
     D3 -->|Yes · tandem| D4{Both breakpoints<br/>inside the CDS?}
     D3 -->|No · gain| D5{Both breakpoints<br/>inside the CDS?}
@@ -66,7 +66,7 @@ flowchart TD
 | `GAIN_NMD` (blue) | not proven | `NUL_` | `+4.0` | `NA` | `−1.0 to +6.0` |
 | `GAIN_NO_NMD` (violet) | not proven | `CDS_` | `0.0 to +2.0` | `NA` | `−1.0 to +6.0` |
 | `BREAKPOINT_OUTSIDE_CDS` (green; lower orange goes here) | either | analyst | analyst-assigned | analyst-assigned | not stated |
-| `WHOLE_GENE_NA` | — | `CDS_` | `NA` | `NA` | `NA` |
+| `WHOLE_GENE` | — | `CDS_` | `NA` | `NA` | `NA` |
 
 The parent code reuses `PfdParentCode` (`NUL` / `CDS`). The `molecularly_tandem`,
 `nmd_predicted`, and `both_breakpoints_in_cds` predictive fields record the three
@@ -96,7 +96,7 @@ informative variants as `NUL_INF` or `CDS_INF`, erring toward zero on both sides
 records these as `expert_assigned` codes; because `SPL` codes may be used here, the route map
 lets an exon duplication reach `SPL` when `bothBreakpointsInCds` is false.
 
-**Whole-gene duplication:** recorded as `WHOLE_GENE_NA`. SM 14 says both that it is coded
+**Whole-gene duplication:** recorded as `WHOLE_GENE`. SM 14 says both that it is coded
 `CDS_PRD_NA` and that it scores `CDS_PRD_0.0` with no evidence of triplosensitivity, `−1.0`
 to `−4.0` (by the analyst) with evidence the gene is not triplosensitive, and is left to an
 expert for a known triplosensitive gene. Which applies with no evidence is open with the
@@ -141,7 +141,7 @@ not applicable.
 Three situations are handled elsewhere and are **not** scored here: **multi-gene
 duplications** (→ the CNV recommendations, PMID 31690835), **duplications beginning and
 ending within a single exon** (→ [In-Frame InDel](inframe-indel.md) SM 10), and **whole-gene
-duplications** (recorded as `WHOLE_GENE_NA`; few genes have curated triplosensitivity, so
+duplications** (recorded as `WHOLE_GENE`; few genes have curated triplosensitivity, so
 classification is deferred to the CNV recommendations / expert judgment). Gain-of-function
 effects are not addressed. Analytic validity matters: laboratories should calibrate their
 platform's positive predictive value for detecting a gain and adjust the recommended points
