@@ -529,13 +529,13 @@ still to come.
 In `docs/reference/spec-alignment.md`, replace the SM 9 row:
 
 ```markdown
-| 9 | [Frameshift Variants](https://docs.google.com/document/d/1s-0OfNWc5h3pHiJFsFjmrdoEmitbJfXzkA29WQisaXo/edit) | `NUL_*`, `CDS_*` | Not yet modeled |
+| 9 | Frameshift Variants | `NUL_*`, `CDS_*` | Not yet modeled |
 ```
 
 with:
 
 ```markdown
-| 9 | [Frameshift Variants](https://docs.google.com/document/d/1s-0OfNWc5h3pHiJFsFjmrdoEmitbJfXzkA29WQisaXo/edit) | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `FrameshiftAssessment` captures the five branches (NMD+no-rescue → `NUL_`; NMD+rescue → `CDS_`; no-NMD → `CDS_`; non-stop decay → `NUL_`; protein extension → `CDS_`), reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [Frameshift](../workflows/pfd/frameshift.md) |
+| 9 | Frameshift Variants | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `FrameshiftAssessment` captures the five branches (NMD+no-rescue → `NUL_`; NMD+rescue → `CDS_`; no-NMD → `CDS_`; non-stop decay → `NUL_`; protein extension → `CDS_`), reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [Frameshift](../workflows/pfd/frameshift.md) |
 ```
 
 - [ ] **Step 5: Update the "Full PFD modeling" row in `known-gaps.md`**

@@ -228,7 +228,7 @@ workflow). CI drift gate: `git diff --quiet -- schemas/json docs/workflows/case-
   (inputs)" subsection mirroring the SM 18 one: describe `InformativeVariantsEvidence`
   / `InformativeVariant`, the §3.2 scoring (documented, not computed), the
   eligibility gates (§3.3), the "not reduced by the SM 18 matrix" note, and link
-  [SM 19](https://docs.google.com/document/d/1hNfdtdvDT4dob9oDBrL_UzVV_MYiWnwERfli76EAbyQ/edit).
+  SM 19.
   Update the "remaining shared sub-modules" sentence to drop Informative Variants
   from the still-to-come list.
 - **`docs/reference/spec-alignment.md`** — SM 19 row → "**Modeled (inputs)** —

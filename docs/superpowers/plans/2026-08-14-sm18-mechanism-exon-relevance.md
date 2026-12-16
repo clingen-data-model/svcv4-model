@@ -184,7 +184,7 @@ Pure docs. Verification is `mkdocs build --strict`. External SM link isn't check
   | Suspected | 0.25 | | Few | 0 |
   | Uncertain | 0 | | | |
 
-  Note the **GDV gate** (mechanism usable only at Moderate+ `gene_disease_validity`; Limited-or-below → `UNCERTAIN` → ×0), that the two reductions are not compounded, and link [SM 18](https://docs.google.com/document/d/1BLnsgxLY0TibwylFWz0SeGGeCusWwSokrgU4qsmBiaw/edit). Keep the rest of the pipeline framed as still to come.
+  Note the **GDV gate** (mechanism usable only at Moderate+ `gene_disease_validity`; Limited-or-below → `UNCERTAIN` → ×0), that the two reductions are not compounded, and link SM 18. Keep the rest of the pipeline framed as still to come.
 
 - [ ] **Step 3: Verify.** `grep -in "not yet covered by this data model" docs/workflows/pfd/index.md` returns nothing (the flat claim is gone).
 

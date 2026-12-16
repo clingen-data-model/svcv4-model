@@ -289,7 +289,7 @@ Informative variants follow the SM 19 schedule in both families, with two added 
 
 The SM 18 multiplier has two axes — how well established it is that the MDE's **mechanism is
 consistent with the VBC's predicted effect**, and the **exon relevance** category
-([Supplementary Material 18](https://docs.google.com/document/d/1BLnsgxLY0TibwylFWz0SeGGeCusWwSokrgU4qsmBiaw/edit)).
+(Supplementary Material 18).
 It is applied to **positive** initial points only (`≤ 0` passes through unchanged):
 
 - **GDV gate:** if gene-disease validity is Limited or below (or unknown), the mechanism is
@@ -321,7 +321,7 @@ exon fraction), **no** mechanism axis and **no** GDV gate — predictors already
 ## Informative Variants (SM 19)
 
 An informative variant is a variant **other than the VBC** that informs its classification
-([Supplementary Material 19](https://docs.google.com/document/d/1hNfdtdvDT4dob9oDBrL_UzVV_MYiWnwERfli76EAbyQ/edit)).
+(Supplementary Material 19).
 Which variants count:
 
 - it is classified under SVCv4 standards, **or** it is 3–4 stars in ClinVar, and the analyst is
@@ -353,7 +353,7 @@ six leaf codes — see [`MIS_INF`](#mis_inf-four-categories-sm-6).
 ## Functional Assays (SM 20)
 
 Functional evidence comes in two kinds
-([Supplementary Material 20](https://docs.google.com/document/d/1X68otBl4YvdXlP1bOD83JO4kIod0Ol5BoLB4CLxqijA/edit)):
+(Supplementary Material 20):
 
 - **protein / cellular assays** — assay type, OddsPath, pathogenic and benign controls (with
   counts), whether there were false positives or negatives, and fidelity to the disease mechanism;
@@ -390,7 +390,7 @@ are `NA`; an SM 17 whole-gene deletion needs an assay confirming complete loss o
 ## Determining Critical Amino Acids (SM 7)
 
 An analyst may determine that a VBC lies in a critical residue or domain
-([Supplementary Material 7](https://docs.google.com/document/d/1a64UTev9P35YGStF7YjaprB8znWS5OC5qbBZBMMLA_s/edit)).
+(Supplementary Material 7).
 It is scored as `MIS_INF_MOTIF` under `MIS_INF` (SM 6); SM 7 describes it as added on top of the
 in-silico points.
 

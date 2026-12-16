@@ -37,7 +37,7 @@ band.
 The DAFT is an estimated ceiling for how common a truly pathogenic variant for
 the specific MDE could plausibly be. A VCEP/community-curated threshold is
 preferred when available; otherwise SVCv4
-([Supplementary Material 3](https://docs.google.com/document/d/1XON2eq4HSM-guWlqitEnb8PghY0quNbA7_1WmmxvLj8/edit))
+(Supplementary Material 3)
 defines three derivation methods, recorded in `daft_method`:
 
 | `daft_method` | When |

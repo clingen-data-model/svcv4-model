@@ -3,7 +3,7 @@
 **Date:** 2026-06-11
 **Status:** Proposed
 **Branch:** `feat/case-model`
-**Source data:** [SVCv4 case-attributes sheet, tab `138412089`](https://docs.google.com/spreadsheets/d/1f6iXEUgjLY4a404N4e8XcE5sg_ewdBgTEdlbjGUzDX4/edit?gid=138412089#gid=138412089)
+**Source data:** SVCv4 case-attributes sheet, tab `138412089`
 
 ## 1. Purpose & scope
 

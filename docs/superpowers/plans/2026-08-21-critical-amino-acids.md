@@ -264,7 +264,7 @@ git commit -m "chore: generate Critical Amino Acids submodule JSON schema"
 ### Determining Critical Amino Acids ✅ modeled (inputs)
 
 The fourth shared sub-module is modeled as `CriticalAminoAcidEvidence`
-([Supplementary Material 7](https://docs.google.com/document/d/1a64UTev9P35YGStF7YjaprB8znWS5OC5qbBZBMMLA_s/edit)).
+(Supplementary Material 7).
 It captures an analyst's determination that a VBC lies in a critical residue or domain (a
 `CriticalityKind`), the named motif/domain, the small additional evidence that may be added
 on top of the in-silico predictor, and the SM 7 gating conditions. It has **no parent code**
@@ -344,13 +344,13 @@ not yet released); the cross-cutting scoring computation is still to come.
 - [ ] **Step 4: Update spec-alignment.md SM 7 row** (line 16). OLD:
 
 ```markdown
-| 7 | [Determining Critical Amino Acids](https://docs.google.com/document/d/1a64UTev9P35YGStF7YjaprB8znWS5OC5qbBZBMMLA_s/edit) | (shared sub-module) | Not yet modeled |
+| 7 | Determining Critical Amino Acids | (shared sub-module) | Not yet modeled |
 ```
 
 NEW:
 
 ```markdown
-| 7 | [Determining Critical Amino Acids](https://docs.google.com/document/d/1a64UTev9P35YGStF7YjaprB8znWS5OC5qbBZBMMLA_s/edit) | (shared sub-module) | **Modeled (inputs)** — `CriticalAminoAcidEvidence` captures the critical-residue/domain determination (`CriticalityKind`), the up-to-+2.0 residue bump, and the two SM 7 gating conditions; the scoring is documented, not computed. No parent code (adds to whichever `_PRD_` applies). See [Predictive & Functional Data](../workflows/pfd/index.md) |
+| 7 | Determining Critical Amino Acids | (shared sub-module) | **Modeled (inputs)** — `CriticalAminoAcidEvidence` captures the critical-residue/domain determination (`CriticalityKind`), the up-to-+2.0 residue bump, and the two SM 7 gating conditions; the scoring is documented, not computed. No parent code (adds to whichever `_PRD_` applies). See [Predictive & Functional Data](../workflows/pfd/index.md) |
 ```
 
 - [ ] **Step 5: Update known-gaps.md PFD row** (line 26) — count the submodules as four, and drop Critical Amino Acids from "What remains". OLD (two fragments):

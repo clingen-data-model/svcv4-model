@@ -547,13 +547,13 @@ Amino Acids (SM 7) are still to come.
 - [ ] **Step 4: Update spec-alignment.md SM 14 row** — OLD:
 
 ```markdown
-| 14 | [Exon Dup/Insertion Variants](https://docs.google.com/document/d/1yMgN3Y54V3fnaV_4zjVas1aoOtwfNNyL7hziZA3EdvQ/edit) | `NUL_*`, `CDS_*` (assumed) | Not yet modeled |
+| 14 | Exon Dup/Insertion Variants | `NUL_*`, `CDS_*` (assumed) | Not yet modeled |
 ```
 
 NEW:
 
 ```markdown
-| 14 | [Exon Dup/Insertion Variants](https://docs.google.com/document/d/1yMgN3Y54V3fnaV_4zjVas1aoOtwfNNyL7hziZA3EdvQ/edit) | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `ExonDuplicationAssessment` captures the tandem-vs-gain axis across six scored branches (tandem NMD → `NUL_`; tandem no-NMD → `CDS_`; tandem terminal-exon → `CDS_`; gain NMD → `NUL_`; gain no-NMD → `CDS_`; gain terminal-exon → `CDS_`) plus a whole-gene NA outcome, reusing SM 18/19/20; functional data are NA on the gain paths; the criticality axis (SM 7) is deferred. See [Exon Duplication](../workflows/pfd/exon-duplication.md) |
+| 14 | Exon Dup/Insertion Variants | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `ExonDuplicationAssessment` captures the tandem-vs-gain axis across six scored branches (tandem NMD → `NUL_`; tandem no-NMD → `CDS_`; tandem terminal-exon → `CDS_`; gain NMD → `NUL_`; gain no-NMD → `CDS_`; gain terminal-exon → `CDS_`) plus a whole-gene NA outcome, reusing SM 18/19/20; functional data are NA on the gain paths; the criticality axis (SM 7) is deferred. See [Exon Duplication](../workflows/pfd/exon-duplication.md) |
 ```
 
 - [ ] **Step 5: Update known-gaps.md PFD row** — append the Exon Duplication clause after the Exon Deletion clause. OLD (fragment):

@@ -222,7 +222,7 @@ are **unaffected** (PFD is not a Case workflow). CI drift gate:
   mark the SM 18 mechanism/exon-relevance submodule as **modeled** (inputs):
   describe `MechanismExonRelevanceEvidence`, the §3.1 multiplier table (documented,
   not computed), the GDV gate (§3.2), and link
-  [SM 18](https://docs.google.com/document/d/1BLnsgxLY0TibwylFWz0SeGGeCusWwSokrgU4qsmBiaw/edit).
+  SM 18.
   Keep the rest of the PFD pipeline framed as still to come. **Also soften the
   top-of-page "Not yet modeled here" admonition** (which currently states PFD is
   flatly "not yet covered by this data model") so it no longer contradicts the

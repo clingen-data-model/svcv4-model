@@ -512,13 +512,13 @@ still to come.
 In `docs/reference/spec-alignment.md`, replace the SM 13 row:
 
 ```markdown
-| 13 | [Exon Deletion Variants](https://docs.google.com/document/d/1354VHASLCzQ-73Ha1-TdVL5t7RsVzq-Hgl1tqmuLQlk/edit) | `NUL_*`, `CDS_*` | Not yet modeled |
+| 13 | Exon Deletion Variants | `NUL_*`, `CDS_*` | Not yet modeled |
 ```
 
 with:
 
 ```markdown
-| 13 | [Exon Deletion Variants](https://docs.google.com/document/d/1354VHASLCzQ-73Ha1-TdVL5t7RsVzq-Hgl1tqmuLQlk/edit) | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `ExonDeletionAssessment` captures the six branches (whole-gene / subgenic ± NMD / start-codon ± alternative start), resolving to `NUL_`/`CDS_`, reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [Exon Deletion](../workflows/pfd/exon-deletion.md) |
+| 13 | Exon Deletion Variants | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `ExonDeletionAssessment` captures the six branches (whole-gene / subgenic ± NMD / start-codon ± alternative start), resolving to `NUL_`/`CDS_`, reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [Exon Deletion](../workflows/pfd/exon-deletion.md) |
 ```
 
 - [ ] **Step 5: Update the "Full PFD modeling" row in `known-gaps.md`**

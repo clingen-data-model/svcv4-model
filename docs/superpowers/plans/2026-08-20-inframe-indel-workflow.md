@@ -519,13 +519,13 @@ come.
 In `docs/reference/spec-alignment.md`, replace the SM 10 row:
 
 ```markdown
-| 10 | [In-Frame InDel Variants](https://docs.google.com/document/d/1278qhDIDX94nlTUzwl7oIgZDLPc8YgEoFSVHXTHgRKk/edit) | `CDS_*` (assumed) | Not yet modeled |
+| 10 | In-Frame InDel Variants | `CDS_*` (assumed) | Not yet modeled |
 ```
 
 with:
 
 ```markdown
-| 10 | [In-Frame InDel Variants](https://docs.google.com/document/d/1278qhDIDX94nlTUzwl7oIgZDLPc8YgEoFSVHXTHgRKk/edit) | `CDS_*` | **Modeled (inputs)** — `InframeIndelAssessment` captures the two branches (simple sequence repeat; non-repeat InDel), both → `CDS_`, reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [In-Frame InDel](../workflows/pfd/inframe-indel.md) |
+| 10 | In-Frame InDel Variants | `CDS_*` | **Modeled (inputs)** — `InframeIndelAssessment` captures the two branches (simple sequence repeat; non-repeat InDel), both → `CDS_`, reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [In-Frame InDel](../workflows/pfd/inframe-indel.md) |
 ```
 
 - [ ] **Step 5: Update the "Full PFD modeling" row in `known-gaps.md`**

@@ -455,13 +455,13 @@ still to come.
 In `docs/reference/spec-alignment.md`, replace the SM 12 row:
 
 ```markdown
-| 12 | [Intronic & Synonymous Variants](https://docs.google.com/document/d/1mqZnp72N3IC3adenRrVVufOuqkgPAgkD_D5vNmb32gc/edit) | `SPL_*`/`NCG_*` (assumed) | Not yet modeled |
+| 12 | Intronic & Synonymous Variants | `SPL_*`/`NCG_*` (assumed) | Not yet modeled |
 ```
 
 with:
 
 ```markdown
-| 12 | [Intronic & Synonymous Variants](https://docs.google.com/document/d/1mqZnp72N3IC3adenRrVVufOuqkgPAgkD_D5vNmb32gc/edit) | `SPL_*` | **Modeled (inputs)** — `IntronicSynonymousAssessment` captures the five splice paths → `SPL_`, reusing the shared `Splice*` vocabulary + SM 18/19/20; the criticality axis (SM 7) is deferred. See [Intronic & Synonymous](../workflows/pfd/intronic-synonymous.md) |
+| 12 | Intronic & Synonymous Variants | `SPL_*` | **Modeled (inputs)** — `IntronicSynonymousAssessment` captures the five splice paths → `SPL_`, reusing the shared `Splice*` vocabulary + SM 18/19/20; the criticality axis (SM 7) is deferred. See [Intronic & Synonymous](../workflows/pfd/intronic-synonymous.md) |
 ```
 
 - [ ] **Step 5: Update the "Full PFD modeling" row in `known-gaps.md`**

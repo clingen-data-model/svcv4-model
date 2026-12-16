@@ -200,11 +200,11 @@ build --strict` validates internal links only — external Google Doc URLs are a
 
 - [ ] **Step 1:** Remove the `!!! note "Not yet modeled here"` admonition from the Gene-Disease Validity section (it is now modeled as a captured field).
 
-- [ ] **Step 2:** Keep the six-tier classification list (Definitive/Strong/Moderate/Limited/Disputed/Refuted) as the validity levels and the existing downstream tier-reachability explanation. Add a short paragraph for the **SM 18 upstream gate**: the molecular-mechanism multiplier is usable only at Moderate+ validity; Limited-or-below is treated as an 'Uncertain' mechanism and zeroed. Link "Supplementary Material 18" to `https://docs.google.com/document/d/1BLnsgxLY0TibwylFWz0SeGGeCusWwSokrgU4qsmBiaw/edit`. State that gating is documented, not enforced this phase.
+- [ ] **Step 2:** Keep the six-tier classification list (Definitive/Strong/Moderate/Limited/Disputed/Refuted) as the validity levels and the existing downstream tier-reachability explanation. Add a short paragraph for the **SM 18 upstream gate**: the molecular-mechanism multiplier is usable only at Moderate+ validity; Limited-or-below is treated as an 'Uncertain' mechanism and zeroed. Link "Supplementary Material 18" to the SM document. State that gating is documented, not enforced this phase.
 
 - [ ] **Step 3:** Add the `NOT_CLASSIFIED`-vs-`None` distinction (looked-and-none-exists vs not-captured), and update **Current representation** to: `WorkflowParameters.gene_disease_validity` → `GeneDiseaseValidity` (six tiers + `NOT_CLASSIFIED`).
 
-- [ ] **Step 4:** In the same file, add the SM 3 link-out on the existing DAFT mention (line ~226, "Supplementary Material 3" → `https://docs.google.com/document/d/1XON2eq4HSM-guWlqitEnb8PghY0quNbA7_1WmmxvLj8/edit`) and, in the MDE entry, link "Supplementary Material 21" → `https://docs.google.com/document/d/1_qkcglOow-l6hLKNH2QipxAJDOn3XZEmoC8Koq9EB6o/edit`.
+- [ ] **Step 4:** In the same file, add the SM 3 link-out on the existing DAFT mention (line ~226, "Supplementary Material 3" → the SM document) and, in the MDE entry, link "Supplementary Material 21" → the SM document.
 
 - [ ] **Step 5: Verify.** `grep -n "Not yet modeled" docs/reference/concepts.md` must NOT match inside the Gene-Disease Validity section (Cohort Allele Frequency and DAFT sections keep theirs).
 
