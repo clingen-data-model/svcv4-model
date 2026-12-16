@@ -11,4 +11,4 @@ The record is a plain VA-Spec `DataItem` with `name` `exonExpressionRecord`. Its
 
 **Where it comes from.** gnomAD's pext measure, read from the gnomAD browser; `specifiedBy` names pext and `reportedIn` the source.
 
-**What points to it.** The `transcriptRelevance` data item on the exon-relevance lines (`MIS_PRD_EXON_REL`, `NUL_PRD_EXON_REL`, `SPL_PRD_EXON_REL`) lists this record in `sourceRecords`. The record keeps the measurements; the relevance tier the curator reads from them sits on the data item.
+**What points to it.** The `transcriptRelevance` data item on the exon-relevance lines (`PRD_EXON_REL`, `PRD_MECH_EXON_REL`, `PRD_MECH_EXON_REL`) lists this record in `sourceRecords`. The record keeps the measurements; the relevance tier the curator reads from them sits on the data item.

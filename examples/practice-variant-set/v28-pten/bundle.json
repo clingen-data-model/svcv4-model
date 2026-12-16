@@ -1100,14 +1100,15 @@
                               "type": "EvidenceLine",
                               "specifiedBy": {
                                 "type": "Method",
-                                "id": "svcv4:SPL_PRD_EXON_REL:4.0",
-                                "name": "SPL_PRD_EXON_REL",
-                                "description": "Molecular Mechanism and Exon Relevance, splice",
+                                "id": "svcv4:PRD_MECH_EXON_REL:4.0",
+                                "name": "PRD_MECH_EXON_REL",
+                                "description": "Molecular mechanism and exon relevance",
                                 "methodType": "category_multiplier"
                               },
                               "evidenceOutcome": {
                                 "type": "MappableConcept",
                                 "name": "not applicable",
+                                "description": "The initial points are not positive, and this step scales positive points only.",
                                 "primaryCoding": {
                                   "system": "SVCv4",
                                   "code": "NA"

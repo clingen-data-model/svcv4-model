@@ -2,4 +2,4 @@ A `REG_PRD_INIT` line holds the initial predictive points for a regulatory VBC. 
 
 The region must be defined before a row is chosen: the transcription start site, the promoter and the UTRs are taken from the MANE Select transcript, or from an experimentally defined region in a relevant cell type, and the finding should say which. A predictor can only add a little, and a benign or absent prediction gives no points.
 
-No data item is defined for this code yet; the region, the change and any predictor result would be recorded on one. These are initial points: `REG_PRD_EXON_REL` scales them, and `REG_PRD` carries the result. The code is provisional, and no practice variant reaches it.
+No data item is defined for this code yet; the region, the change and any predictor result would be recorded on one. These are initial points: `PRD_MECH_EXON_REL` scales them, and `REG_PRD` carries the result. The code is provisional, and no practice variant reaches it.

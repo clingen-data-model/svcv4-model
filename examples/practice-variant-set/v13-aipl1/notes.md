@@ -37,7 +37,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | -2.0 points |  |
@@ -73,7 +73,7 @@ variantConsequence routes the synonymous change to SPL, the only candidate famil
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.039) and Pangolin predict no splice effect, so SM 12's lilac path applies: SPL_PRD_INIT −1.0. The path does not weigh exon relevance, so SPL_PRD_EXON_REL is NA. SPL_SPA and SPL_FXN are ND. SPL_INF −2.0 for c.111C\>T p.Phe37=, a synonymous change in the same exon with the same unlikely splice prediction, which the LCA/eoRD VCEP classified Benign. The path caps every held value and SPL at 0.0. −3.0, the PFD score.
+SpliceAI (largest delta 0.039) and Pangolin predict no splice effect, so SM 12's lilac path applies: SPL_PRD_INIT −1.0. The path does not weigh exon relevance, so PRD_MECH_EXON_REL is NA. SPL_SPA and SPL_FXN are ND. SPL_INF −2.0 for c.111C\>T p.Phe37=, a synonymous change in the same exon with the same unlikely splice prediction, which the LCA/eoRD VCEP classified Benign. The path caps every held value and SPL at 0.0. −3.0, the PFD score.
 
 ## The variants section {#s-the-variants-section}
 
@@ -227,7 +227,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - DAFT, biallelic.\*\* The calculator's biallelic setting: √(1/6,000) × 0.15 × √0.20 ÷ √1.00 = 0.000866, so 1.5 × DAFT is 0.0013. The FAF is 0.49 times the DAFT. SM 3 Table 2's binned AR value for 1/5,000 at 80% penetrance is 0.0158, far higher. POP_FRQ is 0.0 under any of these.
 - CLN with no sub-lines (affects FOXG1).\*\* The PVS tab gives no clinical data, so CLN is ND with no child lines. FOXG1 lists CLN_AFF and CLN_DNV under CLN (there as NA), and this page lists LOC_PHE and LOC_SEG under LOC (ND). Should an ND family list its sub-lines, or stand alone?
 - LOC_PHE ND.\*\* The PVS tab gives no diagnostic yield. LOC_PHE is a gene-level property and needs no proband, but with no phenotype to judge it against there is nothing to score.
-- Exon relevance.\*\* SM 12 does not weigh mechanism or exon relevance on the lilac path, so SPL_PRD_EXON_REL is NA, as on PAH. The PVS tab says the exon is in clinically relevant transcripts. Two Ensembl models put the VBC in an intron; on one (ENST00000570466) it is c.97-13C\>T, which is why VEP's most severe consequence is a polypyrimidine tract change. That model is not used. ClinGen has no dosage curation for AIPL1.
+- Exon relevance.\*\* SM 12 does not weigh mechanism or exon relevance on the lilac path, so PRD_MECH_EXON_REL is NA, as on PAH. The PVS tab says the exon is in clinically relevant transcripts. Two Ensembl models put the VBC in an intron; on one (ENST00000570466) it is c.97-13C\>T, which is why VEP's most severe consequence is a polypyrimidine tract change. That model is not used. ClinGen has no dosage curation for AIPL1.
 - Predictor chosen in advance.\*\* SM 12 asks for one splice tool used consistently. The page uses SpliceAI (largest delta 0.039, acceptor loss) and records Pangolin (−0.033) beside it, as on FBN1 and PAH. Both say unlikely.
 - The VBC in ClinVar.\*\* Its only SCV is Likely benign from Labcorp (SCV003451933.4, one star); the VCEP has not classified it. It is not used here.
 - New names (affects FOXG1, NF1, ATM, PAH).\*\* SPL_INF_BLB is an SPL_INF case type, like CDS_INF_BLB on FOXG1 and SPL_INF_PLP on ATM. homozygousObservation is a new data item name, with karyotypicSex, ageMatchedPenetranceNearComplete and affectedExpectedInDatabase. informativeVariant gains consequence, exon, sameExonAsVbc, predictedSpliceImpact and spliceScore. It still has no field for the MDE the variant was classified for (affects HNF4A).

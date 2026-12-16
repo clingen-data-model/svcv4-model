@@ -39,7 +39,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | +2.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | +2.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | +2.0 points | proteinConsequencePrediction, criticalRegion, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -247,7 +247,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: SPL_PRD_INIT +2.0 (SM 11 Figure 10, fourth row), SPL_PRD_EXON_REL × 1.0 (SM 18), CLN_AFF_BIAL_OPEN_NON 0.0 for each proband (SM 4 Table 2), POP_FRQ 0.0 (SM 3), POP_HMZ NA (SM 3 Table 7) and LOC ND (SM 5).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: SPL_PRD_INIT +2.0 (SM 11 Figure 10, fourth row), PRD_MECH_EXON_REL × 1.0 (SM 18), CLN_AFF_BIAL_OPEN_NON 0.0 for each proband (SM 4 Table 2), POP_FRQ 0.0 (SM 3), POP_HMZ NA (SM 3 Table 7) and LOC ND (SM 5).
 - Which Figure 10 row (class-changing; affects ATM, ADA).\*\* Figure 10 is read top down: an alternative start (−1.0); more than 50% or an entire critical domain (+6.0); more than 25% or part of a critical domain (+4.0); more than 10% or a region with some mechanistic evidence (+2.0); then three rows for 10% or less, set by an in-frame deletion predictor. Exon 4 is 14 of 913 residues (1.5%), so only the region wording gives points. The PVS tab picks that row on one Pathogenic missense in the exon, p.Arg58Trp (VCV 197402; LGMD VCEP, three stars). SM 11 suggests that several P/LP variants in the region could meet the row. Exon 4 has one three-star missense; p.Arg57Trp and p.Arg58Gln are P or LP from single submitters, with VUS from others. If one is not enough, the 10%-or-less rows apply. No in-frame predictor was run, so 0.0 (total 0.0, VUS-Low); a damaging call gives +1.0 (total +1.0, VUS-Low).
 - Figure 10 against the text (affects ATM).\*\* For a deletion of 10% or less with a damaging in-frame prediction, the text gives +0.5 and the figure +1.0. Neither is used here, and ATM's 0.0 for no predictor stands either way. Figure 10's matrix also shows Suspected × Most as 0% (Likely × Most 25%), where the repository's primitives give the product, 0.125. This page is Established × All, so it is not affected.
 - Exon relevance (class-changing).\*\* The PVS tab says exon 4 is in MANE and highly expressed in skeletal muscle, and SM 18 says no reduction is needed where an exon holds expert-classified Pathogenic variants: exon 4 holds two, both from the LGMD VCEP (p.Arg50Ter and p.Arg58Trp). So the tier is All, × 1.0. But gnomAD's pext for exon 4 is 0.59 in skeletal muscle (0.03 averaged over tissues), against 0.94 for exons 3 and 5, and GTEx has ENST00000684663, which lacks exon 4, at 4.63 TPM in muscle beside 7.97 for MANE. Under SM 18's definitions that reads as Most, × 0.5: SPL_PRD +1.0, total +1.0, VUS-Low. Which tier?

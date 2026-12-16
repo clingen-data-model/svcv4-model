@@ -19,7 +19,7 @@ from svcv4_model import (
 from svcv4_model.assessment import DataItemSpec
 
 PATH = re.compile(
-    r"^(\w+\.\w+(\.\w+)?|proposition\.\w+|line:[A-Z][A-Z0-9_]*\.score|evidence:\w+\.\w+(\.\w+)?)$"
+    r"^(\w+\.\w+(\.\w+)?|proposition\.\w+|line:(\*_PRD_INIT|[A-Z][A-Z0-9_]*)\.score|evidence:\w+\.\w+(\.\w+)?)$"
 )
 
 DATA_ITEMS = [
@@ -130,8 +130,12 @@ def _effective(code: str) -> dict[str, str | None]:
     return {di.key: di.path for di in node_data_items(RULESETS[f"svcv4:{code}:4.0"])}
 
 
+def test_shared_prd_steps_read_the_initial_points_beside_them():
+    for code in ("PRD_MECH_EXON_REL", "PRD_EXON_REL", "PRD_MECH"):
+        assert _effective(code)["initial_points"] == "line:*_PRD_INIT.score"
+
+
 def test_override_replaces_the_pattern_default():
-    assert _effective("NUL_PRD_EXON_REL")["initial_points"] == "line:NUL_PRD_INIT.score"
     assert _effective("CLN_DNV_SPEC_CONF")["count"] == "deNovoCaseObservation.case"
 
 
@@ -172,10 +176,10 @@ def derived():
 
 
 def test_derived_copies_keep_the_master_paths(derived) -> None:
-    master = resolve("svcv4:NUL_PRD_EXON_REL:4.0")
-    assert resolve("test-paths-svcv4:NUL_PRD_EXON_REL:1.0").paths == master.paths
+    master = resolve("svcv4:PRD_MECH_EXON_REL:4.0")
+    assert resolve("test-paths-svcv4:PRD_MECH_EXON_REL:1.0").paths == master.paths
     override = ruleset(
-        "NUL_PRD_EXON_REL",
+        "PRD_MECH_EXON_REL",
         "x",
         "exon-relevance-assessment",
         namespace="test-paths-svcv4",
@@ -200,8 +204,8 @@ def test_derived_copies_keep_the_master_data_items(derived) -> None:
 #: Master nodes whose long descriptions predate the one-line descriptions (Q8).
 LONG_DESCRIPTIONS = frozenset(
     {
-        "MIS_PRD_INIT_INSILICO",
-        "MIS_PRD_EXON_REL",
+        "MIS_PRD_INIT",
+        "PRD_EXON_REL",
         "MIS_INF",
         "NUL_INF",
         "CDS_INF",

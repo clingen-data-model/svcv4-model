@@ -40,8 +40,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | +4.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +4.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | +2.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +2.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +2.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | +2.0 points | functionalAssayResult |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | 0.0 points |  |
 | [MIS_INF_OTHER](#l-MIS) | [MIS_INF](#l-MIS) | count_times_points | 0.0 points | informativeVariant |
@@ -50,7 +50,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | not applicable |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -89,7 +89,7 @@ MIS_PRD is initial +2.0 (REVEL 0.819, band 0.773 to 0.879) × exon multiplier 1.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.083) and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA and SPL_INF are ND. SPL_FXN is NA: the assay expresses dysferlin from a construct and cannot show splicing. −1.0, not kept.
+SpliceAI (largest delta 0.083) and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA and SPL_INF are ND. SPL_FXN is NA: the assay expresses dysferlin from a construct and cannot show splicing. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -220,7 +220,7 @@ The diagnostic yield behind LOC_PHE. The PVS tab gives the band and the phenotyp
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service. It shows the MANE Select transcript, which the PVS tab uses, and the MANE Plus Clinical transcript, whose numbering (p.Asp1837Asn) the literature uses.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap.
+The REVEL score behind MIS_PRD_INIT. The version is a gap.
 
 The transcript facts behind transcriptRelevance: DYSF's 20 protein-coding transcripts in Ensembl 116. The 18 that span the VBC all hold it, in the exon matching MANE exon 50 (numbered 20 to 50 by model); the other 2 are partial models that end before it.
 
@@ -263,7 +263,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: MIS_FXN +2.0 (SM 20 Table 1), the three biallelic CLN_AFF cells (SM 4 Table 2), LOC_SEG_AR_AFF_BIAL +2.0 per sibling (SM 5), MIS_INF_OTHER 0.0 (SM 6 Figure 4), MIS_PRD_INIT_INSILICO +2.0 (SM 6 Figure 2), the biallelic DAFT (SM 3) and SPL_PRD_INIT −1.0 (SM 6 violet path).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: MIS_FXN +2.0 (SM 20 Table 1), the three biallelic CLN_AFF cells (SM 4 Table 2), LOC_SEG_AR_AFF_BIAL +2.0 per sibling (SM 5), MIS_INF_OTHER 0.0 (SM 6 Figure 4), MIS_PRD_INIT +2.0 (SM 6 Figure 2), the biallelic DAFT (SM 3) and SPL_PRD_INIT −1.0 (SM 6 violet path).
 - The class rests on two calls.\*\* At +10.25 the page is 0.25 above the Pathogenic line. Scoring proband 2 as unknown phase (0.0) gives +9.5, LP. Setting MIS_FXN aside gives +8.25, LP. Scoring all three probands as thoroughly tested gives +13.5, Pathogenic.
 - MIS_FXN +2.0 (new).\*\* SM 20 Table 1 gives +2.0 at 3 pathogenic and 9 benign controls, as the PVS tab says. The assay passes SM 6 Figure 3's two checks: loss of membrane localization is loss of function, the MDE's established mechanism, and a protein assay can measure an amino acid change. Table 1 assumes no false positives or negatives. The PVS tab calls the controls validated but does not say none was miscalled, so functionalAssayResult leaves falseCalls out. Is "validated" enough to use Table 1? If not, MIS_FXN would need an OddsPath from the paper (total +8.25, LP if 0.0).
 - functionalAssayResult fields.\*\* The item uses assayType, result, controls, calibratedStrength, calibrationSource, fidelityToMechanism and contributing, and adds measuresVbcConsequence (proposed in the register for SM 20's third step). calibrationSource is a placeholder: the PVS tab cites the LGMD VCEP's review but not where it is published. Should the source be the VCEP specification, or SM 20 Table 1 itself?

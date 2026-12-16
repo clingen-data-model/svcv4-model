@@ -59,7 +59,7 @@ lines. For example:
   [`NUL_PRD_INIT`](../../explore/codes/NUL_PRD_INIT.md);
 - [`transcriptRelevance`](../../explore/blocks/data-items/transcriptRelevance.md),
   whether the affected exon is relevant to the disease, read by codes such as
-  [`NUL_PRD_EXON_REL`](../../explore/codes/NUL_PRD_EXON_REL.md).
+  [`PRD_MECH_EXON_REL`](../../explore/codes/PRD_MECH_EXON_REL.md).
 
 ## See also
 

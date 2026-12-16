@@ -17,7 +17,7 @@ The curator records the scores and, where a splice effect is predicted,
 judges what the altered transcript would do: skip an exon, keep part of an
 intron, shift the reading frame. That consequence is recorded in
 `proteinConsequencePrediction`, and the splice family's exon-relevance code
-(`SPL_PRD_EXON_REL`) adjusts the result by `transcriptRelevance`. When an RNA
+(`PRD_MECH_EXON_REL`) adjusts the result by `transcriptRelevance`. When an RNA
 assay is available, its result is recorded in `spliceAssayResult` and read
 by `SPL_SPA`.
 

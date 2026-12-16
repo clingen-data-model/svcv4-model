@@ -39,7 +39,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [CDS_PRD_FXN](#l-CDS) | [CDS](#l-CDS) | sum_with_cap | +6.0 points |  |
 | [CDS_PRD](#l-CDS) | [CDS_PRD_FXN](#l-CDS) | product | +6.0 points |  |
 | [CDS_PRD_INIT](#l-CDS) | [CDS_PRD](#l-CDS) | value_by_path | +6.0 points | proteinConsequencePrediction, criticalRegion |
-| [CDS_PRD_EXON_REL](#l-CDS) | [CDS_PRD](#l-CDS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-CDS) | [CDS_PRD](#l-CDS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [CDS_FXN](#l-CDS) | [CDS_PRD_FXN](#l-CDS) | classify_and_combine | no data |  |
 | [CDS_INF](#l-CDS) | [CDS](#l-CDS) | sum_with_cap | no data | informativeVariant ×2 |
 

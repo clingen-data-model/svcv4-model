@@ -3,6 +3,6 @@ A `REG_PRD` line is the predictive evidence for a regulatory VBC: the initial po
 It holds two child lines:
 
 - `REG_PRD_INIT`: the initial points, from the first row that applies;
-- `REG_PRD_EXON_REL`: the fraction of those points carried forward.
+- `PRD_MECH_EXON_REL`: the fraction of those points carried forward.
 
 No row gives negative points, since no predictor is yet calibrated for these variants, so the line counts only toward pathogenicity or is zero. Compare the `REG_PRD` score with the score on `REG_PRD_INIT` to see what the matrix changed. This line feeds `REG_PRD_FXN`, where it is combined with the functional evidence. The code is provisional, and no practice variant reaches it.

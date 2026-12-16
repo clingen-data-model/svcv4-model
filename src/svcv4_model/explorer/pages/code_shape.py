@@ -36,6 +36,8 @@ def _split_path(path: str) -> tuple[str, list[str]]:
 
 
 def _structure_md(ctx: Context, linker: Linker, head: str) -> str:
+    if head.startswith("line:*"):  # a shared step reads the line beside it
+        return f"score on the `{head.removeprefix('line:*')}` line beside it"
     if head.startswith("line:"):
         return "score on the " + code_link(ctx, linker, head.removeprefix("line:")) + " line"
     if head.startswith("evidence:"):

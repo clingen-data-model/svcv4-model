@@ -301,7 +301,11 @@ def _header(ctx: Context, linker: Linker, info: CodeInfo, has_lines: bool) -> li
 
 def _where(ctx: Context, linker: Linker, info: CodeInfo, children: list[str]) -> list[str]:
     out = ["## Where it sits", ""]
-    if info.parent:
+    used_under = ctx.nodes.used_under(info.code)
+    if used_under:  # a shared step: registered once, used under several lines
+        out.append(f"- **Registered under:** {code_link(ctx, linker, info.parent)}")
+        out.append("- **Used under:** " + ", ".join(code_link(ctx, linker, u) for u in used_under))
+    elif info.parent:
         out.append(f"- **Parent:** {code_link(ctx, linker, info.parent)}")
         sibs = ctx.nodes.children(info.parent) + minted_children(ctx, info.parent)
         sibs = [s for s in sibs if s != info.code]
@@ -358,7 +362,9 @@ def render_code_page(code: str, ctx: Context) -> str:
     """The Markdown for `docs/explore/codes/<code>.md` (spec §3.2)."""
     linker = Linker(ctx.nodes, REL)
     info, rows = _page_parts(ctx, code)
-    children = (ctx.nodes.children(code) if info.in_registry else []) + minted_children(ctx, code)
+    children = (
+        (ctx.nodes.children(code) + ctx.nodes.steps_used_under(code)) if info.in_registry else []
+    ) + minted_children(ctx, code)
     has_lines = any(line_refs(ctx, c) for c in [code, *rows])
     what = ctx.sidecars.get(code) or code_description(ctx, code)
     out = _header(ctx, linker, info, has_lines)

@@ -39,7 +39,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [CDS_PRD_FXN](#l-CDS) | [CDS](#l-CDS) | sum_with_cap | 0.0 points |  |
 | [CDS_PRD](#l-CDS) | [CDS_PRD_FXN](#l-CDS) | product | 0.0 points |  |
 | [CDS_PRD_INIT](#l-CDS) | [CDS_PRD](#l-CDS) | value_by_path | 0.0 points | proteinConsequencePrediction |
-| [CDS_PRD_EXON_REL](#l-CDS) | [CDS_PRD](#l-CDS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-CDS) | [CDS_PRD](#l-CDS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [CDS_FXN](#l-CDS) | [CDS_PRD_FXN](#l-CDS) | classify_and_combine | no data |  |
 | [CDS_INF](#l-CDS) | [CDS](#l-CDS) | sum_with_cap | no data |  |
 
@@ -246,7 +246,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: the orange-path routing and CDS_PRD_INIT 0.0 (SM 15, Figure 5), CDS_PRD_EXON_REL × 1.0 (SM 18), CDS_INF ND (SM 15), CLN_AFF NA and CLN_UAF_DOM_LOW 0.0 (SM 4 Tables 1 and 5), CLN_ALT NA (SM 4) and POP_FRQ 0.0 (SM 3).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: the orange-path routing and CDS_PRD_INIT 0.0 (SM 15, Figure 5), PRD_MECH_EXON_REL × 1.0 (SM 18), CDS_INF ND (SM 15), CLN_AFF NA and CLN_UAF_DOM_LOW 0.0 (SM 4 Tables 1 and 5), CLN_ALT NA (SM 4) and POP_FRQ 0.0 (SM 3).
 - Yellow or orange path (the main call).\*\* SM 15 takes the yellow path, +6.0, when P/LP variants that introduce a PTC lie between the VBC and the alternative start, and asks that they be robustly classified: by SVCv4, or three or four stars in ClinVar, as SM 19 does. The two the PVS tab means are c.8dup (p.Ser3fs) and c.11del (p.Pro4fs), both ahead of Met11 and so ahead of all three starts. Each has one DICER1 classification: Labcorp, Pathogenic, one star, resting on the predicted loss of function and absence from gnomAD, with no word on alternative starts. SM 19 also warns against prediction-only evidence. So this page takes the orange path. The PVS tab raises the same doubt but does not say which path to take. If they are accepted: NUL_PRD_INIT +6.0 × 1.0, NUL_FXN and NUL_INF ND, NUL +6.0, total +6.0, Likely pathogenic. The class changes.
 - Which alternative start sets the loss.\*\* SM 15 scores the share of the protein lost if the alternative start is used, but does not say which start to use when there are several. This page uses the furthest, Met24 (23 amino acids, 1.2%), as the PVS tab does. Met11 (10 amino acids, 0.5%) or Met17 (16, 0.8%) also fall under 10%, so CDS_PRD_INIT is 0.0 whichever is used. The first annotated domain starts at residue 51, so SM 7's critical-region rows do not apply either.
 - More P frameshifts than the PVS tab lists.\*\* The PVS tab says there are no other P/LP variants between Met1 and Met24. ClinVar-GKM 1.2 has two: c.56dup (p.Ala20fs; Ambry, P, evaluated 2026-10-31) and c.66_72del (p.Pro23fs, which removes the Met24 codon; Ambry P, Labcorp P, Baylor LP). Both are single-submitter, prediction-only classifications, and they would bear on Met24 only, not on Met11 or Met17. Nothing changes; the PVS tab may predate c.56dup.

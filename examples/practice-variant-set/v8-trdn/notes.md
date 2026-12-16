@@ -39,7 +39,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [NUL_PRD_FXN](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | 0.0 points |  |
 | [NUL_PRD](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | product | 0.0 points |  |
 | [NUL_PRD_INIT](#l-NUL) | [NUL_PRD](#l-NUL) | value_by_path | +6.0 points | proteinConsequencePrediction |
-| [NUL_PRD_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 0.0 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 0.0 | transcriptRelevance |
 | [NUL_FXN](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | classify_and_combine | no data |  |
 | [NUL_INF](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | no data |  |
 
@@ -161,7 +161,7 @@ The gene, the MDE, the mode of inheritance, the MANE Select transcript, and NM_0
 <tr>
 <td><a href="#r-NM_001256021.1">NM_001256021.1</a></td>
 <td><a href="#r-svcv4.record-TRDN.transcripts">svcv4.record:TRDN.transcripts/value/transcripts/51/refseq</a><br />
-<a href="#l-NUL">NUL_PRD_EXON_REL › transcriptRelevance/value/diseaseRelevantTranscripts/0/transcript</a></td>
+<a href="#l-NUL">PRD_MECH_EXON_REL › transcriptRelevance/value/diseaseRelevantTranscripts/0/transcript</a></td>
 </tr>
 </tbody>
 </table>
@@ -220,7 +220,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: NUL_PRD_EXON_REL × 0.0 (SM 18), CLN_UAF_NON 0.0 (SM 4), NUL_INF ND (SM 8 and SM 19), the biallelic DAFT (SM 3) and POP_HMZ NA (SM 3 Table 7). NUL_PRD_INIT +6.0 follows SM 8's yellow path directly.
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: PRD_MECH_EXON_REL × 0.0 (SM 18), CLN_UAF_NON 0.0 (SM 4), NUL_INF ND (SM 8 and SM 19), the biallelic DAFT (SM 3) and POP_HMZ NA (SM 3 Table 7). NUL_PRD_INIT +6.0 follows SM 8's yellow path directly.
 - Exon relevance: Few, and named as not needed (new).\*\* SM 18 takes TRDN as its own example: the 8-exon transcript is the one expressed most in heart, nearly all ClinVar P variants are in exons 1 to 8, and so variants in MANE exons 9 to 41 go in the Few category; separately it says an exon known not to matter for disease should have its score multiplied by zero, and gives TRDN exons 9 to 41 as the case. Both routes give × 0.0. The data agree: Ensembl 116's ENST00000546248.7 (NM_001256021, 8 exons) lacks the exon; gnomAD pext for exon 23 is 0.021 in heart left ventricle against 0.89 to 0.95 for the shared exons; GTEx has the cardiac transcript at 87.6 TPM in left ventricle against 2.3 for MANE. The data item carries both exonRelevanceTier Few and exonKnownIrrelevant true. Other readings: Most (× 0.5) gives NUL +3.0 and a total of +3.0 (VUS-Mid); All gives +6.0 (Likely pathogenic). The PVS tab gives no tier, so the SM 18 text decides here.
 - Disease-relevant transcripts as a field (affects HNF4A, PAH, ACTC1).\*\* On the earlier pages transcriptRelevance lists the models judged not relevant (notRelevant). Here the point is the reverse: 34 of 63 protein-coding models hold the exon, MANE Select among them, and the one that matters does not. This page adds diseaseRelevantTranscripts, naming the cardiac transcript, and leaves notRelevant out rather than list 34 models. Use one field for both, or keep both?
 - NM_001256021 version.\*\* The PVS tab names NM_001256021.1; NCBI's current version is NM_001256021.2, and Ensembl's cross-reference carries no version. The concept uses the PVS tab's .1. The exon content that matters (MANE exons 1 to 7 and an extended exon 8) is the same in Ensembl 116.

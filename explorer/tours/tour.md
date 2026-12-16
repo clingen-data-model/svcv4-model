@@ -81,7 +81,7 @@ items. This bundle has both kinds:
 | [`LOC_PHE`](codes/LOC_PHE.md) | | +1.0 |
 | [`LOC_SEG`](codes/LOC_SEG.md) | [`LOC_SEG_AD_AFF_HET`](codes/LOC_SEG.md#LOC_SEG_AD_AFF_HET) | +3.0 |
 | [`NUL_PRD_INIT`](codes/NUL_PRD_INIT.md) | | +6.0 |
-| [`NUL_PRD_EXON_REL`](codes/NUL_PRD_EXON_REL.md) | | multiplier 1.0 |
+| [`PRD_MECH_EXON_REL`](codes/PRD_MECH_EXON_REL.md) | | multiplier 1.0 |
 | [`NUL_INF`](codes/NUL_INF.md) | [`NUL_INF_PLP`](codes/NUL_INF.md#NUL_INF_PLP) | +4.0 |
 
 The `CLN_AFF` cell counts the proband once: a monoallelic case with a

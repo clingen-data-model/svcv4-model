@@ -35,11 +35,12 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from svcv4_model.config import (
     CDS_INF_V4,
-    EXON_REL_LOF_V4,
     MIS_INF_V4,
-    MIS_PRD_EXON_REL_V4,
-    MIS_PRD_INIT_INSILICO_V4,
+    MIS_PRD_INIT_V4,
     NUL_INF_V4,
+    PRD_EXON_REL_V4,
+    PRD_MECH_EXON_REL_V4,
+    PRD_MECH_V4,
     SPL_INF_V4,
 )
 
@@ -169,7 +170,7 @@ class Ruleset(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str = Field(description="`<namespace>:<CODE>:<version>` — value of `specifiedBy.id`.")
-    code: str = Field(description="The SVCv4 code this node produces, e.g. `MIS_PRD_EXON_REL`.")
+    code: str = Field(description="The SVCv4 code this node produces, e.g. `PRD_EXON_REL`.")
     label: str = Field(description="Human method name for this exact pathway node.")
     method_type: str = Field(description="The AssessmentType (pattern) this instantiates.")
     namespace: str = Field(
@@ -178,6 +179,11 @@ class Ruleset(BaseModel):
     )
     version: str = Field(default=MASTER_VERSION, description="The specification release.")
     parent: str | None = Field(default=None, description="Parent ruleset id (hierarchy).")
+    used_under: list[str] = Field(
+        default_factory=list,
+        description="For a shared step, the ruleset ids of the lines it sits under in a "
+        "bundle (e.g. each family's `_PRD`). Its `parent` is where it is registered.",
+    )
     params: dict[str, Any] = Field(default_factory=dict)
     provisional: bool = Field(
         default=False,
@@ -326,6 +332,7 @@ def ruleset(
     description: str | None = None,
     paths: dict[str, str] | None = None,
     data_items: list[DataItemSpec] | tuple[DataItemSpec, ...] | None = None,
+    used_under: list[str] | tuple[str, ...] | None = None,
 ) -> Ruleset:
     """Register one ruleset node in a registered specification release.
 
@@ -341,6 +348,9 @@ def ruleset(
     the data item's ``key`` (see :func:`data_item_path`). ``data_items`` adds data items
     the pattern does not list (see :func:`node_data_items`). A derived override keeps the
     master's ``paths`` and ``data_items`` unless it gives its own.
+
+    ``used_under`` names the codes a shared step sits under in a bundle (each must be
+    registered first); the step itself is registered once, under ``parent``.
     """
     if version is None:
         if namespace != MASTER_NAMESPACE:
@@ -383,6 +393,12 @@ def ruleset(
             resolve(parent_id)
         except KeyError:
             raise ValueError(f"parent {parent_id} not registered before {rid}") from None
+    used_ids = [make_ruleset_id(namespace, c, version) for c in used_under or ()]
+    for uid in used_ids:
+        try:
+            resolve(uid)
+        except KeyError:
+            raise ValueError(f"used_under {uid} not registered before {rid}") from None
     r = Ruleset(
         id=rid,
         code=code,
@@ -391,6 +407,7 @@ def ruleset(
         namespace=namespace,
         version=version,
         parent=parent_id,
+        used_under=used_ids,
         params=params or {},
         provisional=provisional,
         description=description,
@@ -443,8 +460,17 @@ def resolve(rid: str) -> Ruleset:
         if master.parent
         else None
     )
+    used_under = [
+        make_ruleset_id(namespace, parse_ruleset_id(u)[1], version) for u in master.used_under
+    ]
     return master.model_copy(
-        update={"id": rid, "namespace": namespace, "version": version, "parent": parent}
+        update={
+            "id": rid,
+            "namespace": namespace,
+            "version": version,
+            "parent": parent,
+            "used_under": used_under,
+        }
     )
 
 
@@ -831,7 +857,7 @@ _pat(
 )
 _pat(
     "exon-relevance-assessment",
-    "Exon / transcript relevance adjuster (_EXON_REL)",
+    "Mechanism and exon relevance adjuster (PRD_MECH_EXON_REL, PRD_EXON_REL, PRD_MECH)",
     "adjuster",
     "multiplier",
     0.0,
@@ -844,7 +870,7 @@ _pat(
             "initial_points",
             "input",
             "the points being scaled",
-            path="line:MIS_PRD_INIT_INSILICO.score",
+            path="line:*_PRD_INIT.score",
         ),
         _di(
             "exon_relevance", "input", "All/Most/Few", path="transcriptRelevance.exonRelevanceTier"
@@ -1603,39 +1629,22 @@ ruleset(
     description="Single-AA-change prediction, scaled by exon relevance",
 )
 # MIS init spectrum: in-silico predictor only (tool selected in params, not the code).
-# Missense predictors already capture mechanism, so no _MECH_IMP here and EXON_REL is
-# configured WITHOUT the gene-disease mechanism data.
+# Missense predictors already capture mechanism, so its second step is PRD_EXON_REL,
+# which reads no gene-disease mechanism data.
 ruleset(
-    "MIS_PRD_INIT_INSILICO",
+    "MIS_PRD_INIT",
     "Initial Evidence Points from In Silico Prediction (missense)",
     "insilico-predictor-assessment",
     parent="MIS_PRD",
-    params=MIS_PRD_INIT_INSILICO_V4.model_dump(exclude_none=True),
+    params=MIS_PRD_INIT_V4.model_dump(exclude_none=True),
     provisional=True,
     description=(
         "Missense in-silico predictor — initial predictive points (SM 6, Fig 2). For a "
         "missense VBC the analyst selects one ClinGen-approved calibrated predictor in "
         "advance; its raw score maps through that tool's calibration table (per_tool_bands) "
         "to an initial point value (−4 benign … +4 pathogenic). These points feed MIS_PRD "
-        "and are then scaled by MIS_PRD_EXON_REL. Missense only. A specialisation may "
+        "and are then scaled by PRD_EXON_REL. Missense only. A specialisation may "
         "recalibrate a tool's bands, narrow selectable_tools, or pin selected_tool."
-    ),
-)
-ruleset(
-    "MIS_PRD_EXON_REL",
-    "Molecular Mechanism and Exon Relevance, missense",
-    "exon-relevance-assessment",
-    parent="MIS_PRD",
-    params=MIS_PRD_EXON_REL_V4.model_dump(),
-    paths={"initial_points": "line:MIS_PRD_INIT_INSILICO.score"},
-    provisional=True,
-    description=(
-        "Exon relevance (missense) — a multiplier (SM 6, Fig 2 matrix) scaling the initial "
-        "predictive points by how many clinically-relevant transcripts contain the exon(s) "
-        "harbouring the VBC (All, Most or Few). Each tier's multiplier is in tier_multipliers. "
-        "MIS_PRD = MIS_PRD_INIT × this multiplier. Missense configures NO mechanism type "
-        "(predictors already capture mechanism); only_positive scales positive points only. "
-        "A specialisation may re-weight the tiers."
     ),
 )
 ruleset(
@@ -1723,16 +1732,6 @@ ruleset(
     description="Initial points for a null VBC, from its path's table (first row that applies)",
 )
 ruleset(
-    "NUL_PRD_EXON_REL",
-    "Molecular Mechanism and Exon Relevance, null",
-    "exon-relevance-assessment",
-    parent="NUL_PRD",
-    params=EXON_REL_LOF_V4.model_dump(),
-    paths={"initial_points": "line:NUL_PRD_INIT.score"},
-    provisional=True,
-    description="Disease-relevant transcripts with the VBC's exon, by mechanism",
-)
-ruleset(
     "NUL_FXN",
     "Functional Assessment, null",
     "functional-assay-assessment",
@@ -1800,16 +1799,6 @@ ruleset(
     description=(
         "Initial points for a coding-sequence VBC, from its path's table (first row that applies)"
     ),
-)
-ruleset(
-    "CDS_PRD_EXON_REL",
-    "Molecular Mechanism and Exon Relevance, coding sequence",
-    "exon-relevance-assessment",
-    parent="CDS_PRD",
-    params=EXON_REL_LOF_V4.model_dump(),
-    paths={"initial_points": "line:CDS_PRD_INIT.score"},
-    provisional=True,
-    description="Disease-relevant transcripts with the VBC's exon, by mechanism",
 )
 ruleset(
     "CDS_FXN",
@@ -1884,16 +1873,6 @@ ruleset(
     parent="SPL_PRD",
     provisional=True,
     description="Initial points from the predicted splice outcome and the region it alters",
-)
-ruleset(
-    "SPL_PRD_EXON_REL",
-    "Molecular Mechanism and Exon Relevance, splice",
-    "exon-relevance-assessment",
-    parent="SPL_PRD",
-    params=EXON_REL_LOF_V4.model_dump(),
-    paths={"initial_points": "line:SPL_PRD_INIT.score"},
-    provisional=True,
-    description="Disease-relevant transcripts with the VBC's exon, by mechanism",
 )
 ruleset(
     "SPL_SPA",
@@ -1972,16 +1951,6 @@ ruleset(
     description="Initial points for the change in gene regulation, from the first row that applies",
 )
 ruleset(
-    "REG_PRD_EXON_REL",
-    "Mechanism and relevance matrix, change in gene regulation",
-    "exon-relevance-assessment",
-    parent="REG_PRD",
-    params=EXON_REL_LOF_V4.model_dump(),
-    paths={"initial_points": "line:REG_PRD_INIT.score"},
-    provisional=True,
-    description="The fraction of the initial points carried forward, positive points only",
-)
-ruleset(
     "REG_FXN",
     "Functional assessment, change in gene regulation",
     "functional-assay-assessment",
@@ -2034,16 +2003,6 @@ ruleset(
     ),
 )
 ruleset(
-    "NCG_PRD_EXON_REL",
-    "Mechanism and relevance matrix, impact to a non-coding RNA gene",
-    "exon-relevance-assessment",
-    parent="NCG_PRD",
-    params=EXON_REL_LOF_V4.model_dump(),
-    paths={"initial_points": "line:NCG_PRD_INIT.score"},
-    provisional=True,
-    description="The fraction of the initial points carried forward, positive points only",
-)
-ruleset(
     "NCG_FXN",
     "Functional assessment, impact to a non-coding RNA gene",
     "functional-assay-assessment",
@@ -2058,6 +2017,46 @@ ruleset(
     parent="NCG",
     provisional=True,
     description="Informative variants for the same effect, counted by classification",
+)
+# The shared second steps of the _PRD lines (SM 18 Figure 1 and its copies in SM 6 and
+# 8-17). Each is registered once, under PFD, and sits under every family _PRD line in
+# used_under. Its input is the score on the _PRD_INIT line beside it. A path with no
+# second step records the step NA, with the reason in evidenceOutcome.description.
+ruleset(
+    "PRD_MECH_EXON_REL",
+    "Molecular mechanism and exon relevance",
+    "exon-relevance-assessment",
+    parent="PFD",
+    used_under=["NUL_PRD", "CDS_PRD", "SPL_PRD", "REG_PRD", "NCG_PRD"],
+    params=PRD_MECH_EXON_REL_V4.model_dump(),
+    provisional=True,
+    description=(
+        "Exon relevance crossed with mechanism: the fraction of the initial points carried forward"
+    ),
+)
+ruleset(
+    "PRD_EXON_REL",
+    "Exon relevance",
+    "exon-relevance-assessment",
+    parent="PFD",
+    used_under=["MIS_PRD"],
+    params=PRD_EXON_REL_V4.model_dump(),
+    provisional=True,
+    description=(
+        "Exon relevance alone (missense): the fraction of the initial points carried forward"
+    ),
+)
+ruleset(
+    "PRD_MECH",
+    "Molecular mechanism",
+    "exon-relevance-assessment",
+    parent="PFD",
+    used_under=["NUL_PRD"],
+    params=PRD_MECH_V4.model_dump(),
+    provisional=True,
+    description=(
+        "Mechanism alone (whole-gene deletions): the fraction of the initial points carried forward"
+    ),
 )
 # Frameshift, exon del/dup, start/stop-lost route into the NUL / CDS trees above —
 # they add no new code families, only variant-type entry points, and select among the
@@ -2082,7 +2081,7 @@ register_specification(
 )
 
 ruleset(
-    "MIS_PRD_INIT_INSILICO",
+    "MIS_PRD_INIT",
     "In-silico predictor initial points (MYH7-recalibrated)",
     "insilico-predictor-assessment",
     namespace="vcep-cm-svcv4",

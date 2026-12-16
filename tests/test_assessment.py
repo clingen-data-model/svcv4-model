@@ -41,13 +41,23 @@ def test_svcv4_method_composes_hod_and_prd() -> None:
     assert {r.code for r in roots()} == {"SVCV4"}
     assert {c.code for c in children("svcv4:SVCV4:4.0")} == {"HOD", "PFD"}
     assert {c.code for c in children("svcv4:HOD:4.0")} == {"POP", "CLN", "LOC"}
-    assert {c.code for c in children("svcv4:PFD:4.0")} == {"MIS", "NUL", "CDS", "SPL", "REG", "NCG"}
+    assert {c.code for c in children("svcv4:PFD:4.0")} == {
+        "MIS",
+        "NUL",
+        "CDS",
+        "SPL",
+        "REG",
+        "NCG",
+        "PRD_MECH_EXON_REL",
+        "PRD_EXON_REL",
+        "PRD_MECH",
+    }
 
 
 def test_id_round_trips() -> None:
-    rid = make_ruleset_id("vcep-cm-svcv4", "MIS_PRD_INIT_INSILICO", "1.0")
-    assert rid == "vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0"
-    assert parse_ruleset_id(rid) == ("vcep-cm-svcv4", "MIS_PRD_INIT_INSILICO", "1.0")
+    rid = make_ruleset_id("vcep-cm-svcv4", "MIS_PRD_INIT", "1.0")
+    assert rid == "vcep-cm-svcv4:MIS_PRD_INIT:1.0"
+    assert parse_ruleset_id(rid) == ("vcep-cm-svcv4", "MIS_PRD_INIT", "1.0")
 
 
 def test_master_ids_default_to_svcv4_4_0() -> None:
@@ -190,8 +200,8 @@ def test_an_unknown_code_in_a_derived_namespace_does_not_resolve(hl_spec) -> Non
 
 def test_a_pattern_is_reused_across_distinct_rulesets() -> None:
     """methodType (pattern) recurs; ruleset ids do not."""
-    mis_er = resolve("svcv4:MIS_PRD_EXON_REL:4.0")
-    nul_er = resolve("svcv4:NUL_PRD_EXON_REL:4.0")
+    mis_er = resolve("svcv4:PRD_EXON_REL:4.0")
+    nul_er = resolve("svcv4:PRD_MECH_EXON_REL:4.0")
     assert mis_er.method_type == nul_er.method_type == "exon-relevance-assessment"
     assert mis_er.id != nul_er.id
     # same pattern, different config: missense configures no mechanism type;
@@ -203,13 +213,15 @@ def test_a_pattern_is_reused_across_distinct_rulesets() -> None:
 def test_hierarchy_is_navigable() -> None:
     mis_prd = "svcv4:MIS_PRD:4.0"
     kids = {c.code for c in children(mis_prd)}
-    assert kids == {"MIS_PRD_INIT_INSILICO", "MIS_PRD_EXON_REL"}
+    assert kids == {"MIS_PRD_INIT"}
+    # the second step is shared: registered under PFD, used under MIS_PRD
+    assert resolve("svcv4:PRD_EXON_REL:4.0").used_under == [mis_prd]
     assert resolve(mis_prd).parent == "svcv4:MIS_PRD_FXN:4.0"
 
 
 def test_insilico_subcode_is_tool_agnostic() -> None:
     """The predictor tool lives in params, not the code."""
-    r = resolve("svcv4:MIS_PRD_INIT_INSILICO:4.0")
+    r = resolve("svcv4:MIS_PRD_INIT:4.0")
     assert "REVEL" not in r.code
     assert r.method_type == "insilico-predictor-assessment"
     assert "REVEL" in r.params["selectable_tools"]
@@ -218,20 +230,23 @@ def test_insilico_subcode_is_tool_agnostic() -> None:
 def test_prd_init_is_one_leaf_per_family() -> None:
     """NUL scores its initial points from one ordered table: one leaf, then exon relevance."""
     kids = {c.code for c in children("svcv4:NUL_PRD:4.0")}
-    assert kids == {"NUL_PRD_INIT", "NUL_PRD_EXON_REL"}
+    assert kids == {"NUL_PRD_INIT"}
+    used = {c for c in ("PRD_MECH_EXON_REL", "PRD_MECH")}
+    assert all("svcv4:NUL_PRD:4.0" in resolve(f"svcv4:{c}:4.0").used_under for c in used)
 
 
 def test_specialization_overrides_one_node_by_id() -> None:
-    base = resolve("svcv4:MIS_PRD_INIT_INSILICO:4.0")
-    spec = resolve("vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0")
+    base = resolve("svcv4:MIS_PRD_INIT:4.0")
+    spec = resolve("vcep-cm-svcv4:MIS_PRD_INIT:1.0")
     assert base.method_type == spec.method_type  # same pattern
     assert base.id != spec.id and base.namespace != spec.namespace  # distinct ruleset id
     assert spec.params["selected_tool"] == "REVEL"
     # the override keeps its place in the tree, inside its own namespace
     assert spec.parent == "vcep-cm-svcv4:MIS_PRD:1.0"
     kids = {c.code: c for c in children("vcep-cm-svcv4:MIS_PRD:1.0")}
-    assert set(kids) == {"MIS_PRD_INIT_INSILICO", "MIS_PRD_EXON_REL"}
-    assert kids["MIS_PRD_INIT_INSILICO"] is spec  # the override, not the master copy
+    assert set(kids) == {"MIS_PRD_INIT"}
+    assert resolve("vcep-cm-svcv4:PRD_EXON_REL:1.0").used_under == ["vcep-cm-svcv4:MIS_PRD:1.0"]
+    assert kids["MIS_PRD_INIT"] is spec  # the override, not the master copy
 
 
 def test_bad_id_is_rejected() -> None:
@@ -258,20 +273,20 @@ def test_id_must_agree_with_its_fields() -> None:
 
 def test_two_statements_same_methodtype_different_specifiedby() -> None:
     """A ruleset drives specifiedBy: same methodType, distinct code-based id."""
-    base_id = "svcv4:MIS_PRD_INIT_INSILICO:4.0"
-    spec_id = "vcep-cm-svcv4:MIS_PRD_INIT_INSILICO:1.0"
+    base_id = "svcv4:MIS_PRD_INIT:4.0"
+    spec_id = "vcep-cm-svcv4:MIS_PRD_INIT:1.0"
     mt = resolve(base_id).method_type
     base = Statement(
-        code="MIS_PRD_INIT_INSILICO",
+        code="MIS_PRD_INIT",
         score=3.0,
         direction="supports",
-        specified_by=Method(code="svcv4:MIS_PRD_INIT_INSILICO", id=base_id, method_type=mt),
+        specified_by=Method(code="svcv4:MIS_PRD_INIT", id=base_id, method_type=mt),
     )
     spec = Statement(
-        code="MIS_PRD_INIT_INSILICO",
+        code="MIS_PRD_INIT",
         score=4.0,
         direction="supports",
-        specified_by=Method(code="svcv4:MIS_PRD_INIT_INSILICO", id=spec_id, method_type=mt),
+        specified_by=Method(code="svcv4:MIS_PRD_INIT", id=spec_id, method_type=mt),
     )
     assert base.specified_by.method_type == spec.specified_by.method_type == mt
     assert base.specified_by.id != spec.specified_by.id
@@ -396,4 +411,4 @@ def test_combination_caps_are_not_provisional() -> None:
     for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA", "SPL_PRD_SPA_FXN"):
         assert not resolve(f"svcv4:{code}:4.0").provisional, code
     master = [r for r in RULESETS.values() if r.namespace == MASTER_NAMESPACE]
-    assert sum(r.provisional for r in master) == 98
+    assert sum(r.provisional for r in master) == 95

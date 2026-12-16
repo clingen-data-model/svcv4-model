@@ -39,8 +39,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | +2.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | +2.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | +2.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +2.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | +2.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
@@ -48,7 +48,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -87,7 +87,7 @@ MIS_PRD is initial +2.0 (REVEL 0.841, band 0.773 to 0.878) × exon multiplier 1.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -194,11 +194,11 @@ The diagnostic yield behind LOC_PHE, for isolated ectopia lentis. LOC_PHE's data
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO, as a ComputationalVariantFunctionalImpactAnalysisResult. The version is a gap.
+The REVEL score behind MIS_PRD_INIT, as a ComputationalVariantFunctionalImpactAnalysisResult. The version is a gap.
 
 The transcript facts behind transcriptRelevance: FBN1's 4 protein-coding transcripts in Ensembl 116. The MANE transcript and one other hold the VBC in exon 58; the other 2 are short models ending before it.
 
-ClinGen's dosage curation of FBN1. MIS_PRD_EXON_REL reads no mechanism, so this record is cited from the Statement only; SM 24 uses it to state the LoF mechanism.
+ClinGen's dosage curation of FBN1. PRD_EXON_REL reads no mechanism, so this record is cited from the Statement only; SM 24 uses it to state the LoF mechanism.
 
 The SpliceAI deltas behind SPL_PRD_INIT, all far below any splice-altering threshold.
 
@@ -231,7 +231,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 ## Open questions {#s-open-questions}
 
 - **Two candidate families (new shape).** PFD holds both MIS and SPL, and its evidenceOutcome names the one it selected (MIS). PFD's score is MIS's, never a sum. This is the Evidence Code Mapping tab's proposal; is it the shape to keep?
-- ND and NA lines inside a product (affects the build check).\*\* SPL_PRD is the product of SPL_PRD_INIT −1.0 and SPL_PRD_EXON_REL, which is NA because exon relevance scales positive points only. The NA line has no score, so the product takes SPL_PRD_INIT alone. The build check now skips ND, NA and non-contributing lines in sums and products; HNF4A and LDLR come out the same.
+- ND and NA lines inside a product (affects the build check).\*\* SPL_PRD is the product of SPL_PRD_INIT −1.0 and PRD_MECH_EXON_REL, which is NA because exon relevance scales positive points only. The NA line has no score, so the product takes SPL_PRD_INIT alone. The build check now skips ND, NA and non-contributing lines in sums and products; HNF4A and LDLR come out the same.
 - SPL_PRD floor (affects the registry).\*\* The registry caps SPL_PRD at 0 to +6, which would turn this −1.0 into 0.0. SM 24 applies SPL_PRD −1.0, so the floor should be at most −1, like CDS_PRD's.
 - MIS_FXN and MIS_INF: ND or NA.\*\* SM 24 §3.4 first says MIS_FXN_NA and MIS_INF_NA, then sums them as MIS_FXN_ND and MIS_INF_ND. No assay and no classified codon variant is no data, so this page uses ND.
 - MIS_INF at codon 2335.\*\* SM 24 says there are no P/LP or B/LB missense variants in the codon. ClinVar has c.7003C\>G p.Arg2335Gly as LP from one submitter (with a VUS from another), and c.7004G\>A p.Arg2335Gln as VUS from four. Neither is from the FBN1 VCEP. Presumably they fail SM 19's review-status bar; should the ND line say so, as asked for LDLR's SPL_INF?

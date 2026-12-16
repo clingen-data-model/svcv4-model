@@ -100,7 +100,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Configuration behind an ``exon-relevance-assessment`` code.\n\nThe code outputs a **multiplier** (not points): the initial predictive points\nare scaled by how many clinically-relevant transcripts contain the exon(s)\nharbouring the VBC (``tier_multipliers``), optionally combined with a\ngene-disease **mechanism classification** weight (``mechanism_bands`` \u2014 zero or\nmore classification *types*, each a set of classifications with 0\u2013100% weights).\n\n**The API.** ``evaluate(initial_points, tier, mechanism_type, mechanism_class)``:\n\n- *Input 1* is the initial points being adjusted.\n- If ``only_positive`` is set and ``initial_points <= 0`` \u2192 returns ``1.0``\n  (no impact \u2014 benign/neutral points pass through); no other input is needed.\n- Otherwise ``tier`` is required (``MissingInput`` if absent) and gives the\n  tier fraction.\n- If any ``mechanism_bands`` are configured, ``mechanism_type`` and\n  ``mechanism_class`` are also required, and the output is\n  ``tier_fraction \u00d7 mechanism_weight``; otherwise it is just ``tier_fraction``.\n\nA specialisation re-weights the tiers, sets ``only_positive``, or adds /\nre-weights mechanism types \u2014 the code is unchanged.",
+  "description": "Configuration behind an ``exon-relevance-assessment`` code.\n\nThe code outputs a **multiplier** (not points): the initial predictive points\nare scaled by how many clinically-relevant transcripts contain the exon(s)\nharbouring the VBC (``tier_multipliers``), optionally combined with a\ngene-disease **mechanism classification** weight (``mechanism_bands`` \u2014 zero or\nmore classification *types*, each a set of classifications with 0\u2013100% weights).\n\n**The API.** ``evaluate(initial_points, tier, mechanism_type, mechanism_class)``:\n\n- *Input 1* is the initial points being adjusted.\n- If ``only_positive`` is set and ``initial_points <= 0`` \u2192 returns ``1.0``\n  (no impact \u2014 benign/neutral points pass through); no other input is needed.\n- Otherwise, when tiers are configured, ``tier`` is required (``MissingInput`` if\n  absent) and gives the tier fraction; a mechanism-only config has no tiers.\n- If any ``mechanism_bands`` are configured, ``mechanism_type`` and\n  ``mechanism_class`` are also required, and the output is\n  ``tier_fraction \u00d7 mechanism_weight``; otherwise it is just ``tier_fraction``.\n\nA specialisation re-weights the tiers, sets ``only_positive``, or adds /\nre-weights mechanism types \u2014 the code is unchanged.",
   "properties": {
     "mechanism_bands": {
       "items": {
@@ -116,6 +116,7 @@
       "type": "boolean"
     },
     "tier_multipliers": {
+      "description": "The transcript-relevance tiers. Empty for a mechanism-only step (PRD_MECH), which needs no tier.",
       "items": {
         "$ref": "#/$defs/RelevanceTier"
       },
@@ -123,9 +124,6 @@
       "type": "array"
     }
   },
-  "required": [
-    "tier_multipliers"
-  ],
   "title": "ExonRelevanceConfig",
   "type": "object"
 }

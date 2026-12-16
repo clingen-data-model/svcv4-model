@@ -1346,12 +1346,12 @@
                             },
                             {
                               "type": "EvidenceLine",
-                              "name": "SPL_PRD_EXON_REL(1.0)",
+                              "name": "PRD_MECH_EXON_REL(1.0)",
                               "specifiedBy": {
                                 "type": "Method",
-                                "id": "svcv4:SPL_PRD_EXON_REL:4.0",
-                                "name": "SPL_PRD_EXON_REL",
-                                "description": "Molecular Mechanism and Exon Relevance, splice",
+                                "id": "svcv4:PRD_MECH_EXON_REL:4.0",
+                                "name": "PRD_MECH_EXON_REL",
+                                "description": "Molecular mechanism and exon relevance",
                                 "methodType": "category_multiplier"
                               },
                               "directionOfEvidenceProvided": "supports",

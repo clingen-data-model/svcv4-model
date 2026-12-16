@@ -9,4 +9,4 @@ Fields that do not apply to a VBC are left out.
 
 **Where it comes from.** An Ensembl lookup of the gene's transcripts; `specifiedBy` names the method.
 
-**What points to it.** It is cited widely. The `variantConsequence` data item on the `PFD` line, the `transcriptRelevance` data item on the exon-relevance lines (`MIS_PRD_EXON_REL`, `NUL_PRD_EXON_REL`, `CDS_PRD_EXON_REL`, `SPL_PRD_EXON_REL`), and the `proteinConsequencePrediction` data item on the initial-prediction lines (`CDS_PRD_INIT`, `NUL_PRD_INIT`, `SPL_PRD_INIT`) list it in `sourceRecords`. Which transcripts matter for the disease is judged on `transcriptRelevance`, not here.
+**What points to it.** It is cited widely. The `variantConsequence` data item on the `PFD` line, the `transcriptRelevance` data item on the exon-relevance lines (`PRD_EXON_REL`, `PRD_MECH_EXON_REL`, `PRD_MECH_EXON_REL`, `PRD_MECH_EXON_REL`), and the `proteinConsequencePrediction` data item on the initial-prediction lines (`CDS_PRD_INIT`, `NUL_PRD_INIT`, `SPL_PRD_INIT`) list it in `sourceRecords`. Which transcripts matter for the disease is judged on `transcriptRelevance`, not here.

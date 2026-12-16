@@ -37,8 +37,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | -1.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | -1.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | -1.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | -1.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
@@ -46,7 +46,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -81,11 +81,11 @@ variantConsequence routes the missense change to both MIS and SPL. Both are scor
 
 ### MIS: A missense VBC {#l-MIS}
 
-MIS_PRD_INIT is −1.0 (REVEL 0.248, band 0.184 to 0.291). Exon relevance is skipped for a score of 0 or below, so MIS_PRD_EXON_REL is NA, and the mechanism does not enter. MIS_FXN is ND. MIS_INF is ND: the one other change at codon 4128, p.Ala4128Thr, is a one-star VUS. −1.0, the PFD score.
+MIS_PRD_INIT is −1.0 (REVEL 0.248, band 0.184 to 0.291). Exon relevance is skipped for a score of 0 or below, so PRD_EXON_REL is NA, and the mechanism does not enter. MIS_FXN is ND. MIS_INF is ND: the one other change at codon 4128, p.Ala4128Thr, is a one-star VUS. −1.0, the PFD score.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.004) and Pangolin (0.003) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI (largest delta 0.004) and Pangolin (0.003) predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -181,7 +181,7 @@ The DAFT calculator inputs, a gene–disease record every RYR1 MHS classificatio
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap.
+The REVEL score behind MIS_PRD_INIT. The version is a gap.
 
 The SpliceAI deltas behind SPL_PRD_INIT: none above 0.004, under SM 6's 0.1 line for an unlikely splice change.
 
@@ -217,7 +217,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: POP_FRQ 0.0 (SM 3 Figure 1), CLN_AFF_MONO_CONS_EXCL +0.5 (SM 4 Table 1), MIS_PRD_INIT_INSILICO −1.0 (SM 6 Figure 2), SPL_PRD_INIT −1.0 (SM 6 violet path) and the choice of MIS over SPL (SM 6 Table 1).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: POP_FRQ 0.0 (SM 3 Figure 1), CLN_AFF_MONO_CONS_EXCL +0.5 (SM 4 Table 1), MIS_PRD_INIT −1.0 (SM 6 Figure 2), SPL_PRD_INIT −1.0 (SM 6 violet path) and the choice of MIS over SPL (SM 6 Table 1).
 - The Table 1 row.\*\* The PVS tab says to count the proband as CONSISTENT, all relevant genes tested, no other variant of interest, because many MHS cases have no genetic cause in the known genes: +0.5. Table 1's +0.5 CONSISTENT row also needs a non-genetic cause to be unlikely; the PVS tab does not say so, and the case record leaves nonGeneticEtiologyExcluded out, as on ATXN7L3. Table 1 also lists a high number of unexplained cases as one of the conditions of the lower row, so the PVS tab's own reason points to +0.25, not to a lower phenotype category. Read that way: CONSISTENT at +0.25, total −0.75. Read the other way, an MH episode with a positive IVCT meets the diagnostic standard and is SPECIFIC, and the unexplained-case condition puts it in SPECIFIC's lower row: +0.5, the same as this page. SPECIFIC with a non-genetic cause unlikely gives +1.0, total 0.0. All are VUS-Low. The page records what the PVS tab instructs (affects ATXN7L3, ACTC1).
 - All relevant genes.\*\* The PVS tab names only CACNA1S as ruled out. The case record lists RYR1 and CACNA1S under genesTested, a field the case model does not have, and carries coversAllGenesRelevantToMde TRUE because the PVS tab says to count the case that way. Is RYR1 plus CACNA1S enough for MHS? If not, the lower row applies: +0.25, total −0.75.
 - Table 1's conditions on the VBC.\*\* Table 1 gives points only when POP_FRQ is 0.0 or −1.0 and the VBC's exon is in all clinically relevant transcripts. POP_FRQ is 0.0, and all five full-length protein-coding models in Ensembl 116 hold the exon, so the points stand.
@@ -225,7 +225,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - RYR1's other MDEs.\*\* ClinGen also curates RYR1-related myopathy, AD and AR, as Definitive. SM 3 says to use the higher DAFT when a gene's MDEs have different inheritance and the split is unclear; with the VBC absent, this does not change POP_FRQ.
 - gnomAD absent, with an allele number (affects NF1, HNF4A, ATXN7L3).\*\* gnomAD v4.1 has no call at 19-38561213-C-T, and the site is covered (mean depth 41.4 in exomes, 31.0 in genomes; 100% and 98% of samples over 20x). gnomAD v4.1's all-sites files give the site an allele number of 1,461,832 in exomes and 152,328 in genomes; the exome sub-cohort's locusCount is the first, and the joint locusCount is their sum, 1,614,160. A different change at the same position, 19-38561213-C-G, has the same exome and joint allele numbers.
 - POP_HMZ NA.\*\* SM 3 Table 7 counts homozygotes for an AD MDE only when the age-matched penetrance is near 100%; the PVS tab gives 0.01. The VBC is absent in any case. The total is the same as ND.
-- A benign in silico score when LoF is not the mechanism.\*\* REVEL 0.248 is in the band from 0.184 to below 0.291, −1.0 (config.py, SM 6 Figure 2). SM 6 skips exon relevance when the in silico points are 0 or below, so MIS_PRD_EXON_REL is NA, and it never uses the mechanism in that step, because predictors score damage from gain and loss of function alike. SM 18's matrix acts only on positive initial points. So the PVS tab's note that LoF is not the mechanism does not touch the −1.0, as on TNNI3 and MYH7 (where the score was 0.0). SM 6 does warn that one predictor score serves every MDE of a gene, and RYR1 has a gain-of-function MDE (MHS) and loss-of-function ones (recessive myopathy). Had the score been 0.0, as in the older fixture, the total would be +0.5, still VUS-Low.
+- A benign in silico score when LoF is not the mechanism.\*\* REVEL 0.248 is in the band from 0.184 to below 0.291, −1.0 (config.py, SM 6 Figure 2). SM 6 skips exon relevance when the in silico points are 0 or below, so PRD_EXON_REL is NA, and it never uses the mechanism in that step, because predictors score damage from gain and loss of function alike. SM 18's matrix acts only on positive initial points. So the PVS tab's note that LoF is not the mechanism does not touch the −1.0, as on TNNI3 and MYH7 (where the score was 0.0). SM 6 does warn that one predictor score serves every MDE of a gene, and RYR1 has a gain-of-function MDE (MHS) and loss-of-function ones (recessive myopathy). Had the score been 0.0, as in the older fixture, the total would be +0.5, still VUS-Low.
 - MIS over SPL.\*\* MIS and SPL are both −1.0. SM 6 keeps the amino acid score when the splice score is negative; its Figure 1 caption says to take the more positive of the two, which here is a tie. Either way the PFD is −1.0.
 - MIS_INF ND, and the MHS VCEP.\*\* The one other change at codon 4128 in ClinVar-GKM 1.2 is c.12382G\>A p.Ala4128Thr (ClinVar 2291449), a VUS from Ambry Genetics (one star) for inborn genetic diseases; there is none at c.12384. SM 19 asks for an SVCv4 or three- or four-star classification, so MIS_INF is ND. The ClinGen Malignant Hyperthermia Susceptibility VCEP (clinvar.submitter:508072) has 344 SCVs in ClinVar-GKM and none at the codon other than the VBC's own.
 - The VBC's own VCEP record.\*\* The MHS VCEP classifies the VBC as VUS (SCV001810111.3, 2025-09-27), from the same case at PS4_Supporting and REVEL 0.248 at BP4. It is not cited, as on HNF4A: counting the VBC's own classification would be circular. The page does use the study it cites for the case (Miller et al. 2018, PMID 30236257) as the case's reportedIn. The VCEP's wording also allows a positive test in a relative when the proband was not tested; the PVS tab says the individual's own history.

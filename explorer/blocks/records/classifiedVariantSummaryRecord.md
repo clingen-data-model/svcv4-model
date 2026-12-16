@@ -13,4 +13,4 @@ Which lists a record carries depends on the question it answers.
 
 **Where it comes from.** A query of ClinVar classifications in GKS form; `specifiedBy` names the query and `reportedIn` the ClinVar pages.
 
-**What points to it.** The `transcriptRelevance` data item on the exon-relevance lines (`NUL_PRD_EXON_REL`, `SPL_PRD_EXON_REL`) lists this record in `sourceRecords`. A `Statement` record holds one classification of one variant; this record keeps a summary of many.
+**What points to it.** The `transcriptRelevance` data item on the exon-relevance lines (`PRD_MECH_EXON_REL`, `PRD_MECH_EXON_REL`) lists this record in `sourceRecords`. A `Statement` record holds one classification of one variant; this record keeps a summary of many.

@@ -39,8 +39,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | 0.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | 0.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | 0.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | 0.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | 0.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | multiplier 1.0 | transcriptRelevance |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
@@ -48,7 +48,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -87,7 +87,7 @@ MIS_PRD is initial 0.0 (REVEL 0.499, band 0.291 to 0.644) × exon multiplier 1.0
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.007) and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI (largest delta 0.007) and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -212,7 +212,7 @@ The DAFT calculator inputs, a gene–disease record every ACVRL1 HHT classificat
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap.
+The REVEL score behind MIS_PRD_INIT. The version is a gap.
 
 The transcript facts behind transcriptRelevance: ACVRL1's 23 protein-coding transcripts in Ensembl 116. 21 hold the VBC, in the exon matching MANE exon 3 (numbered 2 to 4 by model); ENST00000419526.7 and ENST00000942785.2 skip it.
 
@@ -257,7 +257,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: POP_FRQ −6.0 (SM 3 Figure 1), CLN_ALT_SAME_ONE and CLN_ALT_OTHER_ONE −0.5 each (SM 4 Table 4), MIS_PRD_INIT_INSILICO 0.0 (SM 6 Figure 2) and SPL_PRD_INIT −1.0 (SM 6 violet path).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: POP_FRQ −6.0 (SM 3 Figure 1), CLN_ALT_SAME_ONE and CLN_ALT_OTHER_ONE −0.5 each (SM 4 Table 4), MIS_PRD_INIT 0.0 (SM 6 Figure 2) and SPL_PRD_INIT −1.0 (SM 6 violet path).
 - The class moves from VUS to Benign.\*\* The older fixture scored POP_FRQ 0. With the PVS tab's inputs the DAFT is 0.00025 × 0.10 × 0.60 ÷ 0.80 × ½ = 9.4e−6, and the joint grpmax FAF, 4.6e−4 (amr), is 49 times it, past the 15-times line: −6.0. Without POP_FRQ the total is −1.0, Likely benign. The two cases alone do not make the variant Benign.
 - The PVS tab's DAFT inputs, and the VCEP's thresholds.\*\* SM 3 prefers a VCEP threshold where one exists. The HHT VCEP's ACVRL1 specification (CSpec v1.1) sets BS1_Supporting above 0.08% grpmax FAF, BS1 above 0.2% and BA1 at 1%; the VBC, at 0.046%, meets none, and the VCEP's own classification uses no frequency code. Read as the 1.5-times line, the VCEP's 0.08% gives POP_FRQ 0.0, opens the CLN_AFF gate (both probands still 0.0 under Table 1) and a total of −1.0, Likely benign. The page follows the PVS tab, which gives calculator inputs. The result also rests on the PVS tab's allelic heterogeneity of 0.10: with 1.0 (SM 3's choice under uncertainty) the DAFT is 9.4e−5, the FAF is 4.9 times it, POP_FRQ −1.0 and the total −2.0 (Likely benign); with both heterogeneities at 1.0 it is 3.0 times, the same −1.0 and −2.0. Which threshold should govern?
 - Discrepant frequencies.\*\* gnomAD flags the site because exomes (1.7e−4) and genomes (3.0e−4) differ. The PVS tab says to use the joint grpmax FAF anyway, and the page does. Exomes alone (grpmax FAF 4.5e−4) and genomes alone (3.1e−4) are both above 15 times the DAFT (1.4e−4), so POP_FRQ is −6.0 whichever is used. The API does not return the joint flags, so the flag in qualityMeasures is from the PVS tab.

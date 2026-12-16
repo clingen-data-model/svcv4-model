@@ -2,8 +2,8 @@ A `transcriptRelevance` records whether the part of the gene the VBC affects
 matters for the disease. A gene can have several transcripts, and an exon
 present in only some of them, or in none expressed in the affected tissue, may
 not matter. A strong predicted effect on such an exon counts for less. It is
-read by the exon-relevance code of each family (`MIS_PRD_EXON_REL`,
-`NUL_PRD_EXON_REL`, `CDS_PRD_EXON_REL`, `SPL_PRD_EXON_REL`), which adjusts the
+read by the exon-relevance code of each family (`PRD_EXON_REL`,
+`PRD_MECH_EXON_REL`, `PRD_MECH_EXON_REL`, `PRD_MECH_EXON_REL`), which adjusts the
 initial predictive result rather than adding evidence of its own.
 
 - `exonRelevanceTier` — how many of the disease-relevant transcripts contain

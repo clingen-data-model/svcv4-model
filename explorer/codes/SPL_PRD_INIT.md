@@ -8,4 +8,4 @@ It holds three kinds of data item:
 - `proteinConsequencePrediction`: `workflowPath` (the splice path), the `predictedSpliceProduct`, `nmdPredicted`, the fraction of protein altered, and whether a critical domain or a region with some evidence in the disease (`regionWithSomeEvidenceAffected`) is affected;
 - `criticalRegion`, when a critical region is used: the region and the evidence tying it to the mechanism (`mechanismEvidence`).
 
-A high score with an unclear consequence, such as near-equal loss and gain predictions, is treated as uncertain. Positive points from this line are then scaled by `SPL_PRD_EXON_REL`; on the uncertain and unlikely paths the scaling is not used. The registry marks this code as provisional.
+A high score with an unclear consequence, such as near-equal loss and gain predictions, is treated as uncertain. Positive points from this line are then scaled by `PRD_MECH_EXON_REL`; on the uncertain and unlikely paths the scaling is not used. The registry marks this code as provisional.

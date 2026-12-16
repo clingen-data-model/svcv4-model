@@ -101,7 +101,7 @@ def test_unpublished(nodes, tmp_path):
 
 
 def test_provisional_marker(nodes, tmp_path):
-    page = render_code_page("NUL_PRD_EXON_REL", _ctx(nodes, tmp_path))
+    page = render_code_page("PRD_MECH_EXON_REL", _ctx(nodes, tmp_path))
     assert '!!! info "Provisional"' in page
     assert "Provisional" not in render_code_page("NUL", _ctx(nodes, tmp_path))
     # combination caps: every bundle carries their lines (2026-12-03)
@@ -118,7 +118,7 @@ def test_rules_link_only_when_the_page_exists(nodes, tmp_path):
     assert "](../../reference/rules/cln.md)" in page
     assert "## Rules as documented" not in render_code_page("NUL", ctx)
     (rules / "pfd.md").write_text("# PFD\n")
-    assert "](../../reference/rules/pfd.md)" in render_code_page("NUL_PRD_EXON_REL", ctx)
+    assert "](../../reference/rules/pfd.md)" in render_code_page("PRD_MECH_EXON_REL", ctx)
     assert "## Rules as documented" not in render_code_page("HOD", ctx)
 
 
@@ -263,8 +263,8 @@ def test_every_link_targets_a_generated_page(nodes, tmp_path, published, augment
 
 def test_code_in_a_path_links_to_its_page(nodes, tmp_path):
     ctx = _ctx(nodes, tmp_path)
-    page = render_code_page("NUL_PRD_EXON_REL", ctx)
-    assert "score on the [`NUL_PRD_INIT`](../../explore/codes/NUL_PRD_INIT.md) line" in page
+    page = render_code_page("PRD_MECH_EXON_REL", ctx)
+    assert "score on the `_PRD_INIT` line beside it" in page
 
 
 def test_linked_blocks(nodes, tmp_path):

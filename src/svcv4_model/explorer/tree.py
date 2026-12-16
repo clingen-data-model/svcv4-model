@@ -67,6 +67,14 @@ class Nodes:
         """The child codes."""
         return list(self._kids.get(code, []))
 
+    def used_under(self, code: str) -> list[str]:
+        """For a shared step, the codes it sits under in a bundle (else empty)."""
+        return list(self._node.get(code, {}).get("usedUnder", []))
+
+    def steps_used_under(self, code: str) -> list[str]:
+        """The shared steps that sit under ``code`` in a bundle."""
+        return [c for c, n in self._node.items() if code in n.get("usedUnder", [])]
+
     def ancestors(self, code: str) -> list[str]:
         """Root-first path to the code, inclusive."""
         out: list[str] = []

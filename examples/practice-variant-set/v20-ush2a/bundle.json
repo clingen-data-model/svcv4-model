@@ -1627,12 +1627,12 @@
                         },
                         {
                           "type": "EvidenceLine",
-                          "name": "CDS_PRD_EXON_REL(1.0)",
+                          "name": "PRD_MECH_EXON_REL(1.0)",
                           "specifiedBy": {
                             "type": "Method",
-                            "id": "svcv4:CDS_PRD_EXON_REL:4.0",
-                            "name": "CDS_PRD_EXON_REL",
-                            "description": "Molecular Mechanism and Exon Relevance, coding sequence",
+                            "id": "svcv4:PRD_MECH_EXON_REL:4.0",
+                            "name": "PRD_MECH_EXON_REL",
+                            "description": "Molecular mechanism and exon relevance",
                             "methodType": "category_multiplier"
                           },
                           "directionOfEvidenceProvided": "supports",

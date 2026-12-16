@@ -39,7 +39,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [NUL_PRD_FXN](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | +1.5 points |  |
 | [NUL_PRD](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | product | +1.5 points |  |
 | [NUL_PRD_INIT](#l-NUL) | [NUL_PRD](#l-NUL) | value_by_path | +6.0 points | proteinConsequencePrediction |
-| [NUL_PRD_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 0.25 | transcriptRelevance |
+| [PRD_MECH_EXON_REL](#l-NUL) | [NUL_PRD](#l-NUL) | category_multiplier | multiplier 0.25 | transcriptRelevance |
 | [NUL_FXN](#l-NUL) | [NUL_PRD_FXN](#l-NUL) | classify_and_combine | no data |  |
 | [NUL_INF](#l-NUL) | [NUL](#l-NUL) | sum_with_cap | no data |  |
 
@@ -168,7 +168,7 @@ The gnomAD v4.1 query from the PVS v14 tab: the variant is absent. The site's co
 
 The DAFT binning inputs, a gene–disease record every ATXN7L3 classification for this MDE can cite. SM 3's autosomal dominant table gives 0.001 for 1 in 1,000 at 50% penetrance, the same as 0.001 × 1.0 × 1.0 ÷ 0.5 × ½; the value stays on POP_FRQ's daft data item.
 
-The LoF mechanism level behind transcriptRelevance's mechanismClass Suspected and NUL_PRD_EXON_REL's × 0.25, as the PVS tab gives it. A drafted record; the PVS tab names no GenCC score or curation behind it.
+The LoF mechanism level behind transcriptRelevance's mechanismClass Suspected and PRD_MECH_EXON_REL's × 0.25, as the PVS tab gives it. A drafted record; the PVS tab names no GenCC score or curation behind it.
 
 The annotation behind variantConsequence and proteinConsequencePrediction. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown. VEP gives no NMD call here; the stop codon was placed from the Ensembl CDS.
 
@@ -206,7 +206,7 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: NUL_PRD_EXON_REL × 0.25 (SM 18), CLN_DNV_CONS_CONF +4.0 (SM 4 Table 3), CLN_AFF_MONO_CONS_EXCL +0.5 (SM 4 Table 1) and the binned DAFT (SM 3). The total is exactly +6.0, the Likely pathogenic threshold, so a quarter point down on any line makes it VUS-High.
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: PRD_MECH_EXON_REL × 0.25 (SM 18), CLN_DNV_CONS_CONF +4.0 (SM 4 Table 3), CLN_AFF_MONO_CONS_EXCL +0.5 (SM 4 Table 1) and the binned DAFT (SM 3). The total is exactly +6.0, the Likely pathogenic threshold, so a quarter point down on any line makes it VUS-High.
 - Suspected × All (affects ACTC1).\*\* SM 18 keeps a quarter of the initial points when LoF is Suspected, and its text gives Suspected with the exon in all transcripts as its example of × 0.25. The repo's config and apply_sm18_multiplier agree (0.25 × 1.0). So NUL_PRD is +6.0 × 0.25 = +1.5. This is the reading ACTC1's question offered as an alternative to × 0.0. If the mechanism were Uncertain, NUL would be 0.0 and the total +4.5 (VUS-High); if Likely, +3.0 and +7.5 (Likely pathogenic).
 - Suspected × Most (affects every later page).\*\* Not used here, but the repo has moved: apply_sm18_multiplier now takes the plain product for Suspected × Most (0.125), citing the October 2026 draft, where the earlier project note assumed 0.25. Which does the November review version's Figure 1 show? The figure is an image, so it could not be checked here.
 - Does a Suspected mechanism reduce the de novo points?\*\* SM 4 limits de novo points, in general, to variants that could well cause the MDE and that sit in exons of relevant transcripts. It asks for a reduction by the SM 18 table only for exons without evidence that they are needed, and Table 3's header reduces points only for an exon in Most transcripts. Exon 4 is in All, so this page gives the full +4.0. If the SM 18 Suspected fraction were applied to CLN_DNV as well, it would be +1.0 and the total +3.0 (VUS-Mid). SM 4 Table 1 has no mechanism caveat at all, so CLN_AFF keeps +0.5 either way.

@@ -35,8 +35,8 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [MIS](#l-MIS) | [PFD](#l-PFD) | sum_with_cap | 0.0 points |  |
 | [MIS_PRD_FXN](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | 0.0 points |  |
 | [MIS_PRD](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | product | 0.0 points |  |
-| [MIS_PRD_INIT_INSILICO](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | 0.0 points | inSilicoPrediction |
-| [MIS_PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
+| [MIS_PRD_INIT](#l-MIS) | [MIS_PRD](#l-MIS) | table_range_lookup | 0.0 points | inSilicoPrediction |
+| [PRD_EXON_REL](#l-MIS) | [MIS_PRD](#l-MIS) | category_multiplier | not applicable |  |
 | [MIS_FXN](#l-MIS) | [MIS_PRD_FXN](#l-MIS) | classify_and_combine | no data |  |
 | [MIS_INF](#l-MIS) | [MIS](#l-MIS) | sum_with_cap | no data |  |
 | [SPL](#l-SPL) | [PFD](#l-PFD) | sum_with_cap | -1.0 points |  |
@@ -44,7 +44,7 @@ Each row is a line in the tree, in order. Under names the line it sits in. Lines
 | [SPL_PRD_SPA](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | sum_with_cap | -1.0 points |  |
 | [SPL_PRD](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | product | -1.0 points |  |
 | [SPL_PRD_INIT](#l-SPL) | [SPL_PRD](#l-SPL) | value_by_path | -1.0 points | proteinConsequencePrediction, splicePrediction ×2 |
-| [SPL_PRD_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
+| [PRD_MECH_EXON_REL](#l-SPL) | [SPL_PRD](#l-SPL) | category_multiplier | not applicable |  |
 | [SPL_SPA](#l-SPL) | [SPL_PRD_SPA](#l-SPL) | value_by_path | no data |  |
 | [SPL_FXN](#l-SPL) | [SPL_PRD_SPA_FXN](#l-SPL) | classify_and_combine | no data |  |
 | [SPL_INF](#l-SPL) | [SPL](#l-SPL) | sum_with_cap | no data |  |
@@ -79,11 +79,11 @@ variantConsequence routes the missense change to both MIS and SPL. Both are scor
 
 ### MIS: A missense VBC {#l-MIS}
 
-MIS_PRD_INIT is 0.0 (REVEL 0.322, band 0.291 to 0.644). Exon relevance is skipped for a score of 0 or below, so MIS_PRD_EXON_REL is NA. MIS_FXN is ND. MIS_INF is ND: the one other change at codon 112, c.334G\>C, is a VUS. 0.0, the PFD score.
+MIS_PRD_INIT is 0.0 (REVEL 0.322, band 0.291 to 0.644). Exon relevance is skipped for a score of 0 or below, so PRD_EXON_REL is NA. MIS_FXN is ND. MIS_INF is ND: the one other change at codon 112, c.334G\>C, is a VUS. 0.0, the PFD score.
 
 ### SPL: A VBC that acts by altering splicing {#l-SPL}
 
-SpliceAI (largest delta 0.007) and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so SPL_PRD_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
+SpliceAI (largest delta 0.007) and Pangolin predict no splice effect, the lower violet path: SPL_PRD_INIT −1.0. Exon relevance does not scale negative points, so PRD_MECH_EXON_REL is NA. SPL_SPA, SPL_FXN and SPL_INF are ND. −1.0, not kept.
 
 ## The variants section {#s-the-variants-section}
 
@@ -176,7 +176,7 @@ The DAFT calculator inputs, a gene–disease record every GP1BA BSS classificati
 
 The annotation behind variantConsequence. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown.
 
-The REVEL score behind MIS_PRD_INIT_INSILICO. The version is a gap.
+The REVEL score behind MIS_PRD_INIT. The version is a gap.
 
 The SpliceAI deltas behind SPL_PRD_INIT, all below 0.1.
 
@@ -210,13 +210,13 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 
 ## Open questions {#s-open-questions}
 
-- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: POP_FRQ −1.0 (SM 3 Figure 1), POP_HMZ 0.0 (SM 3 Table 7), MIS_PRD_INIT_INSILICO 0.0 (SM 6 Figure 2) and SPL_PRD_INIT −1.0 (SM 6 violet path).
+- **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones to check: POP_FRQ −1.0 (SM 3 Figure 1), POP_HMZ 0.0 (SM 3 Table 7), MIS_PRD_INIT 0.0 (SM 6 Figure 2) and SPL_PRD_INIT −1.0 (SM 6 violet path).
 - The class moves from VUS to Likely benign, on one line.\*\* With the PVS tab's inputs the biallelic DAFT is √(1/1,000,000) × 0.40 × √0.40 ÷ √1.00 = 2.53e−4. The joint grpmax FAF, 6.2e−4 (afr), is 2.47 times it, between the 1.5- and 5-times lines: −1.0. The total, −1.0, is the top of the Likely benign range (−4.0 to −1.0), so any change that takes POP_FRQ to 0.0 gives 0.0, VUS-Low. The older fixture scored POP_FRQ 0.
 - Which DAFT method.\*\* SM 3's binning table for AR at 1 in 1,000,000, with penetrance rounded down to 80%, gives a DAFT of 0.00112; the FAF is 0.56 times it, POP_FRQ 0.0 and a total of 0.0 (VUS-Low). SM 3 offers binning as a check on the calculator, and as the method when an AR prevalence varies between populations. The VBC's frequency is almost all African (59 of 65 alleles); the PVS tab's prevalence is one global figure. The page follows the PVS tab's calculator inputs. Should binning govern here?
 - The PVS tab's heterogeneity inputs.\*\* With allelic heterogeneity 1.0 (SM 3's choice under uncertainty) the DAFT is 6.3e−4, the FAF 0.99 times it: POP_FRQ 0.0, total 0.0 (VUS-Low). With locus heterogeneity 1.0 the DAFT is 4.0e−4, 1.56 times: still −1.0, just over the line. Penetrance 0.80 gives 2.2 times, still −1.0. Exomes alone (grpmax FAF 5.4e−4) and genomes alone (5.8e−4) both give −1.0. Are 0.40 and 0.40 sourced?
 - POP_HMZ eligibility.\*\* SM 3 Table 7 counts AR homozygotes when the MDE's age-matched penetrance is near 100% and affected people are not expected in population databases. The tab gives penetrance 1.00. Bernard-Soulier syndrome is a lifelong bleeding disorder, usually diagnosed in childhood, but not lethal, so an affected adult could sit in a biobank; the page takes the condition as met. gnomAD v4.1 has no homozygotes, so the line is 0.0 either way. If it were judged ineligible it would be NA, and the total is the same. The line holds one homozygoteTally item (count 0), the Evidence Data Items name, because a count line normally holds one item per homozygote and there are none; RULES reads the count (affects AIPL1, ADA).
 - CLN ND, not NA.\*\* The PVS tab says the VBC has not been seen in cases with the phenotype. At 2.5 times the DAFT the frequency gate is open (SM 3 closes CLN_AFF from 5 times), so CLN is ND, with no sub-line run, as on AIPL1. LOC_PHE and LOC_SEG are ND too: the PVS tab gives no diagnostic yield or relatives.
-- MIS.\*\* REVEL 0.322 is in the band from 0.291 to below 0.644, 0.0 points (config.py, SM 6 Figure 2). SM 6 skips exon relevance when the in silico points are 0 or below, so MIS_PRD_EXON_REL is NA, as on NF1. ACVRL1 scored it × 1.0 at REVEL 0.0; the product is the same, but the two pages differ (affects ACVRL1). Both GP1BA protein-coding models in Ensembl 116 hold the VBC in exon 2, so the tier would be All in any case.
+- MIS.\*\* REVEL 0.322 is in the band from 0.291 to below 0.644, 0.0 points (config.py, SM 6 Figure 2). SM 6 skips exon relevance when the in silico points are 0 or below, so PRD_EXON_REL is NA, as on NF1. ACVRL1 scored it × 1.0 at REVEL 0.0; the product is the same, but the two pages differ (affects ACVRL1). Both GP1BA protein-coding models in Ensembl 116 hold the VBC in exon 2, so the tier would be All in any case.
 - MIS_INF ND, and the Platelet VCEP.\*\* ClinVar-GKM 1.2 has one other change at codon 112, c.334G\>C, which gives the same p.Gly112Arg. Its only SCV (SCV002569333.2, ISTH-SSC Genomics in Thrombosis and Hemostasis, KU Leuven, one star) calls it a VUS for autosomal dominant BSS type A2, a different MDE. SM 6 counts only P/LP or B/LB variants classified for the same MDE, so MIS_INF is ND. The ClinGen Platelet Disorders VCEP covers GP1BA (66 GP1BA SCVs in ClinVar-GKM) but has none at codon 112 and none for the VBC. Were c.334G\>C P for BSS, the first same-amino-acid P variant would give +4.0 and a total of +3.0 (VUS-Mid).
 - SPL.\*\* SpliceAI's largest delta is 0.007 and Pangolin's −0.010, so the lower violet path applies: SPL_PRD_INIT −1.0, not kept, since SM 6 keeps the amino acid score when the splice score is negative. Had SPL been kept, the total would be −2.0, still Likely benign.
 - The VBC's own ClinVar records.\*\* Three one-star SCVs, all VUS: Ambry Genetics (SCV004878731.1), Labcorp (SCV005076309.1) and GeneDx (SCV005874806.1). None is cited.
