@@ -643,17 +643,18 @@ _pat(
     "Affected proband",
     "rollup",
     "points",
-    -8.0,
-    8.0,
-    ("mono_table", "biallelic_table"),
+    0.0,
+    None,
+    ("mono_table", "biallelic_table", "transcript_gate"),
     (
         _di(
             "moi",
             "gate",
-            "selects mono vs biallelic table",
+            "AD, XLD, MT and XLR males → Table 1; AR and XLR females → Table 2; SD both",
             path="proposition.modeOfInheritanceQualifier",
         ),
         _di("pop_frq_points", "gate", "the POP_FRQ line's score", path="line:POP_FRQ.score"),
+        _di("exon_relevance", "gate", "All/Most/Few", path="transcriptRelevance.exonRelevanceTier"),
     ),
 )
 _pat(
@@ -661,40 +662,65 @@ _pat(
     "Unaffected carrier",
     "rollup",
     "points",
-    -8.0,
+    None,
     0.0,
     ("point_table",),
+    (_di("moi", "gate", path="proposition.modeOfInheritanceQualifier"),),
 )
 _pat(
     "affected-alternative-observation-assessment",
     "Alternative cause",
     "rollup",
     "points",
-    -8.0,
+    None,
     0.0,
     ("point_table",),
+    (
+        _di(
+            "moi",
+            "gate",
+            "NA for AR MDEs and MDEs with multiple genetic contributors",
+            path="proposition.modeOfInheritanceQualifier",
+        ),
+    ),
 )
 _pat(
     "affected-denovo-observation-assessment",
     "De-novo occurrence",
     "rollup",
     "points",
-    -8.0,
-    8.0,
-    ("point_table",),
+    0.0,
+    None,
+    ("point_table", "transcript_gate", "moi_applicability"),
+    (
+        _di("moi", "gate", path="proposition.modeOfInheritanceQualifier"),
+        _di("pop_frq_points", "gate", "the POP_FRQ line's score", path="line:POP_FRQ.score"),
+        _di("exon_relevance", "gate", "All/Most/Few", path="transcriptRelevance.exonRelevanceTier"),
+    ),
 )
 _pat(
     "case-control-observation-assessment",
     "Case-control study",
     "initial",
     "points",
-    -8.0,
-    8.0,
-    ("or_thresholds",),
+    None,
+    None,
+    (
+        "or_threshold_exclusive",
+        "ci_must_exclude",
+        "points",
+        "min_case_variant_count",
+        "min_case_count",
+        "controls_matched",
+    ),
     (
         _di("odds_ratio", "input", path="caseControlStudyResult.oddsRatio"),
+        _di("or_ci_lower", "input", path="caseControlStudyResult.oddsRatioCiLower"),
+        _di("or_ci_upper", "input", path="caseControlStudyResult.oddsRatioCiUpper"),
         _di("case_count", "input", path="caseControlStudyResult.caseCount"),
+        _di("case_variant_count", "input", path="caseControlStudyResult.caseVariantCount"),
         _di("control_count", "input", path="caseControlStudyResult.controlCount"),
+        _di("controls_matched", "input", path="caseControlStudyResult.controlsMatched"),
     ),
 )
 _pat("locus-specificity-assessment", "Locus specificity (LOC)", "rollup", "points", -4.0, 4.0)
@@ -1301,18 +1327,25 @@ ruleset(
     description="Homozygous or hemizygous occurrences in a population database",
 )
 # CLN
+# SM 4 Tables 1 to 3: points only when the VBC's exon is in all clinically relevant
+# transcripts, halved for most.
+_TRANSCRIPT_GATE = {"All": 1.0, "Most": 0.5, "Few": 0.0}
 ruleset(
     "CLN",
     "Clinical observations",
     "clinical-observation-assessment",
     parent="HOD",
-    description="Clinical observations",
+    description=(
+        "Sum of CLN_AFF, CLN_UAF, CLN_ALT, CLN_DNV, CLN_CCS; no cap. When CLN_CCS scores "
+        "above 0, CLN_AFF, CLN_ALT and CLN_UAF are NA (CLN_DNV kept)."
+    ),
 )
 ruleset(
     "CLN_AFF",
     "Affected, Unrelated Observations",
     "affected-observation-assessment",
     parent="CLN",
+    params={"transcript_gate": _TRANSCRIPT_GATE},
     description="Affected individuals carrying the VBC",
 )
 ruleset(
@@ -1321,7 +1354,8 @@ ruleset(
     "unaffected-observation-assessment",
     parent="CLN",
     description=(
-        "Unaffected individuals carrying the VBC, within the age range of the penetrance estimate"
+        "Unrelated unaffected individuals carrying the VBC (one per family), within the age "
+        "range of the penetrance estimate"
     ),
 )
 ruleset(
@@ -1329,13 +1363,25 @@ ruleset(
     "Affected Observations with Alternate Cause of Disease",
     "affected-alternative-observation-assessment",
     parent="CLN",
-    description="An alternate explanation for the proband's disease: another P/LP variant",
+    description=(
+        "An alternate explanation for the proband's disease: another P/LP variant. "
+        "Not used for recessive MDEs or MDEs with multiple genetic contributors"
+    ),
 )
 ruleset(
     "CLN_DNV",
     "Affected Observations with De Novo Variant Occurrence",
     "affected-denovo-observation-assessment",
     parent="CLN",
+    params={
+        "transcript_gate": _TRANSCRIPT_GATE,
+        # SM 4: AR uses only the consistent row; mitochondrial MDEs never score.
+        "moi_applicability": {
+            "confirmed": ["AD", "SD", "AR", "XLD", "XLR"],
+            "unconfirmed": ["AD", "SD", "XLD", "XLR-male"],
+            "excluded": ["MT"],
+        },
+    },
     description="Affected individuals in whom the VBC occurred de novo",
 )
 ruleset(
@@ -1343,7 +1389,18 @@ ruleset(
     "Case-Control Studies",
     "case-control-observation-assessment",
     parent="CLN",
-    description="Case-control studies comparing the variant in affected cases and in controls",
+    params={
+        "or_threshold_exclusive": 5.0,
+        "ci_must_exclude": 1.0,
+        "points": 4.0,
+        "min_case_variant_count": 5,
+        "min_case_count": 100,
+        "controls_matched": True,
+    },
+    description=(
+        "Case-control studies comparing the variant in affected cases and in controls; "
+        "cap to be set (Table 3 TBD)"
+    ),
 )
 # LOC
 ruleset(
@@ -1435,6 +1492,7 @@ _CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
 # Fields a family's cells read beyond the group and the count. They were listed on the
 # counting code until it became a rollup (Q4); a field the cells already read as their
 # group or count is not repeated.
+_PROBAND_SEX = _di("proband_sex", "input", path="evidence:CaseObservation.sex")
 _CASE_COUNT_ITEMS: dict[str, tuple[DataItemSpec, ...]] = {
     "CLN_DNV": (
         _di(
@@ -1442,14 +1500,36 @@ _CASE_COUNT_ITEMS: dict[str, tuple[DataItemSpec, ...]] = {
             "input",
             path="deNovoCaseObservation.parentageConfirmed",
         ),
+        _di("de_novo_rate_band", "input", path="deNovoCaseObservation.deNovoRateBand"),
+        _di("vbc_region", "input", "coding / non-coding", path="deNovoCaseObservation.vbcRegion"),
+        _PROBAND_SEX,
     ),
-    "CLN_UAF": (_di("vbc_zygosity", "input", path="unaffectedIndividualObservation.zygosity"),),
+    "CLN_UAF": (
+        _di("vbc_zygosity", "input", path="unaffectedIndividualObservation.zygosity"),
+        _di("second_allele", "input", path="unaffectedIndividualObservation.secondAlleleFound"),
+    ),
     "CLN_ALT": (
         _di("pheno_severity", "input", path="alternativeCauseObservation.phenotypeSeverity"),
         _di("additional_variants", "input", path="alternativeCauseObservation.alternativeVariant"),
+        _di(
+            "age_matched_penetrance",
+            "input",
+            path="alternativeCauseObservation.ageMatchedPenetrance",
+        ),
+        _di("recessive_disease", "input", path="alternativeCauseObservation.recessiveDisease"),
     ),
     "LOC_SEG": (_di("relatives", "input", path="segregationObservation.relative"),),
 }
+# SM 4 Table 2 and its biallelic section.
+_ASSUMED_TRANS = (
+    "Assumed in trans: the two variants were never seen in cis and each was confirmed in "
+    "trans with a distinct P/LP variant in other probands, or the one parent tested carries "
+    "only one of them."
+)
+_CTV_ALSO = (
+    "A second variant classified P/LP only on evidence from the VBC, confirmed in trans, "
+    "counts here."
+)
 _NONSEG_ENDS_COUNT = (
     "A single one ends co-segregation counting: LOC_SEG takes the non-segregation score "
     "(dominant, recessive homozygous, X-linked) and LOC_PHE is zeroed. An affected relative "
@@ -1506,14 +1586,16 @@ _CASE_TYPES: list[tuple[str, ...]] = [
         "CLN_AFF",
         "Biallelic: other causes excluded, genotype likelihood 0.0001 or less, "
         "assumed in trans with P/LP",
-        "Biallelic: other causes excluded, rare genotype, assumed in trans with P/LP",
+        "Biallelic: other causes excluded, rare genotype, assumed in trans with P/LP. "
+        + _ASSUMED_TRANS,
     ),
     (
         "CLN_AFF_BIAL_RARE_CTV",
         "CLN_AFF",
         "Biallelic: other causes excluded, genotype likelihood 0.0001 or less, "
         "confirmed in trans with a VUS",
-        "Biallelic: other causes excluded, rare genotype, confirmed in trans with a VUS",
+        "Biallelic: other causes excluded, rare genotype, confirmed in trans with a VUS. "
+        + _CTV_ALSO,
     ),
     (
         "CLN_AFF_BIAL_UNCM_CTP",
@@ -1527,14 +1609,16 @@ _CASE_TYPES: list[tuple[str, ...]] = [
         "CLN_AFF",
         "Biallelic: other causes excluded, genotype likelihood above 0.0001 to 0.01, "
         "assumed in trans with P/LP",
-        "Biallelic: other causes excluded, uncommon genotype, assumed in trans with P/LP",
+        "Biallelic: other causes excluded, uncommon genotype, assumed in trans with P/LP. "
+        + _ASSUMED_TRANS,
     ),
     (
         "CLN_AFF_BIAL_UNCM_CTV",
         "CLN_AFF",
         "Biallelic: other causes excluded, genotype likelihood above 0.0001 to 0.01, "
         "confirmed in trans with a VUS",
-        "Biallelic: other causes excluded, uncommon genotype, confirmed in trans with a VUS",
+        "Biallelic: other causes excluded, uncommon genotype, confirmed in trans with a VUS. "
+        + _CTV_ALSO,
     ),
     (
         "CLN_AFF_BIAL_OPEN_CTP",
@@ -1545,11 +1629,13 @@ _CASE_TYPES: list[tuple[str, ...]] = [
         "CLN_AFF_BIAL_OPEN_ATP",
         "CLN_AFF",
         "Biallelic: another cause still possible, assumed in trans with P/LP",
+        "Biallelic: another cause still possible, assumed in trans with P/LP. " + _ASSUMED_TRANS,
     ),
     (
         "CLN_AFF_BIAL_OPEN_CTV",
         "CLN_AFF",
         "Biallelic: another cause still possible, confirmed in trans with a VUS",
+        "Biallelic: another cause still possible, confirmed in trans with a VUS. " + _CTV_ALSO,
     ),
     ("CLN_AFF_BIAL_EXCL_HOM", "CLN_AFF", "Biallelic: other causes excluded, homozygous"),
     ("CLN_AFF_BIAL_OPEN_HOM", "CLN_AFF", "Biallelic: another cause still possible, homozygous"),
@@ -1566,7 +1652,7 @@ _CASE_TYPES: list[tuple[str, ...]] = [
     # CLN_UAF: <column>_<row>. Columns: DOM (dominant or semidominant, heterozygous),
     # HOM (recessive or X-linked, homozygous or hemizygous), TRANSP / TRANSLP (recessive
     # or X-linked, heterozygous with a P / an LP variant confirmed in trans). Rows: the
-    # age-matched penetrance (NEAR near 100%, HIGH 80 to 100%, LOW under 80%).
+    # age-matched penetrance (NEAR near 100%, HIGH 80 to 100%, LOW under 80% or unknown).
     *(
         (
             f"CLN_UAF_{col}_{row}",
@@ -1575,7 +1661,7 @@ _CASE_TYPES: list[tuple[str, ...]] = [
             f"Unaffected: {col_text}, {row_desc} age-matched penetrance",
         )
         for col, col_text in (
-            ("DOM", "dominant, heterozygous"),
+            ("DOM", "dominant or semidominant, heterozygous"),
             ("HOM", "recessive or X-linked, homozygous or hemizygous"),
             ("TRANSP", "recessive or X-linked, with a P variant confirmed in trans"),
             ("TRANSLP", "recessive or X-linked, with an LP variant confirmed in trans"),
@@ -1583,7 +1669,7 @@ _CASE_TYPES: list[tuple[str, ...]] = [
         for row, row_text, row_desc in (
             ("NEAR", "near 100%", "near-complete"),
             ("HIGH", "80 to 100%", "high"),
-            ("LOW", "under 80%", "low"),
+            ("LOW", "under 80% or unknown", "low or unknown"),
         )
     ),
     (
@@ -1607,7 +1693,9 @@ _CASE_TYPES: list[tuple[str, ...]] = [
         "CLN_ALT_SAME_REC",
         "CLN_ALT",
         "Alternate cause in the same gene; the recessive disease is absent despite a P/LP "
-        "confirmed in trans",
+        "confirmed in trans, age-matched penetrance over 80%",
+        "Alternate cause in the same gene; the recessive disease is absent despite a P/LP "
+        "confirmed in trans, high age-matched penetrance",
     ),
     (
         "CLN_ALT_OTHER_BOTH",
@@ -1728,12 +1816,92 @@ _CASE_TYPE_ITEMS: dict[str, tuple[DataItemSpec, ...]] = {
     for c, p, *_ in _CASE_TYPES
     if p == "LOC_SEG"
 }
+# SM 4 Tables 1 and 2: what places a proband in its CLN_AFF row and column. The hotspot
+# cells are left out: whether they count once per VBC or per proband is open with the authors.
+_CASE_TYPE_ITEMS.update(
+    {
+        c: (
+            _di("testing_extent", "input", path="affectedCaseObservation.testingExtent"),
+            _di(
+                "non_genetic_cause_excluded",
+                "input",
+                path="affectedCaseObservation.nonGeneticCauseExcluded",
+            ),
+            _di("vbc_zygosity", "input", path="affectedCaseObservation.zygosity"),
+            _di(
+                "second_allele",
+                "input",
+                "classification; confirmed or assumed in trans",
+                path="affectedCaseObservation.secondAllele",
+            ),
+            _di(
+                "second_allele_likelihood",
+                "input",
+                path="affectedCaseObservation.secondAllele.genotypeLikelihood",
+            ),
+            _di(
+                "additional_variants",
+                "input",
+                "each with its classification",
+                path="affectedCaseObservation.additionalVariants",
+            ),
+            _PROBAND_SEX,
+        )
+        for c, p, *_ in _CASE_TYPES
+        if p == "CLN_AFF" and "_HOT_" not in c
+    }
+)
+# Points per case (SM 4 Tables 1 to 5).
+_CASE_TYPE_POINTS: dict[str, float] = {
+    "CLN_AFF_MONO_SPEC_EXCL": 1.0,
+    "CLN_AFF_MONO_SPEC_OPEN": 0.5,
+    "CLN_AFF_MONO_CONS_EXCL": 0.5,
+    "CLN_AFF_MONO_CONS_OPEN": 0.25,
+    "CLN_AFF_MONO_HOT_MANY": 2.0,
+    "CLN_AFF_MONO_HOT_FEW": 1.0,
+    "CLN_AFF_BIAL_RARE_CTP": 3.0,
+    "CLN_AFF_BIAL_RARE_ATP": 1.5,
+    "CLN_AFF_BIAL_RARE_CTV": 1.5,
+    "CLN_AFF_BIAL_UNCM_CTP": 2.0,
+    "CLN_AFF_BIAL_UNCM_ATP": 1.0,
+    "CLN_AFF_BIAL_UNCM_CTV": 1.0,
+    "CLN_AFF_BIAL_OPEN_CTP": 1.0,
+    "CLN_AFF_BIAL_OPEN_ATP": 0.75,
+    "CLN_AFF_BIAL_OPEN_CTV": 0.5,
+    "CLN_AFF_BIAL_EXCL_HOM": 1.0,
+    "CLN_AFF_BIAL_OPEN_HOM": 0.5,
+    "CLN_AFF_BIAL_EXCL_NON": 0.0,
+    "CLN_AFF_BIAL_OPEN_NON": 0.0,
+    **{
+        f"CLN_UAF_{col}_{row}": pts * (0.5 if col == "TRANSLP" else 1.0)
+        for col in ("DOM", "HOM", "TRANSP", "TRANSLP")
+        for row, pts in (("NEAR", -4.0), ("HIGH", -2.0), ("LOW", 0.0))
+    },
+    "CLN_UAF_NON": 0.0,
+    "CLN_ALT_SAME_BOTH": 0.0,
+    "CLN_ALT_SAME_ONE": -0.5,
+    "CLN_ALT_SAME_REC": -1.0,
+    "CLN_ALT_OTHER_BOTH": 0.0,
+    "CLN_ALT_OTHER_ONE": -0.5,
+    "CLN_DNV_SPEC_CONF": 7.0,
+    "CLN_DNV_SPEC_UNCONF_HIGH": 6.0,
+    "CLN_DNV_SPEC_UNCONF_MID": 4.0,
+    "CLN_DNV_SPEC_UNCONF_LOW": 3.0,
+    "CLN_DNV_SPEC_UNCONF_NONE": 0.0,
+    "CLN_DNV_CONS_CONF": 4.0,
+    "CLN_DNV_CONS_UNCONF_HIGH": 3.0,
+    "CLN_DNV_CONS_UNCONF_MID": 2.0,
+    "CLN_DNV_CONS_UNCONF_NONE": 0.0,
+    "CLN_DNV_NONCOD_CONF": 1.0,
+    "CLN_DNV_NONCOD_UNCONF": 0.0,
+}
 for _c, _p, _lab, *_desc in _CASE_TYPES:
     ruleset(
         _c,
         _lab,
         "case-count-grouping-assessment",
         parent=_p,
+        params=({"per_case_points": _CASE_TYPE_POINTS[_c]} if _c in _CASE_TYPE_POINTS else None),
         provisional=True,
         description=_desc[0] if _desc else _lab,
         paths=_CASE_COUNT_PATHS.get(_p),

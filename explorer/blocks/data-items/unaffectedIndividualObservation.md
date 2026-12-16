@@ -1,5 +1,6 @@
 An `unaffectedIndividualObservation` records one person who carries the VBC
-but does not have the MDE, for `CLN_UAF`. A pathogenic variant for a highly
+but does not have the MDE, for `CLN_UAF`: unrelated individuals, one per
+family. A pathogenic variant for a highly
 penetrant disease is not expected in people old enough to have shown it, so
 such a person counts against pathogenicity. How much depends on penetrance at
 the person's age and on how they carry the variant.

@@ -9,14 +9,17 @@ The registry's paths name the fields the rule is meant to read:
 
 - `oddsRatio` — the odds ratio for carrying the VBC in cases compared with
   controls, the measure of enrichment.
+- `oddsRatioCiLower`, `oddsRatioCiUpper` — the confidence interval around the
+  odds ratio. It must exclude 1.0 for the study to score.
 - `caseCount` — the number of unrelated cases studied.
+- `caseVariantCount` — the number of cases that carry the VBC.
 - `controlCount` — the number of controls studied.
+- `controlsMatched` — whether the controls were matched to the cases.
 
-The case-control inputs described elsewhere on this site also include the
-confidence interval around the odds ratio, the number of cases that carry the
-VBC, and whether the controls were matched and ascertainment bias was
-considered. These bear on whether a study can count at all. Whether they join
-this data item, and under what names, is not yet settled.
+SM 4 counts a study only with at least 5 cases carrying the VBC, at least 100
+unrelated cases and matched controls. Whether ascertainment bias was
+considered is described elsewhere on this site but is not read by the code
+list.
 
 This structure is not yet seen in practice. None of the practice variant
 bundles carries a `CLN_CCS` line, so the field names above follow the pattern

@@ -273,7 +273,7 @@ def test_linked_blocks(nodes, tmp_path):
     assert "CaseObservation" in blocks["records"]
     assert "molecularMechanismRecord" in blocks["records"]  # from an evidence: path
     unpublished = linked_blocks(_ctx(nodes, tmp_path, bundles={}))
-    assert "CaseObservation" not in unpublished["records"]
+    assert "CaseObservation" in unpublished["records"]  # CLN cells read the proband's sex
     assert "molecularMechanismRecord" in unpublished["records"]
 
 

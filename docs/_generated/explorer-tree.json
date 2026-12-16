@@ -133,6 +133,48 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -162,6 +204,48 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -193,6 +277,48 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -222,6 +348,48 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -313,6 +481,48 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -343,10 +553,52 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: other causes excluded, rare genotype, assumed in trans with P/LP",
+                    "description": "Biallelic: other causes excluded, rare genotype, assumed in trans with P/LP. Assumed in trans: the two variants were never seen in cis and each was confirmed in trans with a distinct P/LP variant in other probands, or the one parent tested carries only one of them.",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_RARE_ATP:4.0",
                     "kind": "leaf",
@@ -373,10 +625,52 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: other causes excluded, rare genotype, confirmed in trans with a VUS",
+                    "description": "Biallelic: other causes excluded, rare genotype, confirmed in trans with a VUS. A second variant classified P/LP only on evidence from the VBC, confirmed in trans, counts here.",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_RARE_CTV:4.0",
                     "kind": "leaf",
@@ -402,6 +696,48 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -433,10 +769,52 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: other causes excluded, uncommon genotype, assumed in trans with P/LP",
+                    "description": "Biallelic: other causes excluded, uncommon genotype, assumed in trans with P/LP. Assumed in trans: the two variants were never seen in cis and each was confirmed in trans with a distinct P/LP variant in other probands, or the one parent tested carries only one of them.",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_UNCM_ATP:4.0",
                     "kind": "leaf",
@@ -463,10 +841,52 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: other causes excluded, uncommon genotype, confirmed in trans with a VUS",
+                    "description": "Biallelic: other causes excluded, uncommon genotype, confirmed in trans with a VUS. A second variant classified P/LP only on evidence from the VBC, confirmed in trans, counts here.",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_UNCM_CTV:4.0",
                     "kind": "leaf",
@@ -492,6 +912,48 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -523,10 +985,52 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: another cause still possible, assumed in trans with P/LP",
+                    "description": "Biallelic: another cause still possible, assumed in trans with P/LP. Assumed in trans: the two variants were never seen in cis and each was confirmed in trans with a distinct P/LP variant in other probands, or the one parent tested carries only one of them.",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_OPEN_ATP:4.0",
                     "kind": "leaf",
@@ -553,10 +1057,52 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Biallelic: another cause still possible, confirmed in trans with a VUS",
+                    "description": "Biallelic: another cause still possible, confirmed in trans with a VUS. A second variant classified P/LP only on evidence from the VBC, confirmed in trans, counts here.",
                     "group": "initial",
                     "id": "svcv4:CLN_AFF_BIAL_OPEN_CTV:4.0",
                     "kind": "leaf",
@@ -582,6 +1128,48 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -613,6 +1201,48 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -642,6 +1272,48 @@
                         "example": "n unrelated cases/observations in this group",
                         "key": "count",
                         "path": "affectedCaseObservation.case",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -673,6 +1345,48 @@
                         "key": "count",
                         "path": "affectedCaseObservation.case",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "testing_extent",
+                        "path": "affectedCaseObservation.testingExtent",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "non_genetic_cause_excluded",
+                        "path": "affectedCaseObservation.nonGeneticCauseExcluded",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "vbc_zygosity",
+                        "path": "affectedCaseObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": "classification; confirmed or assumed in trans",
+                        "key": "second_allele",
+                        "path": "affectedCaseObservation.secondAllele",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele_likelihood",
+                        "path": "affectedCaseObservation.secondAllele.genotypeLikelihood",
+                        "role": "input"
+                      },
+                      {
+                        "example": "each with its classification",
+                        "key": "additional_variants",
+                        "path": "affectedCaseObservation.additionalVariants",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -692,7 +1406,7 @@
                 "code": "CLN_AFF",
                 "dataItems": [
                   {
-                    "example": "selects mono vs biallelic table",
+                    "example": "AD, XLD, MT and XLR males → Table 1; AR and XLR females → Table 2; SD both",
                     "key": "moi",
                     "path": "proposition.modeOfInheritanceQualifier",
                     "role": "gate"
@@ -701,6 +1415,12 @@
                     "example": "the POP_FRQ line's score",
                     "key": "pop_frq_points",
                     "path": "line:POP_FRQ.score",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "All/Most/Few",
+                    "key": "exon_relevance",
+                    "path": "transcriptRelevance.exonRelevanceTier",
                     "role": "gate"
                   }
                 ],
@@ -740,14 +1460,20 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: dominant, heterozygous, near-complete age-matched penetrance",
+                    "description": "Unaffected: dominant or semidominant, heterozygous, near-complete age-matched penetrance",
                     "group": "initial",
                     "id": "svcv4:CLN_UAF_DOM_NEAR:4.0",
                     "kind": "leaf",
-                    "label": "Unaffected: dominant, heterozygous, near 100% age-matched penetrance",
+                    "label": "Unaffected: dominant or semidominant, heterozygous, near 100% age-matched penetrance",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -776,14 +1502,20 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: dominant, heterozygous, high age-matched penetrance",
+                    "description": "Unaffected: dominant or semidominant, heterozygous, high age-matched penetrance",
                     "group": "initial",
                     "id": "svcv4:CLN_UAF_DOM_HIGH:4.0",
                     "kind": "leaf",
-                    "label": "Unaffected: dominant, heterozygous, 80 to 100% age-matched penetrance",
+                    "label": "Unaffected: dominant or semidominant, heterozygous, 80 to 100% age-matched penetrance",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -812,14 +1544,20 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: dominant, heterozygous, low age-matched penetrance",
+                    "description": "Unaffected: dominant or semidominant, heterozygous, low or unknown age-matched penetrance",
                     "group": "initial",
                     "id": "svcv4:CLN_UAF_DOM_LOW:4.0",
                     "kind": "leaf",
-                    "label": "Unaffected: dominant, heterozygous, under 80% age-matched penetrance",
+                    "label": "Unaffected: dominant or semidominant, heterozygous, under 80% or unknown age-matched penetrance",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -847,6 +1585,12 @@
                         "example": null,
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
                         "role": "input"
                       }
                     ],
@@ -884,6 +1628,12 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -920,14 +1670,20 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: recessive or X-linked, homozygous or hemizygous, low age-matched penetrance",
+                    "description": "Unaffected: recessive or X-linked, homozygous or hemizygous, low or unknown age-matched penetrance",
                     "group": "initial",
                     "id": "svcv4:CLN_UAF_HOM_LOW:4.0",
                     "kind": "leaf",
-                    "label": "Unaffected: recessive or X-linked, homozygous or hemizygous, under 80% age-matched penetrance",
+                    "label": "Unaffected: recessive or X-linked, homozygous or hemizygous, under 80% or unknown age-matched penetrance",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -955,6 +1711,12 @@
                         "example": null,
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
                         "role": "input"
                       }
                     ],
@@ -992,6 +1754,12 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1028,14 +1796,20 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, low age-matched penetrance",
+                    "description": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, low or unknown age-matched penetrance",
                     "group": "initial",
                     "id": "svcv4:CLN_UAF_TRANSP_LOW:4.0",
                     "kind": "leaf",
-                    "label": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, under 80% age-matched penetrance",
+                    "label": "Unaffected: recessive or X-linked, with a P variant confirmed in trans, under 80% or unknown age-matched penetrance",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -1063,6 +1837,12 @@
                         "example": null,
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
                         "role": "input"
                       }
                     ],
@@ -1100,6 +1880,12 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1136,14 +1922,20 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, low age-matched penetrance",
+                    "description": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, low or unknown age-matched penetrance",
                     "group": "initial",
                     "id": "svcv4:CLN_UAF_TRANSLP_LOW:4.0",
                     "kind": "leaf",
-                    "label": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, under 80% age-matched penetrance",
+                    "label": "Unaffected: recessive or X-linked, with an LP variant confirmed in trans, under 80% or unknown age-matched penetrance",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_UAF",
@@ -1172,6 +1964,12 @@
                         "key": "vbc_zygosity",
                         "path": "unaffectedIndividualObservation.zygosity",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "second_allele",
+                        "path": "unaffectedIndividualObservation.secondAlleleFound",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1189,9 +1987,16 @@
                   }
                 ],
                 "code": "CLN_UAF",
-                "dataItems": [],
+                "dataItems": [
+                  {
+                    "example": null,
+                    "key": "moi",
+                    "path": "proposition.modeOfInheritanceQualifier",
+                    "role": "gate"
+                  }
+                ],
                 "depth": 3,
-                "description": "Unaffected individuals carrying the VBC, within the age range of the penetrance estimate",
+                "description": "Unrelated unaffected individuals carrying the VBC (one per family), within the age range of the penetrance estimate",
                 "group": "rollup",
                 "id": "svcv4:CLN_UAF:4.0",
                 "kind": "combining",
@@ -1231,6 +2036,18 @@
                         "example": null,
                         "key": "additional_variants",
                         "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "alternativeCauseObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "recessive_disease",
+                        "path": "alternativeCauseObservation.recessiveDisease",
                         "role": "input"
                       }
                     ],
@@ -1274,6 +2091,18 @@
                         "key": "additional_variants",
                         "path": "alternativeCauseObservation.alternativeVariant",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "alternativeCauseObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "recessive_disease",
+                        "path": "alternativeCauseObservation.recessiveDisease",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1316,14 +2145,26 @@
                         "key": "additional_variants",
                         "path": "alternativeCauseObservation.alternativeVariant",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "alternativeCauseObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "recessive_disease",
+                        "path": "alternativeCauseObservation.recessiveDisease",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Alternate cause in the same gene; the recessive disease is absent despite a P/LP confirmed in trans",
+                    "description": "Alternate cause in the same gene; the recessive disease is absent despite a P/LP confirmed in trans, high age-matched penetrance",
                     "group": "initial",
                     "id": "svcv4:CLN_ALT_SAME_REC:4.0",
                     "kind": "leaf",
-                    "label": "Alternate cause in the same gene; the recessive disease is absent despite a P/LP confirmed in trans",
+                    "label": "Alternate cause in the same gene; the recessive disease is absent despite a P/LP confirmed in trans, age-matched penetrance over 80%",
                     "methodType": "case-count-grouping-assessment",
                     "outputKind": "points",
                     "parent": "CLN_ALT",
@@ -1357,6 +2198,18 @@
                         "example": null,
                         "key": "additional_variants",
                         "path": "alternativeCauseObservation.alternativeVariant",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "alternativeCauseObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "recessive_disease",
+                        "path": "alternativeCauseObservation.recessiveDisease",
                         "role": "input"
                       }
                     ],
@@ -1400,6 +2253,18 @@
                         "key": "additional_variants",
                         "path": "alternativeCauseObservation.alternativeVariant",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "age_matched_penetrance",
+                        "path": "alternativeCauseObservation.ageMatchedPenetrance",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "recessive_disease",
+                        "path": "alternativeCauseObservation.recessiveDisease",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1417,9 +2282,16 @@
                   }
                 ],
                 "code": "CLN_ALT",
-                "dataItems": [],
+                "dataItems": [
+                  {
+                    "example": "NA for AR MDEs and MDEs with multiple genetic contributors",
+                    "key": "moi",
+                    "path": "proposition.modeOfInheritanceQualifier",
+                    "role": "gate"
+                  }
+                ],
                 "depth": 3,
-                "description": "An alternate explanation for the proband's disease: another P/LP variant",
+                "description": "An alternate explanation for the proband's disease: another P/LP variant. Not used for recessive MDEs or MDEs with multiple genetic contributors",
                 "group": "rollup",
                 "id": "svcv4:CLN_ALT:4.0",
                 "kind": "combining",
@@ -1453,6 +2325,24 @@
                         "example": null,
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -1490,6 +2380,24 @@
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1525,6 +2433,24 @@
                         "example": null,
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -1562,6 +2488,24 @@
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1597,6 +2541,24 @@
                         "example": null,
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -1634,6 +2596,24 @@
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1669,6 +2649,24 @@
                         "example": null,
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -1706,6 +2704,24 @@
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1741,6 +2757,24 @@
                         "example": null,
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
                         "role": "input"
                       }
                     ],
@@ -1778,6 +2812,24 @@
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1814,6 +2866,24 @@
                         "key": "confirmed_parental_relationship",
                         "path": "deNovoCaseObservation.parentageConfirmed",
                         "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "de_novo_rate_band",
+                        "path": "deNovoCaseObservation.deNovoRateBand",
+                        "role": "input"
+                      },
+                      {
+                        "example": "coding / non-coding",
+                        "key": "vbc_region",
+                        "path": "deNovoCaseObservation.vbcRegion",
+                        "role": "input"
+                      },
+                      {
+                        "example": null,
+                        "key": "proband_sex",
+                        "path": "evidence:CaseObservation.sex",
+                        "role": "input"
                       }
                     ],
                     "depth": 4,
@@ -1831,7 +2901,26 @@
                   }
                 ],
                 "code": "CLN_DNV",
-                "dataItems": [],
+                "dataItems": [
+                  {
+                    "example": null,
+                    "key": "moi",
+                    "path": "proposition.modeOfInheritanceQualifier",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the POP_FRQ line's score",
+                    "key": "pop_frq_points",
+                    "path": "line:POP_FRQ.score",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "All/Most/Few",
+                    "key": "exon_relevance",
+                    "path": "transcriptRelevance.exonRelevanceTier",
+                    "role": "gate"
+                  }
+                ],
                 "depth": 3,
                 "description": "Affected individuals in whom the VBC occurred de novo",
                 "group": "rollup",
@@ -1857,8 +2946,26 @@
                   },
                   {
                     "example": null,
+                    "key": "or_ci_lower",
+                    "path": "caseControlStudyResult.oddsRatioCiLower",
+                    "role": "input"
+                  },
+                  {
+                    "example": null,
+                    "key": "or_ci_upper",
+                    "path": "caseControlStudyResult.oddsRatioCiUpper",
+                    "role": "input"
+                  },
+                  {
+                    "example": null,
                     "key": "case_count",
                     "path": "caseControlStudyResult.caseCount",
+                    "role": "input"
+                  },
+                  {
+                    "example": null,
+                    "key": "case_variant_count",
+                    "path": "caseControlStudyResult.caseVariantCount",
                     "role": "input"
                   },
                   {
@@ -1866,10 +2973,16 @@
                     "key": "control_count",
                     "path": "caseControlStudyResult.controlCount",
                     "role": "input"
+                  },
+                  {
+                    "example": null,
+                    "key": "controls_matched",
+                    "path": "caseControlStudyResult.controlsMatched",
+                    "role": "input"
                   }
                 ],
                 "depth": 3,
-                "description": "Case-control studies comparing the variant in affected cases and in controls",
+                "description": "Case-control studies comparing the variant in affected cases and in controls; cap to be set (Table 3 TBD)",
                 "group": "initial",
                 "id": "svcv4:CLN_CCS:4.0",
                 "kind": "leaf",
@@ -1885,7 +2998,7 @@
             "code": "CLN",
             "dataItems": [],
             "depth": 2,
-            "description": "Clinical observations",
+            "description": "Sum of CLN_AFF, CLN_UAF, CLN_ALT, CLN_DNV, CLN_CCS; no cap. When CLN_CCS scores above 0, CLN_AFF, CLN_ALT and CLN_UAF are NA (CLN_DNV kept).",
             "group": "rollup",
             "id": "svcv4:CLN:4.0",
             "kind": "combining",

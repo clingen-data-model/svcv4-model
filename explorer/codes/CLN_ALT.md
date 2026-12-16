@@ -4,9 +4,9 @@ Each proband is placed in one of five case types, which sit directly under `CLN_
 
 - `CLN_ALT_SAME_ONE` and `CLN_ALT_OTHER_ONE`: the alternate variant is in the same gene or in another gene, and the phenotype is not more severe than expected, so only one variant contributes;
 - `CLN_ALT_SAME_BOTH` and `CLN_ALT_OTHER_BOTH`: the phenotype is more severe than expected, so both variants may contribute;
-- `CLN_ALT_SAME_REC`: a P/LP variant in the same gene is confirmed in trans with the VBC, yet the recessive disease the two would cause is absent.
+- `CLN_ALT_SAME_REC`: a P/LP variant in the same gene is confirmed in trans with the VBC, yet the recessive disease the two would cause is absent, at an age when penetrance is high.
 
-The recessive case applies to the same gene only. A same-gene alternate variant needs its phase with respect to the VBC to be known.
+The recessive case applies to the same gene only. `CLN_ALT` is not used for a recessive MDE or an MDE with multiple genetic contributors. A same-gene alternate variant needs its phase with respect to the VBC to be known.
 
 Each case-type line holds `alternativeCauseObservation` data items, carrying the phenotype severity, the alternative variant, and the case each observation describes. The rule sets the points per case type.
 

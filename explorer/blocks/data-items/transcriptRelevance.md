@@ -4,7 +4,9 @@ present in only some of them, or in none expressed in the affected tissue, may
 not matter. A strong predicted effect on such an exon counts for less. It is
 read by the exon-relevance code of each family (`PRD_EXON_REL`,
 `PRD_MECH_EXON_REL`, `PRD_MECH_EXON_REL`, `PRD_MECH_EXON_REL`), which adjusts the
-initial predictive result rather than adding evidence of its own.
+initial predictive result rather than adding evidence of its own. `CLN_AFF`
+and `CLN_DNV` read the tier as a gate: their points count in full for `All`,
+half for `Most`, and not at all for `Few`.
 
 - `exonRelevanceTier` — how many of the disease-relevant transcripts contain
   the exon the VBC affects: `All`, `Most` or `Few`.
