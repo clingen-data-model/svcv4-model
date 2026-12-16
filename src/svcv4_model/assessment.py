@@ -664,9 +664,9 @@ _pat(
         _di("moi", "input", path="proposition.modeOfInheritanceQualifier"),
         _di("hmz_eligible", "gate", path="homozygoteTally.affectedExpectedInDatabase"),
         _di(
-            "penetrance_near_complete",
+            "age_matched_penetrance",
             "gate",
-            path="homozygoteTally.ageMatchedPenetranceNearComplete",
+            path="homozygoteTally.ageMatchedPenetrance",
         ),
     ),
 )
@@ -1071,10 +1071,10 @@ _pat(
             path="informativeVariant.distinctFromVbc",
         ),
         _di(
-            "circularity_checked",
+            "circularity",
             "gate",
-            "the VBC was not used for this variant's classification",
-            path="informativeVariant.circularityChecked",
+            "no circularity found: the VBC was not used for this variant's classification",
+            path="informativeVariant.circularity",
         ),
         _di(
             "prediction_only",
@@ -2261,16 +2261,16 @@ ruleset(
             path="informativeVariant.aminoAcid",
         ),
         _di(
-            "grantham",
+            "grantham_distance",
             "input",
-            "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-            path="informativeVariant.grantham",
+            "informative variant's Grantham distance; VBC−INF selects distinct-AA groups",
+            path="informativeVariant.granthamDistance",
         ),
         _di(
-            "vbc_grantham",
+            "vbc_grantham_distance",
             "input",
-            "the VBC's own Grantham, compared with each informative variant's",
-            path="informativeVariant.vbcGrantham",
+            "the VBC's own Grantham distance, compared with each informative variant's",
+            path="informativeVariant.vbcGranthamDistance",
         ),
         _di(
             "motif_qualifying",

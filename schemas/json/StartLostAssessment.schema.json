@@ -116,6 +116,16 @@
       "title": "AnimalModelType",
       "type": "string"
     },
+    "Circularity": {
+      "description": "Whether an informative variant's classification rests on the VBC (SM 19).",
+      "enum": [
+        "none found",
+        "found",
+        "could not be checked"
+      ],
+      "title": "Circularity",
+      "type": "string"
+    },
     "ExonRelevance": {
       "description": "Clinical relevance of the exon containing (or affected by) the VBC across\ndisease-relevant transcripts (SM 18): ALL (\u00d71.0), MOST (\u00d70.5), FEW (\u00d70).",
       "enum": [
@@ -197,18 +207,17 @@
           "title": "Attributes",
           "type": "object"
         },
-        "circularity_checked": {
+        "circularity": {
           "anyOf": [
             {
-              "type": "boolean"
+              "$ref": "#/$defs/Circularity"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "description": "Whether the analyst confirmed the VBC was not used as evidence for this variant's classification (circularity avoided).",
-          "title": "Circularity Checked"
+          "description": "Whether this variant's classification rests on the VBC: none found, found, or could not be checked. Only none found passes the gate."
         },
         "classification": {
           "anyOf": [
@@ -261,7 +270,7 @@
           "description": "Whether it reached its classification via different evidence codes/weights than the VBC. SM 19 recommends it; the baseline requires it.",
           "title": "Distinct Evidence From Vbc"
         },
-        "grantham": {
+        "grantham_distance": {
           "anyOf": [
             {
               "type": "number"
@@ -271,8 +280,8 @@
             }
           ],
           "default": null,
-          "description": "Grantham score of this variant's amino-acid change. On distinct-AA groups the difference VBC_grantham \u2212 this (passed via evaluate) selects the group.",
-          "title": "Grantham"
+          "description": "Grantham distance of this variant's amino-acid change. On distinct-AA groups the difference vbc_grantham_distance \u2212 this (passed via evaluate) selects the group.",
+          "title": "Grantham Distance"
         },
         "id": {
           "anyOf": [
@@ -334,7 +343,7 @@
             }
           ],
           "default": null,
-          "description": "ClinVar review star rating, for external classifications (usable only at 3-4 stars with circularity avoided).",
+          "description": "ClinVar review star rating, for external classifications (usable only at 3-4 stars with no circularity found).",
           "title": "Star Rating"
         },
         "transcript": {

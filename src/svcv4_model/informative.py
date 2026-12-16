@@ -44,6 +44,14 @@ class AminoAcidRelation(StrEnum):
     DISTINCT = "distinct"  # a different amino-acid change
 
 
+class Circularity(StrEnum):
+    """Whether an informative variant's classification rests on the VBC (SM 19)."""
+
+    NONE_FOUND = "none found"  # checked: the classification doesn't use the VBC
+    FOUND = "found"  # checked: the classification uses the VBC
+    COULD_NOT_BE_CHECKED = "could not be checked"  # the source doesn't show what it used
+
+
 class InformativeVariant(BaseModel):
     """A single distinct variant (not the VBC) informative for the VBC's
     classification. Only distinct variants count; observation counts are
@@ -65,11 +73,11 @@ class InformativeVariant(BaseModel):
         default=None,
         description="Amino-acid change relative to the VBC: same or distinct (SM 19 missense).",
     )
-    grantham: float | None = Field(
+    grantham_distance: float | None = Field(
         default=None,
         description=(
-            "Grantham score of this variant's amino-acid change. On distinct-AA groups "
-            "the difference VBC_grantham − this (passed via evaluate) selects the group."
+            "Grantham distance of this variant's amino-acid change. On distinct-AA groups "
+            "the difference vbc_grantham_distance − this (passed via evaluate) selects the group."
         ),
     )
     transcript: str | None = Field(
@@ -90,14 +98,14 @@ class InformativeVariant(BaseModel):
         default=None,
         description=(
             "ClinVar review star rating, for external classifications (usable "
-            "only at 3-4 stars with circularity avoided)."
+            "only at 3-4 stars with no circularity found)."
         ),
     )
-    circularity_checked: bool | None = Field(
+    circularity: Circularity | None = Field(
         default=None,
         description=(
-            "Whether the analyst confirmed the VBC was not used as evidence for "
-            "this variant's classification (circularity avoided)."
+            "Whether this variant's classification rests on the VBC: none found, found, "
+            "or could not be checked. Only none found passes the gate."
         ),
     )
     classified_under_svcv4: bool | None = Field(

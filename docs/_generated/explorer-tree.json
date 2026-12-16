@@ -80,8 +80,8 @@
                   },
                   {
                     "example": null,
-                    "key": "penetrance_near_complete",
-                    "path": "homozygoteTally.ageMatchedPenetranceNearComplete",
+                    "key": "age_matched_penetrance",
+                    "path": "homozygoteTally.ageMatchedPenetrance",
                     "role": "gate"
                   }
                 ],
@@ -4033,9 +4033,9 @@
                     "role": "gate"
                   },
                   {
-                    "example": "the VBC was not used for this variant's classification",
-                    "key": "circularity_checked",
-                    "path": "informativeVariant.circularityChecked",
+                    "example": "no circularity found: the VBC was not used for this variant's classification",
+                    "key": "circularity",
+                    "path": "informativeVariant.circularity",
                     "role": "gate"
                   },
                   {
@@ -4063,15 +4063,15 @@
                     "role": "router"
                   },
                   {
-                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                    "key": "grantham",
-                    "path": "informativeVariant.grantham",
+                    "example": "informative variant's Grantham distance; VBC−INF selects distinct-AA groups",
+                    "key": "grantham_distance",
+                    "path": "informativeVariant.granthamDistance",
                     "role": "input"
                   },
                   {
-                    "example": "the VBC's own Grantham, compared with each informative variant's",
-                    "key": "vbc_grantham",
-                    "path": "informativeVariant.vbcGrantham",
+                    "example": "the VBC's own Grantham distance, compared with each informative variant's",
+                    "key": "vbc_grantham_distance",
+                    "path": "informativeVariant.vbcGranthamDistance",
                     "role": "input"
                   },
                   {
@@ -4400,9 +4400,9 @@
                     "role": "gate"
                   },
                   {
-                    "example": "the VBC was not used for this variant's classification",
-                    "key": "circularity_checked",
-                    "path": "informativeVariant.circularityChecked",
+                    "example": "no circularity found: the VBC was not used for this variant's classification",
+                    "key": "circularity",
+                    "path": "informativeVariant.circularity",
                     "role": "gate"
                   },
                   {
@@ -4779,9 +4779,9 @@
                     "role": "gate"
                   },
                   {
-                    "example": "the VBC was not used for this variant's classification",
-                    "key": "circularity_checked",
-                    "path": "informativeVariant.circularityChecked",
+                    "example": "no circularity found: the VBC was not used for this variant's classification",
+                    "key": "circularity",
+                    "path": "informativeVariant.circularity",
                     "role": "gate"
                   },
                   {
@@ -5176,9 +5176,9 @@
                     "role": "gate"
                   },
                   {
-                    "example": "the VBC was not used for this variant's classification",
-                    "key": "circularity_checked",
-                    "path": "informativeVariant.circularityChecked",
+                    "example": "no circularity found: the VBC was not used for this variant's classification",
+                    "key": "circularity",
+                    "path": "informativeVariant.circularity",
                     "role": "gate"
                   },
                   {
@@ -5495,9 +5495,9 @@
                     "role": "gate"
                   },
                   {
-                    "example": "the VBC was not used for this variant's classification",
-                    "key": "circularity_checked",
-                    "path": "informativeVariant.circularityChecked",
+                    "example": "no circularity found: the VBC was not used for this variant's classification",
+                    "key": "circularity",
+                    "path": "informativeVariant.circularity",
                     "role": "gate"
                   },
                   {
@@ -5808,9 +5808,9 @@
                     "role": "gate"
                   },
                   {
-                    "example": "the VBC was not used for this variant's classification",
-                    "key": "circularity_checked",
-                    "path": "informativeVariant.circularityChecked",
+                    "example": "no circularity found: the VBC was not used for this variant's classification",
+                    "key": "circularity",
+                    "path": "informativeVariant.circularity",
                     "role": "gate"
                   },
                   {

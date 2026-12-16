@@ -23,7 +23,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from svcv4_model.functional import MolecularMechanism
-from svcv4_model.informative import InformativeVariant, VariantClassification
+from svcv4_model.informative import Circularity, InformativeVariant, VariantClassification
 
 
 class UnknownTool(ValueError):
@@ -864,7 +864,7 @@ PRD_MECH_V4 = ExonRelevanceConfig(only_positive=True, mechanism_bands=[LOF_MECHA
 # path's own window (same exon with NMD predicted, the same splice site, the same
 # region or motif, and so on). Each variant is placed into ONE scoring group by its
 # clinical significance and, for missense, its amino-acid relation to the VBC
-# (same/distinct) and the Grantham difference (VBC_grantham − informative_grantham).
+# (same/distinct) and the Grantham difference (vbc_grantham_distance − grantham_distance).
 # A group scores (count × points_per_variant) + a one-time definitive bonus when it
 # holds at least one definitively-classified variant (Path for the clinically-
 # significant groups, Benign for the not-significant groups). Group sums add and cap
@@ -906,7 +906,7 @@ class InfGroup(BaseModel):
 
     A variant joins the FIRST group whose criteria it meets: ``clinical``
     (significant P/LP · not_significant B/LB · any), ``aa`` (same · distinct · any),
-    and ``grantham`` — the sign of ``VBC_grantham − informative_grantham``
+    and ``grantham`` — the sign of ``vbc_grantham_distance − grantham_distance``
     (``non_negative`` ≥ 0, INF no more severe than the VBC · ``non_positive`` ≤ 0,
     INF at least as severe as the VBC · any). The group scores
     ``count × points_per_variant``, plus ``definitive_bonus`` once if any member
@@ -942,9 +942,9 @@ class InformativeVariantsConfig(BaseModel):
     variant outside its path window (``in_path_window`` False) never counts. On a
     path in ``benign_only_paths`` only B/LB variants count.
 
-    **API.** ``evaluate(variants, vbc_grantham=None)`` → points, or **None** when
+    **API.** ``evaluate(variants, vbc_grantham_distance=None)`` → points, or **None** when
     no qualifying informative variants were found (the code reads ``*_INF_ND``).
-    ``classify(variant, vbc_grantham)`` → the group name (or None).
+    ``classify(variant, vbc_grantham_distance)`` → the group name (or None).
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -980,7 +980,7 @@ class InformativeVariantsConfig(BaseModel):
             return False
         if self.require_distinct_evidence and not v.distinct_evidence_from_vbc:
             return False
-        if self.require_circularity_check and not v.circularity_checked:
+        if self.require_circularity_check and v.circularity != Circularity.NONE_FOUND:
             return False
         if (
             self.exclude_lp_prediction_only
@@ -1020,11 +1020,17 @@ class InformativeVariantsConfig(BaseModel):
             return False
         return diff >= 0 if cond == "non_negative" else diff <= 0
 
-    def classify(self, v: InformativeVariant, vbc_grantham: float | None = None) -> str | None:
+    def classify(
+        self, v: InformativeVariant, vbc_grantham_distance: float | None = None
+    ) -> str | None:
         """The name of the first group this variant matches, or None."""
         clin = _clinical_significance(v.classification)
         aa = v.aa.value if v.aa is not None else None
-        diff = None if (v.grantham is None or vbc_grantham is None) else vbc_grantham - v.grantham
+        diff = (
+            None
+            if (v.grantham_distance is None or vbc_grantham_distance is None)
+            else vbc_grantham_distance - v.grantham_distance
+        )
         for g in self.groups:
             if g.clinical != "any" and clin != g.clinical:
                 continue
@@ -1038,7 +1044,7 @@ class InformativeVariantsConfig(BaseModel):
     def evaluate(
         self,
         variants: list[InformativeVariant],
-        vbc_grantham: float | None = None,
+        vbc_grantham_distance: float | None = None,
         motif_qualifying: bool = False,
         vbc_mde_mechanism: MolecularMechanism | None = None,
         path: str | None = None,
@@ -1063,7 +1069,7 @@ class InformativeVariantsConfig(BaseModel):
 
         members: dict[str, list[InformativeVariant]] = {}
         for v in kept:
-            name = self.classify(v, vbc_grantham)
+            name = self.classify(v, vbc_grantham_distance)
             if name is not None:
                 members.setdefault(name, []).append(v)
 
@@ -1106,7 +1112,7 @@ def informative_config(params: dict) -> InformativeVariantsConfig:
 
 # --- MIS_INF: the missense groups (SM 6 Fig 4; SM 19 gates) ----------------- #
 # aa = same|distinct amino-acid change vs the VBC (same codon, different nt).
-# grantham diff = VBC_grantham − informative_grantham (distinct-AA groups only).
+# grantham diff = vbc_grantham_distance − grantham_distance (distinct-AA groups only).
 _P = VariantClassification.PATHOGENIC
 _B = VariantClassification.BENIGN
 MIS_INF_V4 = InformativeVariantsConfig(

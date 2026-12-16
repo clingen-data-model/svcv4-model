@@ -689,7 +689,7 @@
         ],
         "phenotypeDefinition": "Plasma phenylalanine above 120 μmol/l, BH4 deficiency excluded",
         "diagnosticYield": {
-          "range": ">82%",
+          "estimate": ">82%",
           "low": 0.82
         }
       }
@@ -1575,7 +1575,7 @@
                               "phase": "in trans",
                               "phaseConfidence": "HIGH",
                               "genotypeLikelihood": 0.0,
-                              "circularityChecked": true
+                              "circularity": "none found"
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V7-PAH.proband-1",
@@ -1605,7 +1605,7 @@
                               "phase": "in trans",
                               "phaseConfidence": "HIGH",
                               "genotypeLikelihood": 0.0,
-                              "circularityChecked": true
+                              "circularity": "none found"
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V7-PAH.proband-2",
@@ -1893,7 +1893,7 @@
                             "variant": "#/variants/clinvar:102882",
                             "classification": "LP",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "aminoAcid": "p.Gly289Arg",
                             "sourceRecords": [

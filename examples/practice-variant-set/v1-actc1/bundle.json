@@ -288,7 +288,7 @@
         ],
         "phenotypeDefinition": "Clinical diagnosis of hypertrophic cardiomyopathy",
         "diagnosticYield": {
-          "range": "<3%",
+          "estimate": "<3%",
           "high": 0.03
         }
       }

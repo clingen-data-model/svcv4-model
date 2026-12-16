@@ -24,6 +24,7 @@ from svcv4_model.config import (
     ladder,
     mechanism_band,
 )
+from svcv4_model.informative import Circularity
 
 BASELINE_ID = "svcv4:MIS_PRD_INIT:4.0"
 MYH7_ID = "vcep-cm-svcv4:MIS_PRD_INIT:1.0"
@@ -430,13 +431,18 @@ class TestExonRelevanceApi:
 class TestInformativeVariantsConfig:
     """MIS_INF five-group model (SM 19): count × points + a definitive bonus."""
 
-    def _v(self, cls, aa=None, grantham=None, star=3, vid=None, **gates):
+    def _v(self, cls, aa=None, grantham_distance=None, star=3, vid=None, **gates):
         from svcv4_model.informative import InformativeVariant
 
         # the two analyst confirmations the baseline requires (SM 19)
-        gates = {"distinct_evidence_from_vbc": True, "circularity_checked": True, **gates}
+        gates = {"distinct_evidence_from_vbc": True, "circularity": Circularity.NONE_FOUND, **gates}
         return InformativeVariant(
-            id=vid, classification=cls, aa=aa, grantham=grantham, star_rating=star, **gates
+            id=vid,
+            classification=cls,
+            aa=aa,
+            grantham_distance=grantham_distance,
+            star_rating=star,
+            **gates,
         )
 
     def test_mis_groups(self):
@@ -471,11 +477,12 @@ class TestInformativeVariantsConfig:
         assert e([self._v(C.PATHOGENIC, AA.SAME)]) == 4.0
         assert e([self._v(C.LIKELY_PATHOGENIC, AA.SAME)]) == 2.0
         # b) distinct-AA P, VBC−INF ≥ 0 → +1 + def +1 = +2  (TP53 comparator)
-        tp53 = self._v(C.PATHOGENIC, AA.DISTINCT, grantham=29, vid="p.His214Arg")
+        tp53 = self._v(C.PATHOGENIC, AA.DISTINCT, grantham_distance=29, vid="p.His214Arg")
         assert (
-            MIS_INF_V4.classify(tp53, vbc_grantham=99) == "b_clin_sig_distinct_aa_nonneg_grantham"
+            MIS_INF_V4.classify(tp53, vbc_grantham_distance=99)
+            == "b_clin_sig_distinct_aa_nonneg_grantham"
         )
-        assert e([tp53], vbc_grantham=99) == 2.0
+        assert e([tp53], vbc_grantham_distance=99) == 2.0
         # d) same-AA Benign → −2 + def −2 = −4
         assert e([self._v(C.BENIGN, AA.SAME)]) == -4.0
         # e) VUS → group e → 0.0 (a value, not ND)
@@ -505,20 +512,26 @@ class TestInformativeVariantsConfig:
         from svcv4_model.informative import VariantClassification as C
 
         # clin-sig distinct-AA needs VBC−INF ≥ 0; INF Grantham > VBC → falls to catch-all e → 0
-        v = self._v(C.PATHOGENIC, AA.DISTINCT, grantham=120, vid="hi")
-        assert MIS_INF_V4.classify(v, vbc_grantham=99) == "e_other"
-        assert MIS_INF_V4.evaluate([v], vbc_grantham=99) == 0.0
+        v = self._v(C.PATHOGENIC, AA.DISTINCT, grantham_distance=120, vid="hi")
+        assert MIS_INF_V4.classify(v, vbc_grantham_distance=99) == "e_other"
+        assert MIS_INF_V4.evaluate([v], vbc_grantham_distance=99) == 0.0
         # not-sig distinct-AA needs INF Grantham ≥ VBC (SM 6 Fig 4), i.e. VBC−INF ≤ 0
-        eq = self._v(C.BENIGN, AA.DISTINCT, grantham=99, vid="eq")
-        assert MIS_INF_V4.classify(eq, vbc_grantham=99) == "c_not_sig_distinct_aa_nonpos_grantham"
-        gt = self._v(C.BENIGN, AA.DISTINCT, grantham=150, vid="gt")
-        assert MIS_INF_V4.classify(gt, vbc_grantham=99) == "c_not_sig_distinct_aa_nonpos_grantham"
+        eq = self._v(C.BENIGN, AA.DISTINCT, grantham_distance=99, vid="eq")
+        assert (
+            MIS_INF_V4.classify(eq, vbc_grantham_distance=99)
+            == "c_not_sig_distinct_aa_nonpos_grantham"
+        )
+        gt = self._v(C.BENIGN, AA.DISTINCT, grantham_distance=150, vid="gt")
+        assert (
+            MIS_INF_V4.classify(gt, vbc_grantham_distance=99)
+            == "c_not_sig_distinct_aa_nonpos_grantham"
+        )
         # group c: 1 × −1 + definitive(Benign) bonus −1 = −2
-        assert MIS_INF_V4.evaluate([gt], vbc_grantham=99) == -2.0
+        assert MIS_INF_V4.evaluate([gt], vbc_grantham_distance=99) == -2.0
         # a benign variant more conservative than the VBC (INF < VBC) is not informative → e
-        lt = self._v(C.BENIGN, AA.DISTINCT, grantham=40, vid="lt")
-        assert MIS_INF_V4.classify(lt, vbc_grantham=99) == "e_other"
-        assert MIS_INF_V4.evaluate([lt], vbc_grantham=99) == 0.0
+        lt = self._v(C.BENIGN, AA.DISTINCT, grantham_distance=40, vid="lt")
+        assert MIS_INF_V4.classify(lt, vbc_grantham_distance=99) == "e_other"
+        assert MIS_INF_V4.evaluate([lt], vbc_grantham_distance=99) == 0.0
 
     def test_dedup_keeps_highest_star(self):
         from svcv4_model.config import MIS_INF_V4
@@ -636,7 +649,7 @@ class TestInformativeVariantsConfig:
         assert e([self._v(p, star=None)]) is None
         assert e([self._v(p, star=None, classified_under_svcv4=True)]) == 2.0
         assert e([self._v(p, distinct_evidence_from_vbc=None)]) is None
-        assert e([self._v(p, circularity_checked=False)]) is None
+        assert e([self._v(p, circularity=Circularity.COULD_NOT_BE_CHECKED)]) is None
         assert e([self._v(lp, classified_on_prediction_alone=True)]) is None
         assert e([self._v(p, classified_on_prediction_alone=True)]) == 2.0  # LP only
         gof = self._v(p, mde_mechanism=M.TOXIC_GAIN_OF_FUNCTION)

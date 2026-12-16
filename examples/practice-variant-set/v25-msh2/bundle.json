@@ -874,7 +874,7 @@
                           "value": {
                             "assayType": "MAVE: MSH2 deep mutational scan, 6-thioguanine selection in MSH2-null HAP1 cells",
                             "scoreSet": "urn:mavedb:00000050-a-1",
-                            "calibration": "urn:mavedb:calibration-28a6e100-3026-45fc-8a8a-bc808c4f1a66",
+                            "calibrationSource": "#/evidence/svcv4.record:MSH2.mave-calibration",
                             "functionalScore": -3.662,
                             "functionalClass": "normal",
                             "oddsPath": 0.043,

@@ -369,7 +369,7 @@
         ],
         "phenotypeDefinition": "Classic ataxia telangiectasia, with raised serum AFP",
         "diagnosticYield": {
-          "range": ">90%",
+          "estimate": ">90%",
           "low": 0.9
         }
       }
@@ -1562,7 +1562,7 @@
                             "variant": "#/variants/clinvar:371636",
                             "classification": "LP",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": false,
+                            "circularity": "could not be checked",
                             "distinctFromVbc": true,
                             "sameSpliceEvent": true,
                             "spliceScore": 0.584,

@@ -1157,7 +1157,7 @@
                               "classification": "P",
                               "phase": "in trans",
                               "phaseConfidence": "HIGH",
-                              "circularityChecked": true
+                              "circularity": "none found"
                             },
                             "phenotypeSeverity": "BIALLELIC_LT_EXPECTED",
                             "recessiveDisease": {

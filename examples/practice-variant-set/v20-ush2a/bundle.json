@@ -1452,7 +1452,7 @@
                               "phase": "in trans",
                               "phaseConfidence": "HIGH",
                               "genotypeLikelihood": 3.18e-05,
-                              "circularityChecked": true
+                              "circularity": "none found"
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V20-USH2A.proband-3",

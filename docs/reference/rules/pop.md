@@ -123,7 +123,7 @@ unselected population database, not per proband. The presence of **homozygous** 
 severity would preclude affected individuals from that database*.
 
 **Eligibility gate.** Both must hold: age-matched penetrance is near 100%
-(`penetrance_near_complete`), and affected individuals are not expected in population databases
+(`age_matched_penetrance`), and affected individuals are not expected in population databases
 (`hmz_eligible`). If the phenotype is mild enough that carriers
 could appear (SM 3's F8 example: 89 hemizygotes but only mild factor-VIII reduction → **not**
 eligible), no points are awarded.
@@ -159,4 +159,4 @@ Only one weight applies per MDE (set by its MOI). SD, AR, and X-linked share the
 | dominant | AD        | `homozygote_count` |
 | other    | SD / AR   | `homozygote_count` |
 | other    | XLD / XLR | `homozygote_count + hemizygote_count` |
-| *(none → `_ND`)* | any | `hmz_eligible` or `penetrance_near_complete` not TRUE, or no count |
+| *(none → `_ND`)* | any | `hmz_eligible` not TRUE, `age_matched_penetrance` not near 100%, or no count |

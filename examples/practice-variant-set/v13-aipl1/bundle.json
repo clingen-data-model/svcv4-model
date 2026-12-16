@@ -277,7 +277,7 @@
         "locusHeterogeneity": 0.2,
         "allelicHeterogeneity": 0.15,
         "onset": "early",
-        "homozygotesExpectedInPopulationDatabases": false
+        "affectedExpectedInDatabase": false
       },
       "specifiedBy": {
         "type": "Method",
@@ -701,7 +701,7 @@
                         "count": 2,
                         "dataset": "gnomAD",
                         "version": "4.1",
-                        "ageMatchedPenetranceNearComplete": true,
+                        "ageMatchedPenetrance": "near 100%",
                         "affectedExpectedInDatabase": false,
                         "observations": [
                           {
@@ -1074,12 +1074,12 @@
                             "variant": "#/variants/clinvar:99789",
                             "classification": "B",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "consequence": "synonymous",
                             "exon": "2/6",
                             "sameExonAsVbc": true,
-                            "predictedSpliceImpact": "unlikely",
+                            "spliceImpactPredicted": "unlikely",
                             "spliceScore": 0.076,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV006336905.1",
