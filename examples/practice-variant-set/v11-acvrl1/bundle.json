@@ -964,6 +964,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:ACVRL1-hereditary-hemorrhagic-telangiectasia.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:ACVRL1-hereditary-hemorrhagic-telangiectasia.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of ACVRL1 for telangiectasia, hereditary hemorrhagic, type 2, autosomal dominant: Definitive, from the Hemostasis/Thrombosis GCEP, 5 December 2022. ClinGen curated hereditary hemorrhagic telangiectasia type 2 (MONDO:0010880), ACVRL1's form of the MDE.",
+      "value": {
+        "gene": "#/concepts/HGNC:175",
+        "condition": "#/concepts/MONDO:0019180",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 9"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_fbbb72c5-84a0-4096-8d49-6df506cfee0e-2022-12-05T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1022,7 +1046,7 @@
         "#/evidence/svcv4.record:PVS-V11-ACVRL1.spliceai",
         "#/evidence/svcv4.record:PVS-V11-ACVRL1.pangolin",
         "#/evidence/clinvar.submission:SCV007374555.1",
-        "[ACVRL1 gene-disease validity record]"
+        "#/evidence/svcv4.record:ACVRL1-hereditary-hemorrhagic-telangiectasia.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1468,7 +1492,8 @@
                                 ],
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:ACVRL1.transcripts",
-                                  "#/evidence/svcv4.record:ACVRL1.exon-expression"
+                                  "#/evidence/svcv4.record:ACVRL1.exon-expression",
+                                  "#/evidence/svcv4.record:ACVRL1-hereditary-hemorrhagic-telangiectasia.validity"
                                 ]
                               }
                             }

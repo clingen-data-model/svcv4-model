@@ -856,6 +856,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:FOXG1-foxg1-disorder.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:FOXG1-foxg1-disorder.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of FOXG1 for FOXG1 disorder, autosomal dominant: Definitive, from the Rett and Angelman-like Disorders GCEP, 2 July 2018.",
+      "value": {
+        "gene": "#/concepts/HGNC:3811",
+        "condition": "#/concepts/MONDO:0100040",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 5"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_3f14c6c5-b051-4c94-b9c6-3b80771eed22-2018-07-02T140827.839Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -911,7 +935,7 @@
         "#/evidence/svcv4.record:PVS-V3-FOXG1.pangolin",
         "#/evidence/clinvar.submission:SCV007127664.1",
         "#/evidence/clinvar.submission:SCV003933688.1",
-        "[FOXG1 gene-disease validity record]"
+        "#/evidence/svcv4.record:FOXG1-foxg1-disorder.validity"
       ],
       "hasEvidenceLines": [
         {

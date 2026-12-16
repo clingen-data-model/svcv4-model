@@ -1002,6 +1002,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:ANO5-ar-lgmd.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:ANO5-ar-lgmd.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of ANO5 for autosomal recessive limb-girdle muscular dystrophy, autosomal recessive: Definitive, from the Muscular Dystrophies and Myopathies GCEP, 14 November 2024.",
+      "value": {
+        "gene": "#/concepts/HGNC:27337",
+        "condition": "#/concepts/MONDO:0015152",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 11"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_cecfa828-c192-44ae-9f3f-9dd5a99a5e5a-2024-11-14T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1070,7 +1094,7 @@
         "#/evidence/svcv4.record:ANO5.exon4-region",
         "#/evidence/clinvar.submission:SCV005620286.2",
         "#/evidence/clinvar.submission:SCV005620284.1",
-        "[ANO5 gene-disease validity record]"
+        "#/evidence/svcv4.record:ANO5-ar-lgmd.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1564,7 +1588,7 @@
                                       "#/evidence/svcv4.record:ANO5.exon-expression",
                                       "#/evidence/clinvar.submission:SCV005620286.2",
                                       "#/evidence/clinvar.submission:SCV005620284.1",
-                                      "[ANO5 gene-disease validity record]"
+                                      "#/evidence/svcv4.record:ANO5-ar-lgmd.validity"
                                     ]
                                   }
                                 }

@@ -642,6 +642,30 @@
           ]
         }
       ]
+    },
+    "svcv4.record:ACTC1-hypertrophic-cardiomyopathy.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:ACTC1-hypertrophic-cardiomyopathy.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of ACTC1 for hypertrophic cardiomyopathy, autosomal dominant: Definitive, from the Hypertrophic Cardiomyopathy GCEP, 23 June 2021.",
+      "value": {
+        "gene": "#/concepts/HGNC:143",
+        "condition": "#/concepts/MONDO:0005045",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 8"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_2f62793b-0015-46eb-bb51-bddbae25ba0d-2021-06-23T201616.296Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -710,7 +734,7 @@
         "#/evidence/svcv4.record:ACTC1.transcripts",
         "#/evidence/svcv4.record:ACTC1.exon-expression",
         "#/evidence/svcv4.record:ACTC1.clingen-dosage",
-        "[ACTC1 gene-disease validity record]"
+        "#/evidence/svcv4.record:ACTC1-hypertrophic-cardiomyopathy.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1158,7 +1182,7 @@
                                   "#/evidence/svcv4.record:ACTC1.transcripts",
                                   "#/evidence/svcv4.record:ACTC1.exon-expression",
                                   "#/evidence/svcv4.record:ACTC1.clingen-dosage",
-                                  "[ACTC1 gene-disease validity record]"
+                                  "#/evidence/svcv4.record:ACTC1-hypertrophic-cardiomyopathy.validity"
                                 ]
                               }
                             }

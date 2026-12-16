@@ -187,15 +187,7 @@ The SpliceAI deltas behind SPL_PRD_INIT: none above 0.004, under SM 6's 0.1 line
 
 The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with SpliceAI.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[RYR1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant, for malignant hyperthermia susceptibility 1 (ClinGen General GCEP, 2020-11-25) |
-
-</div>
+ClinGen's gene-disease validity of RYR1 for malignant hyperthermia, susceptibility to, 1: Definitive, autosomal dominant (General GCEP, 2020-11-25). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -232,4 +224,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - SPL.\*\* SpliceAI's largest delta is 0.004 and Pangolin's 0.003, below SM 6's 0.1 line, so the lower violet path applies: SPL_PRD_INIT −1.0, not kept.
 - LOC ND.\*\* The PVS tab gives no diagnostic yield and no relatives, so LOC_PHE and LOC_SEG are ND, and so is LOC.
 - Penetrance qualifier.\*\* 0.01 is entered as Typified by low penetrance (HP:4000160), which HPO applies below 20%, as on DICER1. If the 0.01 is the chance of a reaction rather than of susceptibility, the qualifier may say too little.
-- sumed, not stated in the sources: that the proband is heterozygous; that Miller et al. 2018 is the report of the PVS tab's individual (the MHS VCEP cites it for the same observation); the HPO codes ("positive IVCT" as Reduced in vitro contracture test threshold). Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, REVEL and transcripts (Ensembl 116); RYR1's gene-disease validity and dosage (ClinGen); the VRS Allele and the codon 4128 SCVs (ClinVar-GKM 1.2, release 2026-11-22); HPO and MONDO labels (OLS). Left as placeholders: the gene-disease validity record, the specification document. Not in the sources, so left out: sex, age, relatives, the testing method, whether a non-genetic cause was excluded, RYR1's diagnostic yield, functional data and the REVEL version.
+- sumed, not stated in the sources: that the proband is heterozygous; that Miller et al. 2018 is the report of the PVS tab's individual (the MHS VCEP cites it for the same observation); the HPO codes ("positive IVCT" as Reduced in vitro contracture test threshold). Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, REVEL and transcripts (Ensembl 116); RYR1's gene-disease validity and dosage (ClinGen); the VRS Allele and the codon 4128 SCVs (ClinVar-GKM 1.2, release 2026-11-22); HPO and MONDO labels (OLS). Left as placeholders: the specification document. Not in the sources, so left out: sex, age, relatives, the testing method, whether a non-genetic cause was excluded, RYR1's diagnostic yield, functional data and the REVEL version.

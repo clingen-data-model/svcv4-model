@@ -901,6 +901,30 @@
         "donorGain": 0.156,
         "donorLoss": 0.584
       }
+    },
+    "svcv4.record:ATM-ataxia-telangiectasia.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATM-ataxia-telangiectasia.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of ATM for ataxia telangiectasia, autosomal recessive: Definitive, from the Hereditary Cancer GCEP, 27 July 2021.",
+      "value": {
+        "gene": "#/concepts/HGNC:795",
+        "condition": "#/concepts/MONDO:0008840",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_02a69e27-77dc-41bd-83d2-dda9c224ee43-2021-07-27T205239.729Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -960,7 +984,7 @@
         "#/evidence/svcv4.record:ATM.critical-region",
         "#/evidence/clinvar.submission:SCV005627256.1",
         "#/evidence/svcv4.record:PVS-V2-ATM.spliceai-c5005p1GT",
-        "[ATM gene-disease validity record]"
+        "#/evidence/svcv4.record:ATM-ataxia-telangiectasia.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1454,7 +1478,8 @@
                                     ],
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:ATM.transcripts",
-                                      "#/evidence/svcv4.record:ATM.clingen-dosage"
+                                      "#/evidence/svcv4.record:ATM.clingen-dosage",
+                                      "#/evidence/svcv4.record:ATM-ataxia-telangiectasia.validity"
                                     ]
                                   }
                                 }

@@ -195,15 +195,7 @@ The SpliceAI deltas behind SPL_PRD_INIT: none above 0.037, under SM 6's 0.1 line
 
 The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with SpliceAI.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[MSH2 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Hereditary Cancer GCEP, 2022-06-20) |
-
-</div>
+ClinGen's gene-disease validity of MSH2 for Lynch syndrome: Definitive, autosomal dominant (Hereditary Cancer GCEP, 2022-06-20). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -240,4 +232,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - POP_HMZ.\*\* gnomAD has no homozygote. SM 3 Table 7 counts homozygotes for an AD MDE only when the age-matched penetrance is near 100%, so the line is NA, as on TNNI3.
 - Predictor chosen in advance.\*\* The PVS tab gives REVEL only; Ensembl VEP's REVEL plugin gives the same 0.40. VEP's SIFT (0.4, tolerated) and PolyPhen (0.03, benign) are not calibrated under SM 6 and are left out.
 - Penetrance qualifier.\*\* 0.4 is entered as Typified by moderate penetrance (HP:4000159), which HPO defines as 20% to under 80%, as for TNNI3 and MYH7.
-- sumed, not stated in the sources: the points for OddsPath 0.043 (taken from SM 24 §2); that the assay's readout fits Lynch syndrome's mechanism (MaveDB records the calibration for disease in general). Looked up: the MaveDB score, score set and calibrations (MaveDB API); the Jia 2021 and Scott 2022 PubMed records; gnomAD v4.1 counts, FAF and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and REVEL (Ensembl 116); ClinGen dosage and gene-disease validity; the VBC's VRS Allele and the codon 210 SCVs (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the gene-disease validity record. Not in the sources, so left out: any affected or unaffected individual, MSH2's diagnostic yield, relatives, splice assays, the REVEL version and the source of each DAFT input.
+- sumed, not stated in the sources: the points for OddsPath 0.043 (taken from SM 24 §2); that the assay's readout fits Lynch syndrome's mechanism (MaveDB records the calibration for disease in general). Looked up: the MaveDB score, score set and calibrations (MaveDB API); the Jia 2021 and Scott 2022 PubMed records; gnomAD v4.1 counts, FAF and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and REVEL (Ensembl 116); ClinGen dosage and gene-disease validity; the VBC's VRS Allele and the codon 210 SCVs (ClinVar-GKM 1.2, release 2026-11-22). Not in the sources, so left out: any affected or unaffected individual, MSH2's diagnostic yield, relatives, splice assays, the REVEL version and the source of each DAFT input.

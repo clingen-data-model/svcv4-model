@@ -1004,6 +1004,30 @@
           "pmid": "17335829"
         }
       ]
+    },
+    "svcv4.record:LDLR-familial-hypercholesterolemia.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:LDLR-familial-hypercholesterolemia.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of LDLR for hypercholesterolemia, familial, 1, semidominant: Definitive, from the General GCEP, 24 February 2021.",
+      "value": {
+        "gene": "#/concepts/HGNC:6547",
+        "condition": "#/concepts/MONDO:0007750",
+        "modeOfInheritance": "#/concepts/HP:0032113",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 8"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_81788cfe-7520-4821-b80b-3ee0b2018909-2021-02-24T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1063,7 +1087,7 @@
         "#/evidence/svcv4.record:LDLR.transcripts",
         "#/evidence/svcv4.record:LDLR.clingen-dosage",
         "#/evidence/svcv4.record:PVS-v17-LDLR.splice-assays",
-        "[LDLR gene-disease validity record]"
+        "#/evidence/svcv4.record:LDLR-familial-hypercholesterolemia.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1511,7 +1535,8 @@
                                     ],
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:LDLR.transcripts",
-                                      "#/evidence/svcv4.record:LDLR.clingen-dosage"
+                                      "#/evidence/svcv4.record:LDLR.clingen-dosage",
+                                      "#/evidence/svcv4.record:LDLR-familial-hypercholesterolemia.validity"
                                     ]
                                   }
                                 }

@@ -195,15 +195,7 @@ The SpliceAI deltas behind SPL_PRD_INIT: none above 0.002, far under SM 6's 0.1 
 
 The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with SpliceAI.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[MYH7 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Hereditary Cardiovascular Disease GCEP, 2023-07-12) |
-
-</div>
+ClinGen's gene-disease validity of MYH7 for hypertrophic cardiomyopathy: Definitive, autosomal dominant (Hereditary Cardiovascular Disease GCEP, 2023-07-12). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -238,4 +230,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - SPL caps on the violet path (affects FBN1).\*\* SM 6 caps the violet path at 0 on the positive side: SPL_PRD plus SPL_SPA −3.0 to 0, the held total with SPL_FXN −8.0 to 0, SPL_INF −8.0 to 0 and SPL −8.0 to 0, as the repo's missense_splice.py has it. FBN1's page, also violet, lists SPL −8 to +10 and SPL_PRD_SPA_FXN −8 to +9 in its RULES; its score is unaffected.
 - Predictor chosen in advance.\*\* The PVS tab gives REVEL only; the page uses it, as on FBN1 and NF1. VEP's SIFT (0.03, deleterious, low confidence) and PolyPhen (0.028, benign) are not calibrated under SM 6 and are left out.
 - Penetrance qualifier.\*\* 0.40 is entered as Typified by moderate penetrance (HP:4000159), as for ACTC1.
-- sumed, not stated in the sources: the HPO codes ("unspecified cardiomyopathy" is HP:0001638 Cardiomyopathy); that every proband is heterozygous. Looked up: gnomAD v4.1 counts, FAF and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP (Ensembl 116); ClinGen dosage and gene-disease validity; the VBC's VRS Allele and the codon 1637 SCVs (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports, the gene-disease validity record. Not in the sources, so left out: sex, ages, testing method and extent, other variants found, relatives, MYH7's diagnostic yield and the REVEL version.
+- sumed, not stated in the sources: the HPO codes ("unspecified cardiomyopathy" is HP:0001638 Cardiomyopathy); that every proband is heterozygous. Looked up: gnomAD v4.1 counts, FAF and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP (Ensembl 116); ClinGen dosage and gene-disease validity; the VBC's VRS Allele and the codon 1637 SCVs (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports. Not in the sources, so left out: sex, ages, testing method and extent, other variants found, relatives, MYH7's diagnostic yield and the REVEL version.

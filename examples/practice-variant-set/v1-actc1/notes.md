@@ -193,15 +193,7 @@ Exon-level expression behind exonRelevanceTier All: gnomAD's pext for exon 4 is 
 
 ClinGen's dosage curation of ACTC1: haploinsufficiency score 1, little evidence. With the PVS tab's statement, it is behind mechanismClass "Uncertain or Not LOF" and PRD_MECH_EXON_REL's × 0.0. Triplosensitivity (score 0) is not used here and is left out.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[ACTC1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Hypertrophic Cardiomyopathy GCEP, 2021-06-23) |
-
-</div>
+ClinGen's gene-disease validity of ACTC1 for hypertrophic cardiomyopathy: Definitive, autosomal dominant (Hypertrophic Cardiomyopathy GCEP, 2021-06-23). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -239,4 +231,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - VBC not in ClinVar (new).\*\* ClinVar-GKM has no record of c.488dup, so the VRS Allele is computed on this page (VRS 2.0 digest, fully justified: a ReferenceLengthExpression of length 2 over the single T at g.34792536). The method reproduces ClinVar-GKM's ids for two other ACTC1 alleles, c.523dup and c.493del. The ClinGen Allele Registry id, CA2627662931, is not used as the Allele's id, and the Registry declines to give a VRS form for shiftable indels. Is a locally computed Allele acceptable, or should it come from a VRS service?
 - Statement direction for a VUS.\*\* The Statement has direction neutral, as ClinVar-GKM gives its VUS Statements, though the score is +0.5. The classification carries vus_low with a broadMatch to variant_of_uncertain_significance, as the code decision says. Is "VUS-Low", the manuscript's wording, the right name?
 - Penetrance qualifier.\*\* 0.4 is entered as Typified by moderate penetrance (HP:4000159), which HPO defines as 20% to under 80%.
-- sumed, not stated in the sources: the HPO codes; that every proband is heterozygous; that proband 3's MYBPC3 variant is P or LP. Looked up: gnomAD v4.1 frequency and pext (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and the CDS that places the stop codon (Ensembl 116); ClinGen dosage and gene-disease validity; the ClinVar ACTC1 submissions (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports, the MYBPC3 variant and its classification, the gene-disease validity record. Not in the sources, so left out: sex, ages, testing methods, proband 3's testing extent, the DCM relatives' number and genotypes, and any alternative start codon.
+- sumed, not stated in the sources: the HPO codes; that every proband is heterozygous; that proband 3's MYBPC3 variant is P or LP. Looked up: gnomAD v4.1 frequency and pext (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and the CDS that places the stop codon (Ensembl 116); ClinGen dosage and gene-disease validity; the ClinVar ACTC1 submissions (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports, the MYBPC3 variant and its classification. Not in the sources, so left out: sex, ages, testing methods, proband 3's testing extent, the DCM relatives' number and genotypes, and any alternative start codon.

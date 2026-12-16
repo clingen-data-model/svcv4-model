@@ -337,6 +337,30 @@
         "spliceGain": 0.003,
         "spliceLoss": -0.001
       }
+    },
+    "svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of RYR1 for malignant hyperthermia, susceptibility to, 1, autosomal dominant: Definitive, from the General GCEP, 25 November 2020.",
+      "value": {
+        "gene": "#/concepts/HGNC:10483",
+        "condition": "#/concepts/MONDO:0007783",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 8"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_bcd5e6ba-ef77-434c-9ec6-47f72f597bfe-2020-11-25T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -390,7 +414,7 @@
         "#/evidence/svcv4.record:PVS-V30-RYR1.revel",
         "#/evidence/svcv4.record:PVS-V30-RYR1.spliceai",
         "#/evidence/svcv4.record:PVS-V30-RYR1.pangolin",
-        "[RYR1 gene-disease validity record]"
+        "#/evidence/svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.validity"
       ],
       "hasEvidenceLines": [
         {

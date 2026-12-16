@@ -217,15 +217,7 @@ The HBOP VCEP's classification of c.5005+1G\>T, Likely Pathogenic, three stars, 
 
 SpliceAI for c.5005+1G\>T: the same donor loss as the VBC, 0.584.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[ATM gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive |
-
-</div>
+ClinGen's gene-disease validity of ATM for ataxia telangiectasia: Definitive, autosomal recessive (Hereditary Cancer GCEP, 2021-07-27). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 

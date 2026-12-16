@@ -185,15 +185,7 @@ The region behind SPL_PRD_INIT's +6.0, as the PVS tab gives it: residues 74 to 1
 
 The RNA evidence behind SPL_SPA, as the PVS tab reads it: exon 4 skipping, concordant with the prediction, near to complete. The description says which cells the cited papers used.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[ADA gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive |
-
-</div>
+ClinGen's gene-disease validity of ADA for severe combined immunodeficiency, autosomal recessive, T cell-negative, B cell-negative, NK cell-negative, due to adenosine deaminase deficiency: Definitive, autosomal recessive (SCID-CID GCEP, 2020-11-19). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -230,4 +222,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - LOC_PHE ND.\*\* The PVS tab says ADA-SCID can earn LOC_PHE with more phenotype detail (it points to the SCID VCEP's PP4 criteria), but only the T−B−NK− profile is given, so no points. SM 5 allows 0.0 or ND when the yield criteria are not met; the page uses ND, with no yield record. 0.0 gives the same total. With LOC_SEG also ND, LOC is coded ND, as on FOXG1.
 - VCEP record left out.\*\* The SCID VCEP classifies the VBC LP (SCV004102820.1: PVS1_Strong, PM3_Supporting, PM2_Supporting). It is the VBC's own classification, so it is not cited, as on HNF4A. The PVS tab's variant impact text repeats its summary.
 - Penetrance qualifier.\*\* 0.50 is entered as Typified by moderate penetrance (HP:4000159), as for HNF4A.
-- sumed, not stated in the sources: the HPO codes for the lymphocyte profile; that the proband is the homozygote of PMID 28266921; that the SCID panel covers all relevant genes; that four full-length Ensembl models without exon 4 are not clinically relevant; that the S1 mapping means near to complete skipping. Looked up: gnomAD v4.1 counts (gnomAD API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and the CDS used to work out p.(Cys75_Gly122del) and the cryptic-acceptor products (Ensembl 116); ClinGen dosage (ADA not curated); the VRS Allele and the ClinVar SCVs for the VBC and c.219-1G\>A (ClinVar-GKM 1.2, release 2026-11-22); PubMed abstracts for PMIDs 3475710, 3182793 and 28266921. Left as placeholders: the gene-disease validity record, the specification document. Not in the sources, so left out: sex, age, consanguinity, relatives, whether a non-genetic cause was excluded, the RNA assay's sample and method details.
+- sumed, not stated in the sources: the HPO codes for the lymphocyte profile; that the proband is the homozygote of PMID 28266921; that the SCID panel covers all relevant genes; that four full-length Ensembl models without exon 4 are not clinically relevant; that the S1 mapping means near to complete skipping. Looked up: gnomAD v4.1 counts (gnomAD API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and the CDS used to work out p.(Cys75_Gly122del) and the cryptic-acceptor products (Ensembl 116); ClinGen dosage (ADA not curated); the VRS Allele and the ClinVar SCVs for the VBC and c.219-1G\>A (ClinVar-GKM 1.2, release 2026-11-22); PubMed abstracts for PMIDs 3475710, 3182793 and 28266921. Left as placeholders: the specification document. Not in the sources, so left out: sex, age, consanguinity, relatives, whether a non-genetic cause was excluded, the RNA assay's sample and method details.

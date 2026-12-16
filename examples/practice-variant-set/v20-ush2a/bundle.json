@@ -1150,6 +1150,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:USH2A-usher-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:USH2A-usher-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of USH2A for Usher syndrome type 2, autosomal recessive: Definitive, from the Hearing Loss GCEP, 15 February 2017. ClinGen curated Usher syndrome type 2 (MONDO:0016484), USH2A's form of the MDE.",
+      "value": {
+        "gene": "#/concepts/HGNC:12601",
+        "condition": "#/concepts/MONDO:0019501",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 4"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGCIEX:assertion_5661"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1209,7 +1233,7 @@
         "#/evidence/svcv4.record:USH2A.clingen-dosage",
         "#/evidence/clinvar.submission:SCV000840528.4",
         "#/evidence/clinvar.submission:SCV000065359.6",
-        "[USH2A gene-disease validity record]"
+        "#/evidence/svcv4.record:USH2A-usher-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1656,7 +1680,7 @@
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:USH2A.transcripts",
                                   "#/evidence/svcv4.record:USH2A.clingen-dosage",
-                                  "[USH2A gene-disease validity record]"
+                                  "#/evidence/svcv4.record:USH2A-usher-syndrome.validity"
                                 ]
                               }
                             }

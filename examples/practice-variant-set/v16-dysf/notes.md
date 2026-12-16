@@ -234,15 +234,7 @@ Labcorp's classification of c.5626G\>C p.Asp1876His, Likely pathogenic, one star
 
 SpliceAI for c.5626G\>C: acceptor loss 0.174, in the uncertain range, so it is not settled that the variant acts through its amino acid change.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[DYSF gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive (ClinGen Muscular Dystrophies and Myopathies GCEP, 2024-11-14) |
-
-</div>
+ClinGen's gene-disease validity of DYSF for autosomal recessive limb-girdle muscular dystrophy: Definitive, autosomal recessive (Muscular Dystrophies and Myopathies GCEP, 2024-11-14). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -289,4 +281,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - SPL −1.0.\*\* SpliceAI's largest delta is 0.083 and Pangolin's 0.040, so the violet path: SPL_PRD_INIT −1.0, not kept. The PVS tab says no splicing impact is predicted.
 - No ClinGen dosage record.\*\* DYSF is not in ClinGen's dosage list. The PVS tab's "LoF is an established mechanism" stands behind fidelityToMechanism with no record; the gene-disease validity record (Definitive, 2024) is still a placeholder.
 - Penetrance qualifier.\*\* 0.85 is entered as Typified by high penetrance (HP:4000158), as for PAH and NF1.
-- sumed, not stated in the sources: the HPO codes; that the proband 1 and 3 citations are the LGMD VCEP's patients; that the PVS tab's pLoF second alleles and gnomAD's "moderate missense" (REVEL 0.773 to 0.932) set the co-occurrence row; phase confidence HIGH for "confirmed in trans" and LOW for "assumed"; that the assay uses an expressed construct. Looked up: gnomAD v4.1 counts and v2.1 co-occurrence (gnomAD API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, REVEL and transcripts (Ensembl 116); the VRS Alleles and Labcorp SCV (ClinVar-GKM 1.2, release 2026-11-22); the LGMD VCEP's SCV for the VBC; ClinGen dosage (absent) and gene-disease validity; the PubMed abstracts for PMIDs 35028538, 11257469 and 18853459. Left as placeholders: the second alleles, the assay's calibration source, the gene-disease validity record, the specification document. Not in the sources, so left out: sex, ages, testing method, gene coverage, whether a non-genetic cause was excluded, whether any other variant was found, parental genotypes, the assay's false calls.
+- sumed, not stated in the sources: the HPO codes; that the proband 1 and 3 citations are the LGMD VCEP's patients; that the PVS tab's pLoF second alleles and gnomAD's "moderate missense" (REVEL 0.773 to 0.932) set the co-occurrence row; phase confidence HIGH for "confirmed in trans" and LOW for "assumed"; that the assay uses an expressed construct. Looked up: gnomAD v4.1 counts and v2.1 co-occurrence (gnomAD API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, REVEL and transcripts (Ensembl 116); the VRS Alleles and Labcorp SCV (ClinVar-GKM 1.2, release 2026-11-22); the LGMD VCEP's SCV for the VBC; ClinGen dosage (absent) and gene-disease validity; the PubMed abstracts for PMIDs 35028538, 11257469 and 18853459. Left as placeholders: the second alleles, the assay's calibration source, the specification document. Not in the sources, so left out: sex, ages, testing method, gene coverage, whether a non-genetic cause was excluded, whether any other variant was found, parental genotypes, the assay's false calls.

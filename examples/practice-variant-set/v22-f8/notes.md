@@ -242,15 +242,7 @@ SpliceAI for c.1420G\>A: largest delta 0.058, so it acts through the amino acid 
 
 SpliceAI for c.1421G\>A: largest delta 0.019, so it too acts through the amino acid change.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[F8 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, X-linked (ClinGen Hemostasis/Thrombosis GCEP, 2019-07-24) |
-
-</div>
+ClinGen's gene-disease validity of F8 for hemophilia A: Definitive, X-linked (Hemostasis/Thrombosis GCEP, 2019-07-24). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -286,4 +278,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Exon relevance All.\*\* Two Ensembl 116 protein-coding models hold the VBC's exon 9: the MANE transcript and ENST00001132502.1, both 2,351 residues. Four are 5' partial models that end before it; two are short 3' isoforms (F8B, 216 residues, and a 262-residue model) with only the C-terminal domains, which SM 18 sets aside as not functionally equivalent. With Most (× 0.5), MIS_PRD is +2.0 and the total +6.0 (still Likely pathogenic). No pext or GTEx check was made.
 - SPL on the violet path.\*\* SpliceAI's largest delta is 0.024 and Pangolin's 0.010, under SM 6's 0.1 threshold, so SPL_PRD_INIT is −1.0 and SPL is −1.0, not kept. SPL uses the violet-path caps, as on SCN2A.
 - Predictor chosen in advance.\*\* The PVS tab gives only REVEL. The page uses it, as on the other missense pages.
-- sumed, not stated in the sources: that the VCEP's codes sum on the Bayesian point scale as written (for the PM5 question). Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin for the VBC and the counted informative variants (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); ClinGen dosage and gene-disease validity; the VRS Alleles and the VCEP SCVs with their evidence summaries (ClinVar-GKM 1.2, release 2026-11-22); the CAID's coordinates (ClinGen Allele Registry); the Grantham distances (Grantham 1974, matching the PVS tab's 125 and 98). Left as placeholders: the gene-disease validity record. Not in the sources, so left out: any clinical observation, segregation or diagnostic yield.
+- sumed, not stated in the sources: that the VCEP's codes sum on the Bayesian point scale as written (for the PM5 question). Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin for the VBC and the counted informative variants (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); ClinGen dosage and gene-disease validity; the VRS Alleles and the VCEP SCVs with their evidence summaries (ClinVar-GKM 1.2, release 2026-11-22); the CAID's coordinates (ClinGen Allele Registry); the Grantham distances (Grantham 1974, matching the PVS tab's 125 and 98). Not in the sources, so left out: any clinical observation, segregation or diagnostic yield.

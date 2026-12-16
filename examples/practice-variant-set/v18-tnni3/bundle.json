@@ -342,6 +342,30 @@
         "spliceGain": 0.006,
         "spliceLoss": -0.004
       }
+    },
+    "svcv4.record:TNNI3-hypertrophic-cardiomyopathy.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:TNNI3-hypertrophic-cardiomyopathy.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of TNNI3 for hypertrophic cardiomyopathy, autosomal dominant: Definitive, from the Hypertrophic Cardiomyopathy GCEP, 5 September 2017.",
+      "value": {
+        "gene": "#/concepts/HGNC:11947",
+        "condition": "#/concepts/MONDO:0005045",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_4a7e6901-d478-44c4-bd03-2c344029d4bb-2017-09-05T160000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -395,7 +419,7 @@
         "#/evidence/svcv4.record:PVS-V18-TNNI3.revel",
         "#/evidence/svcv4.record:PVS-V18-TNNI3.spliceai",
         "#/evidence/svcv4.record:PVS-V18-TNNI3.pangolin",
-        "[TNNI3 gene-disease validity record]"
+        "#/evidence/svcv4.record:TNNI3-hypertrophic-cardiomyopathy.validity"
       ],
       "hasEvidenceLines": [
         {

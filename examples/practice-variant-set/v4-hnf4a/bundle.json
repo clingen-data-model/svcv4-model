@@ -1372,6 +1372,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:HNF4A-monogenic-diabetes.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:HNF4A-monogenic-diabetes.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of HNF4A for monogenic diabetes, autosomal dominant: Definitive, from the Monogenic Diabetes GCEP, 27 February 2019.",
+      "value": {
+        "gene": "#/concepts/HGNC:5024",
+        "condition": "#/concepts/MONDO:0015967",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 6"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_98cb808e-02d3-4378-8e6b-9b1b2883cc65-2019-02-27T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1429,7 +1453,7 @@
         "#/evidence/clinvar.submission:SCV004812231.1",
         "#/evidence/clinvar.submission:SCV004812234.1",
         "#/evidence/clinvar.submission:SCV005050166.1",
-        "[HNF4A gene-disease validity record]"
+        "#/evidence/svcv4.record:HNF4A-monogenic-diabetes.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1889,7 +1913,8 @@
                                   "#/evidence/svcv4.record:HNF4A.clingen-dosage",
                                   "#/evidence/clinvar.submission:SCV004812229.1",
                                   "#/evidence/clinvar.submission:SCV004812231.1",
-                                  "#/evidence/clinvar.submission:SCV004812234.1"
+                                  "#/evidence/clinvar.submission:SCV004812234.1",
+                                  "#/evidence/svcv4.record:HNF4A-monogenic-diabetes.validity"
                                 ]
                               }
                             }

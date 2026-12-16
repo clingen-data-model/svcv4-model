@@ -313,6 +313,30 @@
         "spliceGain": 0.003,
         "spliceLoss": -0.01
       }
+    },
+    "svcv4.record:GP1BA-bernard-soulier-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:GP1BA-bernard-soulier-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of GP1BA for Bernard-Soulier syndrome, autosomal recessive: Definitive, from the Hemostasis/Thrombosis GCEP, 27 May 2020.",
+      "value": {
+        "gene": "#/concepts/HGNC:4439",
+        "condition": "#/concepts/MONDO:0009276",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_7e3aa94f-1e87-4806-bc47-2f8c40e3d1bc-2020-05-27T160000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -365,7 +389,7 @@
         "#/evidence/svcv4.record:PVS-V23-GP1BA.revel",
         "#/evidence/svcv4.record:PVS-V23-GP1BA.spliceai",
         "#/evidence/svcv4.record:PVS-V23-GP1BA.pangolin",
-        "[GP1BA gene-disease validity record]"
+        "#/evidence/svcv4.record:GP1BA-bernard-soulier-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {

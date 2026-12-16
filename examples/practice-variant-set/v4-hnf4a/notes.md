@@ -240,15 +240,7 @@ Same shape as clinvar.submission:SCV004812229.1.
 
 Same shape as clinvar.submission:SCV004812229.1.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[HNF4A gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive |
-
-</div>
+ClinGen's gene-disease validity of HNF4A for monogenic diabetes: Definitive, autosomal dominant (Monogenic Diabetes GCEP, 2019-02-27). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 

@@ -213,15 +213,7 @@ ClinGen's dosage curation of LDLR, behind mechanismClass Established. ClinGen na
 
 The splice assays behind SPL_SPA. One record holds both, since the sources cite the two papers together. Each spliceAssayResult on the line is one assay.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[LDLR gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive |
-
-</div>
+ClinGen's gene-disease validity of LDLR for hypercholesterolemia, familial, 1: Definitive, semidominant (General GCEP, 2021-02-24). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 

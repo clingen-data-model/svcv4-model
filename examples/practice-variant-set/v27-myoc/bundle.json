@@ -305,6 +305,30 @@
         "spliceGain": 0.044,
         "spliceLoss": -0.024
       }
+    },
+    "svcv4.record:MYOC-open-angle-glaucoma.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:MYOC-open-angle-glaucoma.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of MYOC for open-angle glaucoma, autosomal dominant: Definitive, from the Glaucoma and Neuro-Ophthalmology GCEP, 17 February 2022.",
+      "value": {
+        "gene": "#/concepts/HGNC:7610",
+        "condition": "#/concepts/MONDO:0005338",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 10"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_fe5896cf-ec59-431e-bf95-02de61729269-2022-02-17T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -357,7 +381,7 @@
         "#/evidence/svcv4.record:PVS-V27-MYOC.revel",
         "#/evidence/svcv4.record:PVS-V27-MYOC.spliceai",
         "#/evidence/svcv4.record:PVS-V27-MYOC.pangolin",
-        "[MYOC gene-disease validity record]"
+        "#/evidence/svcv4.record:MYOC-open-angle-glaucoma.validity"
       ],
       "hasEvidenceLines": [
         {

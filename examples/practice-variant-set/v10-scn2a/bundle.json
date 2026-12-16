@@ -488,6 +488,30 @@
         "spliceGain": 0.001,
         "spliceLoss": -0.041
       }
+    },
+    "svcv4.record:SCN2A-complex-neurodevelopmental-disorder.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:SCN2A-complex-neurodevelopmental-disorder.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of SCN2A for complex neurodevelopmental disorder, autosomal dominant: Definitive, from the Epilepsy GCEP, 7 May 2019.",
+      "value": {
+        "gene": "#/concepts/HGNC:10588",
+        "condition": "#/concepts/MONDO:0100038",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 6"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_2a1b7361-5c9e-4803-844d-ad6606a0acdb-2019-05-07T160000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -544,7 +568,7 @@
         "#/evidence/svcv4.record:SCN2A.transcripts",
         "#/evidence/svcv4.record:PVS-V10-SCN2A.spliceai",
         "#/evidence/svcv4.record:PVS-V10-SCN2A.pangolin",
-        "[SCN2A gene-disease validity record]"
+        "#/evidence/svcv4.record:SCN2A-complex-neurodevelopmental-disorder.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -931,7 +955,8 @@
                                   }
                                 ],
                                 "sourceRecords": [
-                                  "#/evidence/svcv4.record:SCN2A.transcripts"
+                                  "#/evidence/svcv4.record:SCN2A.transcripts",
+                                  "#/evidence/svcv4.record:SCN2A-complex-neurodevelopmental-disorder.validity"
                                 ]
                               }
                             }

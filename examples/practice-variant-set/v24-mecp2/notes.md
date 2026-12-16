@@ -216,15 +216,7 @@ Labcorp's classification of c.954_962del (p.Lys319_Arg321del), Pathogenic, one s
 
 Same shape as clinvar.submission:SCV001592909.7.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[MECP2 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, X-linked (ClinGen Rett and Angelman-like Disorders GCEP, 2018) |
-
-</div>
+ClinGen's gene-disease validity of MECP2 for Rett syndrome: Definitive, X-linked (Rett and Angelman-like Disorders GCEP, 2018-05-02). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -261,4 +253,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Protein name.\*\* The PVS tab writes p.Ser303_Glu360del. The deleted block can sit anywhere from residue 301 to 362 (the flanking residues repeat), and HGVS shifts it to the last place, so VEP and ClinVar give p.Ile305_Ser362del (p.Ile293_Ser350del on NM_004992). The records use p.Ile305_Ser362del. 58 of 498 residues is 11.6% (11.9% of e2).
 - New fields.\*\* proteinConsequencePrediction gains deletedResidues, proteinLength and candidateRows (the Figure 5 rows considered, as RUNX1's candidatePaths); criticalDomainExtent is as on ADA. informativeVariant gains deletedResidues, withinVbc and lessDamagingThanVbc. The daft item's inheritance names the X-linked table used. proteinFeatureRecord gains enclosingDomain for the TRD as the PVS tab gives it. The gnomAD record gains hemizygotes.
 - Penetrance qualifier.\*\* 0.80 is entered as Typified by high penetrance (HP:4000158), as for NF1.
-- sumed, not stated in the sources: the X-linked dominant MOI qualifier; the HPO codes (left hemisphere atrophy as Cerebral cortical hemiatrophy, dysmorphic features as Abnormal facial shape); MONDO's atypical Rett syndrome for proband 2's diagnosis; that the PVS tab's TRD range is in NM_004992 numbering; that the five non-MANE models are not clinically relevant. Looked up: gnomAD v4.1 calls and coverage, gnomAD-SV v4 (gnomAD API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and both MANE protein sequences (Ensembl 116); ClinGen dosage and gene-disease validity; the VCEP's MECP2 specification v6.0 (CSpec GN036); the VRS Alleles, the Labcorp SCVs and the VCEP's SCV for the VBC (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports, the gene-disease validity record, the specification document. Not in the sources, so left out: ages, de novo status, whether a non-genetic cause was excluded, relatives, proband 2's phenotype terms, a diagnostic yield.
+- sumed, not stated in the sources: the X-linked dominant MOI qualifier; the HPO codes (left hemisphere atrophy as Cerebral cortical hemiatrophy, dysmorphic features as Abnormal facial shape); MONDO's atypical Rett syndrome for proband 2's diagnosis; that the PVS tab's TRD range is in NM_004992 numbering; that the five non-MANE models are not clinically relevant. Looked up: gnomAD v4.1 calls and coverage, gnomAD-SV v4 (gnomAD API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and both MANE protein sequences (Ensembl 116); ClinGen dosage and gene-disease validity; the VCEP's MECP2 specification v6.0 (CSpec GN036); the VRS Alleles, the Labcorp SCVs and the VCEP's SCV for the VBC (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports, the specification document. Not in the sources, so left out: ages, de novo status, whether a non-genetic cause was excluded, relatives, proband 2's phenotype terms, a diagnostic yield.

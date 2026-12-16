@@ -224,15 +224,7 @@ Same shape as clinvar.submission:SCV006555208.1.
 
 Same shape as clinvar.submission:SCV006555208.1.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[RS1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, X-linked (ClinGen Retina GCEP, 2020-12-18) |
-
-</div>
+ClinGen's gene-disease validity of RS1 for X-linked retinoschisis: Definitive, X-linked (Retina GCEP, 2020-12-18). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -272,4 +264,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - LOC ND.\*\* The PVS tab gives no diagnostic yield and no relatives. RS1 is the only gene for X-linked retinoschisis, so a yield in clinically diagnosed males would likely be high; at the \>82% band LOC_PHE would be +4.0 and the total +15.0. Not scored.
 - Penetrance qualifier.\*\* 0.80 is entered as Typified by high penetrance (HP:4000158), as on NF1 and LDLR.
 - Page-made names.\*\* NUL_INF_PLP is reused from HNF4A. New data-item fields: ptcCodon, predictedProtein, alternativeStart.codon and rescuePredicted, wholeGene, firstCodingExonDeleted and countedReason; binningTable is F8's.
-- sumed, not stated in the sources: the HPO codes ("visual acuity impairment" as Reduced visual acuity, "schisis" as Retinoschisis); the HL7 sex code; that the 13 is an age at diagnosis; where the new stop falls (codon 19, exon 3, worked from the Ensembl CDS). Looked up: gnomAD v4.1 SVs, exome CNVs and short-variant coverage (gnomAD browser API); VEP, transcripts and CDS (Ensembl 116); UniProt features; ClinGen dosage and gene-disease validity; the CAID's coordinates (ClinGen Allele Registry); the VBC's CategoricalVariant, the VRS Alleles and the VCEP SCVs with their evidence summaries (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report, the allele number, the gene-disease validity record. Not in the sources, so left out: the proband's current age, whether a non-genetic cause was excluded, relatives, a diagnostic yield, and any functional data.
+- sumed, not stated in the sources: the HPO codes ("visual acuity impairment" as Reduced visual acuity, "schisis" as Retinoschisis); the HL7 sex code; that the 13 is an age at diagnosis; where the new stop falls (codon 19, exon 3, worked from the Ensembl CDS). Looked up: gnomAD v4.1 SVs, exome CNVs and short-variant coverage (gnomAD browser API); VEP, transcripts and CDS (Ensembl 116); UniProt features; ClinGen dosage and gene-disease validity; the CAID's coordinates (ClinGen Allele Registry); the VBC's CategoricalVariant, the VRS Alleles and the VCEP SCVs with their evidence summaries (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report, the allele number. Not in the sources, so left out: the proband's current age, whether a non-genetic cause was excluded, relatives, a diagnostic yield, and any functional data.

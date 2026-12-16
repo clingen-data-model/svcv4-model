@@ -220,15 +220,7 @@ The LGMD VCEP's classification of c.172C\>T p.Arg58Trp (VCV 197402), Pathogenic,
 
 The LGMD VCEP's classification of c.148C\>T p.Arg50Ter, Pathogenic, three stars. As the PVS tab says, a nonsense says nothing about whether the exon 4 residues matter, so it is not used for the region row. It backs establishedPathogenicInExon: SM 18 needs no reduction for an exon with expert-classified Pathogenic variants.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[ANO5 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal recessive (ClinGen Muscular Dystrophies and Myopathies GCEP, 2024-11-14) |
-
-</div>
+ClinGen's gene-disease validity of ANO5 for autosomal recessive limb-girdle muscular dystrophy: Definitive, autosomal recessive (Muscular Dystrophies and Myopathies GCEP, 2024-11-14). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -263,4 +255,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - LOC ND.\*\* The PVS tab gives no diagnostic yield and no relatives, so LOC_PHE and LOC_SEG are ND and LOC is ND, as on ADA.
 - Mechanism source.\*\* ClinGen has no dosage curation for ANO5. The Muscular Dystrophies and Myopathies GCEP rates ANO5 Definitive for autosomal recessive LGMD (2024-11-14); that record is a placeholder. Established LoF is from the PVS tab. ANO5's other Definitive MDE, autosomal dominant gnathodiaphyseal dysplasia, is a separate MDE and is not used.
 - New fields.\*\* proteinConsequencePrediction gains regionWithSomeEvidenceAffected, to tell Figure 10's fourth row from the domain rows; criticalRegion gains mechanismEvidence; the proteinFeatureRecord gains enclosingFeature and pathogenicVariantsInRegion; the case gains suspectedDiagnosis. The pext record gains containsExon on each transcript. Penetrance 0.85 is entered as Typified by high penetrance (HP:4000158), as on DYSF.
-- sumed, not stated in the sources: that the two probands are distinct people; that the transcripts without exon 4 are not clinically relevant (the PVS tab's reading). Looked up: gnomAD v4.1 counts and pext with GTEx transcript values (gnomAD API); SpliceAI and Pangolin for the VBC, c.148C\>T, c.172C\>T and c.180+2T\>C (Broad SpliceAI Lookup); VEP, transcripts, CDS and protein used to work out p.(Pro47_Met60del) and the cryptic AG (Ensembl 116); UniProt Q75V66 topology; ClinGen dosage (ANO5 not curated) and gene-disease validity; the VRS Alleles, ClinVar SCVs for every exon 4 variant and the LGMD VCEP records (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports, the gene-disease validity record, the specification document. Not run: an in-frame deletion predictor (MutationTaster or PROVEAN). Not in the sources, so left out: sex, age, phenotype detail, testing method, relatives, whether a non-genetic cause was excluded.
+- sumed, not stated in the sources: that the two probands are distinct people; that the transcripts without exon 4 are not clinically relevant (the PVS tab's reading). Looked up: gnomAD v4.1 counts and pext with GTEx transcript values (gnomAD API); SpliceAI and Pangolin for the VBC, c.148C\>T, c.172C\>T and c.180+2T\>C (Broad SpliceAI Lookup); VEP, transcripts, CDS and protein used to work out p.(Pro47_Met60del) and the cryptic AG (Ensembl 116); UniProt Q75V66 topology; ClinGen dosage (ANO5 not curated) and gene-disease validity; the VRS Alleles, ClinVar SCVs for every exon 4 variant and the LGMD VCEP records (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports, the specification document. Not run: an in-frame deletion predictor (MutationTaster or PROVEAN). Not in the sources, so left out: sex, age, phenotype detail, testing method, relatives, whether a non-genetic cause was excluded.

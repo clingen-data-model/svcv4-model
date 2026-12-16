@@ -182,15 +182,7 @@ The SpliceAI deltas behind SPL_PRD_INIT, all below 0.1.
 
 The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with SpliceAI.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[GP1BA gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal recessive, for Bernard-Soulier syndrome (ClinGen Hemostasis/Thrombosis GCEP, 2020-05-27) |
-
-</div>
+ClinGen's gene-disease validity of GP1BA for Bernard-Soulier syndrome: Definitive, autosomal recessive (Hemostasis/Thrombosis GCEP, 2020-05-27). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -222,4 +214,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - The VBC's own ClinVar records.\*\* Three one-star SCVs, all VUS: Ambry Genetics (SCV004878731.1), Labcorp (SCV005076309.1) and GeneDx (SCV005874806.1). None is cited.
 - Other GP1BA MDEs.\*\* ClinGen also curates GP1BA as Definitive for autosomal dominant platelet-type von Willebrand disease (a gain of function), and ClinVar has autosomal dominant BSS type A2. SM 3's guidance on genes with MDEs of different inheritance does not change this page, which classifies for AR BSS only. The PVS tab's LoF mechanism is not read by any line that ran, and ClinGen has no dosage curation for GP1BA, so no dosage record is cited.
 - Penetrance qualifier.\*\* 1.00 is entered as Typified by complete penetrance (HP:0034950), as on AIPL1.
-- sumed, not stated in the sources: that BSS meets SM 3 Table 7's second condition (it does not change the score). Looked up: gnomAD v4.1 counts, FAFs and homozygotes (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, REVEL and transcripts (Ensembl 116); the VRS Allele and the codon-112 SCVs (ClinVar-GKM 1.2, release 2026-11-22); GP1BA's gene-disease validity (ClinGen); the HGNC id and the MONDO and HPO labels. Left as placeholders: the gene-disease validity record, the specification document. Not in the sources, so left out: any proband, relatives, diagnostic yield, functional or splice assays, the source of each DAFT input.
+- sumed, not stated in the sources: that BSS meets SM 3 Table 7's second condition (it does not change the score). Looked up: gnomAD v4.1 counts, FAFs and homozygotes (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, REVEL and transcripts (Ensembl 116); the VRS Allele and the codon-112 SCVs (ClinVar-GKM 1.2, release 2026-11-22); GP1BA's gene-disease validity (ClinGen); the HGNC id and the MONDO and HPO labels. Left as placeholders: the specification document. Not in the sources, so left out: any proband, relatives, diagnostic yield, functional or splice assays, the source of each DAFT input.

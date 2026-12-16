@@ -245,15 +245,7 @@ SpliceAI for c.3496G\>A: donor loss 0.756, no higher than the VBC's.
 
 Same shape as clinvar.submission:SCV000946415.7.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[NF1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive |
-
-</div>
+ClinGen's gene-disease validity of NF1 for neurofibromatosis type 1: Definitive, autosomal dominant (General GCEP, 2019-03-05). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 

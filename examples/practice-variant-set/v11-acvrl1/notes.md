@@ -226,15 +226,7 @@ The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with Splice
 
 Labcorp's classification of c.191del p.Gln64fs, case 1's second allele, Pathogenic, one star, as ClinVar-GKM 1.2 has it. It rests on the frameshift, absence from gnomAD and HHT patients (PMID 16752392), none of which uses the VBC. There is no VCEP record of this variant.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[ACVRL1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant, for hereditary hemorrhagic telangiectasia type 2 (ClinGen Hemostasis/Thrombosis GCEP, 2022-12-05) |
-
-</div>
+ClinGen's gene-disease validity of ACVRL1 for telangiectasia, hereditary hemorrhagic, type 2: Definitive, autosomal dominant (Hemostasis/Thrombosis GCEP, 2022-12-05). ClinGen curated hereditary hemorrhagic telangiectasia type 2 (MONDO:0010880), ACVRL1's form of the MDE. SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -278,4 +270,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - LOC_PHE ND.\*\* The PVS tab gives no diagnostic yield, so LOC_PHE is ND (SM 5), as on FOXG1. Reading the locus heterogeneity of 0.60 as ACVRL1's yield in HHT would put it in the 50% to 68% band, +2.0 by the repo scorer's inferred bands: −5.0, still Benign. Both cases' HHT is explained by another variant, so the gene match would not count for the VBC in any case.
 - POP_HMZ NA.\*\* SM 3 Table 7 counts homozygotes for an AD MDE only near 100% penetrance; the PVS tab gives 0.80, and gnomAD has no homozygotes.
 - Penetrance qualifier.\*\* 0.80 is entered as Typified by high penetrance (HP:4000158), as for PAH, LDLR and NF1.
-- sumed, not stated in the sources: that both probands are heterozygous for the VBC; phase confidence HIGH; that the two probands are the patients the HHT VCEP cites. Looked up: gnomAD v4.1 frequency and pext (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, REVEL and transcripts (Ensembl 116); ClinGen dosage and gene-disease validity for ACVRL1 and ENG; the VRS Alleles, the VBC's SCVs and Labcorp's SCV for c.191del (ClinVar-GKM 1.2, release 2026-11-22); the HHT VCEP's records (ClinGen Evidence Repository) and its ACVRL1 specification (CSpec v1.1); the two papers' PubMed records. Left as placeholders: the ENG variant, the gene-disease validity record, the specification document. Not in the sources, so left out: sex, ages, testing methods and extent, phenotype detail, relatives and segregation, ACVRL1's diagnostic yield in HHT.
+- sumed, not stated in the sources: that both probands are heterozygous for the VBC; phase confidence HIGH; that the two probands are the patients the HHT VCEP cites. Looked up: gnomAD v4.1 frequency and pext (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, REVEL and transcripts (Ensembl 116); ClinGen dosage and gene-disease validity for ACVRL1 and ENG; the VRS Alleles, the VBC's SCVs and Labcorp's SCV for c.191del (ClinVar-GKM 1.2, release 2026-11-22); the HHT VCEP's records (ClinGen Evidence Repository) and its ACVRL1 specification (CSpec v1.1); the two papers' PubMed records. Left as placeholders: the ENG variant, the specification document. Not in the sources, so left out: sex, ages, testing methods and extent, phenotype detail, relatives and segregation, ACVRL1's diagnostic yield in HHT.

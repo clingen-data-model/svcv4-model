@@ -230,15 +230,7 @@ The SpliceAI deltas behind SPL_PRD_INIT, all below 0.1.
 
 The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with SpliceAI.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[TP53 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Hereditary Cancer GCEP, 2024-03-22) |
-
-</div>
+ClinGen's gene-disease validity of TP53 for Li-Fraumeni syndrome: Definitive, autosomal dominant (Hereditary Cancer GCEP, 2024-03-22). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -276,4 +268,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Exon relevance.\*\* All 34 TP53 protein-coding models in Ensembl 116 hold the VBC, in the exon matching MANE exon 6 of 11, including the N-terminally truncated (Δ40, Δ133, Δ160) and C-terminal (β, γ) isoform models. So All, × 1.0.
 - SPL caps on the violet path (affects FBN1, PAH).\*\* As on MYH7 and SCN2A, this page uses SM 6's violet-path caps (SPL_PRD plus SPL_SPA −3.0 to 0, the next held total −8.0 to 0, SPL −8.0 to 0). The scores do not change.
 - Penetrance qualifier.\*\* 0.3 is entered as Typified by moderate penetrance (HP:4000159), which HPO defines as 20% to under 80%. Given the question above, leave the qualifier out?
-- sumed, not stated in the sources: the HPO codes ("unaffected" as no Neoplasm, the family history as Breast carcinoma); that the proband is heterozygous; that the categorical result of each assay is the one the PVS tab gives for the three together. Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); ClinGen dosage and gene-disease validity; the TP53 VCEP specification (CSpec GN009 v2.4); the Giacomelli and Kotler scores (MaveDB API); the VRS Alleles and the codon 214 SCVs (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report, the gene-disease validity record. Not in the sources, so left out: sex, age, testing method, relatives, the Kato per-promoter values.
+- sumed, not stated in the sources: the HPO codes ("unaffected" as no Neoplasm, the family history as Breast carcinoma); that the proband is heterozygous; that the categorical result of each assay is the one the PVS tab gives for the three together. Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); ClinGen dosage and gene-disease validity; the TP53 VCEP specification (CSpec GN009 v2.4); the Giacomelli and Kotler scores (MaveDB API); the VRS Alleles and the codon 214 SCVs (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report. Not in the sources, so left out: sex, age, testing method, relatives, the Kato per-promoter values.

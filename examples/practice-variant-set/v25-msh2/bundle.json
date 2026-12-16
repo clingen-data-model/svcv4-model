@@ -464,6 +464,30 @@
         "spliceGain": 0.003,
         "spliceLoss": -0.028
       }
+    },
+    "svcv4.record:MSH2-lynch-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:MSH2-lynch-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of MSH2 for Lynch syndrome, autosomal dominant: Definitive, from the Hereditary Cancer GCEP, 20 June 2022.",
+      "value": {
+        "gene": "#/concepts/HGNC:7325",
+        "condition": "#/concepts/MONDO:0005835",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 9"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_0f3acd9a-e2e5-498a-8974-399969ffa2d1-2022-06-20T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -519,7 +543,7 @@
         "#/evidence/svcv4.record:MSH2.clingen-dosage",
         "#/evidence/svcv4.record:PVS-V25-MSH2.spliceai",
         "#/evidence/svcv4.record:PVS-V25-MSH2.pangolin",
-        "[MSH2 gene-disease validity record]"
+        "#/evidence/svcv4.record:MSH2-lynch-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {

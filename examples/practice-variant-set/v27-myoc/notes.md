@@ -182,15 +182,7 @@ The SpliceAI deltas behind SPL_PRD_INIT: none above 0.009 on the MANE transcript
 
 The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with SpliceAI.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[MYOC gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Glaucoma and Neuro-Ophthalmology GCEP, 2022-02-17) |
-
-</div>
+ClinGen's gene-disease validity of MYOC for open-angle glaucoma: Definitive, autosomal dominant (Glaucoma and Neuro-Ophthalmology GCEP, 2022-02-17). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -223,4 +215,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - MIS over SPL.\*\* Both families score −1.0. SM 6 uses the amino acid path whenever the splice path is negative, so MIS is kept; the total is the same either way. SpliceAI's largest delta is 0.009 and Pangolin's 0.044, both under SM 6's 0.1 line for unlikely. The VBC is 11 bases from the end of exon 2; SpliceAI sees no change at its donor.
 - Predictor chosen in advance.\*\* The PVS tab gives REVEL only, and the VCEP's specification names REVEL; the page uses it. VEP's SIFT (0.09, tolerated) and PolyPhen (0.135, benign) are not calibrated under SM 6 and are left out.
 - Penetrance qualifier.\*\* 0.56 is entered as Typified by moderate penetrance (HP:4000159), which HPO defines as 20% to under 80%, as for TNNI3.
-- sumed, not stated in the sources: nothing beyond the PVS tab's inputs. Looked up: gnomAD v4.1 counts, FAF and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP (Ensembl 116); ClinGen gene-disease validity and dosage (none for MYOC); the Glaucoma VCEP's MYOC specification (CSpec GN019); the VBC's VRS Allele, the VCEP's SCV of the VBC and the codon 240 variants (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the gene-disease validity record, the specification document. Not in the sources, so left out: probands, relatives, MYOC's diagnostic yield, functional data, the HGMD entry's content and the REVEL version.
+- sumed, not stated in the sources: nothing beyond the PVS tab's inputs. Looked up: gnomAD v4.1 counts, FAF and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP (Ensembl 116); ClinGen gene-disease validity and dosage (none for MYOC); the Glaucoma VCEP's MYOC specification (CSpec GN019); the VBC's VRS Allele, the VCEP's SCV of the VBC and the codon 240 variants (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the specification document. Not in the sources, so left out: probands, relatives, MYOC's diagnostic yield, functional data, the HGMD entry's content and the REVEL version.

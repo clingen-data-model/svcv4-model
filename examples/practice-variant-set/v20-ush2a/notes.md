@@ -225,15 +225,7 @@ The Hearing Loss VCEP's classification of c.11241C\>A p.Tyr3747Ter, proband 3's 
 
 LMM's classification of c.1000C\>G p.Arg334Gly, proband 2's second allele: Uncertain significance, one star, for "not specified", with no mode of inheritance. It is the source for the PVS tab's "suspicious VUS"; other labs call the variant LP or P.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[USH2A gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | the classification for USH2A and Usher syndrome; not looked up |
-
-</div>
+ClinGen's gene-disease validity of USH2A for Usher syndrome type 2: Definitive, autosomal recessive (Hearing Loss GCEP, 2017-02-15). ClinGen curated Usher syndrome type 2 (MONDO:0016484), USH2A's form of the MDE. SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -277,4 +269,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - VEP record.\*\* The breakpoints are unknown, so VEP was run in structural variant mode on the smallest deletion that fits the PVS tab (one intronic base each side of the exons). Its variant is the VBC, but the input is a stand-in span. Is a stand-in acceptable, or should the annotation be left out?
 - New fields to ratify.\*\* alleleFrequency.fafMethod and svMatchBasis; proteinConsequencePrediction.assumedExtent, breakpointsKnown and initialPointsRow; variantConsequence.wholeGene and nmdPredicted. No new sub-codes: CLN_AFF_BIAL_EXCL_HOM, UNCM_CTV and RARE_CTP are in the registry. CDS_PRD_INIT is the leaf name, as on FOXG1 and RUNX1 and in the registry.
 - Penetrance qualifier.\*\* 0.80 is entered as Typified by high penetrance (HP:4000158), as for PAH and LDLR.
-- sumed, not stated in the sources: the HPO codes; that the gnomAD SV is the VBC; that a large hearing loss panel covers every gene relevant to Usher syndrome; that a non-genetic cause is unlikely and no other variant was found; that the probands and second alleles are those the Hearing Loss VCEP cites from LMM; the co-occurrence categories for the VBC; phase confidence HIGH for "confirmed in trans"; the gnomAD SV dataset version, 4.1. Looked up: gnomAD SV counts (gnomAD API, gnomad_sv_r4); gnomAD v2.1 co-occurrence counts (gnomAD API, gene query); the VBC's CategoricalVariant and CopyNumberChange, the second alleles, the Hearing Loss VCEP and LMM SCVs (ClinVar-GKM 1.2, release 2026-11-22); VEP, REVEL for c.1000C\>G and transcripts (Ensembl 116); the CAID (ClinGen Allele Registry); UniProt domains; ClinGen dosage; HPO labels (OLS4). Left as placeholders: the gene-disease validity record, the specification document. Not in the sources, so left out: sex, ages, consanguinity, relatives, whether a non-genetic cause was excluded.
+- sumed, not stated in the sources: the HPO codes; that the gnomAD SV is the VBC; that a large hearing loss panel covers every gene relevant to Usher syndrome; that a non-genetic cause is unlikely and no other variant was found; that the probands and second alleles are those the Hearing Loss VCEP cites from LMM; the co-occurrence categories for the VBC; phase confidence HIGH for "confirmed in trans"; the gnomAD SV dataset version, 4.1. Looked up: gnomAD SV counts (gnomAD API, gnomad_sv_r4); gnomAD v2.1 co-occurrence counts (gnomAD API, gene query); the VBC's CategoricalVariant and CopyNumberChange, the second alleles, the Hearing Loss VCEP and LMM SCVs (ClinVar-GKM 1.2, release 2026-11-22); VEP, REVEL for c.1000C\>G and transcripts (Ensembl 116); the CAID (ClinGen Allele Registry); UniProt domains; ClinGen dosage; HPO labels (OLS4). Left as placeholders: the specification document. Not in the sources, so left out: sex, ages, consanguinity, relatives, whether a non-genetic cause was excluded.

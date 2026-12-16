@@ -632,6 +632,30 @@
           "pmid": "3182793"
         }
       ]
+    },
+    "svcv4.record:ADA-ADA-SCID.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:ADA-ADA-SCID.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of ADA for severe combined immunodeficiency, autosomal recessive, T cell-negative, B cell-negative, NK cell-negative, due to adenosine deaminase deficiency, autosomal recessive: Definitive, from the SCID-CID GCEP, 19 November 2020.",
+      "value": {
+        "gene": "#/concepts/HGNC:186",
+        "condition": "#/concepts/MONDO:0007064",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_664ba77c-3db6-47da-941e-316ac819432a-2020-11-19T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -687,7 +711,7 @@
         "#/evidence/svcv4.record:ADA.transcripts",
         "#/evidence/svcv4.record:ADA.exon4-region",
         "#/evidence/svcv4.record:PVS-V12-ADA.splice-assays",
-        "[ADA gene-disease validity record]"
+        "#/evidence/svcv4.record:ADA-ADA-SCID.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1139,7 +1163,7 @@
                                     ],
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:ADA.transcripts",
-                                      "[ADA gene-disease validity record]"
+                                      "#/evidence/svcv4.record:ADA-ADA-SCID.validity"
                                     ]
                                   }
                                 }

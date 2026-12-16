@@ -1288,6 +1288,30 @@
         "donorGain": 0.027,
         "donorLoss": 0.755
       }
+    },
+    "svcv4.record:NF1-neurofibromatosis-type-1.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:NF1-neurofibromatosis-type-1.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of NF1 for neurofibromatosis type 1, autosomal dominant: Definitive, from the General GCEP, 5 March 2019.",
+      "value": {
+        "gene": "#/concepts/HGNC:7765",
+        "condition": "#/concepts/MONDO:0018975",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_367a3958-ce81-47fa-a505-a451ca67aab5-2019-03-05T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1350,7 +1374,7 @@
         "#/evidence/clinvar.submission:SCV001540478.5",
         "#/evidence/svcv4.record:PVS-V6-NF1.spliceai-c3496GA",
         "#/evidence/svcv4.record:PVS-V6-NF1.spliceai-c3496GT",
-        "[NF1 gene-disease validity record]"
+        "#/evidence/svcv4.record:NF1-neurofibromatosis-type-1.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1999,7 +2023,8 @@
                                     ],
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:NF1.transcripts",
-                                      "#/evidence/svcv4.record:NF1.clingen-dosage"
+                                      "#/evidence/svcv4.record:NF1.clingen-dosage",
+                                      "#/evidence/svcv4.record:NF1-neurofibromatosis-type-1.validity"
                                     ]
                                   }
                                 }

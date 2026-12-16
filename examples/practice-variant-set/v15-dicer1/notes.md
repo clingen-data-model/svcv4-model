@@ -219,15 +219,7 @@ Labcorp's DICER1 classification of c.8dup, Pathogenic, one star, as ClinVar-GKM 
 
 Same shape as clinvar.submission:SCV002141320.5.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[DICER1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Hereditary Cancer GCEP, 2023-07-05) |
-
-</div>
+ClinGen's gene-disease validity of DICER1 for DICER1-related tumor predisposition: Definitive, autosomal dominant (Hereditary Cancer GCEP, 2023-07-05). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -260,4 +252,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - LOC ND.\*\* The PVS tab gives no diagnostic yield and no relatives, so LOC_PHE and LOC_SEG are ND, and so is LOC, as on FOXG1 and TRDN.
 - Age and sex (new).\*\* This is the first page with a proband age and sex. The case record uses the case model's Age shape (value 40, unit YEAR, qualifier EXACT) and the HL7 sex parameter female-typical for the PVS tab's "Female". Proband 1's "unaffected" is excludedPhenotypes Neoplasm, and the family history is familyHistory Neoplasm.
 - Penetrance qualifier.\*\* 0.10 is entered as Typified by low penetrance (HP:4000160).
-- sumed, not stated in the sources: the HPO codes (Neoplasm for "unaffected" and for "nonspecific cancer", Breast carcinoma); that both probands are heterozygous; the HL7 sex code. Looked up: gnomAD v4.1 frequency (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and the CDS that places Met11, Met17 and Met24 (Ensembl 116); UniProt features; ClinGen dosage and gene-disease validity; the ClinVar DICER1 submissions and VRS Alleles (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports, the BRCA1 variant, the gene-disease validity record. Not in the sources, so left out: proband 1's age and sex, both probands' testing methods and extent, the relatives, a diagnostic yield, and any functional data on the alternative starts.
+- sumed, not stated in the sources: the HPO codes (Neoplasm for "unaffected" and for "nonspecific cancer", Breast carcinoma); that both probands are heterozygous; the HL7 sex code. Looked up: gnomAD v4.1 frequency (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and the CDS that places Met11, Met17 and Met24 (Ensembl 116); UniProt features; ClinGen dosage and gene-disease validity; the ClinVar DICER1 submissions and VRS Alleles (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case reports, the BRCA1 variant. Not in the sources, so left out: proband 1's age and sex, both probands' testing methods and extent, the relatives, a diagnostic yield, and any functional data on the alternative starts.

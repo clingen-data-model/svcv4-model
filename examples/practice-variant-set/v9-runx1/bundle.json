@@ -1031,6 +1031,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of RUNX1 for hereditary thrombocytopenia and hematologic cancer predisposition syndrome, autosomal dominant: Definitive, from the Hereditary Cancer GCEP, 4 June 2018.",
+      "value": {
+        "gene": "#/concepts/HGNC:10471",
+        "condition": "#/concepts/MONDO:0011071",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 5"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_06aed341-58db-459b-a750-7142e29b420b-2018-06-04T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1088,7 +1112,7 @@
         "#/evidence/svcv4.record:RUNX1.vwrpy-motif",
         "#/evidence/clinvar.submission:SCV004176269.2",
         "#/evidence/clinvar.submission:SCV005205688.2",
-        "[RUNX1 gene-disease validity record]"
+        "#/evidence/svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1635,7 +1659,7 @@
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:RUNX1.transcripts",
                                   "#/evidence/svcv4.record:RUNX1.clingen-dosage",
-                                  "[RUNX1 gene-disease validity record]"
+                                  "#/evidence/svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.validity"
                                 ]
                               }
                             }

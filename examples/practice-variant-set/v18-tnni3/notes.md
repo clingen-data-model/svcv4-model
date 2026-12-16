@@ -189,15 +189,7 @@ The SpliceAI deltas behind SPL_PRD_INIT: none above 0.015, under SM 6's 0.1 line
 
 The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with SpliceAI.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[TNNI3 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Hypertrophic Cardiomyopathy GCEP, 2017-09-05) |
-
-</div>
+ClinGen's gene-disease validity of TNNI3 for hypertrophic cardiomyopathy: Definitive, autosomal dominant (Hypertrophic Cardiomyopathy GCEP, 2017-09-05). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -233,4 +225,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - SPL caps on the violet path.\*\* As on MYH7: SPL_PRD plus SPL_SPA −3.0 to 0, the held total with SPL_FXN −8.0 to 0, SPL_INF −8.0 to 0 and SPL −8.0 to 0 (SM 6). SpliceAI's largest delta is 0.015 and Pangolin's 0.006, both under SM 6's 0.1 line for unlikely.
 - Predictor chosen in advance.\*\* The PVS tab gives REVEL only; the page uses it, as on MYH7. VEP's SIFT (0.09, tolerated) and PolyPhen (0.076, benign) are not calibrated under SM 6 and are left out.
 - Penetrance qualifier.\*\* 0.3 is entered as Typified by moderate penetrance (HP:4000159), which HPO defines as 20% to under 80%, as for MYH7 and ACTC1.
-- sumed, not stated in the sources: that the PVS tab's one individual is a single person drawn from the pooled Framingham and Jackson Heart Study data. Looked up: gnomAD v4.1 counts, FAF and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP (Ensembl 116); ClinGen dosage and gene-disease validity; the VBC's VRS Allele and the codon 79 SCVs (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the cohort study report, the gene-disease validity record. Not in the sources, so left out: the individual's phenotype, zygosity, sex, age and relatives, TNNI3's diagnostic yield, functional data and the REVEL version.
+- sumed, not stated in the sources: that the PVS tab's one individual is a single person drawn from the pooled Framingham and Jackson Heart Study data. Looked up: gnomAD v4.1 counts, FAF and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP (Ensembl 116); ClinGen dosage and gene-disease validity; the VBC's VRS Allele and the codon 79 SCVs (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the cohort study report. Not in the sources, so left out: the individual's phenotype, zygosity, sex, age and relatives, TNNI3's diagnostic yield, functional data and the REVEL version.

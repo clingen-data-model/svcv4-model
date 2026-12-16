@@ -208,15 +208,7 @@ The VCEP's FOXG1 disorder classification of c.219GCC\[8\], Benign, three stars, 
 
 Same shape as clinvar.submission:SCV007127664.1.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[FOXG1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive (ClinGen Rett and Angelman-like Disorders GCEP, 2018) |
-
-</div>
+ClinGen's gene-disease validity of FOXG1 for FOXG1 disorder: Definitive, autosomal dominant (Rett and Angelman-like Disorders GCEP, 2018-07-02). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -251,4 +243,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - New sub-code and leaf name (affects NF1, ATM, PAH).\*\* CDS_INF_BLB is a CDS_INF case type, like NUL_INF_PLP and SPL_INF_PLP. The leaf is CDS_PRD_INIT, as SPL_PRD_INIT and NUL_PRD_INIT are on earlier pages. simpleSequenceRepeat and repeatAlleleRecord are new data item names; informativeVariant gains repeatUnits and longerThanVbc. It still has no field for the MDE the variant was classified for (affects HNF4A).
 - Protein name.\*\* The PVS tab writes p.Pro79del. The seven prolines run from Pro74 to Pro80, and HGVS shifts a deletion to the last of them, so VEP, gnomAD and ClinVar (variation 704508, c.219GCC\[5\]) give p.Pro80del. The records use p.Pro80del.
 - Penetrance qualifier.\*\* 0.50 is entered as Typified by moderate penetrance (HP:4000159), as for HNF4A.
-- sumed, not stated in the sources: that the proband is heterozygous; the HPO codes. Looked up: gnomAD v4.1 counts, the repeat's other lengths and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and the transcript (Ensembl 116); the proline run and protein length (Ensembl CDS; UniProt P55316 puts it in a disordered region, 31 to 181, before the forkhead domain); the VRS Alleles and the VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); FOXG1's gene-disease validity (ClinGen). Left as placeholders: the case report, the validity record. Not in the sources, so left out: sex, age, testing method and extent, other variants found, relatives, and FOXG1's diagnostic yield.
+- sumed, not stated in the sources: that the proband is heterozygous; the HPO codes. Looked up: gnomAD v4.1 counts, the repeat's other lengths and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and the transcript (Ensembl 116); the proline run and protein length (Ensembl CDS; UniProt P55316 puts it in a disordered region, 31 to 181, before the forkhead domain); the VRS Alleles and the VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); FOXG1's gene-disease validity (ClinGen). Left as placeholders: the case report. Not in the sources, so left out: sex, age, testing method and extent, other variants found, relatives, and FOXG1's diagnostic yield.

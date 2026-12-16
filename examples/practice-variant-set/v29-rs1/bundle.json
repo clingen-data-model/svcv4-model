@@ -1051,6 +1051,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:RS1-X-linked-retinoschisis.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:RS1-X-linked-retinoschisis.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of RS1 for X-linked retinoschisis, X-linked: Definitive, from the Retina GCEP, 18 December 2020.",
+      "value": {
+        "gene": "#/concepts/HGNC:10457",
+        "condition": "#/concepts/MONDO:0010725",
+        "modeOfInheritance": "#/concepts/HP:0001417",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 8"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_061adaaf-8b09-42e4-ae31-9b9c03d6e944-2020-12-18T165803.135Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1107,7 +1131,7 @@
         "#/evidence/clinvar.submission:SCV006555208.1",
         "#/evidence/clinvar.submission:SCV006081023.1",
         "#/evidence/clinvar.submission:SCV006080973.1",
-        "[RS1 gene-disease validity record]"
+        "#/evidence/svcv4.record:RS1-X-linked-retinoschisis.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1456,7 +1480,7 @@
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:RS1.transcripts",
                                   "#/evidence/svcv4.record:RS1.clingen-dosage",
-                                  "[RS1 gene-disease validity record]",
+                                  "#/evidence/svcv4.record:RS1-X-linked-retinoschisis.validity",
                                   "#/evidence/clinvar.submission:SCV006555208.1",
                                   "#/evidence/clinvar.submission:SCV006081023.1",
                                   "#/evidence/clinvar.submission:SCV006080973.1"

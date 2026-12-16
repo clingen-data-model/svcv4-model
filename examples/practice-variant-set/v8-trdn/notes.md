@@ -192,15 +192,7 @@ What the PVS tab's ClinVar screenshot shows, as counts from ClinVar-GKM 1.2: TRD
 
 ClinGen's dosage curation of TRDN: score 30, a gene for an autosomal recessive phenotype, with the MDE as its disease. With the PVS tab and the Definitive gene-disease validity, it is behind mechanismClass Established.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[TRDN gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal recessive (ClinGen Catecholaminergic Polymorphic Ventricular Tachycardia GCEP, 2021-01-20) |
-
-</div>
+ClinGen's gene-disease validity of TRDN for catecholaminergic polymorphic ventricular tachycardia: Definitive, autosomal recessive (Catecholaminergic Polymorphic Ventricular Tachycardia GCEP, 2021-01-20). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -238,4 +230,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - VBC not in ClinVar.\*\* ClinVar-GKM has no record of c.1462A\>T, so the VRS Allele is computed on this page (VRS 2.0 digest, a LiteralSequenceExpression A at g.123331888). The method reproduces ClinVar-GKM's ids for two other TRDN exon 23 SNVs. The PVS tab's ClinGen Allele Registry id, CA365563886, is not used as the Allele's id.
 - Statement direction for a VUS.\*\* As on ACTC1: direction neutral, vus_low with a broadMatch to variant_of_uncertain_significance. Here the score is exactly 0.0.
 - Penetrance qualifier.\*\* 0.75 is entered as Typified by moderate penetrance (HP:4000159), which HPO defines as 20% to under 80%.
-- sumed, not stated in the sources: the HPO codes; that "no other variant in gene" means no second TRDN variant was found by the test that found the VBC. Looked up: gnomAD v4.1 frequency, pext and GTEx transcript expression (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts, RefSeq cross-references and the CDS that places the stop codon (Ensembl 116); NCBI's current NM_001256021 version; ClinGen dosage and gene-disease validity; the ClinVar TRDN LoF submissions (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report, the gene-disease validity record, the specification document. Not in the sources, so left out: sex, age, testing method and gene coverage, how the individual was phenotyped, and the relatives' number, relationships and genotypes.
+- sumed, not stated in the sources: the HPO codes; that "no other variant in gene" means no second TRDN variant was found by the test that found the VBC. Looked up: gnomAD v4.1 frequency, pext and GTEx transcript expression (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts, RefSeq cross-references and the CDS that places the stop codon (Ensembl 116); NCBI's current NM_001256021 version; ClinGen dosage and gene-disease validity; the ClinVar TRDN LoF submissions (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report, the specification document. Not in the sources, so left out: sex, age, testing method and gene coverage, how the individual was phenotyped, and the relatives' number, relationships and genotypes.

@@ -531,6 +531,30 @@
         "spliceGain": 0.016,
         "spliceLoss": -0.044
       }
+    },
+    "svcv4.record:FBN1-marfan-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:FBN1-marfan-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of FBN1 for Marfan syndrome, autosomal dominant: Definitive, from the Hereditary Cardiovascular Disease GCEP, 19 December 2025.",
+      "value": {
+        "gene": "#/concepts/HGNC:3603",
+        "condition": "#/concepts/MONDO:0007947",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 11"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_d3fc0bea-4d6e-449e-885c-b204e6a0b2bf-2025-12-19T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -588,7 +612,7 @@
         "#/evidence/svcv4.record:FBN1.clingen-dosage",
         "#/evidence/svcv4.record:PVS-EXAMPLE-FBN1.spliceai",
         "#/evidence/svcv4.record:PVS-EXAMPLE-FBN1.pangolin",
-        "[FBN1 gene-disease validity record]"
+        "#/evidence/svcv4.record:FBN1-marfan-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1015,7 +1039,8 @@
                                   }
                                 ],
                                 "sourceRecords": [
-                                  "#/evidence/svcv4.record:FBN1.transcripts"
+                                  "#/evidence/svcv4.record:FBN1.transcripts",
+                                  "#/evidence/svcv4.record:FBN1-marfan-syndrome.validity"
                                 ]
                               }
                             }

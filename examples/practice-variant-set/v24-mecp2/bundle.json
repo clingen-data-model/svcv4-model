@@ -1014,6 +1014,29 @@
           }
         }
       ]
+    },
+    "svcv4.record:MECP2-Rett-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:MECP2-Rett-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of MECP2 for Rett syndrome, X-linked: Definitive, from the Rett and Angelman-like Disorders GCEP, 2 May 2018.",
+      "value": {
+        "gene": "#/concepts/HGNC:6990",
+        "condition": "#/concepts/MONDO:0010726",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 5"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_2df006ff-5ab4-4926-9b72-48909b09e608-2018-05-02T132629.570Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1072,7 +1095,7 @@
         "#/evidence/svcv4.record:MECP2.clingen-dosage",
         "#/evidence/clinvar.submission:SCV001592909.7",
         "#/evidence/clinvar.submission:SCV001492857.6",
-        "[MECP2 gene-disease validity record]"
+        "#/evidence/svcv4.record:MECP2-Rett-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1553,7 +1576,7 @@
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:MECP2.transcripts",
                                   "#/evidence/svcv4.record:MECP2.clingen-dosage",
-                                  "[MECP2 gene-disease validity record]"
+                                  "#/evidence/svcv4.record:MECP2-Rett-syndrome.validity"
                                 ]
                               }
                             }

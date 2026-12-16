@@ -1347,6 +1347,30 @@
         "donorGain": 0.048,
         "donorLoss": 0.0
       }
+    },
+    "svcv4.record:PAH-phenylketonuria.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:PAH-phenylketonuria.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of PAH for phenylketonuria, autosomal recessive: Definitive, from the Aminoacidopathy GCEP, 24 April 2020.",
+      "value": {
+        "gene": "#/concepts/HGNC:8582",
+        "condition": "#/concepts/MONDO:0009861",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_5a617cb4-94ec-4f34-b97e-10d9808a1581-2020-04-24T160000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1410,7 +1434,7 @@
         "#/evidence/clinvar.submission:SCV000852120.4",
         "#/evidence/clinvar.submission:SCV001448615.1",
         "#/evidence/svcv4.record:PVS-V7-PAH.spliceai-c865GC",
-        "[PAH gene-disease validity record]"
+        "#/evidence/svcv4.record:PAH-phenylketonuria.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1806,7 +1830,8 @@
                                   }
                                 ],
                                 "sourceRecords": [
-                                  "#/evidence/svcv4.record:PAH.transcripts"
+                                  "#/evidence/svcv4.record:PAH.transcripts",
+                                  "#/evidence/svcv4.record:PAH-phenylketonuria.validity"
                                 ]
                               }
                             }

@@ -571,6 +571,36 @@
           ]
         }
       }
+    },
+    "svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "Gene-disease validity of ATXN7L3 for complex neurodevelopmental disorder, autosomal dominant: Strong, from Ambry Genetics through GenCC, 31 July 2024. ClinGen has not curated ATXN7L3.",
+      "value": {
+        "gene": "#/concepts/HGNC:25416",
+        "condition": "#/concepts/MONDO:0100038",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Strong"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "Ambry Genetics gene-disease clinical validity framework",
+        "reportedIn": {
+          "type": "Document",
+          "urls": [
+            "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5655771/"
+          ]
+        }
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.thegencc.org/genes/HGNC:25416"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -625,7 +655,7 @@
         "#/evidence/svcv4.record:PVS-V14-ATXN7L3.spliceai",
         "#/evidence/svcv4.record:PVS-V14-ATXN7L3.pangolin",
         "#/evidence/svcv4.record:ATXN7L3.transcripts",
-        "[ATXN7L3 gene-disease validity record]"
+        "#/evidence/svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1019,7 +1049,7 @@
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:ATXN7L3.transcripts",
                                   "#/evidence/svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.lof-mechanism",
-                                  "[ATXN7L3 gene-disease validity record]"
+                                  "#/evidence/svcv4.record:ATXN7L3-complex-neurodevelopmental-disorder.validity"
                                 ]
                               }
                             }

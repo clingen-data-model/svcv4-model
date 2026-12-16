@@ -261,15 +261,7 @@ The PAH VCEP's classification of c.463C\>T p.Arg155Cys, proband 2's second allel
 
 SpliceAI for c.865G\>C: largest delta 0.048, so it acts through the amino acid change and belongs to MIS_INF, not SPL_INF.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[PAH gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive |
-
-</div>
+ClinGen's gene-disease validity of PAH for phenylketonuria: Definitive, autosomal recessive (Aminoacidopathy GCEP, 2020-04-24). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -308,4 +300,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Predictor chosen in advance.\*\* The PVS tab gives REVEL 0.98 and BayesDel 0.58; both are +4.0. The page uses REVEL, as on FBN1 and NF1.
 - ClinGen dosage.\*\* PAH's haploinsufficiency score is 30 (autosomal recessive). Nothing on the tree reads a mechanism class, so the record is cited from the Statement only, as on FBN1. The PVS tab's "LoF is an established mechanism" has no other record behind it.
 - Penetrance qualifier.\*\* 0.80 is entered as Typified by high penetrance (HP:4000158), as for LDLR and NF1.
-- sumed, not stated in the sources: the HPO code; the MONDO code for BH4 deficiency; that the two probands are the two patients the PAH VCEP cites from PMID 27121329; that gnomAD's "strong missense" matches REVEL ≥0.932; phase confidence HIGH for "confirmed in trans". Looked up: gnomAD v4.1 counts (gnomAD API); gnomAD v2.1 co-occurrence counts (gnomAD API, gene query); SpliceAI and Pangolin scores (Broad SpliceAI Lookup); VEP, REVEL for c.463C\>T, and transcripts (Ensembl 116); ClinGen dosage; the VRS Alleles and PAH VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); the PMID 27121329 abstract. Left as placeholders: the gene-disease validity record, the specification document. Not in the sources, so left out: sex, ages, testing method, gene coverage, whether a non-genetic cause was excluded, whether any other variant was found, relatives.
+- sumed, not stated in the sources: the HPO code; the MONDO code for BH4 deficiency; that the two probands are the two patients the PAH VCEP cites from PMID 27121329; that gnomAD's "strong missense" matches REVEL ≥0.932; phase confidence HIGH for "confirmed in trans". Looked up: gnomAD v4.1 counts (gnomAD API); gnomAD v2.1 co-occurrence counts (gnomAD API, gene query); SpliceAI and Pangolin scores (Broad SpliceAI Lookup); VEP, REVEL for c.463C\>T, and transcripts (Ensembl 116); ClinGen dosage; the VRS Alleles and PAH VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); the PMID 27121329 abstract. Left as placeholders: the specification document. Not in the sources, so left out: sex, ages, testing method, gene coverage, whether a non-genetic cause was excluded, whether any other variant was found, relatives.

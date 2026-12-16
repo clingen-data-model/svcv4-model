@@ -215,15 +215,7 @@ ClinGen's dosage curation of MSH6: haploinsufficiency score 3, sufficient eviden
 
 InSiGHT's classification of c.3202C\>T p.Arg1068Ter, the proband's second allele: Pathogenic, reviewed by expert panel, evaluated 2013-09-05, as ClinVar-GKM 1.2 has it. It rests on the stop codon and does not use the VBC. This is the pre-ClinGen InSiGHT panel; the ClinGen InSiGHT VCEP has no MSH6 record. The SCV names no publication, so it has no reportedIn.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[MSH6 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Hereditary Cancer GCEP, 2023-07-05) |
-
-</div>
+ClinGen's gene-disease validity of MSH6 for Lynch syndrome: Definitive, autosomal dominant (Hereditary Cancer GCEP, 2023-07-05). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -261,4 +253,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - The VBC's own classifications.\*\* ClinVar has 21 SCVs for c.107C\>T: 2 Benign, 10 Likely benign and 9 VUS, none from an expert panel. None is cited on the tree.
 - LOC ND.\*\* The PVS tab gives no diagnostic yield and no relatives. SM 4 says tumour features such as an MSI-high, BRAF-negative tumour could inform LOC_PHE; none is given.
 - Penetrance qualifier.\*\* 0.16 is entered as Typified by low penetrance (HP:4000160), as for DICER1.
-- sumed, not stated in the sources: that the proband is heterozygous for the VBC; phase confidence HIGH; that CMMRD's age-matched penetrance is above 80% and the proband is past the age it would show. Looked up: gnomAD v4.1 frequency and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and dbNSFP scores (Ensembl 116); ClinGen dosage and gene-disease validity (Lynch syndrome and CMMRD); the InSiGHT VCEP's MSH6 specification (CSpec GN138 v2.0); the VRS Alleles, the codon 36 SCVs and InSiGHT's SCV for c.3202C\>T (ClinVar-GKM 1.2, release 2026-11-22); the HPO term. Left as placeholders: the case report, the gene-disease validity record, the BayesDel publication, the specification document. Not in the sources, so left out: the proband's age and sex, the testing method and extent, how phase was confirmed, tumour MSI or immunohistochemistry, relatives, MSH6's diagnostic yield and any functional data.
+- sumed, not stated in the sources: that the proband is heterozygous for the VBC; phase confidence HIGH; that CMMRD's age-matched penetrance is above 80% and the proband is past the age it would show. Looked up: gnomAD v4.1 frequency and coverage (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and dbNSFP scores (Ensembl 116); ClinGen dosage and gene-disease validity (Lynch syndrome and CMMRD); the InSiGHT VCEP's MSH6 specification (CSpec GN138 v2.0); the VRS Alleles, the codon 36 SCVs and InSiGHT's SCV for c.3202C\>T (ClinVar-GKM 1.2, release 2026-11-22); the HPO term. Left as placeholders: the case report, the BayesDel publication, the specification document. Not in the sources, so left out: the proband's age and sex, the testing method and extent, how phase was confirmed, tumour MSI or immunohistochemistry, relatives, MSH6's diagnostic yield and any functional data.
