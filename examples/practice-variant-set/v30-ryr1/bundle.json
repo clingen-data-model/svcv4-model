@@ -129,12 +129,14 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": {
-        "type": "Document",
-        "pmid": "30236257",
-        "doi": "10.1016/j.bja.2018.06.028",
-        "title": "Genetic epidemiology of malignant hyperthermia in the UK"
-      }
+      "reportedIn": [
+        {
+          "type": "Document",
+          "pmid": "30236257",
+          "doi": "10.1016/j.bja.2018.06.028",
+          "title": "Genetic epidemiology of malignant hyperthermia in the UK"
+        }
+      ]
     },
     "svcv4.record:PVS-V30-RYR1.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",
