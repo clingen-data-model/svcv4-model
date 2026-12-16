@@ -19,6 +19,7 @@ from svcv4_model.scoring.classification import (
 )
 from svcv4_model.scoring.hod.clinical import (
     reference_score_cln_aff_biallelic,
+    reference_score_cln_aff_hotspot,
     reference_score_cln_aff_mono,
     reference_score_cln_alt,
     reference_score_cln_ccs,
@@ -54,6 +55,7 @@ __all__ = [
     "reference_finalize_cln",
     "reference_score_canonical_splice",
     "reference_score_cln_aff_biallelic",
+    "reference_score_cln_aff_hotspot",
     "reference_score_cln_aff_mono",
     "reference_score_cln_alt",
     "reference_score_cln_ccs",
