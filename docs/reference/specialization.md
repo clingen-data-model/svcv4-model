@@ -99,7 +99,7 @@ different score.
       },
       "score": 3.0,
       "direction": "supports",
-      "outcome": "MIS_PRD_INIT_INSILICO_+3",
+      "outcome": "MIS_PRD_INIT_+3",
       "hasEvidenceItems": [
         { "type": "DataItem", "subtype": "computational_prediction",
           "value": { "predictor": "REVEL", "raw_score": 0.91 } }
@@ -120,7 +120,7 @@ different score.
       },
       "score": 4.0,
       "direction": "supports",
-      "outcome": "MIS_PRD_INIT_INSILICO_+4",
+      "outcome": "MIS_PRD_INIT_+4",
       "hasEvidenceItems": [
         { "type": "DataItem", "subtype": "computational_prediction",
           "value": { "predictor": "REVEL(MYH7-recalibrated)", "raw_score": 0.91 } }
