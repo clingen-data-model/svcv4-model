@@ -9,6 +9,10 @@ family.
   abnormal: near complete or complete, substantial, or incomplete or none. This
   is the curator's main judgment, made from the assay's own measurements and
   controls.
+- `sampleSource` — patient RNA or a controlled construct. Some splice paths
+  accept controlled constructs only.
+- `concordantWithPrediction` — whether the product matches the predicted one;
+  when it does not, the curator reconsiders the splice path.
 - `sourceRecords` — the study the result came from and other supporting
   records in the bundle's `evidence` section.
 

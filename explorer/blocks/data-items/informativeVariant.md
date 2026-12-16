@@ -3,7 +3,7 @@ classification tells us something about the VBC, such as a different change
 at the same codon. A pathogenic variant at the same position supports the
 VBC's pathogenicity; benign variants there count against it. It is read by
 the informative-variant codes of each family (`MIS_INF`, `NUL_INF`,
-`CDS_INF`, `SPL_INF`).
+`CDS_INF`, `SPL_INF`, `REG_INF`, `NCG_INF`).
 
 One data item records one distinct variant. Only distinct variants count; how
 often a variant has been observed does not.
@@ -16,6 +16,18 @@ often a variant has been observed does not.
   classification with enough review, such as one from an expert panel, counts.
 - `distinctFromVbc` — whether the variant reached its classification through
   evidence other than the VBC's, so the VBC is not counted through it.
+- `circularityChecked` — whether the curator confirmed the VBC was not used as
+  evidence for the variant's classification.
+- `predictiveEvidenceOnly` — whether the classification rests on predictive
+  data alone. An LP so classified does not count.
+- Eligibility facts the rules ask about, recorded when the curator has them:
+  `classifiedUnderSvcv4` (counts without ClinVar stars), `mdeMechanism` (a
+  variant from a gain-of-function MDE does not count for a VBC whose MDE is
+  loss-of-function), `inPathWindow` (outside the window the VBC's path sets,
+  it does not count), `effectMechanism` (for a missense VBC, whether the
+  variant acts through the amino-acid change or through splicing), and
+  `sameMechanismShown` (for `NCG_INF`, the same mechanistic effect shown
+  independently).
 - `position`, `consequence` — where it lies and its predicted effect.
 - `aminoAcid` — for a missense VBC, whether the informative variant makes the
   same amino-acid change as the VBC or a different one.

@@ -12,6 +12,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from svcv4_model.functional import MolecularMechanism
+
 
 class VariantClassification(StrEnum):
     """A variant's pathogenicity classification. Introduced for informative
@@ -81,7 +83,7 @@ class InformativeVariant(BaseModel):
         default=None,
         description=(
             "Whether it reached its classification via different evidence codes/"
-            "weights than the VBC — required for it to count (SM 19)."
+            "weights than the VBC. SM 19 recommends it; the baseline requires it."
         ),
     )
     star_rating: int | None = Field(
@@ -96,6 +98,36 @@ class InformativeVariant(BaseModel):
         description=(
             "Whether the analyst confirmed the VBC was not used as evidence for "
             "this variant's classification (circularity avoided)."
+        ),
+    )
+    classified_under_svcv4: bool | None = Field(
+        default=None,
+        description=(
+            "Classified under SVCv4 standards. SM 19 accepts such a variant, or a ClinVar "
+            "three- or four-star one."
+        ),
+    )
+    classified_on_prediction_alone: bool | None = Field(
+        default=None,
+        description=(
+            "The classification rests on predictive data alone. An LP so classified "
+            "does not count (SM 19)."
+        ),
+    )
+    mde_mechanism: MolecularMechanism | None = Field(
+        default=None,
+        description=(
+            "Molecular mechanism of the MDE this variant is classified against. A variant "
+            "from a gain-of-function MDE does not count for a VBC in a loss-of-function "
+            "MDE (SM 19)."
+        ),
+    )
+    in_path_window: bool | None = Field(
+        default=None,
+        description=(
+            "Whether the variant lies in the window the VBC's path sets (e.g. the same "
+            "codon for missense, the same exon with NMD predicted for a nonsense VBC). "
+            "False excludes it."
         ),
     )
     attributes: dict[str, str] = Field(

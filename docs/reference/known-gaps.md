@@ -25,7 +25,7 @@ is registered.
 | Gap | Area | Notes |
 |---|---|---|
 | Names the sources still differ on | Source material | The manuscript's summary table calls the CLN_ALT rows "Alt Cause (Variant)" and "(Gene)", where SM 4 Table 4 and the codes say same gene and other gene. The SMs write informative points as amounts on `NUL_INF`, `CDS_INF` and `SPL_INF`, with no PLP, VUS and BLB classes, and give the held prediction-plus-function totals and `SPL_PRD_INIT` no code. |
-| `x_INF` class points | PFD | The `x_INF` classes are registered as case types; `NUL_INF`, `CDS_INF` and `SPL_INF` still carry placeholder group parameters rather than per-class points. |
+| `x_INF` class points | PFD | The `x_INF` classes are registered as case types; `NUL_INF`, `CDS_INF`, `SPL_INF`, `REG_INF` and `NCG_INF` carry the SM 19 schedule as group parameters (±1 per variant, ±1 once if any is P or B), not as per-class points. The SM 19 eligibility gates and the narrower path caps are params too. The reference scorer caps those paths in its branch tables, but does not apply the eligibility gates or drop P/LP variants on the benignity-only paths. |
 
 ### REG and NCG
 
@@ -34,7 +34,7 @@ is registered.
 | REG and NCG families are provisional | PFD | The fourteen codes (`REG`, `REG_PRD_FXN`, `REG_PRD`, `REG_PRD_INIT`, `PRD_MECH_EXON_REL`, `REG_FXN`, `REG_INF`, and the same for NCG) are in the registry, all provisional. The manuscript names eight of them; `_PRD_INIT`, `_PRD_EXON_REL` and `_PRD_FXN` are proposed. No practice variant is in a promoter, UTR or RNA gene. |
 | REG and NCG routing | PFD | `PFD_ROUTE_MAP` has no regulatory or non-coding-gene entry, and `PFD_ENTRY_GATES` none of SM 17's gates (region, gene type, coding overlap, splice effect, one gene only, distal-element link). A whole non-coding RNA gene deletion routes to NUL, with no relevance axis. A variant that reaches the coding sequence is scored on its coding path **and** REG, and the higher kept. |
 | REG and NCG data items | PFD | Proposed `regulatoryImpactPrediction` (REG initial points) and `criticalRegion` (NCG initial points) have no model. |
-| REG / NCG held cap | PFD | SM 17 gives the held prediction-plus-function cap as +9.0 in one place and +10.0 in another; its text writes `NUL_PRD_` where the figures say `REG_PRD` / `NCG_PRD`. Raise with the authors. |
+| REG / NCG held cap | PFD | SM 17 gives the held prediction-plus-function cap as +9.0 in one place and +10.0 in another; the code list follows Figures 5 and 13 (+9.0). Its text writes `NUL_PRD_` where the figures say `REG_PRD` / `NCG_PRD`. Raise with the authors. |
 
 ### Data shapes
 
@@ -81,6 +81,8 @@ these are candidates to raise with the SVCv4 Working Group for confirmation.
 
 | Item | Source | Notes |
 |---|---|---|
+| Splice open questions | SM 6, 11, 12 | SpliceAI scores of exactly 0.1 and 0.2 fall in no band; the code list treats them as indeterminate. The lower-orange in-frame predictor award differs between text and figures (SM 6 up to +2.0 or +0.5; SM 11 +0.5 or +1.0); the code list uses the figures. No SM path takes `SPL_SPA` or the held `SPL_PRD` + `SPL_SPA` below −2 / −3, though Table 3 floors both at −6. SM 6 violet dropped the controlled-experiment limit on splice assays; the other blue and violet paths keep it. All with the authors. |
+| Functional assay open questions | SM 20 | How an assay without benign controls is coded (`x_FXN_NA`, or no line); which OddsPath-to-points conversion and rounding apply, and which MaveMD calibration when several exist; whether `SPL_FXN` on a missense splice path must assay the mis-spliced product. All with the authors. |
 | SM 4 CLN_CCS benign value | SM 4 | SM 4 assigns a case-control OR `>5.0` the pathogenic value `CLN_CCS_+4.0`, and notes an OR "near to, or less than 1.0 should be evidence of benignity" — but gives **no CLN_CCS benign point value**. The reference scorer records `0.0` for a low OR and flags the benignity direction in provenance. SM 4 Figure 1 also sends an OR of 5.0 or less to a statistician for lesser points, and manuscript Table 3 leaves the cap to be set; the code list has no range for `CLN_CCS`. Open with the authors. |
 | SM 5 LOC_PHE bands | SM 5 | Figure 1 gives every band (`<33% or unknown→0`, `33–50→+1`, `51–67→+2`, `68–81→+3`, `≥82→+4`); only the prose's ">83%" example disagrees (Q29). With no yield data, Figure 1 gives 0.0 and the prose allows ND (Q28); the code list keeps Figure 1 until the authors answer. |
 | Global sum clamp unspecified | SM 1 / GA4GH spec | SM 1 defines **Pathogenic** as open-ended (`≥ +10.0`) and **Benign** as `≤ −4.0`, but the GA4GH JSON `scale` (`svc-v4-ga4gh-spec.md`) gives `maximum: 10.0` / `minimum: −8.0`. No supplement states whether the **summed** point total is clamped. `reference_classify` does not clamp (faithful to SM 1), and the cross-code combine (`reference_combine_case`) sums the family totals **unclamped** — the settled reference-scorer choice. A candidate to confirm with the working group. |

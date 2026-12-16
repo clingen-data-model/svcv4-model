@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/export_explorer.py",
-  "nodeCount": 132,
+  "nodeCount": 138,
   "specification": "svcv4:4.0",
   "tree": {
     "children": [
@@ -3734,20 +3734,62 @@
                     "code": "MIS_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the missense VBC",
+                    "description": "Functional assays of the missense VBC. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot assess an amino-acid change. Calibrations may come from OddsPath or MaveMD. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:MIS_FXN:4.0",
                     "kind": "leaf",
@@ -3763,7 +3805,7 @@
                 "code": "MIS_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "Missense predictive + functional evidence, under a combination cap",
+                "description": "Missense predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:MIS_PRD_FXN:4.0",
                 "kind": "combining",
@@ -3772,7 +3814,7 @@
                 "outputKind": "points",
                 "parent": "MIS",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": false,
+                "provisional": true,
                 "usedUnder": []
               },
               {
@@ -3961,7 +4003,7 @@
                 "code": "MIS_INF",
                 "dataItems": [
                   {
-                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "example": "same position or effect, per path (SM 19)",
                     "key": "informative_variant",
                     "path": "informativeVariant.variant",
                     "role": "input"
@@ -3971,6 +4013,48 @@
                     "key": "classification",
                     "path": "informativeVariant.classification",
                     "role": "input"
+                  },
+                  {
+                    "example": "the variant's ClinVar review status, e.g. 3 stars",
+                    "key": "star_rating",
+                    "path": "informativeVariant.reviewStatus",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified under SVCv4 standards; counts without ClinVar stars",
+                    "key": "classified_under_svcv4",
+                    "path": "informativeVariant.classifiedUnderSvcv4",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on evidence other than the VBC's",
+                    "key": "distinct_from_vbc",
+                    "path": "informativeVariant.distinctFromVbc",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the VBC was not used for this variant's classification",
+                    "key": "circularity_checked",
+                    "path": "informativeVariant.circularityChecked",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on predictive data alone; such an LP does not count",
+                    "key": "prediction_only",
+                    "path": "informativeVariant.predictiveEvidenceOnly",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the variant's MDE mechanism; a gain-of-function MDE does not count for a loss-of-function VBC",
+                    "key": "mde_mechanism",
+                    "path": "informativeVariant.mdeMechanism",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "in the window the VBC's path sets; false excludes it",
+                    "key": "in_path_window",
+                    "path": "informativeVariant.inPathWindow",
+                    "role": "gate"
                   },
                   {
                     "example": "same | distinct amino-acid change vs the VBC",
@@ -3985,20 +4069,26 @@
                     "role": "input"
                   },
                   {
+                    "example": "the VBC's own Grantham, compared with each informative variant's",
+                    "key": "vbc_grantham",
+                    "path": "informativeVariant.vbcGrantham",
+                    "role": "input"
+                  },
+                  {
                     "example": "VBC-level: in a robust deleterious motif (SM 7)",
                     "key": "motif_qualifying",
                     "path": "criticalRegion.kind",
                     "role": "input"
                   },
                   {
-                    "example": "the variant's ClinVar review status, e.g. 3 stars",
-                    "key": "star_rating",
-                    "path": "informativeVariant.reviewStatus",
-                    "role": "gate"
+                    "example": "amino-acid | splice: how the informative variant acts",
+                    "key": "effect_mechanism",
+                    "path": "informativeVariant.effectMechanism",
+                    "role": "router"
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for a missense VBC (SM 19): distinct ranked variants at the same codon, counted by case type. MIS_INF_PLP_SAME_AA and MIS_INF_BLB_SAME_AA hold P/LP and B/LB variants with the same amino acid change; MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE and MIS_INF_BLB_DISTINCT_AA_GRANTHAM_GE hold those with a different amino acid that pass the Grantham test; MIS_INF_OTHER holds classified variants that fail it (no points); MIS_INF_MOTIF scores a VBC in a robust deleterious motif, once, only when no P/LP or B/LB variant counts. The params keep the group points (a to e) and motif_points the case types use.",
+                "description": "Informative variants for a missense VBC (SM 6 Fig 4; SM 19 gates): distinct ranked variants at the same codon, counted by case type. MIS_INF_PLP_SAME_AA and MIS_INF_BLB_SAME_AA hold P/LP and B/LB variants with the same amino acid change; MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE and MIS_INF_BLB_DISTINCT_AA_GRANTHAM_GE hold those with a different amino acid that pass the Grantham test; MIS_INF_OTHER holds classified variants that fail it (no points); MIS_INF_MOTIF scores a VBC in a robust deleterious motif, once, only when no P/LP or B/LB variant counts. The params keep the group points (a to e) and motif_points the case types use. Only variants that act through the amino-acid change count; one that acts through splicing counts under SPL_INF. If exon relevance zeroed the prediction (Few), P/LP informative variants in that exon contradict it; re-evaluate both (SM 18).",
                 "group": "module",
                 "id": "svcv4:MIS_INF:4.0",
                 "kind": "combining",
@@ -4077,20 +4167,62 @@
                     "code": "NUL_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the null VBC",
+                    "description": "Functional assays of the null VBC. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:NUL_FXN:4.0",
                     "kind": "leaf",
@@ -4106,7 +4238,7 @@
                 "code": "NUL_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "Null predictive + functional evidence, under a combination cap",
+                "description": "Null predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:NUL_PRD_FXN:4.0",
                 "kind": "combining",
@@ -4115,7 +4247,7 @@
                 "outputKind": "points",
                 "parent": "NUL",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": false,
+                "provisional": true,
                 "usedUnder": []
               },
               {
@@ -4214,7 +4346,7 @@
                 "code": "NUL_INF",
                 "dataItems": [
                   {
-                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "example": "same position or effect, per path (SM 19)",
                     "key": "informative_variant",
                     "path": "informativeVariant.variant",
                     "role": "input"
@@ -4226,32 +4358,50 @@
                     "role": "input"
                   },
                   {
-                    "example": "same | distinct amino-acid change vs the VBC",
-                    "key": "aa",
-                    "path": "informativeVariant.aminoAcid",
-                    "role": "router"
-                  },
-                  {
-                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                    "key": "grantham",
-                    "path": "informativeVariant.grantham",
-                    "role": "input"
-                  },
-                  {
-                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
-                    "key": "motif_qualifying",
-                    "path": "criticalRegion.kind",
-                    "role": "input"
-                  },
-                  {
                     "example": "the variant's ClinVar review status, e.g. 3 stars",
                     "key": "star_rating",
                     "path": "informativeVariant.reviewStatus",
                     "role": "gate"
+                  },
+                  {
+                    "example": "classified under SVCv4 standards; counts without ClinVar stars",
+                    "key": "classified_under_svcv4",
+                    "path": "informativeVariant.classifiedUnderSvcv4",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on evidence other than the VBC's",
+                    "key": "distinct_from_vbc",
+                    "path": "informativeVariant.distinctFromVbc",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the VBC was not used for this variant's classification",
+                    "key": "circularity_checked",
+                    "path": "informativeVariant.circularityChecked",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on predictive data alone; such an LP does not count",
+                    "key": "prediction_only",
+                    "path": "informativeVariant.predictiveEvidenceOnly",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the variant's MDE mechanism; a gain-of-function MDE does not count for a loss-of-function VBC",
+                    "key": "mde_mechanism",
+                    "path": "informativeVariant.mdeMechanism",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "in the window the VBC's path sets; false excludes it",
+                    "key": "in_path_window",
+                    "path": "informativeVariant.inPathWindow",
+                    "role": "gate"
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for a null VBC (SM 19), counted by case type: NUL_INF_PLP (eligible P and LP variants), NUL_INF_VUS (eligible VUS, no points) and NUL_INF_BLB (eligible B and LB variants). Which variants are eligible depends on the path. The params hold provisional clinically-significant and not-significant group points.",
+                "description": "Informative variants for a null VBC (SM 19), counted by case type: NUL_INF_PLP (eligible P and LP variants), NUL_INF_VUS (eligible VUS, no points) and NUL_INF_BLB (eligible B and LB variants). Which variants are eligible depends on the path; some paths cap the points more narrowly (path_caps). The params hold the SM 19 schedule: +1 per P or LP, +1 once if any is P; mirrored for B and LB. If exon relevance zeroed the prediction (Few), P/LP informative variants in that exon contradict it; re-evaluate both (SM 18).",
                 "group": "module",
                 "id": "svcv4:NUL_INF:4.0",
                 "kind": "combining",
@@ -4330,20 +4480,62 @@
                     "code": "CDS_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the CDS VBC",
+                    "description": "Functional assays of the CDS VBC. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:CDS_FXN:4.0",
                     "kind": "leaf",
@@ -4359,7 +4551,7 @@
                 "code": "CDS_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "CDS predictive + functional evidence, under a combination cap",
+                "description": "CDS predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:CDS_PRD_FXN:4.0",
                 "kind": "combining",
@@ -4368,7 +4560,7 @@
                 "outputKind": "points",
                 "parent": "CDS",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": false,
+                "provisional": true,
                 "usedUnder": []
               },
               {
@@ -4467,7 +4659,7 @@
                 "code": "CDS_INF",
                 "dataItems": [
                   {
-                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "example": "same position or effect, per path (SM 19)",
                     "key": "informative_variant",
                     "path": "informativeVariant.variant",
                     "role": "input"
@@ -4479,32 +4671,50 @@
                     "role": "input"
                   },
                   {
-                    "example": "same | distinct amino-acid change vs the VBC",
-                    "key": "aa",
-                    "path": "informativeVariant.aminoAcid",
-                    "role": "router"
-                  },
-                  {
-                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                    "key": "grantham",
-                    "path": "informativeVariant.grantham",
-                    "role": "input"
-                  },
-                  {
-                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
-                    "key": "motif_qualifying",
-                    "path": "criticalRegion.kind",
-                    "role": "input"
-                  },
-                  {
                     "example": "the variant's ClinVar review status, e.g. 3 stars",
                     "key": "star_rating",
                     "path": "informativeVariant.reviewStatus",
                     "role": "gate"
+                  },
+                  {
+                    "example": "classified under SVCv4 standards; counts without ClinVar stars",
+                    "key": "classified_under_svcv4",
+                    "path": "informativeVariant.classifiedUnderSvcv4",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on evidence other than the VBC's",
+                    "key": "distinct_from_vbc",
+                    "path": "informativeVariant.distinctFromVbc",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the VBC was not used for this variant's classification",
+                    "key": "circularity_checked",
+                    "path": "informativeVariant.circularityChecked",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on predictive data alone; such an LP does not count",
+                    "key": "prediction_only",
+                    "path": "informativeVariant.predictiveEvidenceOnly",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the variant's MDE mechanism; a gain-of-function MDE does not count for a loss-of-function VBC",
+                    "key": "mde_mechanism",
+                    "path": "informativeVariant.mdeMechanism",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "in the window the VBC's path sets; false excludes it",
+                    "key": "in_path_window",
+                    "path": "informativeVariant.inPathWindow",
+                    "role": "gate"
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for a coding-sequence VBC (SM 19), counted by case type: CDS_INF_PLP (eligible P and LP variants), CDS_INF_VUS (eligible VUS, no points) and CDS_INF_BLB (eligible B and LB variants). Which variants are eligible depends on the path. The params hold provisional clinically-significant and not-significant group points.",
+                "description": "Informative variants for a coding-sequence VBC (SM 19), counted by case type: CDS_INF_PLP (eligible P and LP variants), CDS_INF_VUS (eligible VUS, no points) and CDS_INF_BLB (eligible B and LB variants). Which variants are eligible depends on the path; some paths cap the points more narrowly (path_caps). The params hold the SM 19 schedule: +1 per P or LP, +1 once if any is P; mirrored for B and LB. If exon relevance zeroed the prediction (Few), P/LP informative variants in that exon contradict it; re-evaluate both (SM 18).",
                 "group": "module",
                 "id": "svcv4:CDS_INF:4.0",
                 "kind": "combining",
@@ -4545,9 +4755,39 @@
                             "code": "SPL_PRD_INIT",
                             "dataItems": [
                               {
+                                "example": "the path through the variant-type workflow",
+                                "key": "workflow_path",
+                                "path": "proteinConsequencePrediction.workflowPath",
+                                "role": "input"
+                              },
+                              {
                                 "example": "SpliceAI Δ 0.82",
                                 "key": "splice_prediction",
                                 "path": "splicePrediction.scores",
+                                "role": "input"
+                              },
+                              {
+                                "example": "likely, indeterminate or unlikely; for a likely effect, the predicted product",
+                                "key": "predicted_outcome",
+                                "path": "splicePrediction.predictedOutcome",
+                                "role": "router"
+                              },
+                              {
+                                "example": "the fraction of the protein removed or altered (orange paths)",
+                                "key": "protein_fraction_altered",
+                                "path": "proteinConsequencePrediction.proteinFractionAltered",
+                                "role": "input"
+                              },
+                              {
+                                "example": "an alternative in-frame start shown to function (orange paths)",
+                                "key": "alternative_start",
+                                "path": "proteinConsequencePrediction.alternativeStart",
+                                "role": "input"
+                              },
+                              {
+                                "example": "a critical domain, or a region with some evidence in the mechanism, altered",
+                                "key": "critical_region_affected",
+                                "path": "proteinConsequencePrediction.criticalDomainAffected",
                                 "role": "input"
                               }
                             ],
@@ -4557,10 +4797,10 @@
                             "id": "svcv4:SPL_PRD_INIT:4.0",
                             "kind": "leaf",
                             "label": "Prediction for alteration to splicing",
-                            "methodType": "splice-prediction-assessment",
+                            "methodType": "initial-points-by-path-assessment",
                             "outputKind": "points",
                             "parent": "SPL_PRD",
-                            "patternTitle": "Splice prediction",
+                            "patternTitle": "Initial points by path (the first table row that applies)",
                             "provisional": true,
                             "usedUnder": []
                           }
@@ -4589,6 +4829,18 @@
                             "key": "aberrant_product_level",
                             "path": "spliceAssayResult.aberrantProductLevel",
                             "role": "input"
+                          },
+                          {
+                            "example": "patient RNA or a controlled construct; some paths take constructs only",
+                            "key": "sample_source",
+                            "path": "spliceAssayResult.sampleSource",
+                            "role": "gate"
+                          },
+                          {
+                            "example": "false: the product differs from the prediction; reconsider the path",
+                            "key": "concordant_with_prediction",
+                            "path": "spliceAssayResult.concordantWithPrediction",
+                            "role": "router"
                           }
                         ],
                         "depth": 5,
@@ -4608,7 +4860,7 @@
                     "code": "SPL_PRD_SPA",
                     "dataItems": [],
                     "depth": 4,
-                    "description": "Splice prediction + splice assay, under a combination cap",
+                    "description": "Splice prediction + splice assay, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                     "group": "rollup",
                     "id": "svcv4:SPL_PRD_SPA:4.0",
                     "kind": "combining",
@@ -4625,20 +4877,62 @@
                     "code": "SPL_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the splice VBC's protein",
+                    "description": "Functional assays of the splice VBC's protein. Distinct from splice assays (SPL_SPA). An assay that cannot detect the splice consequence, such as a protein-level MAVE on the missense splice path, is SPL_FXN_NA. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:SPL_FXN:4.0",
                     "kind": "leaf",
@@ -4654,7 +4948,7 @@
                 "code": "SPL_PRD_SPA_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "Splice prediction + splice assay + functional evidence, under a combination cap",
+                "description": "Splice prediction + splice assay + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:SPL_PRD_SPA_FXN:4.0",
                 "kind": "combining",
@@ -4663,7 +4957,7 @@
                 "outputKind": "points",
                 "parent": "SPL",
                 "patternTitle": "Predictive + functional combination cap (x_PRD_FXN)",
-                "provisional": false,
+                "provisional": true,
                 "usedUnder": []
               },
               {
@@ -4762,7 +5056,7 @@
                 "code": "SPL_INF",
                 "dataItems": [
                   {
-                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "example": "same position or effect, per path (SM 19)",
                     "key": "informative_variant",
                     "path": "informativeVariant.variant",
                     "role": "input"
@@ -4774,32 +5068,56 @@
                     "role": "input"
                   },
                   {
-                    "example": "same | distinct amino-acid change vs the VBC",
-                    "key": "aa",
-                    "path": "informativeVariant.aminoAcid",
-                    "role": "router"
-                  },
-                  {
-                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                    "key": "grantham",
-                    "path": "informativeVariant.grantham",
-                    "role": "input"
-                  },
-                  {
-                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
-                    "key": "motif_qualifying",
-                    "path": "criticalRegion.kind",
-                    "role": "input"
-                  },
-                  {
                     "example": "the variant's ClinVar review status, e.g. 3 stars",
                     "key": "star_rating",
                     "path": "informativeVariant.reviewStatus",
                     "role": "gate"
+                  },
+                  {
+                    "example": "classified under SVCv4 standards; counts without ClinVar stars",
+                    "key": "classified_under_svcv4",
+                    "path": "informativeVariant.classifiedUnderSvcv4",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on evidence other than the VBC's",
+                    "key": "distinct_from_vbc",
+                    "path": "informativeVariant.distinctFromVbc",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the VBC was not used for this variant's classification",
+                    "key": "circularity_checked",
+                    "path": "informativeVariant.circularityChecked",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on predictive data alone; such an LP does not count",
+                    "key": "prediction_only",
+                    "path": "informativeVariant.predictiveEvidenceOnly",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the variant's MDE mechanism; a gain-of-function MDE does not count for a loss-of-function VBC",
+                    "key": "mde_mechanism",
+                    "path": "informativeVariant.mdeMechanism",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "in the window the VBC's path sets; false excludes it",
+                    "key": "in_path_window",
+                    "path": "informativeVariant.inPathWindow",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "amino-acid | splice: how the informative variant acts",
+                    "key": "effect_mechanism",
+                    "path": "informativeVariant.effectMechanism",
+                    "role": "router"
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for a splice VBC (SM 19), counted by case type: SPL_INF_PLP (eligible P and LP variants), SPL_INF_VUS (eligible VUS, no points) and SPL_INF_BLB (eligible B and LB variants). Which variants are eligible depends on the path. The params hold provisional clinically-significant and not-significant group points.",
+                "description": "Informative variants for a splice VBC (SM 19), counted by case type: SPL_INF_PLP (eligible P and LP variants), SPL_INF_VUS (eligible VUS, no points) and SPL_INF_BLB (eligible B and LB variants). On the missense splice path, only variants that act through splicing count; one that acts through the amino-acid change counts under MIS_INF. Which variants are eligible depends on the path; some paths cap the points more narrowly (path_caps). The params hold the SM 19 schedule: +1 per P or LP, +1 once if any is P; mirrored for B and LB. If exon relevance zeroed the prediction (Few), P/LP informative variants in that exon contradict it; re-evaluate both (SM 18).",
                 "group": "module",
                 "id": "svcv4:SPL_INF:4.0",
                 "kind": "combining",
@@ -4815,7 +5133,7 @@
             "code": "SPL",
             "dataItems": [],
             "depth": 2,
-            "description": "A splice VBC",
+            "description": "A VBC's effect on splicing: canonical splice, intronic and synonymous VBCs, and the splice path of missense and in-frame indel VBCs",
             "group": "rollup",
             "id": "svcv4:SPL:4.0",
             "kind": "combining",
@@ -4878,20 +5196,62 @@
                     "code": "REG_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the VBC's effect (change in gene regulation)",
+                    "description": "Functional assays of the VBC's effect (change in gene regulation). For a hypomorphic VBC, reduce or remove the points unless P/LP variants with a similar or lower effect were tested the same way. Take care with negative points: the VBC may act through another mechanism, such as RNA stability. Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:REG_FXN:4.0",
                     "kind": "leaf",
@@ -4907,7 +5267,7 @@
                 "code": "REG_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "REG predictive + functional evidence, under a combination cap",
+                "description": "REG predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:REG_PRD_FXN:4.0",
                 "kind": "combining",
@@ -4920,11 +5280,102 @@
                 "usedUnder": []
               },
               {
-                "children": [],
+                "children": [
+                  {
+                    "children": [],
+                    "code": "REG_INF_PLP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible P and LP variants",
+                    "group": "initial",
+                    "id": "svcv4:REG_INF_PLP:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible P and LP variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "REG_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true,
+                    "usedUnder": []
+                  },
+                  {
+                    "children": [],
+                    "code": "REG_INF_VUS",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible VUS",
+                    "group": "initial",
+                    "id": "svcv4:REG_INF_VUS:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible VUS",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "REG_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true,
+                    "usedUnder": []
+                  },
+                  {
+                    "children": [],
+                    "code": "REG_INF_BLB",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible B and LB variants",
+                    "group": "initial",
+                    "id": "svcv4:REG_INF_BLB:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible B and LB variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "REG_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true,
+                    "usedUnder": []
+                  }
+                ],
                 "code": "REG_INF",
                 "dataItems": [
                   {
-                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "example": "same position or effect, per path (SM 19)",
                     "key": "informative_variant",
                     "path": "informativeVariant.variant",
                     "role": "input"
@@ -4936,41 +5387,59 @@
                     "role": "input"
                   },
                   {
-                    "example": "same | distinct amino-acid change vs the VBC",
-                    "key": "aa",
-                    "path": "informativeVariant.aminoAcid",
-                    "role": "router"
-                  },
-                  {
-                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                    "key": "grantham",
-                    "path": "informativeVariant.grantham",
-                    "role": "input"
-                  },
-                  {
-                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
-                    "key": "motif_qualifying",
-                    "path": "criticalRegion.kind",
-                    "role": "input"
-                  },
-                  {
                     "example": "the variant's ClinVar review status, e.g. 3 stars",
                     "key": "star_rating",
                     "path": "informativeVariant.reviewStatus",
                     "role": "gate"
+                  },
+                  {
+                    "example": "classified under SVCv4 standards; counts without ClinVar stars",
+                    "key": "classified_under_svcv4",
+                    "path": "informativeVariant.classifiedUnderSvcv4",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on evidence other than the VBC's",
+                    "key": "distinct_from_vbc",
+                    "path": "informativeVariant.distinctFromVbc",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the VBC was not used for this variant's classification",
+                    "key": "circularity_checked",
+                    "path": "informativeVariant.circularityChecked",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on predictive data alone; such an LP does not count",
+                    "key": "prediction_only",
+                    "path": "informativeVariant.predictiveEvidenceOnly",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the variant's MDE mechanism; a gain-of-function MDE does not count for a loss-of-function VBC",
+                    "key": "mde_mechanism",
+                    "path": "informativeVariant.mdeMechanism",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "in the window the VBC's path sets; false excludes it",
+                    "key": "in_path_window",
+                    "path": "informativeVariant.inPathWindow",
+                    "role": "gate"
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for the same effect, counted by classification",
+                "description": "Informative variants in the same region, binding site or motif, predicted to act through the same mechanism with the same or lesser impact (B/LB: same or greater) (SM 17), counted by case type: REG_INF_PLP, REG_INF_VUS (no points) and REG_INF_BLB. Capped at −8 to +8.",
                 "group": "module",
                 "id": "svcv4:REG_INF:4.0",
-                "kind": "leaf",
+                "kind": "combining",
                 "label": "Informative variants, change in gene regulation",
                 "methodType": "informative-variants-assessment",
                 "outputKind": "points",
                 "parent": "REG",
                 "patternTitle": "Informative variants (generic)",
-                "provisional": true,
+                "provisional": false,
                 "usedUnder": []
               }
             ],
@@ -5040,20 +5509,62 @@
                     "code": "NCG_FXN",
                     "dataItems": [
                       {
+                        "example": "the assay measures a mechanism consistent with the MDE's pathogenic variants; false: NA",
+                        "key": "mechanism_consistent",
+                        "path": "functionalAssayResult.fidelityToMechanism",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "the assay can measure the VBC's molecular consequence; false: NA",
+                        "key": "measures_vbc_consequence",
+                        "path": "functionalAssayResult.measuresVbcConsequence",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+                        "key": "assay_type",
+                        "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
                         "role": "input"
                       },
                       {
-                        "example": "OddsPath/MaveDB",
+                        "example": "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
                         "key": "calibrated_weight",
                         "path": "functionalAssayResult.calibratedStrength",
+                        "role": "input"
+                      },
+                      {
+                        "example": "pathogenic and benign control counts",
+                        "key": "controls",
+                        "path": "functionalAssayResult.controls",
+                        "role": "input"
+                      },
+                      {
+                        "example": "where the calibration comes from",
+                        "key": "calibration_source",
+                        "path": "functionalAssayResult.calibrationSource",
+                        "role": "input"
+                      },
+                      {
+                        "example": "e.g. 0.043",
+                        "key": "odds_path",
+                        "path": "functionalAssayResult.oddsPath",
+                        "role": "input"
+                      },
+                      {
+                        "example": "the VBC's score in the assay",
+                        "key": "functional_score",
+                        "path": "functionalAssayResult.functionalScore",
                         "role": "input"
                       }
                     ],
                     "depth": 4,
-                    "description": "Functional assays of the VBC's effect (impact to a non-coding RNA gene)",
+                    "description": "Functional assays of the VBC's effect (impact to a non-coding RNA gene). Not applicable when the assay does not measure a mechanism consistent with the MDE, or cannot measure the VBC's molecular consequence. RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE unless three or more unrelated carriers show the same abnormality.",
                     "group": "module",
                     "id": "svcv4:NCG_FXN:4.0",
                     "kind": "leaf",
@@ -5069,7 +5580,7 @@
                 "code": "NCG_PRD_FXN",
                 "dataItems": [],
                 "depth": 3,
-                "description": "NCG predictive + functional evidence, under a combination cap",
+                "description": "NCG predictive + functional evidence, under a combination cap. A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded.",
                 "group": "rollup",
                 "id": "svcv4:NCG_PRD_FXN:4.0",
                 "kind": "combining",
@@ -5082,11 +5593,102 @@
                 "usedUnder": []
               },
               {
-                "children": [],
+                "children": [
+                  {
+                    "children": [],
+                    "code": "NCG_INF_PLP",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible P and LP variants",
+                    "group": "initial",
+                    "id": "svcv4:NCG_INF_PLP:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible P and LP variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "NCG_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true,
+                    "usedUnder": []
+                  },
+                  {
+                    "children": [],
+                    "code": "NCG_INF_VUS",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible VUS",
+                    "group": "initial",
+                    "id": "svcv4:NCG_INF_VUS:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible VUS",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "NCG_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true,
+                    "usedUnder": []
+                  },
+                  {
+                    "children": [],
+                    "code": "NCG_INF_BLB",
+                    "dataItems": [
+                      {
+                        "example": "the field that places a case in its cell",
+                        "key": "case_group",
+                        "path": "informativeVariant.classification",
+                        "role": "input"
+                      },
+                      {
+                        "example": "n unrelated cases/observations in this group",
+                        "key": "count",
+                        "path": "informativeVariant.variant",
+                        "role": "input"
+                      }
+                    ],
+                    "depth": 4,
+                    "description": "Eligible B and LB variants",
+                    "group": "initial",
+                    "id": "svcv4:NCG_INF_BLB:4.0",
+                    "kind": "leaf",
+                    "label": "Eligible B and LB variants",
+                    "methodType": "case-count-grouping-assessment",
+                    "outputKind": "points",
+                    "parent": "NCG_INF",
+                    "patternTitle": "Case-count grouping (n x per-case)",
+                    "provisional": true,
+                    "usedUnder": []
+                  }
+                ],
                 "code": "NCG_INF",
                 "dataItems": [
                   {
-                    "example": "same codon, distinct nucleotide (SM 19)",
+                    "example": "same position or effect, per path (SM 19)",
                     "key": "informative_variant",
                     "path": "informativeVariant.variant",
                     "role": "input"
@@ -5098,41 +5700,65 @@
                     "role": "input"
                   },
                   {
-                    "example": "same | distinct amino-acid change vs the VBC",
-                    "key": "aa",
-                    "path": "informativeVariant.aminoAcid",
-                    "role": "router"
-                  },
-                  {
-                    "example": "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-                    "key": "grantham",
-                    "path": "informativeVariant.grantham",
-                    "role": "input"
-                  },
-                  {
-                    "example": "VBC-level: in a robust deleterious motif (SM 7)",
-                    "key": "motif_qualifying",
-                    "path": "criticalRegion.kind",
-                    "role": "input"
-                  },
-                  {
                     "example": "the variant's ClinVar review status, e.g. 3 stars",
                     "key": "star_rating",
                     "path": "informativeVariant.reviewStatus",
                     "role": "gate"
+                  },
+                  {
+                    "example": "classified under SVCv4 standards; counts without ClinVar stars",
+                    "key": "classified_under_svcv4",
+                    "path": "informativeVariant.classifiedUnderSvcv4",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on evidence other than the VBC's",
+                    "key": "distinct_from_vbc",
+                    "path": "informativeVariant.distinctFromVbc",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the VBC was not used for this variant's classification",
+                    "key": "circularity_checked",
+                    "path": "informativeVariant.circularityChecked",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "classified on predictive data alone; such an LP does not count",
+                    "key": "prediction_only",
+                    "path": "informativeVariant.predictiveEvidenceOnly",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "the variant's MDE mechanism; a gain-of-function MDE does not count for a loss-of-function VBC",
+                    "key": "mde_mechanism",
+                    "path": "informativeVariant.mdeMechanism",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "in the window the VBC's path sets; false excludes it",
+                    "key": "in_path_window",
+                    "path": "informativeVariant.inPathWindow",
+                    "role": "gate"
+                  },
+                  {
+                    "example": "independently shown to have the same mechanistic effect as the VBC",
+                    "key": "same_mechanism_shown",
+                    "path": "informativeVariant.sameMechanismShown",
+                    "role": "gate"
                   }
                 ],
                 "depth": 3,
-                "description": "Informative variants for the same effect, counted by classification",
+                "description": "Informative variants for the same effect, counted by case type: NCG_INF_PLP, NCG_INF_VUS (no points) and NCG_INF_BLB. A variant counts only when independently shown to have the same mechanistic effect as the VBC; sharing the critical motif or region that set the initial points does not count (SM 17). Capped at −3 to +3.",
                 "group": "module",
                 "id": "svcv4:NCG_INF:4.0",
-                "kind": "leaf",
+                "kind": "combining",
                 "label": "Informative variants, impact to a non-coding RNA gene",
                 "methodType": "informative-variants-assessment",
                 "outputKind": "points",
                 "parent": "NCG",
                 "patternTitle": "Informative variants (generic)",
-                "provisional": true,
+                "provisional": false,
                 "usedUnder": []
               }
             ],
@@ -5168,22 +5794,40 @@
                 "role": "input"
               },
               {
-                "example": null,
+                "example": "an exon in neither MANE Select nor MANE Plus Clinical takes Few",
                 "key": "mane_status",
                 "path": "transcriptRelevance.maneStatus",
                 "role": "gate"
               },
               {
-                "example": "optional — e.g. loss of function",
+                "example": "true: the exon is known not to be disease-relevant (x0)",
+                "key": "exon_known_irrelevant",
+                "path": "transcriptRelevance.exonKnownIrrelevant",
+                "role": "gate"
+              },
+              {
+                "example": "true: expert-classified or well-established P variants in the exon (no reduction)",
+                "key": "exon_has_established_pathogenic",
+                "path": "transcriptRelevance.establishedPathogenicInExon",
+                "role": "gate"
+              },
+              {
+                "example": "e.g. loss of function",
                 "key": "mechanism_type",
                 "path": "evidence:molecularMechanismRecord.mechanism",
                 "role": "input"
               },
               {
-                "example": "optional — the classification value for that type",
+                "example": "the classification value for that type",
                 "key": "mechanism_class",
                 "path": "transcriptRelevance.mechanismClass",
                 "role": "input"
+              },
+              {
+                "example": "Moderate or above; Limited or below takes the Uncertain weight (x0)",
+                "key": "gene_disease_validity",
+                "path": "evidence:molecularMechanismRecord.geneDiseaseValidity",
+                "role": "gate"
               }
             ],
             "depth": 2,
@@ -5222,22 +5866,22 @@
                 "role": "input"
               },
               {
-                "example": null,
+                "example": "an exon in neither MANE Select nor MANE Plus Clinical takes Few",
                 "key": "mane_status",
                 "path": "transcriptRelevance.maneStatus",
                 "role": "gate"
               },
               {
-                "example": "optional — e.g. loss of function",
-                "key": "mechanism_type",
-                "path": "evidence:molecularMechanismRecord.mechanism",
-                "role": "input"
+                "example": "true: the exon is known not to be disease-relevant (x0)",
+                "key": "exon_known_irrelevant",
+                "path": "transcriptRelevance.exonKnownIrrelevant",
+                "role": "gate"
               },
               {
-                "example": "optional — the classification value for that type",
-                "key": "mechanism_class",
-                "path": "transcriptRelevance.mechanismClass",
-                "role": "input"
+                "example": "true: expert-classified or well-established P variants in the exon (no reduction)",
+                "key": "exon_has_established_pathogenic",
+                "path": "transcriptRelevance.establishedPathogenicInExon",
+                "role": "gate"
               }
             ],
             "depth": 2,
@@ -5266,28 +5910,22 @@
                 "role": "input"
               },
               {
-                "example": "All/Most/Few",
-                "key": "exon_relevance",
-                "path": "transcriptRelevance.exonRelevanceTier",
-                "role": "input"
-              },
-              {
-                "example": null,
-                "key": "mane_status",
-                "path": "transcriptRelevance.maneStatus",
-                "role": "gate"
-              },
-              {
-                "example": "optional — e.g. loss of function",
+                "example": "e.g. loss of function",
                 "key": "mechanism_type",
                 "path": "evidence:molecularMechanismRecord.mechanism",
                 "role": "input"
               },
               {
-                "example": "optional — the classification value for that type",
+                "example": "the classification value for that type",
                 "key": "mechanism_class",
                 "path": "transcriptRelevance.mechanismClass",
                 "role": "input"
+              },
+              {
+                "example": "Moderate or above; Limited or below takes the Uncertain weight (x0)",
+                "key": "gene_disease_validity",
+                "path": "evidence:molecularMechanismRecord.geneDiseaseValidity",
+                "role": "gate"
               }
             ],
             "depth": 2,

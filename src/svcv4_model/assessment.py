@@ -34,14 +34,34 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from svcv4_model.config import (
+    CDS_FXN_V4,
     CDS_INF_V4,
+    CDS_PATH_CAPS_V4,
+    CDS_PRD_FXN_V4,
+    MIS_FXN_V4,
     MIS_INF_V4,
+    MIS_PRD_FXN_V4,
     MIS_PRD_INIT_V4,
+    NCG_FXN_V4,
+    NCG_INF_V4,
+    NCG_PRD_FXN_V4,
+    NUL_FXN_V4,
     NUL_INF_V4,
+    NUL_PATH_CAPS_V4,
+    NUL_PRD_FXN_V4,
     PRD_EXON_REL_V4,
     PRD_MECH_EXON_REL_V4,
     PRD_MECH_V4,
+    REG_FXN_V4,
+    REG_INF_V4,
+    REG_PRD_FXN_V4,
+    SPL_FXN_V4,
     SPL_INF_V4,
+    SPL_PATH_CAPS_V4,
+    SPL_PRD_INIT_V4,
+    SPL_PRD_SPA_FXN_V4,
+    SPL_PRD_SPA_V4,
+    SPL_SPA_V4,
 )
 
 GROUP = Literal["rollup", "initial", "adjuster", "module"]
@@ -774,8 +794,16 @@ _pat(
 )
 
 # PFD — rollups + MIS_PRD (named by the team) + shared/proposed patterns
-_pat("missense-variant-assessment", "Missense variant (MIS)", "rollup", "points")
-_pat("null-variant-assessment", "Null / nonsense variant (NUL)", "rollup", "points")
+_pat("missense-variant-assessment", "Missense variant (MIS)", "rollup", "points", -8.0, 9.0)
+_pat(
+    "null-variant-assessment",
+    "Null / nonsense variant (NUL)",
+    "rollup",
+    "points",
+    -8.0,
+    10.0,
+    ("path_caps",),
+)
 _pat(
     "single-aa-change-prediction-assessment",
     "Single-AA-change prediction (MIS_PRD)",
@@ -941,9 +969,10 @@ _pat(
     "multiplier",
     0.0,
     1.0,
-    # tier matrix; only_positive (apply weighting to positive points only); and zero
-    # or more mechanism-classification types (e.g. LOF) each with weighted values.
-    ("tier_multipliers", "only_positive", "mechanism_bands"),
+    # tier matrix; only_positive (apply weighting to positive points only); zero or
+    # more mechanism-classification types (e.g. LOF) each with weighted values; and the
+    # exon overrides. Each code reads its own axes (_EXON_ITEMS, _MECH_ITEMS).
+    ("tier_multipliers", "only_positive", "mechanism_bands", "exon_overrides"),
     (
         _di(
             "initial_points",
@@ -951,43 +980,80 @@ _pat(
             "the points being scaled",
             path="line:*_PRD_INIT.score",
         ),
-        _di(
-            "exon_relevance", "input", "All/Most/Few", path="transcriptRelevance.exonRelevanceTier"
-        ),
-        _di("mane_status", "gate", path="transcriptRelevance.maneStatus"),
-        _di(
-            "mechanism_type",
-            "input",
-            "optional — e.g. loss of function",
-            path="evidence:molecularMechanismRecord.mechanism",
-        ),
-        _di(
-            "mechanism_class",
-            "input",
-            "optional — the classification value for that type",
-            path="transcriptRelevance.mechanismClass",
-        ),
     ),
 )
-_pat(
-    "splice-prediction-assessment",
-    "Splice prediction",
-    "initial",
-    "points",
-    0.0,
-    3.0,
-    ("predictor", "calibration_thresholds"),
-    (_di("splice_prediction", "input", "SpliceAI Δ 0.82", path="splicePrediction.scores"),),
+# The exon axis of the shared SM 18 steps (PRD_EXON_REL, PRD_MECH_EXON_REL).
+_EXON_ITEMS: tuple[DataItemSpec, ...] = (
+    _di("exon_relevance", "input", "All/Most/Few", path="transcriptRelevance.exonRelevanceTier"),
+    _di(
+        "mane_status",
+        "gate",
+        "an exon in neither MANE Select nor MANE Plus Clinical takes Few",
+        path="transcriptRelevance.maneStatus",
+    ),
+    _di(
+        "exon_known_irrelevant",
+        "gate",
+        "true: the exon is known not to be disease-relevant (x0)",
+        path="transcriptRelevance.exonKnownIrrelevant",
+    ),
+    _di(
+        "exon_has_established_pathogenic",
+        "gate",
+        "true: expert-classified or well-established P variants in the exon (no reduction)",
+        path="transcriptRelevance.establishedPathogenicInExon",
+    ),
+)
+# The mechanism axis of the shared SM 18 steps (PRD_MECH, PRD_MECH_EXON_REL).
+_MECH_ITEMS: tuple[DataItemSpec, ...] = (
+    _di(
+        "mechanism_type",
+        "input",
+        "e.g. loss of function",
+        path="evidence:molecularMechanismRecord.mechanism",
+    ),
+    _di(
+        "mechanism_class",
+        "input",
+        "the classification value for that type",
+        path="transcriptRelevance.mechanismClass",
+    ),
+    _di(
+        "gene_disease_validity",
+        "gate",
+        "Moderate or above; Limited or below takes the Uncertain weight (x0)",
+        path="evidence:molecularMechanismRecord.geneDiseaseValidity",
+    ),
 )
 _pat(
     "splice-assay-assessment",
     "Splice assay",
     "module",
     "points",
-    0.0,
-    6.0,
-    ("calibration",),
-    (_di("aberrant_product_level", "input", path="spliceAssayResult.aberrantProductLevel"),),
+    -6.0,
+    3.0,
+    (
+        "path_tables",
+        "construct_only_paths",
+        "zero_when_prd_not_positive",
+        "calibrated_override",
+        "near_complete",
+    ),
+    (
+        _di("aberrant_product_level", "input", path="spliceAssayResult.aberrantProductLevel"),
+        _di(
+            "sample_source",
+            "gate",
+            "patient RNA or a controlled construct; some paths take constructs only",
+            path="spliceAssayResult.sampleSource",
+        ),
+        _di(
+            "concordant_with_prediction",
+            "router",
+            "false: the product differs from the prediction; reconsider the path",
+            path="spliceAssayResult.concordantWithPrediction",
+        ),
+    ),
 )
 _pat(
     "functional-assay-assessment",
@@ -996,14 +1062,62 @@ _pat(
     "points",
     -8.0,
     8.0,
-    ("calibration",),
     (
+        "calibration",
+        "strength_sources",
+        "control_tables",
+        "animal_model_points",
+        "ortholog_identity",
+        "combining",
+        "excluded_assays",
+        "patient_sample_min_unrelated",
+        "path_limits",
+    ),
+    (
+        _di(
+            "mechanism_consistent",
+            "gate",
+            "the assay measures a mechanism consistent with the MDE's pathogenic variants; "
+            "false: NA",
+            path="functionalAssayResult.fidelityToMechanism",
+        ),
+        _di(
+            "measures_vbc_consequence",
+            "gate",
+            "the assay can measure the VBC's molecular consequence; false: NA",
+            path="functionalAssayResult.measuresVbcConsequence",
+        ),
+        _di(
+            "assay_type",
+            "gate",
+            "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
+            path="functionalAssayResult.assayType",
+        ),
         _di("assay_result", "input", path="functionalAssayResult.result"),
         _di(
             "calibrated_weight",
             "input",
-            "OddsPath/MaveDB",
+            "OddsPath, MaveMD calibration, or SM 20 Tables 1-2",
             path="functionalAssayResult.calibratedStrength",
+        ),
+        _di(
+            "controls",
+            "input",
+            "pathogenic and benign control counts",
+            path="functionalAssayResult.controls",
+        ),
+        _di(
+            "calibration_source",
+            "input",
+            "where the calibration comes from",
+            path="functionalAssayResult.calibrationSource",
+        ),
+        _di("odds_path", "input", "e.g. 0.043", path="functionalAssayResult.oddsPath"),
+        _di(
+            "functional_score",
+            "input",
+            "the VBC's score in the assay",
+            path="functionalAssayResult.functionalScore",
         ),
     ),
 )
@@ -1017,14 +1131,21 @@ _pat(
     (
         "groups",
         "min_star_rating",
+        "accept_svcv4_classified",
+        "require_distinct_evidence",
+        "require_circularity_check",
+        "exclude_lp_prediction_only",
+        "exclude_gof_mde_for_lof_vbc",
         "cap_min",
         "cap_max",
+        "path_caps",
+        "benign_only_paths",
     ),
     (
         _di(
             "informative_variant",
             "input",
-            "same codon, distinct nucleotide (SM 19)",
+            "same position or effect, per path (SM 19)",
             path="informativeVariant.variant",
         ),
         _di(
@@ -1034,32 +1155,59 @@ _pat(
             path="informativeVariant.classification",
         ),
         _di(
-            "aa",
-            "router",
-            "same | distinct amino-acid change vs the VBC",
-            path="informativeVariant.aminoAcid",
-        ),
-        _di(
-            "grantham",
-            "input",
-            "informative variant's Grantham; VBC−INF selects distinct-AA groups",
-            path="informativeVariant.grantham",
-        ),
-        _di(
-            "motif_qualifying",
-            "input",
-            "VBC-level: in a robust deleterious motif (SM 7)",
-            path="criticalRegion.kind",
-        ),
-        _di(
             "star_rating",
             "gate",
             "the variant's ClinVar review status, e.g. 3 stars",
             path="informativeVariant.reviewStatus",
         ),
+        _di(
+            "classified_under_svcv4",
+            "gate",
+            "classified under SVCv4 standards; counts without ClinVar stars",
+            path="informativeVariant.classifiedUnderSvcv4",
+        ),
+        _di(
+            "distinct_from_vbc",
+            "gate",
+            "classified on evidence other than the VBC's",
+            path="informativeVariant.distinctFromVbc",
+        ),
+        _di(
+            "circularity_checked",
+            "gate",
+            "the VBC was not used for this variant's classification",
+            path="informativeVariant.circularityChecked",
+        ),
+        _di(
+            "prediction_only",
+            "gate",
+            "classified on predictive data alone; such an LP does not count",
+            path="informativeVariant.predictiveEvidenceOnly",
+        ),
+        _di(
+            "mde_mechanism",
+            "gate",
+            "the variant's MDE mechanism; a gain-of-function MDE does not count for a "
+            "loss-of-function VBC",
+            path="informativeVariant.mdeMechanism",
+        ),
+        _di(
+            "in_path_window",
+            "gate",
+            "in the window the VBC's path sets; false excludes it",
+            path="informativeVariant.inPathWindow",
+        ),
     ),
 )
-_pat("coding-sequence-variant-assessment", "Coding-sequence variant (CDS)", "rollup", "points")
+_pat(
+    "coding-sequence-variant-assessment",
+    "Coding-sequence variant (CDS)",
+    "rollup",
+    "points",
+    -8.0,
+    10.0,
+    ("path_caps",),
+)
 _pat(
     "coding-sequence-prediction-assessment",
     "Coding-sequence prediction (CDS_PRD)",
@@ -1068,13 +1216,21 @@ _pat(
     -1.0,
     6.0,
 )
-_pat("splice-variant-assessment", "Splice variant (SPL)", "rollup", "points")
+_pat(
+    "splice-variant-assessment",
+    "Splice variant (SPL)",
+    "rollup",
+    "points",
+    -8.0,
+    10.0,
+    ("path_caps",),
+)
 _pat(
     "splice-predictive-assessment",
     "Splice predictive roll-up (SPL_PRD)",
     "rollup",
     "points",
-    0.0,
+    -1.0,
     6.0,
 )
 
@@ -1084,12 +1240,17 @@ _pat(
     "Predictive + functional combination cap (x_PRD_FXN)",
     "rollup",
     "points",
+    # the cap differs by family and by path, so each combination code carries its own
+    params=("cap_min", "cap_max", "path_caps"),
 )
 _pat(
     "predictive-spliceassay-combination-assessment",
     "Splice prediction + assay combination cap (SPL_PRD_SPA)",
     "rollup",
     "points",
+    -6.0,
+    6.0,
+    ("cap_min", "cap_max", "path_caps"),
 )
 
 
@@ -1121,7 +1282,8 @@ _pat(
     "points",
     -1.0,
     6.0,
-    ("path_tables",),
+    # splice_routing: SPL_PRD_INIT only (the thresholds that pick a splice path)
+    ("path_tables", "splice_routing"),
     (
         _di(
             "workflow_path",
@@ -1485,6 +1647,14 @@ _CASE_COUNT_PATHS: dict[str, dict[str, str]] = {
         "count": "informativeVariant.variant",
     },
     "SPL_INF": {
+        "case_group": "informativeVariant.classification",
+        "count": "informativeVariant.variant",
+    },
+    "REG_INF": {
+        "case_group": "informativeVariant.classification",
+        "count": "informativeVariant.variant",
+    },
+    "NCG_INF": {
         "case_group": "informativeVariant.classification",
         "count": "informativeVariant.variant",
     },
@@ -1907,6 +2077,18 @@ for _c, _p, _lab, *_desc in _CASE_TYPES:
         paths=_CASE_COUNT_PATHS.get(_p),
         data_items=(*_CASE_COUNT_ITEMS.get(_p, ()), *_CASE_TYPE_ITEMS.get(_c, ())),
     )
+# The x_FXN lines share the SM 20 gates and exclusions (SPLFXN-25, 28).
+_FXN_GATES = (
+    "Not applicable when the assay does not measure a mechanism consistent with the MDE, "
+    "or cannot measure the VBC's molecular consequence."
+)
+_FXN_EXCLUDED = (
+    "RNA splicing assays count under SPL_SPA, and assays of patient samples under LOC_PHE "
+    "unless three or more unrelated carriers show the same abnormality."
+)
+_HELD = (
+    "A held value, not an SVCv4 evidence code; the sub-codes and the held sum are both recorded."
+)
 # MIS: MIS = (MIS_PRD + MIS_FXN -> MIS_PRD_FXN) + MIS_INF
 ruleset(
     "MIS",
@@ -1920,7 +2102,9 @@ ruleset(
     "Missense predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="MIS",
-    description="Missense predictive + functional evidence, under a combination cap",
+    params=MIS_PRD_FXN_V4.model_dump(),
+    provisional=True,
+    description=f"Missense predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "MIS_PRD",
@@ -1953,7 +2137,12 @@ ruleset(
     "Functional Assessment, missense",
     "functional-assay-assessment",
     parent="MIS_PRD_FXN",
-    description="Functional assays of the missense VBC",
+    params=MIS_FXN_V4.model_dump(),
+    description=(
+        "Functional assays of the missense VBC. Not applicable when the assay does not "
+        "measure a mechanism consistent with the MDE, or cannot assess an amino-acid change. "
+        f"Calibrations may come from OddsPath or MaveMD. {_FXN_EXCLUDED}"
+    ),
 )
 ruleset(
     "MIS_INF",
@@ -1962,15 +2151,51 @@ ruleset(
     parent="MIS",
     params=MIS_INF_V4.model_dump(),
     description=(
-        "Informative variants for a missense VBC (SM 19): distinct ranked variants at the "
-        "same codon, counted by case type. MIS_INF_PLP_SAME_AA and MIS_INF_BLB_SAME_AA hold "
+        "Informative variants for a missense VBC (SM 6 Fig 4; SM 19 gates): distinct ranked "
+        "variants at the same codon, counted by case type. MIS_INF_PLP_SAME_AA and "
+        "MIS_INF_BLB_SAME_AA hold "
         "P/LP and B/LB variants with the same amino acid change; "
         "MIS_INF_PLP_DISTINCT_AA_GRANTHAM_LE and MIS_INF_BLB_DISTINCT_AA_GRANTHAM_GE hold "
         "those with a different amino acid that pass the Grantham test; MIS_INF_OTHER holds "
         "classified variants that fail it (no points); MIS_INF_MOTIF scores a VBC in a robust "
         "deleterious motif, once, only when no P/LP or B/LB variant counts. The params keep "
-        "the group points (a to e) and motif_points the case types use."
+        "the group points (a to e) and motif_points the case types use. Only variants that "
+        "act through the amino-acid change count; one that acts through splicing counts "
+        "under SPL_INF. If exon relevance zeroed the prediction (Few), P/LP informative "
+        "variants in that exon contradict it; re-evaluate both (SM 18)."
     ),
+    data_items=[
+        _di(
+            "aa",
+            "router",
+            "same | distinct amino-acid change vs the VBC",
+            path="informativeVariant.aminoAcid",
+        ),
+        _di(
+            "grantham",
+            "input",
+            "informative variant's Grantham; VBC−INF selects distinct-AA groups",
+            path="informativeVariant.grantham",
+        ),
+        _di(
+            "vbc_grantham",
+            "input",
+            "the VBC's own Grantham, compared with each informative variant's",
+            path="informativeVariant.vbcGrantham",
+        ),
+        _di(
+            "motif_qualifying",
+            "input",
+            "VBC-level: in a robust deleterious motif (SM 7)",
+            path="criticalRegion.kind",
+        ),
+        _di(
+            "effect_mechanism",
+            "router",
+            "amino-acid | splice: how the informative variant acts",
+            path="informativeVariant.effectMechanism",
+        ),
+    ],
 )
 # MIS_INF classes: each counts its informative variants (count x points).
 for _c, _d in [
@@ -2006,6 +2231,7 @@ ruleset(
     "Null",
     "null-variant-assessment",
     parent="PFD",
+    params={"path_caps": NUL_PATH_CAPS_V4},
     description="A null or nonsense VBC",
 )
 ruleset(
@@ -2013,7 +2239,9 @@ ruleset(
     "Null predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="NUL",
-    description="Null predictive + functional evidence, under a combination cap",
+    params=NUL_PRD_FXN_V4.model_dump(),
+    provisional=True,
+    description=f"Null predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "NUL_PRD",
@@ -2037,7 +2265,8 @@ ruleset(
     "Functional Assessment, null",
     "functional-assay-assessment",
     parent="NUL_PRD_FXN",
-    description="Functional assays of the null VBC",
+    params=NUL_FXN_V4.model_dump(),
+    description=f"Functional assays of the null VBC. {_FXN_GATES} {_FXN_EXCLUDED}",
 )
 ruleset(
     "NUL_INF",
@@ -2048,8 +2277,11 @@ ruleset(
     description=(
         "Informative variants for a null VBC (SM 19), counted by case type: NUL_INF_PLP "
         "(eligible P and LP variants), NUL_INF_VUS (eligible VUS, no points) and NUL_INF_BLB "
-        "(eligible B and LB variants). Which variants are eligible depends on the path. The "
-        "params hold provisional clinically-significant and not-significant group points."
+        "(eligible B and LB variants). Which variants are eligible depends on the path; some "
+        "paths cap the points more narrowly (path_caps). The params hold the SM 19 schedule: "
+        "+1 per P or LP, +1 once if any is P; mirrored for B and LB. If exon relevance zeroed "
+        "the prediction (Few), P/LP informative variants in that exon contradict it; "
+        "re-evaluate both (SM 18)."
     ),
 )
 # NUL_INF classes: each counts its informative variants (count x points).
@@ -2073,6 +2305,7 @@ ruleset(
     "Coding sequence",
     "coding-sequence-variant-assessment",
     parent="PFD",
+    params={"path_caps": CDS_PATH_CAPS_V4},
     description="A coding-sequence VBC",
 )
 ruleset(
@@ -2080,7 +2313,9 @@ ruleset(
     "CDS predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="CDS",
-    description="CDS predictive + functional evidence, under a combination cap",
+    params=CDS_PRD_FXN_V4.model_dump(),
+    provisional=True,
+    description=f"CDS predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "CDS_PRD",
@@ -2106,7 +2341,8 @@ ruleset(
     "Functional Assessment, coding sequence",
     "functional-assay-assessment",
     parent="CDS_PRD_FXN",
-    description="Functional assays of the CDS VBC",
+    params=CDS_FXN_V4.model_dump(),
+    description=f"Functional assays of the CDS VBC. {_FXN_GATES} {_FXN_EXCLUDED}",
 )
 ruleset(
     "CDS_INF",
@@ -2117,8 +2353,11 @@ ruleset(
     description=(
         "Informative variants for a coding-sequence VBC (SM 19), counted by case type: CDS_INF_PLP "
         "(eligible P and LP variants), CDS_INF_VUS (eligible VUS, no points) and CDS_INF_BLB "
-        "(eligible B and LB variants). Which variants are eligible depends on the path. The "
-        "params hold provisional clinically-significant and not-significant group points."
+        "(eligible B and LB variants). Which variants are eligible depends on the path; some "
+        "paths cap the points more narrowly (path_caps). The params hold the SM 19 schedule: "
+        "+1 per P or LP, +1 once if any is P; mirrored for B and LB. If exon relevance zeroed "
+        "the prediction (Few), P/LP informative variants in that exon contradict it; "
+        "re-evaluate both (SM 18)."
     ),
 )
 # CDS_INF classes: each counts its informative variants (count x points).
@@ -2142,21 +2381,30 @@ ruleset(
     "Splice",
     "splice-variant-assessment",
     parent="PFD",
-    description="A splice VBC",
+    params={"path_caps": SPL_PATH_CAPS_V4},
+    description=(
+        "A VBC's effect on splicing: canonical splice, intronic and synonymous VBCs, and the "
+        "splice path of missense and in-frame indel VBCs"
+    ),
 )
 ruleset(
     "SPL_PRD_SPA_FXN",
     "Splice (pred+assay) + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="SPL",
-    description="Splice prediction + splice assay + functional evidence, under a combination cap",
+    params=SPL_PRD_SPA_FXN_V4.model_dump(),
+    provisional=True,
+    description=(
+        f"Splice prediction + splice assay + functional evidence, under a combination cap. {_HELD}"
+    ),
 )
 ruleset(
     "SPL_PRD_SPA",
     "Splice prediction + assay (combination cap)",
     "predictive-spliceassay-combination-assessment",
     parent="SPL_PRD_SPA_FXN",
-    description="Splice prediction + splice assay, under a combination cap",
+    params=SPL_PRD_SPA_V4.model_dump(),
+    description=f"Splice prediction + splice assay, under a combination cap. {_HELD}",
 )
 ruleset(
     "SPL_PRD",
@@ -2165,21 +2413,50 @@ ruleset(
     parent="SPL_PRD_SPA",
     description="Splice predictive evidence, scaled by exon relevance",
 )
-# SPL initial points: the predicted splice outcome, read against the protein region it
-# alters (SM 11, 12).
+# SPL initial points: the splice predictor's band picks the path; one ordered table per
+# path (SM 6, 11, 12), the first row that applies.
 ruleset(
     "SPL_PRD_INIT",
     "Prediction for alteration to splicing",
-    "splice-prediction-assessment",
+    "initial-points-by-path-assessment",
     parent="SPL_PRD",
+    params=SPL_PRD_INIT_V4.model_dump(),
     provisional=True,
     description="Initial points from the predicted splice outcome and the region it alters",
+    data_items=[
+        _di("splice_prediction", "input", "SpliceAI Δ 0.82", path="splicePrediction.scores"),
+        _di(
+            "predicted_outcome",
+            "router",
+            "likely, indeterminate or unlikely; for a likely effect, the predicted product",
+            path="splicePrediction.predictedOutcome",
+        ),
+        _di(
+            "protein_fraction_altered",
+            "input",
+            "the fraction of the protein removed or altered (orange paths)",
+            path="proteinConsequencePrediction.proteinFractionAltered",
+        ),
+        _di(
+            "alternative_start",
+            "input",
+            "an alternative in-frame start shown to function (orange paths)",
+            path="proteinConsequencePrediction.alternativeStart",
+        ),
+        _di(
+            "critical_region_affected",
+            "input",
+            "a critical domain, or a region with some evidence in the mechanism, altered",
+            path="proteinConsequencePrediction.criticalDomainAffected",
+        ),
+    ],
 )
 ruleset(
     "SPL_SPA",
     "Observation of alteration to splicing",
     "splice-assay-assessment",
     parent="SPL_PRD_SPA",
+    params=SPL_SPA_V4.model_dump(),
     description="RNA or minigene assays of the VBC's effect on splicing",
 )
 ruleset(
@@ -2187,7 +2464,12 @@ ruleset(
     "Functional Assessment, splice",
     "functional-assay-assessment",
     parent="SPL_PRD_SPA_FXN",
-    description="Functional assays of the splice VBC's protein",
+    params=SPL_FXN_V4.model_dump(),
+    description=(
+        "Functional assays of the splice VBC's protein. Distinct from splice assays (SPL_SPA). "
+        "An assay that cannot detect the splice consequence, such as a protein-level MAVE on "
+        f"the missense splice path, is SPL_FXN_NA. {_FXN_GATES} {_FXN_EXCLUDED}"
+    ),
 )
 ruleset(
     "SPL_INF",
@@ -2195,11 +2477,24 @@ ruleset(
     "informative-variants-assessment",
     parent="SPL",
     params=SPL_INF_V4.model_dump(),
+    data_items=[
+        _di(
+            "effect_mechanism",
+            "router",
+            "amino-acid | splice: how the informative variant acts",
+            path="informativeVariant.effectMechanism",
+        ),
+    ],
     description=(
         "Informative variants for a splice VBC (SM 19), counted by case type: SPL_INF_PLP "
         "(eligible P and LP variants), SPL_INF_VUS (eligible VUS, no points) and SPL_INF_BLB "
-        "(eligible B and LB variants). Which variants are eligible depends on the path. The "
-        "params hold provisional clinically-significant and not-significant group points."
+        "(eligible B and LB variants). On the missense splice path, only variants that act "
+        "through splicing count; one that acts through the amino-acid change counts under "
+        "MIS_INF. Which variants are eligible depends on the path; some paths cap "
+        "the points more narrowly (path_caps). The params hold the SM 19 schedule: +1 per "
+        "P or LP, +1 once if any is P; mirrored for B and LB. If exon relevance zeroed the "
+        "prediction (Few), P/LP informative variants in that exon contradict it; re-evaluate "
+        "both (SM 18)."
     ),
 )
 # SPL_INF classes: each counts its informative variants (count x points).
@@ -2232,8 +2527,9 @@ ruleset(
     "REG predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="REG",
+    params=REG_PRD_FXN_V4.model_dump(),
     provisional=True,
-    description="REG predictive + functional evidence, under a combination cap",
+    description=f"REG predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "REG_PRD",
@@ -2256,17 +2552,43 @@ ruleset(
     "Functional assessment, change in gene regulation",
     "functional-assay-assessment",
     parent="REG_PRD_FXN",
+    params=REG_FXN_V4.model_dump(),
     provisional=True,
-    description="Functional assays of the VBC's effect (change in gene regulation)",
+    description=(
+        "Functional assays of the VBC's effect (change in gene regulation). For a hypomorphic "
+        "VBC, reduce or remove the points unless P/LP variants with a similar or lower effect "
+        "were tested the same way. Take care with negative points: the VBC may act through "
+        f"another mechanism, such as RNA stability. {_FXN_GATES} {_FXN_EXCLUDED}"
+    ),
 )
 ruleset(
     "REG_INF",
     "Informative variants, change in gene regulation",
     "informative-variants-assessment",
     parent="REG",
-    provisional=True,
-    description="Informative variants for the same effect, counted by classification",
+    params=REG_INF_V4.model_dump(),
+    description=(
+        "Informative variants in the same region, binding site or motif, predicted to act "
+        "through the same mechanism with the same or lesser impact (B/LB: same or greater) "
+        "(SM 17), counted by case type: REG_INF_PLP, REG_INF_VUS (no points) and "
+        "REG_INF_BLB. Capped at −8 to +8."
+    ),
 )
+# REG_INF classes: each counts its informative variants (count x points).
+for _c, _d in [
+    ("REG_INF_PLP", "Eligible P and LP variants"),
+    ("REG_INF_VUS", "Eligible VUS"),
+    ("REG_INF_BLB", "Eligible B and LB variants"),
+]:
+    ruleset(
+        _c,
+        _d,
+        "case-count-grouping-assessment",
+        parent="REG_INF",
+        provisional=True,
+        description=_d,
+        paths=_CASE_COUNT_PATHS["REG_INF"],
+    )
 # NCG (SM 17): NCG = (NCG_PRD + NCG_FXN -> NCG_PRD_FXN) + NCG_INF.
 # Not yet in the practice data, so every node below is provisional.
 ruleset(
@@ -2282,8 +2604,9 @@ ruleset(
     "NCG predictive + functional (combination cap)",
     "predictive-functional-combination-assessment",
     parent="NCG",
+    params=NCG_PRD_FXN_V4.model_dump(),
     provisional=True,
-    description="NCG predictive + functional evidence, under a combination cap",
+    description=f"NCG predictive + functional evidence, under a combination cap. {_HELD}",
 )
 ruleset(
     "NCG_PRD",
@@ -2308,17 +2631,49 @@ ruleset(
     "Functional assessment, impact to a non-coding RNA gene",
     "functional-assay-assessment",
     parent="NCG_PRD_FXN",
+    params=NCG_FXN_V4.model_dump(),
     provisional=True,
-    description="Functional assays of the VBC's effect (impact to a non-coding RNA gene)",
+    description=(
+        "Functional assays of the VBC's effect (impact to a non-coding RNA gene). "
+        f"{_FXN_GATES} {_FXN_EXCLUDED}"
+    ),
 )
 ruleset(
     "NCG_INF",
     "Informative variants, impact to a non-coding RNA gene",
     "informative-variants-assessment",
     parent="NCG",
-    provisional=True,
-    description="Informative variants for the same effect, counted by classification",
+    params=NCG_INF_V4.model_dump(),
+    description=(
+        "Informative variants for the same effect, counted by case type: NCG_INF_PLP, "
+        "NCG_INF_VUS (no points) and NCG_INF_BLB. A variant counts only when independently "
+        "shown to have the same mechanistic effect as the VBC; sharing the critical motif or "
+        "region that set the initial points does not count (SM 17). Capped at −3 to +3."
+    ),
+    data_items=[
+        _di(
+            "same_mechanism_shown",
+            "gate",
+            "independently shown to have the same mechanistic effect as the VBC",
+            path="informativeVariant.sameMechanismShown",
+        ),
+    ],
 )
+# NCG_INF classes: each counts its informative variants (count x points).
+for _c, _d in [
+    ("NCG_INF_PLP", "Eligible P and LP variants"),
+    ("NCG_INF_VUS", "Eligible VUS"),
+    ("NCG_INF_BLB", "Eligible B and LB variants"),
+]:
+    ruleset(
+        _c,
+        _d,
+        "case-count-grouping-assessment",
+        parent="NCG_INF",
+        provisional=True,
+        description=_d,
+        paths=_CASE_COUNT_PATHS["NCG_INF"],
+    )
 # The shared second steps of the _PRD lines (SM 18 Figure 1 and its copies in SM 6 and
 # 8-17). Each is registered once, under PFD, and sits under every family _PRD line in
 # used_under. Its input is the score on the _PRD_INIT line beside it. A path with no
@@ -2330,6 +2685,7 @@ ruleset(
     parent="PFD",
     used_under=["NUL_PRD", "CDS_PRD", "SPL_PRD", "REG_PRD", "NCG_PRD"],
     params=PRD_MECH_EXON_REL_V4.model_dump(),
+    data_items=[*_EXON_ITEMS, *_MECH_ITEMS],
     provisional=True,
     description=(
         "Exon relevance crossed with mechanism: the fraction of the initial points carried forward"
@@ -2342,6 +2698,7 @@ ruleset(
     parent="PFD",
     used_under=["MIS_PRD"],
     params=PRD_EXON_REL_V4.model_dump(),
+    data_items=_EXON_ITEMS,
     provisional=True,
     description=(
         "Exon relevance alone (missense): the fraction of the initial points carried forward"
@@ -2354,6 +2711,7 @@ ruleset(
     parent="PFD",
     used_under=["NUL_PRD"],
     params=PRD_MECH_V4.model_dump(),
+    data_items=_MECH_ITEMS,
     provisional=True,
     description=(
         "Mechanism alone (whole-gene deletions): the fraction of the initial points carried forward"
