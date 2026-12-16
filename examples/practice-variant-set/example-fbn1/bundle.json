@@ -874,6 +874,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1050,6 +1051,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "MIS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:MIS_FXN:4.0",
@@ -1071,6 +1073,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "MIS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:MIS_INF:4.0",
@@ -1202,6 +1205,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -1224,6 +1228,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -1245,6 +1250,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1266,6 +1272,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

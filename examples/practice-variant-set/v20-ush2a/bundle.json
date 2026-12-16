@@ -1508,6 +1508,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1690,6 +1691,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "CDS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:CDS_FXN:4.0",
@@ -1711,6 +1713,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "CDS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CDS_INF:4.0",
