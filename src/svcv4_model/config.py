@@ -17,10 +17,11 @@ value, or raises if the tool is unknown or the score is out of range.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from svcv4_model.functional import MolecularMechanism
 from svcv4_model.informative import InformativeVariant, VariantClassification
 
 
@@ -212,7 +213,7 @@ class ExonRelevanceConfig(BaseModel):
     """Configuration behind an ``exon-relevance-assessment`` code.
 
     The code outputs a **multiplier** (not points): the initial predictive points
-    are scaled by how many clinically-relevant transcripts contain the exon(s)
+    are scaled by how many disease-relevant transcripts contain the exon(s)
     harbouring the VBC (``tier_multipliers``), optionally combined with a
     gene-disease **mechanism classification** weight (``mechanism_bands`` — zero or
     more classification *types*, each a set of classifications with 0–100% weights).
@@ -227,6 +228,10 @@ class ExonRelevanceConfig(BaseModel):
     - If any ``mechanism_bands`` are configured, ``mechanism_type`` and
       ``mechanism_class`` are also required, and the output is
       ``tier_fraction × mechanism_weight``; otherwise it is just ``tier_fraction``.
+    - ``exon_overrides`` replace the tier fraction (SM 18): ``known_irrelevant`` when
+      the exon is known not to be disease-relevant, ``established_pathogenic`` when
+      it harbours expert-classified or well-established P variants. Known-irrelevant
+      wins when both apply.
 
     A specialisation re-weights the tiers, sets ``only_positive``, or adds /
     re-weights mechanism types — the code is unchanged.
@@ -245,6 +250,12 @@ class ExonRelevanceConfig(BaseModel):
         "non-positive points return a 1.0 (no-impact) factor.",
     )
     mechanism_bands: list[MechanismBand] = Field(default_factory=list)
+    exon_overrides: dict[Literal["known_irrelevant", "established_pathogenic"], float] = Field(
+        default_factory=dict,
+        description="Tier fractions that replace the tier when the exon is known not to be "
+        "disease-relevant (known_irrelevant) or harbours established P variants "
+        "(established_pathogenic). Empty for a step with no exon axis.",
+    )
 
     @property
     def has_mechanism(self) -> bool:
@@ -289,6 +300,9 @@ class ExonRelevanceConfig(BaseModel):
         tier: str | None = None,
         mechanism_type: str | None = None,
         mechanism_class: str | None = None,
+        *,
+        exon_known_irrelevant: bool = False,
+        exon_has_established_pathogenic: bool = False,
     ) -> float:
         """The exon-relevance weighting factor to apply to ``initial_points``.
 
@@ -297,7 +311,12 @@ class ExonRelevanceConfig(BaseModel):
         if self.only_positive and initial_points <= 0:
             return 1.0
         factor = 1.0
-        if self.tier_multipliers:
+        overrides = self.exon_overrides
+        if exon_known_irrelevant and "known_irrelevant" in overrides:
+            factor = overrides["known_irrelevant"]
+        elif exon_has_established_pathogenic and "established_pathogenic" in overrides:
+            factor = overrides["established_pathogenic"]
+        elif self.tier_multipliers:
             if tier is None:
                 raise MissingInput("tier is required to compute the exon-relevance weighting")
             factor = self.multiplier_for(tier)
@@ -440,27 +459,30 @@ MIS_PRD_INIT_V4 = InsilicoPredictorConfig(
 # Master configuration for the shared PRD step codes (svcv4:PRD_MECH_EXON_REL,
 # PRD_EXON_REL and PRD_MECH, 4.0)
 #
-# The tier → fraction matrix from SM 6, Figure 2 (right box, "Exon Relevance
-# Matrix. Multiply Number From Prior Box by this Fraction."). The exon(s)
-# containing the VBC (and affected region, if applicable) are present in
-# All / Most / Few clinically-relevant transcripts.
+# The tier → fraction matrix from SM 18 (and SM 6, Figure 2, right box). The
+# exon(s) containing the VBC (and affected region, if applicable) are present in
+# All / Most / Few disease-relevant transcripts. SM 18 defines the tiers on
+# disease-relevant transcripts; the SM 6 box still says "clinically-relevant".
 # --------------------------------------------------------------------------- #
 
 EXON_RELEVANCE_TIERS = [
     RelevanceTier(
         tier="All",
         multiplier=1.0,
-        criterion="exon(s) present in ALL clinically-relevant transcripts",
+        criterion="exon(s) present in ALL disease-relevant transcripts",
     ),
     RelevanceTier(
         tier="Most",
         multiplier=0.5,
-        criterion="present in MOST clinically-relevant transcripts",
+        criterion="present in MOST disease-relevant transcripts",
     ),
     RelevanceTier(
         tier="Few",
         multiplier=0.0,
-        criterion="present in FEW / no clinically-relevant transcripts",
+        criterion=(
+            "present in FEW / no disease-relevant transcripts, or the exon is in neither "
+            "MANE Select nor MANE Plus Clinical (Few only)"
+        ),
     ),
 ]
 
@@ -513,14 +535,24 @@ LOF_MECHANISM_BAND = MechanismBand(
 )
 
 
+# SM 18: an exon known not to be disease-relevant multiplies by 0; an exon that
+# harbours expert-classified or well-established P variants takes no reduction.
+EXON_OVERRIDES: dict[Literal["known_irrelevant", "established_pathogenic"], float] = {
+    "known_irrelevant": 0.0,
+    "established_pathogenic": 1.0,
+}
+
+
 def exon_relevance_baseline(
     only_positive: bool, mechanism_bands: list[MechanismBand] | None = None
 ) -> ExonRelevanceConfig:
-    """Baseline exon-relevance config: SM 6 Fig 2 tier matrix + any reusable bands passed in."""
+    """Baseline exon-relevance config: the SM 18 tier matrix and exon overrides, plus any
+    reusable bands passed in."""
     return ExonRelevanceConfig(
         tier_multipliers=EXON_RELEVANCE_TIERS,
         only_positive=only_positive,
         mechanism_bands=list(mechanism_bands) if mechanism_bands else [],
+        exon_overrides=dict(EXON_OVERRIDES),
     )
 
 
@@ -539,17 +571,20 @@ PRD_MECH_V4 = ExonRelevanceConfig(only_positive=True, mechanism_bands=[LOF_MECHA
 
 
 # --------------------------------------------------------------------------- #
-# Informative-variants configuration (svcv4:*_INF:4.0) — SM 19
+# Informative-variants configuration (svcv4:*_INF:4.0) — SM 19 gates
 #
-# An informative variant is a distinct, ranked-classified variant at the SAME
-# CODON as the VBC but a DIFFERENT nucleotide change (on an equivalent transcript).
-# Each variant is placed into ONE scoring group by its clinical significance, its
-# amino-acid relation to the VBC (same/distinct), and — for distinct-AA — the
-# Grantham difference (VBC_grantham − informative_grantham). A group scores
-# (count × points_per_variant) + a one-time definitive bonus when it holds at least
-# one definitively-classified variant (Path for the clinically-significant groups,
-# Benign for the not-significant groups). Group sums add, cap ±8. No qualifying
-# informative variants → evaluate returns None and the code reads *_INF_ND.
+# An informative variant is a distinct, classified variant other than the VBC (on an
+# equivalent transcript) in the window the VBC's path sets: for MIS_INF, the SAME
+# CODON with a DIFFERENT nucleotide change (SM 6 Fig 4); for the other families, the
+# path's own window (same exon with NMD predicted, the same splice site, the same
+# region or motif, and so on). Each variant is placed into ONE scoring group by its
+# clinical significance and, for missense, its amino-acid relation to the VBC
+# (same/distinct) and the Grantham difference (VBC_grantham − informative_grantham).
+# A group scores (count × points_per_variant) + a one-time definitive bonus when it
+# holds at least one definitively-classified variant (Path for the clinically-
+# significant groups, Benign for the not-significant groups). Group sums add and cap
+# (±8, NCG_INF ±3; some paths narrower). No qualifying informative variants →
+# evaluate returns None and the code reads *_INF_ND.
 # --------------------------------------------------------------------------- #
 
 CLINICALLY_SIGNIFICANT = {
@@ -608,10 +643,19 @@ class InformativeVariantsConfig(BaseModel):
     """Configuration behind an ``informative-variants-assessment`` code (SM 19).
 
     ``groups`` is the ordered set of scoring groups — the per-family, modifiable
-    axis. A variant counts only if its review ranking is at least
-    ``min_star_rating`` (default 3 = expert panel / 3-star); duplicate
-    classifications of one variant collapse to the highest-ranked, most
-    clinically-significant call. Group sums add and cap to ``[cap_min, cap_max]``.
+    axis. Duplicate classifications of one variant collapse to the highest-ranked,
+    most clinically-significant call. Group sums add and cap to ``[cap_min, cap_max]``,
+    or to the path's own cap in ``path_caps``.
+
+    Eligibility (SM 19). A variant counts only if its review ranking is at least
+    ``min_star_rating`` (3 = expert panel / 3-star) or, with
+    ``accept_svcv4_classified``, it was classified under SVCv4 standards. The two
+    ``require_*`` gates need the analyst's confirmation (distinct evidence from the
+    VBC; VBC not used for the variant's classification). The ``exclude_*`` gates drop
+    a variant only when the fact is captured: an LP classified on prediction alone; a
+    variant from a gain-of-function MDE when the VBC's MDE is loss-of-function. A
+    variant outside its path window (``in_path_window`` False) never counts. On a
+    path in ``benign_only_paths`` only B/LB variants count.
 
     **API.** ``evaluate(variants, vbc_grantham=None)`` → points, or **None** when
     no qualifying informative variants were found (the code reads ``*_INF_ND``).
@@ -623,21 +667,49 @@ class InformativeVariantsConfig(BaseModel):
     groups: list[InfGroup]
     cap_min: float = -8.0
     cap_max: float = 8.0
+    path_caps: dict[str, tuple[float, float]] = Field(
+        default_factory=dict,
+        description="Paths that cap these points more narrowly, as [min, max].",
+    )
+    benign_only_paths: list[str] = Field(
+        default_factory=list,
+        description="Paths on which only B/LB informative variants count.",
+    )
     min_star_rating: int = 3
-    require_distinct_evidence: bool = False
-    require_circularity_check: bool = False
+    accept_svcv4_classified: bool = True
+    require_distinct_evidence: bool = True
+    require_circularity_check: bool = True
+    exclude_lp_prediction_only: bool = True
+    exclude_gof_mde_for_lof_vbc: bool = True
     motif_points: float = 0.0
 
     def group_names(self) -> list[str]:
         """The configured scoring groups, in match order."""
         return [g.name for g in self.groups]
 
-    def _passes_gates(self, v: InformativeVariant) -> bool:
-        if v.star_rating is None or v.star_rating < self.min_star_rating:
+    def _passes_gates(
+        self, v: InformativeVariant, vbc_mde_mechanism: MolecularMechanism | None = None
+    ) -> bool:
+        star_ok = v.star_rating is not None and v.star_rating >= self.min_star_rating
+        if not (star_ok or (self.accept_svcv4_classified and v.classified_under_svcv4)):
             return False
         if self.require_distinct_evidence and not v.distinct_evidence_from_vbc:
             return False
-        return not (self.require_circularity_check and not v.circularity_checked)
+        if self.require_circularity_check and not v.circularity_checked:
+            return False
+        if (
+            self.exclude_lp_prediction_only
+            and v.classification == VariantClassification.LIKELY_PATHOGENIC
+            and v.classified_on_prediction_alone
+        ):
+            return False
+        if (
+            self.exclude_gof_mde_for_lof_vbc
+            and vbc_mde_mechanism == MolecularMechanism.LOSS_OF_FUNCTION
+            and v.mde_mechanism in GAIN_MECHANISMS
+        ):
+            return False
+        return v.in_path_window is not False
 
     def _dedup(self, variants: list[InformativeVariant]) -> list[InformativeVariant]:
         """One call per variant id: highest star, then most clinically significant."""
@@ -683,8 +755,15 @@ class InformativeVariantsConfig(BaseModel):
         variants: list[InformativeVariant],
         vbc_grantham: float | None = None,
         motif_qualifying: bool = False,
+        vbc_mde_mechanism: MolecularMechanism | None = None,
+        path: str | None = None,
     ) -> float | None:
         """Informative-variants points, or None (``*_INF_ND``) if none qualify.
+
+        ``vbc_mde_mechanism`` is the mechanism of the VBC's MDE, for the gain-of-function
+        exclusion. ``path`` is the VBC's path through its workflow; a path in
+        ``path_caps`` takes that cap, and on a path in ``benign_only_paths`` P/LP
+        variants do not count.
 
         ``motif_qualifying`` (SM 7 / SM 19): the VBC sits in a robustly-defined
         deleterious motif (Gly-X-Y collagen triple helix, C2H2 DNA-binding Cys/His,
@@ -693,7 +772,9 @@ class InformativeVariantsConfig(BaseModel):
         clinically-significant informative variants (it substitutes for a missing
         one) **and no** benign informative variant (which suppresses it).
         """
-        kept = [v for v in self._dedup(variants) if self._passes_gates(v)]
+        kept = [v for v in self._dedup(variants) if self._passes_gates(v, vbc_mde_mechanism)]
+        if path in self.benign_only_paths:
+            kept = [v for v in kept if _clinical_significance(v.classification) != "significant"]
 
         members: dict[str, list[InformativeVariant]] = {}
         for v in kept:
@@ -722,7 +803,15 @@ class InformativeVariantsConfig(BaseModel):
 
         if not kept and not motif_awarded:
             return None  # no qualifying informative variants (and no motif) → _ND
-        return max(self.cap_min, min(self.cap_max, total))
+        lo, hi = self.path_caps.get(path or "", (self.cap_min, self.cap_max))
+        return max(lo, min(hi, total))
+
+
+# Gain-type mechanisms: a variant from such an MDE is not informative for a VBC whose
+# MDE is loss-of-function (SM 19).
+GAIN_MECHANISMS = frozenset(
+    {MolecularMechanism.INCREASED_FUNCTION, MolecularMechanism.TOXIC_GAIN_OF_FUNCTION}
+)
 
 
 def informative_config(params: dict) -> InformativeVariantsConfig:
@@ -778,30 +867,56 @@ MIS_INF_V4 = InformativeVariantsConfig(
 )
 
 
-def _inf_generic() -> InformativeVariantsConfig:
-    """Provisional NUL/CDS/SPL config: clinically-significant / not-significant /
-    other groups at SM 19 base magnitudes — pending each pathway's own rules."""
+def _inf_generic(**caps: Any) -> InformativeVariantsConfig:
+    """The NUL/CDS/SPL/REG/NCG config: clinically-significant / not-significant /
+    other groups on the SM 19 schedule.
+
+    +2.0 for the first P, or +1.0 for the first LP; +1.0 for each further P/LP. That is
+    +1.0 per variant plus a one-time +1.0 when any is P (3 P = +4.0). Mirrored for B/LB
+    (−2.0 / −1.0 / −1.0). VUS earn 0. ``caps`` sets ``cap_min``/``cap_max``, ``path_caps``
+    and ``benign_only_paths`` for a family."""
     return InformativeVariantsConfig(
         groups=[
             InfGroup(
                 name="clinically_significant",
                 clinical="significant",
-                points_per_variant=2.0,
-                definitive_bonus=2.0,
+                points_per_variant=1.0,
+                definitive_bonus=1.0,
                 definitive_classification=_P,
             ),
             InfGroup(
                 name="not_clinically_significant",
                 clinical="not_significant",
-                points_per_variant=-2.0,
-                definitive_bonus=-2.0,
+                points_per_variant=-1.0,
+                definitive_bonus=-1.0,
                 definitive_classification=_B,
             ),
             InfGroup(name="other"),
-        ]
+        ],
+        **caps,
     )
 
 
-NUL_INF_V4 = _inf_generic()
-CDS_INF_V4 = _inf_generic()
-SPL_INF_V4 = _inf_generic()
+# Paths that cap INF more narrowly than the family (the manuscript Table 3 footnote
+# allows this). On a benignity-only path, only B/LB variants count.
+NUL_INF_V4 = _inf_generic(path_caps={"exon-dup-tandem": (-8.0, 6.0)})  # SM 14
+CDS_INF_V4 = _inf_generic(
+    path_caps={
+        "exon-del-grey": (-8.0, 0.0),  # SM 13
+        "start-lost-rescue-proven": (-8.0, 0.0),  # SM 15
+        "exon-dup-tandem": (-8.0, 6.0),  # SM 14
+    },
+    benign_only_paths=["exon-del-grey", "start-lost-rescue-proven"],
+)
+SPL_INF_V4 = _inf_generic(
+    path_caps={
+        "missense-violet": (-8.0, 0.0),  # SM 6 Fig 22
+        "canonical-violet": (-8.0, 0.0),  # SM 11
+        "intronic-violet": (-8.0, 0.0),  # SM 12
+    },
+    benign_only_paths=["missense-violet", "canonical-violet", "intronic-violet"],
+)
+# SM 17: REG_INF caps at ±8 (B/LB count when the motif disruption is the same or
+# greater); NCG_INF caps at ±3.
+REG_INF_V4 = _inf_generic()
+NCG_INF_V4 = _inf_generic(cap_min=-3.0, cap_max=3.0)

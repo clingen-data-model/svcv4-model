@@ -381,6 +381,30 @@ class TestExonRelevanceApi:
         with pytest.raises(UnknownMechanism, match="classification"):
             PRD_MECH_EXON_REL_V4.evaluate(2.0, "All", "LOF", "Maybe")
 
+    def test_exon_overrides_replace_the_tier(self):
+        """SM 18: a known-irrelevant exon x0; established P variants in the exon, no
+        reduction. The mechanism axis still applies."""
+        cfg = PRD_MECH_EXON_REL_V4
+        assert (
+            cfg.evaluate(2.0, "Few", "LOF", "Likely", exon_has_established_pathogenic=True) == 0.5
+        )
+        assert cfg.evaluate(2.0, "All", "LOF", "Established", exon_known_irrelevant=True) == 0.0
+        assert PRD_EXON_REL_V4.evaluate(2.0, exon_has_established_pathogenic=True) == 1.0
+        assert PRD_EXON_REL_V4.evaluate(2.0, "All", exon_known_irrelevant=True) == 0.0
+        # both set: known-irrelevant wins
+        assert (
+            PRD_EXON_REL_V4.evaluate(
+                2.0, exon_known_irrelevant=True, exon_has_established_pathogenic=True
+            )
+            == 0.0
+        )
+        for rid in ("svcv4:PRD_EXON_REL:4.0", "svcv4:PRD_MECH_EXON_REL:4.0"):
+            assert exon_relevance_config(RULESETS[rid].params).exon_overrides == {
+                "known_irrelevant": 0.0,
+                "established_pathogenic": 1.0,
+            }
+        assert exon_relevance_config(RULESETS["svcv4:PRD_MECH:4.0"].params).exon_overrides == {}
+
     def test_only_positive_still_wins_with_mechanism(self):
         # non-positive short-circuits before mechanism args are needed
         assert PRD_MECH_EXON_REL_V4.evaluate(-1.0) == 1.0
@@ -406,11 +430,13 @@ class TestExonRelevanceApi:
 class TestInformativeVariantsConfig:
     """MIS_INF five-group model (SM 19): count × points + a definitive bonus."""
 
-    def _v(self, cls, aa=None, grantham=None, star=3, vid=None):
+    def _v(self, cls, aa=None, grantham=None, star=3, vid=None, **gates):
         from svcv4_model.informative import InformativeVariant
 
+        # the two analyst confirmations the baseline requires (SM 19)
+        gates = {"distinct_evidence_from_vbc": True, "circularity_checked": True, **gates}
         return InformativeVariant(
-            id=vid, classification=cls, aa=aa, grantham=grantham, star_rating=star
+            id=vid, classification=cls, aa=aa, grantham=grantham, star_rating=star, **gates
         )
 
     def test_mis_groups(self):
@@ -567,6 +593,73 @@ class TestInformativeVariantsConfig:
         assert MIS_INF_V4.evaluate([self._v(C.VUS, AA.SAME)], motif_qualifying=True) == 1.0
         # awarded only once
         assert MIS_INF_V4.evaluate([], motif_qualifying=True) == 1.0
+
+    def test_generic_tally_matches_sm19(self):
+        """SM 19: +2 for the first P, or +1 for the first LP; +1 for each further P/LP;
+        mirrored for B/LB. 3 P = +4 (SM 24 HNF4A)."""
+        from svcv4_model.config import NUL_INF_V4
+        from svcv4_model.informative import VariantClassification as C
+
+        e = NUL_INF_V4.evaluate
+        assert e([self._v(C.PATHOGENIC, vid="p1")]) == 2.0
+        assert e([self._v(C.PATHOGENIC, vid="p1"), self._v(C.PATHOGENIC, vid="p2")]) == 3.0
+        assert e([self._v(C.PATHOGENIC, vid=f"p{i}") for i in range(3)]) == 4.0
+        assert e([self._v(C.LIKELY_PATHOGENIC, vid="lp1")]) == 1.0
+        assert e([self._v(C.PATHOGENIC, vid="p1"), self._v(C.LIKELY_PATHOGENIC, vid="lp1")]) == 3.0
+        assert e([self._v(C.BENIGN, vid="b1")]) == -2.0
+        assert e([self._v(C.LIKELY_BENIGN, vid="lb1")]) == -1.0
+        assert e([self._v(C.VUS, vid="u1")]) == 0.0
+
+    def test_reg_and_ncg_inf_caps(self):
+        from svcv4_model.assessment import RULESETS
+        from svcv4_model.config import informative_config
+        from svcv4_model.informative import VariantClassification as C
+
+        reg = informative_config(RULESETS["svcv4:REG_INF:4.0"].params)
+        ncg = informative_config(RULESETS["svcv4:NCG_INF:4.0"].params)
+        assert (reg.cap_min, reg.cap_max) == (-8.0, 8.0)
+        assert (ncg.cap_min, ncg.cap_max) == (-3.0, 3.0)  # SM 17
+        many = [self._v(C.PATHOGENIC, vid=f"p{i}") for i in range(5)]
+        assert reg.evaluate(many) == 6.0
+        assert ncg.evaluate(many) == 3.0
+
+    def test_eligibility_gates(self):
+        """SM 19: SVCv4-classified or 3-4 stars; analyst confirmations required; an LP on
+        prediction alone, a GoF-MDE variant for an LoF VBC, or one outside the path window
+        does not count."""
+        from svcv4_model.config import NUL_INF_V4
+        from svcv4_model.functional import MolecularMechanism as M
+        from svcv4_model.informative import VariantClassification as C
+
+        e = NUL_INF_V4.evaluate
+        p, lp = C.PATHOGENIC, C.LIKELY_PATHOGENIC
+        assert e([self._v(p, star=None)]) is None
+        assert e([self._v(p, star=None, classified_under_svcv4=True)]) == 2.0
+        assert e([self._v(p, distinct_evidence_from_vbc=None)]) is None
+        assert e([self._v(p, circularity_checked=False)]) is None
+        assert e([self._v(lp, classified_on_prediction_alone=True)]) is None
+        assert e([self._v(p, classified_on_prediction_alone=True)]) == 2.0  # LP only
+        gof = self._v(p, mde_mechanism=M.TOXIC_GAIN_OF_FUNCTION)
+        assert e([gof], vbc_mde_mechanism=M.LOSS_OF_FUNCTION) is None
+        assert e([gof]) == 2.0  # the VBC's mechanism not captured: the variant stays
+        assert e([self._v(p, in_path_window=False)]) is None
+
+    def test_path_caps_and_benign_only_paths(self):
+        from svcv4_model.config import CDS_INF_V4, NUL_INF_V4, SPL_INF_V4
+        from svcv4_model.informative import VariantClassification as C
+
+        many_p = [self._v(C.PATHOGENIC, vid=f"p{i}") for i in range(8)]
+        assert NUL_INF_V4.evaluate(many_p) == 8.0
+        assert NUL_INF_V4.evaluate(many_p, path="exon-dup-tandem") == 6.0  # SM 14
+        assert CDS_INF_V4.evaluate(many_p, path="exon-dup-tandem") == 6.0
+        # benignity-only paths: P/LP do not count, B/LB do
+        for cfg, path in (
+            (SPL_INF_V4, "canonical-violet"),
+            (CDS_INF_V4, "exon-del-grey"),
+            (CDS_INF_V4, "start-lost-rescue-proven"),
+        ):
+            assert cfg.evaluate(many_p, path=path) is None
+            assert cfg.evaluate([self._v(C.BENIGN, vid="b")], path=path) == -2.0
 
     def test_generic_families_have_no_motif_points(self):
         from svcv4_model.config import CDS_INF_V4, NUL_INF_V4, SPL_INF_V4

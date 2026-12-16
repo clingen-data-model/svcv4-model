@@ -104,8 +104,8 @@ def test_provisional_marker(nodes, tmp_path):
     page = render_code_page("PRD_MECH_EXON_REL", _ctx(nodes, tmp_path))
     assert '!!! info "Provisional"' in page
     assert "Provisional" not in render_code_page("NUL", _ctx(nodes, tmp_path))
-    # combination caps: every bundle carries their lines (2026-12-03)
-    assert "Provisional" not in render_code_page("NUL_PRD_FXN", _ctx(nodes, tmp_path))
+    # the held PRD+FXN value has no SVCv4 evidence code of its own (2026-12-16)
+    assert '!!! info "Provisional"' in render_code_page("NUL_PRD_FXN", _ctx(nodes, tmp_path))
 
 
 def test_rules_link_only_when_the_page_exists(nodes, tmp_path):

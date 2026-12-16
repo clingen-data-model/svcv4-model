@@ -406,9 +406,59 @@ def test_required_gates_follow_their_conditions() -> None:
         required_gates("single- or multi-exon deletion", {})
 
 
-def test_combination_caps_are_not_provisional() -> None:
-    """Every bundle carries scored lines for the combination caps (decided 2026-12-03)."""
-    for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA", "SPL_PRD_SPA_FXN"):
-        assert not resolve(f"svcv4:{code}:4.0").provisional, code
+def test_held_prd_fxn_values_are_provisional() -> None:
+    """The SMs give the held PRD+FXN value no evidence code of its own (SM 6 MIS_FXN), so
+    the x_PRD_FXN lines are provisional codes (2026-12-16)."""
+    for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA_FXN"):
+        assert resolve(f"svcv4:{code}:4.0").provisional, code
+    assert not resolve("svcv4:SPL_PRD_SPA:4.0").provisional
     master = [r for r in RULESETS.values() if r.namespace == MASTER_NAMESPACE]
-    assert sum(r.provisional for r in master) == 95
+    assert sum(r.provisional for r in master) == 103
+
+
+def test_missense_caps() -> None:
+    """SM 6 and manuscript Table 3: MIS −8..+9; MIS_PRD + MIS_FXN held at −8..+6."""
+    mis = ASSESSMENT_TYPES[resolve("svcv4:MIS:4.0").method_type]
+    assert (mis.score_min, mis.score_max) == (-8.0, 9.0)
+    assert resolve("svcv4:MIS_PRD_FXN:4.0").params == {"cap_min": -8.0, "cap_max": 6.0}
+
+
+def test_reg_and_ncg_inf_have_case_types() -> None:
+    for fam in ("REG", "NCG"):
+        inf = resolve(f"svcv4:{fam}_INF:4.0")
+        assert not inf.provisional
+        assert [c.code for c in children(inf.id)] == [
+            f"{fam}_INF_PLP",
+            f"{fam}_INF_VUS",
+            f"{fam}_INF_BLB",
+        ]
+    assert resolve("svcv4:NCG_INF:4.0").params["cap_max"] == 3.0
+
+
+def test_shared_prd_steps_read_their_own_axes() -> None:
+    """PRD_EXON_REL has no mechanism axis; PRD_MECH has no exon axis (SM 6, SM 13)."""
+
+    def keys(code: str) -> set[str]:
+        return {di.key for di in node_data_items(resolve(f"svcv4:{code}:4.0"))}
+
+    exon = {"exon_relevance", "mane_status", "exon_known_irrelevant"}
+    exon |= {"exon_has_established_pathogenic"}
+    mech = {"mechanism_type", "mechanism_class", "gene_disease_validity"}
+    assert keys("PRD_EXON_REL") == {"initial_points"} | exon
+    assert keys("PRD_MECH") == {"initial_points"} | mech
+    assert keys("PRD_MECH_EXON_REL") == {"initial_points"} | exon | mech
+
+
+def test_missense_only_inf_items_sit_on_mis_inf() -> None:
+    def keys(code: str) -> set[str]:
+        return {di.key for di in node_data_items(resolve(f"svcv4:{code}:4.0"))}
+
+    mis_only = {"aa", "grantham", "vbc_grantham", "motif_qualifying"}
+    assert mis_only <= keys("MIS_INF")
+    gates = {"distinct_from_vbc", "classified_under_svcv4", "prediction_only"}
+    gates |= {"mde_mechanism", "in_path_window", "circularity_checked"}
+    for code in ("MIS_INF", "NUL_INF", "CDS_INF", "SPL_INF", "REG_INF", "NCG_INF"):
+        assert gates <= keys(code), code
+        if code != "MIS_INF":
+            assert not mis_only & keys(code), code
+    assert "effect_mechanism" in keys("MIS_INF") & keys("SPL_INF")

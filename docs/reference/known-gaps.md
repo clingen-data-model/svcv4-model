@@ -25,7 +25,7 @@ is registered.
 | Gap | Area | Notes |
 |---|---|---|
 | Names the sources still differ on | Source material | The manuscript's summary table calls the CLN_ALT rows "Alt Cause (Variant)" and "(Gene)", where SM 4 Table 4 and the codes say same gene and other gene. The SMs write informative points as amounts on `NUL_INF`, `CDS_INF` and `SPL_INF`, with no PLP, VUS and BLB classes, and give the held prediction-plus-function totals and `SPL_PRD_INIT` no code. |
-| `x_INF` class points | PFD | The `x_INF` classes are registered as case types; `NUL_INF`, `CDS_INF` and `SPL_INF` still carry placeholder group parameters rather than per-class points. |
+| `x_INF` class points | PFD | The `x_INF` classes are registered as case types; `NUL_INF`, `CDS_INF`, `SPL_INF`, `REG_INF` and `NCG_INF` carry the SM 19 schedule as group parameters (±1 per variant, ±1 once if any is P or B), not as per-class points. The SM 19 eligibility gates and the narrower path caps are params too. The reference scorer caps those paths in its branch tables, but does not apply the eligibility gates or drop P/LP variants on the benignity-only paths. |
 
 ### REG and NCG
 

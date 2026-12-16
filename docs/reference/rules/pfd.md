@@ -2,7 +2,7 @@
 
 !!! warning "Rules as documented"
 
-    SVCv4 rules as documented in the October 2026 drafts; the rules are owned by the
+    SVCv4 rules as documented in the November 2026 review version; the rules are owned by the
     specification (CSpec), not this model.
 
 The scoring rules shared by the Predictive & Functional Data (PFD) codes —
@@ -61,8 +61,14 @@ these combination lines, e.g. `NUL_PRD_FXN`; see their code pages.)
 | `_PRD` | branch `[0/−1, +6]` | branch | `[−4, +4]` |
 | held `PRD+SPA` | — | branch `[−8, +10]` | — |
 | held `PRD(+SPA)+FXN` | `[−8, +9/+10]` | `[−8, +9]` | `[−8, +6]` |
-| `_INF` | `[−8, +8]` | `[−8, +8]` | `[−8, +8]` |
+| `_INF` | `[−8, +8]`¹ | `[−8, +8]`¹ | `[−8, +8]` |
 | **parent total** | `[−8, +10]` | `[−8, +10]` | `[−8, +9]` |
+
+¹ Some paths cap `_INF` more narrowly, as the manuscript Table 3 footnote allows: `SPL_INF`
+`[−8, 0]` on the violet paths (SM 6 Figure 22, SM 11, SM 12); `CDS_INF` `[−8, 0]` on the
+grey exon-deletion path (SM 13) and the proven-rescue start-lost path (SM 15); `NUL_INF` and
+`CDS_INF` `[−8, +6]` on the tandem exon-duplication paths (SM 14). On the `[−8, 0]` paths only
+B/LB variants count. The registry records these as `path_caps` on each `_INF` code.
 
 ## `NUL` / `CDS` — loss of function
 
@@ -117,9 +123,7 @@ The splice **prediction outcome** sets the caps (Canonical splice, SM 11):
 | Uncertain | `[0, 0]` | PRD 0; parent capped `+8` |
 | Unlikely *(violet)* | `[−1, 0]` | **benignity-only** — every cap `≤ 0` |
 
-*(Intronic/Synonymous, SM 12, runs the same pipeline with its own path set. The missense splice
-path, SM 6, inverts the blue/violet parent caps — a suspected SM 6 inconsistency, reproduced and
-flagged.)*
+*(Intronic/Synonymous, SM 12, runs the same pipeline with its own path set.)*
 
 ## `MIS` — missense (dual path, take-higher)
 
@@ -156,7 +160,9 @@ leaf lines add, cap **[−8, +8]**.
 | `MIS_INF_MOTIF` | the VBC is at a robust deleterious motif residue (SM 7) | +1.0, once | — |
 
 So the first P with the same amino acid is +4.0 and each further P/LP +2.0, as SM 6 words it. A
-VUS is not an informative variant. The motif award applies only when there is no P/LP and no
+VUS, or a variant meeting none of the four rows, scores 0. Only variants that act through the
+amino-acid change count here; one that acts through splicing counts under `SPL_INF`, and the
+converse holds. The motif award applies only when there is no P/LP and no
 B/LB informative variant at the codon.
 
 ### Take-higher
@@ -164,8 +170,12 @@ B/LB informative variant at the codon.
 | splice total `SPL_` | result |
 |---|---|
 | negative or absent | amino-acid `MIS_` applies |
+| 0, with `MIS_` negative | splice `SPL_` applies (total 0) |
 | positive, `> MIS_` | splice `SPL_` applies (parent code becomes `SPL`) |
 | positive, `≤ MIS_` (incl. tie) | amino-acid `MIS_` applies |
+
+SM 6 Table 1 gives the zero row; the text is silent on a splice total of exactly 0, and the
+table governs.
 
 ## `REG` / `NCG` — regulatory and non-coding gene (SM 17)
 
@@ -185,7 +195,7 @@ NCG = (NCG_PRD + NCG_FXN → NCG_PRD_FXN) + NCG_INF      NCG_PRD = NCG_PRD_INIT 
 | Step | `REG` | `NCG` |
 |---|---|---|
 | `_PRD_INIT` | first row that applies: whole promoter `+6.0`; part of the promoter, or a whole UTR or element implicated in the mechanism `+4.0`; a confirmed critical motif `+2.0`; a new upstream start codon `+2.0`; a predictor suggests damage `+1.0`; otherwise `0.0` | a critical motif, structure or region implicated in the mechanism `+2.0`; otherwise `0.0` |
-| `_PRD_EXON_REL` | the SM 18 mechanism × relevance fraction, positive points only | the same |
+| `PRD_MECH_EXON_REL` | the SM 18 mechanism × relevance fraction, positive points only | the same |
 | `_FXN` | `−8.0 … +8.0` | `−8.0 … +8.0` |
 | held `PRD+FXN` | `[−8, +9]` | `[−8, +9]` |
 | `_INF` | `[−8, +8]` | `[−3, +3]` |
@@ -195,26 +205,45 @@ No prediction row is negative: no predictor is yet calibrated for these variants
 reaches the coding sequence is also scored on its coding path, and the higher result is kept. A
 deletion of a whole non-coding RNA gene, and no other gene, is scored on `NUL`, not `NCG`.
 
+Informative variants follow the SM 19 schedule in both families, with two added rules (SM 17):
+
+- **`REG_INF`**: a variant in the same region, binding site or motif counts only when it is
+  predicted to act through the same mechanism, not merely because it lies in the same region.
+  A P/LP variant counts when its impact is the same or lesser than the VBC's; a B/LB variant
+  when the same or greater.
+- **`NCG_INF`**: a variant counts only when it has been independently shown to have the same
+  mechanistic effect as the VBC. Sharing the critical motif or region that set the initial
+  points does not count; that would count the same evidence twice.
+
 ## Molecular Mechanism & Exon Relevance (SM 18)
 
-The SM 18 multiplier has two axes — the GenCC **mechanism** level and the **exon relevance**
-category ([Supplementary Material 18](https://docs.google.com/document/d/1BLnsgxLY0TibwylFWz0SeGGeCusWwSokrgU4qsmBiaw/edit)).
+The SM 18 multiplier has two axes — how well established it is that the MDE's **mechanism is
+consistent with the VBC's predicted effect**, and the **exon relevance** category
+([Supplementary Material 18](https://docs.google.com/document/d/1BLnsgxLY0TibwylFWz0SeGGeCusWwSokrgU4qsmBiaw/edit)).
 It is applied to **positive** initial points only (`≤ 0` passes through unchanged):
 
-- **GDV gate:** if gene-disease validity is below **Moderate** (or unknown), the mechanism is
-  treated as *Uncertain* → **× 0** (a below-Moderate MDE earns no predictive points). See
+- **GDV gate:** if gene-disease validity is Limited or below (or unknown), the mechanism is
+  treated as *Uncertain* → **× 0** (such an MDE earns no predictive points). See
   [gene-disease validity](index.md#gene-disease-validity).
 - Otherwise the fraction carried forward is **mechanism × exon**:
 
-| GenCC mechanism | × | | Exon relevance | × |
+| Mechanism consistent with predicted effect | × | | Exon relevance | × |
 |---|---|---|---|---|
 | Established | 1.0 | | All | 1.0 |
 | Likely | 0.5 | | Most | 0.5 |
 | Suspected | 0.25 | | Few | 0 |
-| Uncertain | 0 | | *(none given)* | 1.0 (generous default) |
+| Uncertain or Inconsistent (incl. not assessed) | 0 | | *(none given)* | 1.0 † |
+
+† The model's default when no tier is recorded; SM 18 gives no rule for it.
 
 - Every cell is the product of the two fractions, so `Suspected × Most` is **0.125** (SM 18
-  Figure 1). Whole-gene deletions (SM 13) use **mechanism only** (no exon axis).
+  Figure 1). The matrices copied into SM 6, 8 and 11 print 0% for that cell (Q139) and still
+  head the mechanism axis "LOF" (Q174); both are open with the authors. Whole-gene deletions (SM 13) use **mechanism only** (no exon axis).
+- **Exon overrides:** an exon known not to be disease-relevant multiplies by **0**; an exon that
+  harbours expert-classified or well-established P variants takes **no reduction** (× 1.0),
+  whatever its tier.
+- The tiers are defined on **disease-relevant** transcripts. An exon in neither MANE Select nor
+  MANE Plus Clinical takes **Few** only.
 
 The missense amino-acid path is the exception: `MIS_PRD` uses **transcript relevance only** (the
 exon fraction), **no** mechanism axis and **no** GDV gate — predictors already capture LoF + GoF.
@@ -223,16 +252,26 @@ exon fraction), **no** mechanism axis and **no** GDV gate — predictors already
 
 An informative variant is a variant **other than the VBC** that informs its classification
 ([Supplementary Material 19](https://docs.google.com/document/d/1hNfdtdvDT4dob9oDBrL_UzVV_MYiWnwERfli76EAbyQ/edit)).
-To count, it must have reached its classification via *different* evidence codes than the VBC;
-an external classification is usable only at 3–4 stars, and only when the VBC was not used as
-evidence for it.
+Which variants count:
+
+- it is classified under SVCv4 standards, **or** it is 3–4 stars in ClinVar, and the analyst is
+  satisfied the VBC was not used as evidence for it;
+- an LP classified on predictive data alone does not count;
+- SM 19 *recommends* counting only variants whose evidence codes differ from the VBC's; the
+  model's baseline requires it;
+- for a VBC in a loss-of-function MDE, variants from a gain-of-function MDE are not informative;
+- the variant is classified against the same MDE. SM 19 also allows an allelic MDE with the same
+  mechanism; whether that overrides the "same MDE" wording of SM 6 and SM 8–17 is open with the
+  authors.
 
 Distinct classified variants at the locus (same-consequence, same MDE) are tallied: **+2.0** for
 the first distinct Pathogenic informative variant and **+1.0** each additional distinct P;
 **+1.0** each for LP-only. **Only distinct variants count** — a single observation counts the
 same as ten; repeats of the same variant don't re-count. VUS → 0. This evidence has its
-own cap of **−8 to +8**; the negative (Benign / Likely-Benign) side is *inferred from that cap*
-rather than spelled out in SM 19 (symmetric negatives for B/LB). `_ND` when nothing is classified.
+own cap of **−8 to +8** (`NCG_INF` −3 to +3; some paths narrower, see the caps table). The
+Benign / Likely-Benign side mirrors it: **−2.0** for the first distinct B, **−1.0** for the first
+LB, and **−1.0** for each further B or LB (SM 6 Figure 22, SM 11–13, and SM 8 and 9 by "similar
+logic"). `_ND` when nothing is classified.
 Unlike the other pipeline steps, informative-variant points are **not** reduced by the
 [Molecular Mechanism & Exon Relevance](#molecular-mechanism-exon-relevance-sm-18) matrix.
 Each family records this as three leaf codes — `NUL_INF_PLP` / `_VUS` / `_BLB`, and the same for
@@ -254,12 +293,12 @@ Functional evidence comes in two kinds
 
 Protein/cellular assays are calibrated by an **OddsPath** (likelihood ratio) that **requires both
 pathogenic and benign variant controls**; small experiments with no false positives/negatives read
-points from lookup Tables 1/2, while experiments with FP/FN, trichotomized data, or MAVE need
-expert calibration (out of scope). Animal-model evidence ranges **`_FXN_0.0` to `+4.0`** per
+points from lookup Tables 1/2. MAVE data may use published calibrations (e.g. MaveMD); other
+experiments with FP/FN or trichotomized data need expert calibration (out of scope). Animal-model evidence ranges **`_FXN_0.0` to `+4.0`** per
 Table 3, weighted by phenotype replication, inheritance match, and local sequence similarity.
 
 Two gates apply: an assay that does **not** faithfully recapitulate the disease molecular mechanism
-scores `FXN_0.0`; and multiple assays combine by rule (same readout + same direction → strongest
+is **not applicable** (`*_FXN_NA`); and multiple assays combine by rule (same readout + same direction → strongest
 only; opposite directions → sum; distinct functions → the most disease-relevant). Functional
 (`*_FXN`) points **add to** predictive (`*_PRD`) points. **Carve-out:** RNA splicing assays
 (RT-PCR / RNAseq / minigene) are **not** `*_FXN` — they are `SPL_SPA`, handled in the splice flow
@@ -269,15 +308,15 @@ diagrams (SM 6/11/12).
 
 An analyst may determine that a VBC lies in a critical residue or domain
 ([Supplementary Material 7](https://docs.google.com/document/d/1a64UTev9P35YGStF7YjaprB8znWS5OC5qbBZBMMLA_s/edit)).
-It has **no parent code** of its own — the points add to whichever `_PRD_` applies (most commonly
-`MIS_PRD_`).
+It is scored as `MIS_INF_MOTIF` under `MIS_INF` (SM 6); SM 7 describes it as added on top of the
+in-silico points.
 
 ```mermaid
 flowchart TD
     START([VBC in a critical residue or domain?]) --> D1{Residue or domain?}
     D1 -->|Critical domain| DOM[No specific point recommendation<br/>double-counting risk · analyst discretion]:::domain
-    D1 -->|Critical residue| D2{Function role well-established<br/>AND max score not yet reached?}
-    D2 -->|Yes| ADD[May add up to +2.0<br/>on top of the in-silico score]:::residue
+    D1 -->|Critical residue| D2{Function role well-established<br/>AND no informative variants?}
+    D2 -->|Yes| ADD[May add +1.0<br/>on top of the in-silico score]:::residue
     D2 -->|No| NONE[No additional points]:::none
 
     classDef domain fill:#cdb4db,stroke:#9d7bb0,color:#241a2e;
@@ -289,10 +328,10 @@ For **critical domains**, SM 7 makes no specific point recommendation — v4 sub
 strengthened the in-silico predictors (which already capture much of the critical-domain signal),
 so adding domain points risks *double-counting*. Not every conserved domain is critical:
 immunoglobulin-like domains generally do not qualify, and a duplicated domain (e.g. the BRCA1 BRCT
-motif) may tolerate disruption of one copy. For **critical residues** (e.g. the Gly-X-Y motif
+motif) may tolerate disruption of one copy. A domain counts as critical only with experimental
+evidence that disrupting it impairs function. For **critical residues** (e.g. the Gly-X-Y motif
 glycine in triple-helical collagens; Cys-Cys bridge cysteines in FBN1/NOTCH3; the cys/his of a
-C2H2 zinc finger in GLI3 — SM 7 prints "C2H4", an apparent typo), an analyst may add **up to +2.0
-points**, but **only if** the residue's functional role is well-established **and** the `_PRD_` +
-`_INF_` combination has not already reached its cap. A caution applies throughout: avoid using this
-to reach **+6.0 on prediction alone**, especially for a variant never observed in an affected
-individual.
+C2H2 zinc finger in GLI3), an analyst may add **+1.0 point**, but **only if** the residue's
+functional role is well-established **and** there are no informative variants (`_INF_`). A
+caution applies throughout: avoid using this to reach **+5.0 on prediction alone**, especially
+for a variant never observed in an affected individual.

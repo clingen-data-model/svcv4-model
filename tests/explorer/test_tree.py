@@ -5,8 +5,8 @@ from svcv4_model.explorer.tree import Nodes, load_nodes
 
 def test_counts():
     n = load_nodes()
-    assert len(n.all_codes()) == 132
-    assert len([c for c in n.all_codes() if n.is_cell(c)]) == 76
+    assert len(n.all_codes()) == 138
+    assert len([c for c in n.all_codes() if n.is_cell(c)]) == 82
     assert len(n.page_codes()) == 56
     assert "PFD_ROUTER" not in n.all_codes()  # folded into PFD
 

@@ -333,6 +333,32 @@
           "default": null,
           "description": "The informative variant's own pathogenicity classification."
         },
+        "classified_on_prediction_alone": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The classification rests on predictive data alone. An LP so classified does not count (SM 19).",
+          "title": "Classified On Prediction Alone"
+        },
+        "classified_under_svcv4": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Classified under SVCv4 standards. SM 19 accepts such a variant, or a ClinVar three- or four-star one.",
+          "title": "Classified Under Svcv4"
+        },
         "distinct_evidence_from_vbc": {
           "anyOf": [
             {
@@ -343,7 +369,7 @@
             }
           ],
           "default": null,
-          "description": "Whether it reached its classification via different evidence codes/weights than the VBC \u2014 required for it to count (SM 19).",
+          "description": "Whether it reached its classification via different evidence codes/weights than the VBC. SM 19 recommends it; the baseline requires it.",
           "title": "Distinct Evidence From Vbc"
         },
         "grantham": {
@@ -371,6 +397,31 @@
           "default": null,
           "description": "Identifier for the informative variant.",
           "title": "Id"
+        },
+        "in_path_window": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the variant lies in the window the VBC's path sets (e.g. the same codon for missense, the same exon with NMD predicted for a nonsense VBC). False excludes it.",
+          "title": "In Path Window"
+        },
+        "mde_mechanism": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MolecularMechanism"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Molecular mechanism of the MDE this variant is classified against. A variant from a gain-of-function MDE does not count for a VBC in a loss-of-function MDE (SM 19)."
         },
         "similarity_basis": {
           "anyOf": [
