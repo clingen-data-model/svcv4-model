@@ -1234,10 +1234,10 @@
                         {
                           "type": "DataItem",
                           "name": "affectedCaseObservation",
+                          "description": "Testing details weren't reported, so another cause can't be excluded.",
                           "value": {
                             "case": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-1",
                             "phenotypeSpecificity": "CONSISTENT",
-                            "testingExtent": "LIMITED",
                             "zygosity": {
                               "type": "MappableConcept",
                               "name": "compound heterozygous",
@@ -1278,10 +1278,10 @@
                         {
                           "type": "DataItem",
                           "name": "affectedCaseObservation",
+                          "description": "Testing details weren't reported, so another cause can't be excluded.",
                           "value": {
                             "case": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-2",
                             "phenotypeSpecificity": "CONSISTENT",
-                            "testingExtent": "LIMITED",
                             "zygosity": {
                               "type": "MappableConcept",
                               "name": "compound heterozygous",
@@ -1322,10 +1322,10 @@
                         {
                           "type": "DataItem",
                           "name": "affectedCaseObservation",
+                          "description": "Testing details weren't reported, so another cause can't be excluded.",
                           "value": {
                             "case": "#/evidence/svcv4.record:PVS-V16-DYSF.proband-3",
                             "phenotypeSpecificity": "CONSISTENT",
-                            "testingExtent": "LIMITED",
                             "zygosity": {
                               "type": "MappableConcept",
                               "name": "homozygous",
