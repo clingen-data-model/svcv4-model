@@ -1639,7 +1639,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYieldBand": ">82%",
+                        "diagnosticYieldBand": "82% or more",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:NF1-neurofibromatosis-type-1.diagnostic-yield"

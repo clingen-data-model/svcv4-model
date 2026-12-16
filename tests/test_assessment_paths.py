@@ -150,7 +150,7 @@ def test_leaves_without_subcodes_read_their_own_paths():
     assert _effective("POP_HMZ")["homozygote_count"] == "homozygoteTally.count"
     assert _effective("POP_HMZ")["moi"] == "proposition.modeOfInheritanceQualifier"
     assert _effective("LOC_PHE")["testing.diagnostic_yield_for_phenotypes"] == (
-        "locusPhenotypeSpecificity.diagnosticYield"
+        "locusPhenotypeSpecificity.diagnosticYieldBand"
     )
 
 

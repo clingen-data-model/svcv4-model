@@ -1624,7 +1624,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYield": 0.35,
+                        "diagnosticYieldBand": "33 to 50%",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:HNF4A-hyperinsulinemic-hypoglycemia.diagnostic-yield"

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 
+from svcv4_model.assessment import RULESETS
 from svcv4_model.case import MOI, AgeMatchedPenetrance, Case, TriState, Zygosity
 from svcv4_model.scoring.primitives import cap
 from svcv4_model.scoring.result import ScoreResult
@@ -45,6 +46,22 @@ def _parse_percent(raw: str | None) -> float | None:
     if raw.lstrip().startswith("<"):
         pct -= 1e-9
     return pct
+
+
+def _band_label(lo: int | None, hi: int | None) -> str:
+    """The band as a LOC_PHE line records it (``diagnosticYieldBand``)."""
+    if hi is None:
+        return f"{lo}% or more"
+    if lo is None:
+        return f"under {hi}% or unknown"
+    return f"{lo} to {hi}%"
+
+
+def yield_band_points() -> dict[str, float]:
+    """The five SM 5 Figure 1 bands, keyed by label, with their points: the code list's
+    ``specificity_table`` on LOC_PHE."""
+    rows = RULESETS["svcv4:LOC_PHE:4.0"].params["specificity_table"]
+    return {_band_label(lo, hi): float(pts) for lo, hi, pts in rows}
 
 
 def _loc_phe_band(pct: float) -> float:
@@ -97,14 +114,19 @@ def reference_score_loc_phe(case: Case, *, moi: MOI | None) -> ScoreResult:
         "LOC +4.0 cap are computed in LOC-2 / case aggregation."
     ]
     raw = case.testing.diagnostic_yield_for_phenotypes if case.testing is not None else None
-    pct = _parse_percent(raw)
-    if pct is None:
-        prov.append(f"LOC_PHE: _ND (no parseable diagnostic yield; raw={raw!r})")
-        return ScoreResult(parent_code="LOC", provenance=prov, authoritative=False)
-
-    pts = _loc_phe_band(pct)
+    bands = yield_band_points()
+    if raw is not None and raw.strip() in bands:
+        pts = bands[raw.strip()]
+        how = "the band"
+    else:
+        pct = _parse_percent(raw)
+        if pct is None:
+            prov.append(f"LOC_PHE: _ND (no parseable diagnostic yield; raw={raw!r})")
+            return ScoreResult(parent_code="LOC", provenance=prov, authoritative=False)
+        pts = _loc_phe_band(pct)
+        how = "diagnostic yield"
     prov.append(
-        f"LOC_PHE: +{pts} from diagnostic yield (raw={raw!r}); robustness caveats (sample size, "
+        f"LOC_PHE: +{pts} from {how} (raw={raw!r}); robustness caveats (sample size, "
         "95% CI, methodology match) and most-specific-proband selection not verifiable from "
         "captured inputs -- reference-only."
     )

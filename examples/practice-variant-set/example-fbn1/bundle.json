@@ -863,7 +863,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYield": 0.6,
+                        "diagnosticYieldBand": "51 to 67%",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:FBN1-ectopia-lentis.diagnostic-yield"
