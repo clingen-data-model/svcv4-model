@@ -38,6 +38,13 @@ def run_sql(sql: str, params: dict, release_dir: Path) -> list[dict]:
     return _rows(con.execute(sql))
 
 
+def query_columns(name: str, params: dict, release_dir: Path) -> list[str]:
+    """The column names of ``<name>.sql``'s result, even when it returns no rows."""
+    con = _connect(params, release_dir)
+    con.execute((QUERIES_DIR / "setup.sql").read_text())
+    return [d[0] for d in con.execute((QUERIES_DIR / f"{name}.sql").read_text()).description]
+
+
 def run_query(name: str, params: dict, release_dir: Path) -> list[dict]:
     """Run ``setup.sql`` then ``<name>.sql``; return the last statement's rows as dicts."""
     return run_sql((QUERIES_DIR / f"{name}.sql").read_text(), params, release_dir)

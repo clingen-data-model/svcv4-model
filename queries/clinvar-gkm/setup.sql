@@ -505,3 +505,11 @@ FROM gv g
 JOIN gv_eligible e USING (variation_id)
 WHERE g.transcript = accession(coalesce(transcript, getvariable('mane_transcript')))
   AND NOT is_vbc(g.variation_id, g.hgvs_c, g.transcript_version);
+
+-- ext_length: how many codons a stop-lost variant adds before the new stop, from its p. HGVS.
+-- An unknown new stop ('?') gives NULL.
+--   ext_length('p.Ter481GlnextTer12') -> 12
+--   ext_length('p.*481Glnext*?') -> NULL
+CREATE OR REPLACE TEMP MACRO ext_length(hgvs_p) AS (
+    TRY_CAST(regexp_extract(hgvs_p, 'ext(?:Ter|\*)(\d+)', 1) AS INTEGER)
+);
