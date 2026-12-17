@@ -28,7 +28,8 @@ PLACEHOLDER = re.compile(r"/\*\s*(.*?)\s*\*/")
 LINE_PH = re.compile(r"^(\w+) line, below$")
 
 # Agreed with Larry 2026-12-02: a case looked at but not counted keeps the
-# line's own DataItem name, with notCountedReason (the MYH7 pattern).
+# line's own DataItem name, with notCountedReason. Since 2026-12-16, when a gate
+# turns the whole code off (MYH7), the reason is on the line's outcome instead.
 CASE_NAME_BY_FAMILY = {
     "CLN_AFF": "affectedCaseObservation",
     "CLN_UAF": "unaffectedIndividualObservation",

@@ -1406,7 +1406,8 @@
                     "primaryCoding": {
                       "system": "SVCv4",
                       "code": "NA"
-                    }
+                    },
+                    "description": "Breast cancer has high genetic heterogeneity, so two genetic causes need not give a more severe phenotype; it is also not the MDE (SM 4)."
                   },
                   "directionOfEvidenceProvided": "neutral",
                   "hasEvidenceItems": [
@@ -1429,7 +1430,6 @@
                           "geneRelation": "other",
                           "classification": "P"
                         },
-                        "notCountedReason": "breast cancer has high genetic heterogeneity, so two genetic causes need not give a more severe phenotype; it is also not the MDE",
                         "sourceRecords": [
                           "#/evidence/svcv4.record:PVS-V15-DICER1.proband-2"
                         ]

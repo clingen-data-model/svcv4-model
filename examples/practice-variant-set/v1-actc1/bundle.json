@@ -939,7 +939,8 @@
                     "primaryCoding": {
                       "system": "SVCv4",
                       "code": "NA"
-                    }
+                    },
+                    "description": "More than one genetic cause is common in hypertrophic cardiomyopathy, so CLN_ALT does not apply (SM 4)."
                   },
                   "directionOfEvidenceProvided": "neutral",
                   "hasEvidenceItems": [
@@ -962,7 +963,6 @@
                           "geneRelation": "other",
                           "classification": "[P or LP]"
                         },
-                        "notCountedReason": "more than one genetic contribution is common in HCM",
                         "sourceRecords": [
                           "#/evidence/svcv4.record:PVS-V1-ACTC1.proband-3"
                         ]

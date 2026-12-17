@@ -620,7 +620,8 @@
                     "primaryCoding": {
                       "system": "SVCv4",
                       "code": "NA"
-                    }
+                    },
+                    "description": "POP_FRQ is −3.0, and the PVS tab rules out the affected-proband line at −3.0 or lower."
                   },
                   "directionOfEvidenceProvided": "neutral",
                   "hasEvidenceItems": [
@@ -638,7 +639,6 @@
                             "code": "GENO:0000135"
                           }
                         },
-                        "notCountedReason": "POP_FRQ −3.0: the PVS tab rules out the affected-proband line at −3.0 or lower",
                         "sourceRecords": [
                           "#/evidence/svcv4.record:PVS-V5-MYH7.proband-1"
                         ]
@@ -658,7 +658,6 @@
                             "code": "GENO:0000135"
                           }
                         },
-                        "notCountedReason": "POP_FRQ −3.0: the PVS tab rules out the affected-proband line at −3.0 or lower",
                         "sourceRecords": [
                           "#/evidence/svcv4.record:PVS-V5-MYH7.proband-2"
                         ]
