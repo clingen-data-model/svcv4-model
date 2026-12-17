@@ -5,7 +5,7 @@
 -- Not every query reads every parameter; each query's header lists the ones it reads.
 
 -- Where the unpacked ClinVar-GKM parquet release lives (the folder holding manifest.json).
-SET VARIABLE release_dir = '/path/to/clinvar-gkm-data/1.3/2026-12-08';
+SET VARIABLE release_dir = '/path/to/clinvar-gkm-data/1.3/2026-12-15';
 
 -- The VBC's gene, as ClinVar writes it in variation names: "NM_000277.3(PAH):c.865G>C ...".
 SET VARIABLE gene_symbol = 'PAH';

@@ -1,6 +1,6 @@
 # ClinVar-GKM test fixture
 
-A small cut of the ClinVar-GKM 1.3 parquet release of 2026-12-08: the rows reachable from the PAH,
+A small cut of the ClinVar-GKM 1.3 parquet release of 2026-12-15: the rows reachable from the PAH,
 HNF4A and RS1 genes, made with `queries/clinvar-gkm/tools/make_fixture.sql`. `manifest.json` is the
 release's own manifest. The tests in `tests/clinvar_gkm/` run against it.
 

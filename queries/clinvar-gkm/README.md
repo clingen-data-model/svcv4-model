@@ -31,7 +31,7 @@ plus `manifest.json`.
 You need the DuckDB command-line tool, version 1.5 or later. From this folder:
 
 ```sh
-duckdb -cmd "SET VARIABLE release_dir='/path/to/clinvar-gkm-data/1.3/2026-12-08'" \
+duckdb -cmd "SET VARIABLE release_dir='/path/to/clinvar-gkm-data/1.3/2026-12-15'" \
        -cmd ".read examples/v7-pah.sql" \
        -cmd ".read setup.sql" \
        -c   ".read inf_same_codon.sql"
@@ -51,7 +51,7 @@ An evidence line can cite the query id and the release as how a record was made.
 
 | Variable | Example | Used for |
 |---|---|---|
-| `release_dir` | `'/data/clinvar-gkm/1.3/2026-12-08'` | every query |
+| `release_dir` | `'/data/clinvar-gkm/1.3/2026-12-15'` | every query |
 | `gene_symbol` | `'PAH'` | the gene working set: variants ClinVar names `(PAH):`, or that list the gene |
 | `mane_transcript` | `'NM_000277.3'` | positions come from ClinVar's c. HGVS on this transcript. The version may differ from ClinVar's; each row's `transcript_version` shows the one ClinVar used |
 | `extra_transcripts` | `['NM_004572.4']` | other transcripts to read positions on, e.g. one with an alternative exon |
@@ -156,7 +156,7 @@ and the bundles disagree:
 
 ## Timings
 
-On a laptop, against the full 2026-12-08 release:
+On a laptop, against the full 2026-12-15 release:
 
 - `setup.sql` for PAH takes about 14 seconds, most of it finding the gene's variants;
 - after that, most queries return in under a second, and `gene_plp_list` in about 4 seconds.
@@ -170,7 +170,7 @@ So a session that runs several queries for one VBC pays the setup once.
 the tests that need the full release, point `CLINVAR_GKM_RELEASE` at it:
 
 ```sh
-CLINVAR_GKM_RELEASE=/path/to/clinvar-gkm-data/1.3/2026-12-08 uv run pytest tests/clinvar_gkm
+CLINVAR_GKM_RELEASE=/path/to/clinvar-gkm-data/1.3/2026-12-15 uv run pytest tests/clinvar_gkm
 ```
 
 ## Attribution

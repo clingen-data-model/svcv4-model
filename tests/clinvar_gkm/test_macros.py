@@ -163,5 +163,5 @@ def test_provenance(fixture_release):
         fixture_release,
     )
     assert rows[0]["query_id"] == "svcv4-clinvar-gkm:test:1.0"
-    assert rows[0]["release"] == "2026-12-08"
+    assert rows[0]["release"] == "2026-12-15"
     assert '"gene_symbol":"PAH"' in rows[0]["parameters"].replace(" ", "")

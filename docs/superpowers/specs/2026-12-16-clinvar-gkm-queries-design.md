@@ -48,8 +48,8 @@ which data-item attributes its columns fill.
 
 ## Constraints
 
-- Data: ClinVar-GKM 1.3 parquet, downloaded locally (currently release 2026-12-08 at
-  `~/clinvar-gkm-data/1.3/2026-12-08/`, all files checked against the manifest's sha256). The path is a
+- Data: ClinVar-GKM 1.3 parquet, downloaded locally (currently release 2026-12-15 at
+  `~/clinvar-gkm-data/1.3/2026-12-15/`, all files checked against the manifest's sha256). The path is a
   parameter; nothing assumes this location.
 - DuckDB 1.5 or later (uses `SET VARIABLE` / `getvariable()` and macros).
 - Public repo: cite SMs by number only, no quotes. Attribute ClinVar and ClinVar-GKM as the manifest asks.
@@ -105,7 +105,7 @@ Set by the curator with `SET VARIABLE`. Not every query reads every parameter.
 
 | Variable | Example | Used for |
 |---|---|---|
-| `release_dir` | `~/clinvar-gkm-data/1.3/2026-12-08` | all |
+| `release_dir` | `~/clinvar-gkm-data/1.3/2026-12-15` | all |
 | `gene_symbol` | `PAH` | gene working set (matches `(PAH):` in variation names, and the gene list) |
 | `mane_transcript` | `NM_000277.3` | positions are read from MANE Select HGVS on this transcript |
 | `extra_transcripts` | `[]`, or e.g. PKP2's alternative-exon transcript | optional; positions and consequences are also read on these (see below) |

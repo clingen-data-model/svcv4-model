@@ -13,4 +13,4 @@ def test_fixture_has_known_variants(fixture_release):
     expected = ["clinvar:102882", "clinvar:458082", "clinvar:3068531", "clinvar:99021"]
     expected.append("clinvar:596")
     assert set(expected) <= ids
-    assert manifest(fixture_release)["release"] == "2026-12-08"
+    assert manifest(fixture_release)["release"] == "2026-12-15"
