@@ -423,3 +423,50 @@ SELECT
          ELSE NOT list_has_any([acmg_base_code(c) FOR c IN m.codes_met], clinical_or_functional_codes())
     END AS predictiveEvidenceOnly
 FROM matched m LEFT JOIN fallback f USING (variation_id);
+
+------------------------------------------------------------------------------------------------
+-- Part 3. Record lookups by variation id, in any gene
+------------------------------------------------------------------------------------------------
+
+-- clinvar_records: every submission (SCV) on the listed variations, with the variation's
+-- top-level aggregate. Used by vbc_record and case_variant_lookup, which look variants up by id
+-- rather than through the gene working set.
+--   SELECT * FROM clinvar_records(['clinvar:458082'])
+CREATE OR REPLACE TEMP MACRO clinvar_records(ids) AS TABLE
+WITH pp AS (
+    SELECT * FROM cv_pp WHERE list_contains(ids, subject)
+),
+vcv AS (
+    SELECT
+        p.subject AS variation_id,
+        a.classification.name AS vcv_classification,
+        list_extract([e.value_string FOR e IN a.extensions IF e.name = 'clinvarReviewStatus'], 1)
+            AS vcv_review_status,
+        vcv_review_status LIKE '%conflicting%' OR a.classification.name ILIKE 'conflicting%'
+            AS vcv_conflicting
+    FROM pp p JOIN cv_vcv a ON a.proposition = p.id
+    WHERE p.id LIKE 'VCV%-G-PATH'
+)
+SELECT
+    p.subject AS variation_id,
+    replace(s.id, 'clinvar.submission:', '') AS scv_id,
+    cv_class(s.classification.name) AS classification,
+    stars_text(cv_stars(coalesce(
+        list_extract([e.value_string FOR e IN s.extensions IF e.name = 'clinvarScvReviewStatus'], 1),
+        s.quality.name))) AS reviewStatus,
+    p.object AS condition_id,
+    CASE WHEN p.object_section = 'condition'
+         THEN (SELECT name FROM cv_condition WHERE id = p.object)
+         ELSE (SELECT string_agg(c.name, '; ' ORDER BY c.name)
+               FROM cv_condition_set cs, unnest(cs.concepts) AS t(m)
+               JOIN cv_condition c ON c.id = m.id
+               WHERE cs.id = p.object) END AS condition_name,
+    s.description AS summary,
+    acmg_codes(s.description) AS codes_met,
+    v.vcv_classification,
+    v.vcv_review_status,
+    v.vcv_conflicting
+FROM pp p
+JOIN cv_scv s ON s.proposition = p.id
+LEFT JOIN vcv v ON v.variation_id = p.subject
+ORDER BY variation_id, scv_id;
