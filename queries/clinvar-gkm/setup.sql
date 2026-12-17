@@ -92,10 +92,16 @@ CREATE OR REPLACE TEMP MACRO list_distinct_ordered(l) AS (
     list_filter(l, lambda x, i: list_position(l, x) = i)
 );
 
--- acmg_applied_line: the "...criteria applied: ..." part of an evidence summary, or NULL.
+-- acmg_applied_line: the part of an evidence summary that lists the codes applied, or NULL.
+-- VCEP summaries give it as a "...criteria applied: ..." line, or close with an
+-- "In summary, ... : <codes>" sentence.
 --   acmg_applied_line('... PAH-specific ACMG/AMP criteria applied: PM2, PP3.') -> ' PM2, PP3.'
+--   acmg_applied_line('In summary, ... for RS1 Version 1.0.0: PVS1 and PM2_supporting.')
+--     -> ' PVS1 and PM2_supporting.'
 CREATE OR REPLACE TEMP MACRO acmg_applied_line(text) AS (
-    nullif(regexp_extract(text, '(?i)criteria applied[^:\n]*:([^\n]*)', 1), '')
+    coalesce(
+        nullif(regexp_extract(text, '(?i)criteria applied[^:\n]*:([^\n]*)', 1), ''),
+        nullif(regexp_extract(text, '(?i)in summary[^:\n]*:([^\n]*)', 1), ''))
 );
 
 -- acmg_codes: the ACMG 2015 codes in an evidence summary, in the order they first appear, without
@@ -219,3 +225,201 @@ SELECT
     query_id AS query_id,
     (SELECT release::VARCHAR FROM read_json(getvariable('release_dir') || '/manifest.json')) AS release,
     (SELECT json_group_object(name, value::VARCHAR) FROM duckdb_variables()) AS parameters;
+
+------------------------------------------------------------------------------------------------
+-- Part 2. The gene working set
+--
+-- Reads gene_symbol, mane_transcript, extra_transcripts (default none), condition_ids,
+-- star_rule (default 'strict') and vbc_hgvs (default NULL).
+------------------------------------------------------------------------------------------------
+
+-- The transcripts to read positions on, without versions: MANE first, then any extras.
+CREATE OR REPLACE TEMP MACRO accession(t) AS (split_part(t, '.', 1));
+CREATE OR REPLACE TEMP MACRO requested_transcripts() AS (
+    list_transform(
+        list_concat([getvariable('mane_transcript')],
+                    coalesce(getvariable('extra_transcripts'), []::VARCHAR[])),
+        lambda t: accession(t))
+);
+
+-- c_position: the first position in a c. HGVS, as (c_pos, c_offset).
+--   'c.865G>C' -> 865, 0     'c.842+1G>A' -> 842, 1     'c.-5C>T' -> -5, 0
+--   'c.802-51_802-14del' -> 802, -51      'c.*12A>G' (3' UTR) -> NULL, NULL
+CREATE OR REPLACE TEMP MACRO c_pos_of(hgvs_c) AS (
+    TRY_CAST(regexp_extract(hgvs_c, '^c\.(-?\d+)', 1) AS INTEGER)
+);
+CREATE OR REPLACE TEMP MACRO c_offset_of(hgvs_c) AS (
+    CASE WHEN c_pos_of(hgvs_c) IS NULL THEN NULL
+         ELSE coalesce(TRY_CAST(regexp_extract(hgvs_c, '^c\.-?\d+([+-]\d+)', 1) AS INTEGER), 0)
+    END
+);
+
+-- The variations in the gene: named "(GENE):" by ClinVar, or listing the gene in clinvarGeneList.
+CREATE OR REPLACE TEMP TABLE gv_variation AS
+SELECT v.*
+FROM cv_variation v
+WHERE v.name LIKE '%(' || getvariable('gene_symbol') || '):%'
+   OR list_contains(
+        flatten([[x.gene FOR x IN e.value_object_array] FOR e IN v.extensions IF e.name = 'clinvarGeneList']),
+        (SELECT id FROM cv_gene WHERE name = getvariable('gene_symbol')));
+
+-- Each variation's c. HGVS on the requested transcripts: one per transcript, preferring MANE
+-- Select, then the latest transcript version.
+CREATE OR REPLACE TEMP TABLE gv_hgvs AS
+SELECT
+    v.id AS variation_id,
+    accession(split_part(x.nucleotideExpression.value, ':', 1)) AS transcript,
+    split_part(x.nucleotideExpression.value, ':', 1) AS transcript_version,
+    split_part(x.nucleotideExpression.value, ':', 2) AS hgvs_c,
+    nullif(split_part(x.proteinExpression.value, ':', 2), '') AS hgvs_p,
+    [m.name FOR m IN coalesce(x.molecularConsequence, [])] AS consequence
+FROM gv_variation v, unnest(v.extensions) AS t(e), unnest(e.value_object_array) AS u(x)
+WHERE e.name = 'clinvarHgvsList'
+  AND x.nucleotideExpression.syntax = 'hgvs.c'
+  AND list_contains(requested_transcripts(), accession(split_part(x.nucleotideExpression.value, ':', 1)))
+QUALIFY row_number() OVER (
+    PARTITION BY v.id, accession(split_part(x.nucleotideExpression.value, ':', 1))
+    ORDER BY coalesce(x.maneSelect, false) DESC,
+             TRY_CAST(split_part(split_part(x.nucleotideExpression.value, ':', 1), '.', 2) AS INTEGER) DESC
+) = 1;
+
+-- gv: one row per variation per requested transcript. A variation with no c. HGVS on any of them
+-- (a large copy-number variant, say) keeps one row with the transcript columns empty.
+CREATE OR REPLACE TEMP TABLE gv AS
+WITH v AS (
+    SELECT
+        id AS variation_id,
+        name,
+        list_extract([e.value_string FOR e IN extensions IF e.name = 'clinvarVariationType'], 1) AS variation_type,
+        flatten([[x.gene FOR x IN e.value_object_array] FOR e IN extensions IF e.name = 'clinvarGeneList']) AS genes
+    FROM gv_variation
+)
+SELECT
+    v.variation_id, v.name, v.variation_type,
+    h.transcript, h.transcript_version, h.hgvs_c, h.hgvs_p,
+    c_pos_of(h.hgvs_c) AS c_pos,
+    c_offset_of(h.hgvs_c) AS c_offset,
+    CASE WHEN c_pos_of(h.hgvs_c) > 0 AND c_offset_of(h.hgvs_c) = 0
+         THEN (c_pos_of(h.hgvs_c) - 1) // 3 + 1 END AS codon,
+    nullif(regexp_extract(h.hgvs_p, '^p\.\(?([A-Z][a-z]{2})\d+', 1), '') AS ref_aa,
+    nullif(regexp_extract(h.hgvs_p, '^p\.\(?[A-Z][a-z]{2}\d+([A-Z][a-z]{2})\)?$', 1), '') AS alt_aa,
+    h.consequence,
+    v.genes
+FROM v LEFT JOIN gv_hgvs h USING (variation_id);
+
+-- The traits in every condition set the working set cites, following nested sets.
+CREATE OR REPLACE TEMP TABLE gv_set_member AS
+WITH RECURSIVE m(set_id, member_id, member_section) AS (
+    SELECT cs.id, c.id, c.section
+    FROM cv_condition_set cs, unnest(cs.concepts) AS t(c)
+    WHERE cs.id IN (SELECT object FROM cv_pp
+                    WHERE object_section = 'conditionSet'
+                      AND subject IN (SELECT variation_id FROM gv))
+    UNION
+    SELECT m.set_id, c.id, c.section
+    FROM m JOIN cv_condition_set cs ON cs.id = m.member_id, unnest(cs.concepts) AS t(c)
+    WHERE m.member_section = 'conditionSet'
+)
+SELECT set_id, member_id AS trait_id FROM m WHERE member_section = 'condition';
+
+-- condition_traits: the traits a proposition's condition stands for (itself, or a set's members).
+CREATE OR REPLACE TEMP MACRO condition_traits(object, object_section) AS (
+    CASE WHEN object_section = 'condition' THEN [object]
+         ELSE (SELECT list(trait_id) FROM gv_set_member WHERE set_id = object) END
+);
+
+-- condition_label: a condition's name; a set lists its members' names.
+CREATE OR REPLACE TEMP MACRO condition_label(object, object_section) AS (
+    CASE WHEN object_section = 'condition'
+         THEN (SELECT name FROM cv_condition WHERE id = object)
+         ELSE (SELECT string_agg(c.name, '; ' ORDER BY c.name)
+               FROM gv_set_member s JOIN cv_condition c ON c.id = s.trait_id
+               WHERE s.set_id = object) END
+);
+
+CREATE OR REPLACE TEMP TABLE gv_pp AS
+SELECT * FROM cv_pp WHERE subject IN (SELECT variation_id FROM gv);
+
+-- gv_scv: one row per submission (SCV) on the working set.
+CREATE OR REPLACE TEMP TABLE gv_scv AS
+SELECT
+    replace(s.id, 'clinvar.submission:', '') AS scv_id,
+    p.subject AS variation_id,
+    cv_class(s.classification.name) AS classification,
+    s.classification.name AS clinvar_classification,
+    cv_stars(coalesce(
+        list_extract([e.value_string FOR e IN s.extensions IF e.name = 'clinvarScvReviewStatus'], 1),
+        s.quality.name)) AS scv_stars,
+    p.object AS condition_id,
+    condition_traits(p.object, p.object_section) AS condition_traits,
+    condition_label(p.object, p.object_section) AS condition_name,
+    p.modeOfInheritanceQualifier.name AS moi,
+    (SELECT name FROM cv_submitter
+     WHERE id = list_extract([c.contributor FOR c IN s.contributions IF c.activityType = 'submitted'], 1)) AS submitter,
+    list_extract([c.date FOR c IN s.contributions IF c.activityType = 'evaluated'], 1) AS date,
+    s.description AS summary,
+    acmg_codes(s.description) AS codes_met,
+    acmg_codes_source(s.description) AS codes_source
+FROM gv_pp p JOIN cv_scv s ON s.proposition = p.id;
+
+-- gv_vcv: each variation's top-level germline aggregate (the VCV...-G-PATH record).
+CREATE OR REPLACE TEMP TABLE gv_vcv AS
+SELECT
+    p.subject AS variation_id,
+    split_part(a.id, '-', 1) AS vcv_id,
+    a.classification.name AS classification,
+    list_extract([e.value_string FOR e IN a.extensions IF e.name = 'clinvarReviewStatus'], 1) AS review_status,
+    cv_stars(review_status) AS stars,
+    review_status LIKE '%conflicting%' OR a.classification.name ILIKE 'conflicting%' AS conflicting
+FROM gv_pp p JOIN cv_vcv a ON a.proposition = p.id
+WHERE p.id LIKE 'VCV%-G-PATH';
+
+-- gv_rcv: each variation's germline aggregate per condition (the RCV...-G-PATH records).
+CREATE OR REPLACE TEMP TABLE gv_rcv AS
+SELECT
+    p.subject AS variation_id,
+    split_part(a.id, '-', 1) AS rcv_id,
+    p.object AS condition_id,
+    condition_traits(p.object, p.object_section) AS condition_traits,
+    a.classification.name AS classification,
+    list_extract([e.value_string FOR e IN a.extensions IF e.name = 'clinvarReviewStatus'], 1) AS review_status,
+    cv_stars(review_status) AS stars,
+    review_status LIKE '%conflicting%' OR a.classification.name ILIKE 'conflicting%' AS conflicting
+FROM gv_pp p JOIN cv_rcv a ON a.proposition = p.id
+WHERE p.id LIKE 'RCV%-G-PATH';
+
+-- gv_eligible: the submissions for the MDE's conditions, with the SM 19 columns.
+--   admitted_by   'svcv4_star_3_4': the SCV has 3 or 4 stars.
+--                 'fallback_concordant': star_rule is 'fallback', and the variant's aggregate for a
+--                 condition in condition_ids is criteria-provided and not conflicting.
+--                 NULL: not admitted; shown for context.
+--   reviewStatus  the admitting record's stars, as the bundles write them ('3 stars').
+--   mentions_vbc, cites_same_residue   hints for the curator's circularity check.
+--   predictiveEvidenceOnly   for an LP: no clinical or functional code among codes_met.
+CREATE OR REPLACE TEMP TABLE gv_eligible AS
+WITH matched AS (
+    SELECT s.*
+    FROM gv_scv s
+    WHERE list_has_any(s.condition_traits, getvariable('condition_ids'))
+),
+fallback AS (
+    SELECT variation_id, cv_class(arg_max(classification, stars)) AS rcv_class, max(stars) AS rcv_stars
+    FROM gv_rcv
+    WHERE list_has_any(condition_traits, getvariable('condition_ids'))
+      AND stars >= 1 AND NOT conflicting
+    GROUP BY variation_id
+)
+SELECT
+    m.*,
+    CASE WHEN m.scv_stars >= 3 THEN 'svcv4_star_3_4'
+         WHEN coalesce(getvariable('star_rule'), 'strict') = 'fallback' AND f.variation_id IS NOT NULL
+             THEN 'fallback_concordant'
+    END AS admitted_by,
+    CASE WHEN admitted_by = 'fallback_concordant' THEN f.rcv_class ELSE m.classification END AS classification,
+    stars_text(CASE WHEN admitted_by = 'fallback_concordant' THEN f.rcv_stars ELSE m.scv_stars END) AS reviewStatus,
+    mentions_any(m.summary, getvariable('vbc_hgvs')) AS mentions_vbc,
+    cites_same_residue(m.summary) AS cites_same_residue,
+    CASE WHEN classification <> 'LP' OR len(m.codes_met) = 0 THEN NULL
+         ELSE NOT list_has_any([acmg_base_code(c) FOR c IN m.codes_met], clinical_or_functional_codes())
+    END AS predictiveEvidenceOnly
+FROM matched m LEFT JOIN fallback f USING (variation_id);

@@ -65,6 +65,23 @@ def test_acmg_codes_narrative(fixture_release):
     assert scalar("acmg_codes_source('no codes here')", fixture_release) is None
 
 
+def test_acmg_codes_summary_sentence(fixture_release):
+    # RS1 c.76G>T (SCV006080973): the narrative names PS4 only to say it was not met; the closing
+    # "In summary ... :" sentence lists what was applied.
+    text = (
+        "absent from gnomAD (PM2_Supporting). ... meeting the PS4 requirement ... However, "
+        "PS4_Supporting requires at least 2 unrelated probands, so this criterion was not met. "
+        "In summary, this variant is classified as likely pathogenic ... for RS1 Version 1.0.0: "
+        "PVS1 and PM2_supporting (date of approval 01/24/2025)."
+    )
+    params = {"t": text}
+    assert scalar("acmg_codes(getvariable('t'))", fixture_release, params) == [
+        "PVS1",
+        "PM2_supporting",
+    ]
+    assert scalar("acmg_codes_source(getvariable('t'))", fixture_release, params) == "applied list"
+
+
 def test_mentions_any(fixture_release):
     text = "'... (c.865G>A; p.Gly289Arg) ...'"
     assert scalar(f"mentions_any({text}, ['c.865G>A'])", fixture_release) is True
