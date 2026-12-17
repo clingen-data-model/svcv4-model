@@ -99,11 +99,18 @@ def test_condition_set_member_matches(fixture_release):
     # The fixture has no PAH SCV whose condition is a set, so this uses a real one from the RS1
     # working set: SCV004568917.3 (a CDKL5 variant overlapping RS1) is filed against the set
     # clinvar.traitset:10061, whose members are clinvar.trait:17019 and clinvar.trait:2108.
+    sql = "SELECT * FROM gv_eligible WHERE scv_id = 'SCV004568917.3'"
     params = {**RS1, "condition_ids": ["clinvar.trait:2108"]}
-    rows = run_sql(
-        "SELECT * FROM gv_eligible WHERE scv_id = 'SCV004568917.3'", params, fixture_release
-    )
-    assert len(rows) == 1
+    assert [r["condition_match"] for r in run_sql(sql, params, fixture_release)] == [True]
+
+
+def test_other_condition_shown_not_admitted(fixture_release):
+    # SCVs for a condition outside condition_ids stay visible, but are never admitted.
+    params = {**PAH, "condition_ids": ["clinvar.trait:1"], "star_rule": "fallback"}
+    rows = eligible("clinvar:102882", params, fixture_release)
+    assert rows
+    assert {r["condition_match"] for r in rows} == {False}
+    assert {r["admitted_by"] for r in rows} == {None}
 
 
 def test_predictive_evidence_only(fixture_release):

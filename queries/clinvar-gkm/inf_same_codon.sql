@@ -17,7 +17,7 @@
 -- Columns: variation_id, scv_id, hgvs_c, aminoAcid, aa ('same' | 'distinct'), granthamDistance,
 -- vbcGranthamDistance, classification, reviewStatus, admitted_by, mentions_vbc,
 -- cites_same_residue, predictiveEvidenceOnly, codes_met, codes_source, condition_name,
--- submitter, suggested_leaf.
+-- condition_match, submitter, suggested_leaf.
 
 SELECT * FROM provenance('svcv4-clinvar-gkm:inf_same_codon:1.0');
 
@@ -34,7 +34,7 @@ WITH candidate AS (
 SELECT
     variation_id, scv_id, hgvs_c, aminoAcid, aa, granthamDistance, vbcGranthamDistance,
     classification, reviewStatus, admitted_by, mentions_vbc, cites_same_residue,
-    predictiveEvidenceOnly, codes_met, codes_source, condition_name, submitter,
+    predictiveEvidenceOnly, codes_met, codes_source, condition_name, condition_match, submitter,
     CASE
         WHEN classification IN ('P', 'LP') AND aa = 'same' THEN 'MIS_INF_PLP_SAME_AA'
         WHEN classification IN ('P', 'LP') AND granthamDistance <= vbcGranthamDistance

@@ -388,8 +388,10 @@ SELECT
 FROM gv_pp p JOIN cv_rcv a ON a.proposition = p.id
 WHERE p.id LIKE 'RCV%-G-PATH';
 
--- gv_eligible: the submissions for the MDE's conditions, with the SM 19 columns.
---   admitted_by   'svcv4_star_3_4': the SCV has 3 or 4 stars.
+-- gv_eligible: every submission on the working set, with the SM 19 columns. Submissions for
+-- other conditions stay in, so a mismatch is visible, but they are never admitted.
+--   condition_match   the submission's condition is in condition_ids (a set: any member is).
+--   admitted_by   'svcv4_star_3_4': the condition matches and the SCV has 3 or 4 stars.
 --                 'fallback_concordant': star_rule is 'fallback', and the variant's aggregate for a
 --                 condition in condition_ids is criteria-provided and not conflicting.
 --                 NULL: not admitted; shown for context.
@@ -398,9 +400,9 @@ WHERE p.id LIKE 'RCV%-G-PATH';
 --   predictiveEvidenceOnly   for an LP: no clinical or functional code among codes_met.
 CREATE OR REPLACE TEMP TABLE gv_eligible AS
 WITH matched AS (
-    SELECT s.*
+    SELECT s.*, coalesce(list_has_any(s.condition_traits, getvariable('condition_ids')), false)
+        AS condition_match
     FROM gv_scv s
-    WHERE list_has_any(s.condition_traits, getvariable('condition_ids'))
 ),
 fallback AS (
     SELECT variation_id, cv_class(arg_max(classification, stars)) AS rcv_class, max(stars) AS rcv_stars
@@ -411,7 +413,8 @@ fallback AS (
 )
 SELECT
     m.*,
-    CASE WHEN m.scv_stars >= 3 THEN 'svcv4_star_3_4'
+    CASE WHEN NOT m.condition_match THEN NULL
+         WHEN m.scv_stars >= 3 THEN 'svcv4_star_3_4'
          WHEN coalesce(getvariable('star_rule'), 'strict') = 'fallback' AND f.variation_id IS NOT NULL
              THEN 'fallback_concordant'
     END AS admitted_by,
@@ -493,7 +496,7 @@ SELECT
     g.consequence,
     e.scv_id, e.submitter, e.classification, e.reviewStatus, e.admitted_by,
     e.mentions_vbc, e.cites_same_residue, e.predictiveEvidenceOnly,
-    e.codes_met, e.codes_source, e.condition_name
+    e.codes_met, e.codes_source, e.condition_name, e.condition_match
 FROM gv g
 JOIN gv_eligible e USING (variation_id)
 WHERE g.transcript = accession(coalesce(transcript, getvariable('mane_transcript')))
