@@ -485,9 +485,10 @@ CREATE OR REPLACE TEMP MACRO is_vbc(variation_id, hgvs_c, transcript_version) AS
                              getvariable('vbc_hgvs')), false)
 );
 
--- inf_candidates: the submissions for the MDE's conditions (gv_eligible) on variants with a
--- position on the transcript given, minus the VBC. The inf_* queries each add their own window.
+-- inf_candidates: the submissions on variants with a position on the transcript given, minus the
+-- VBC, with the eligibility columns (gv_eligible). The inf_* queries each add their own window.
 -- Pass the transcript with or without its version; NULL means the MANE transcript.
+-- mane_hgvs_c shows the same variant on MANE, for windows read on another transcript.
 --   SELECT * FROM inf_candidates(NULL) WHERE codon = 289
 CREATE OR REPLACE TEMP MACRO inf_candidates(transcript) AS TABLE
 SELECT
@@ -496,7 +497,10 @@ SELECT
     g.consequence,
     e.scv_id, e.submitter, e.classification, e.reviewStatus, e.admitted_by,
     e.mentions_vbc, e.cites_same_residue, e.predictiveEvidenceOnly,
-    e.codes_met, e.codes_source, e.condition_name, e.condition_match
+    e.codes_met, e.codes_source, e.condition_name, e.condition_match,
+    (SELECT m.hgvs_c FROM gv m
+     WHERE m.variation_id = g.variation_id
+       AND m.transcript = accession(getvariable('mane_transcript'))) AS mane_hgvs_c
 FROM gv g
 JOIN gv_eligible e USING (variation_id)
 WHERE g.transcript = accession(coalesce(transcript, getvariable('mane_transcript')))
