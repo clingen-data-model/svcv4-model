@@ -943,7 +943,7 @@ _pat(
         _di(
             "sample_source",
             "gate",
-            "patient RNA or a controlled construct; some paths take constructs only",
+            "patient | engineered; some paths take engineered constructs only",
             path="spliceAssayResult.sampleSource",
         ),
         _di(
@@ -991,6 +991,12 @@ _pat(
             "gate",
             "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
             path="functionalAssayResult.assayType",
+        ),
+        _di(
+            "sample_source",
+            "gate",
+            "patient | engineered",
+            path="functionalAssayResult.sampleSource",
         ),
         _di("assay_result", "input", path="functionalAssayResult.result"),
         _di(
@@ -1211,6 +1217,12 @@ _pat(
         _WORKFLOW_PATH,
         _di("nmd_predicted", "input", path="proteinConsequencePrediction.nmdPredicted"),
         _di(
+            "ptc_distance_to_last_junction",
+            "input",
+            "nt; positive when the stop is upstream of the last exon-exon junction",
+            path="proteinConsequencePrediction.ptcDistanceToLastJunction",
+        ),
+        _di(
             "non_stop_decay_predicted",
             "input",
             path="proteinConsequencePrediction.nonStopDecayPredicted",
@@ -1295,9 +1307,21 @@ _pat(
         ),
         _di("indel_prediction_score", "input", path="inSilicoPrediction.score"),
         _di(
+            "indel_prediction_band",
+            "input",
+            "damaging | indeterminate | benign",
+            path="inSilicoPrediction.band",
+        ),
+        _di(
+            "indel_predictor_calibration",
+            "input",
+            "present only when the tool is calibrated; sets the +2 row",
+            path="inSilicoPrediction.calibration",
+        ),
+        _di(
             "triplosensitivity",
             "input",
-            "whole-gene duplication: evidence the gene is or is not triplosensitive",
+            "not triplosensitive | known triplosensitive; absent: no evidence either way",
             path="proteinConsequencePrediction.triplosensitivity",
         ),
     ),
@@ -2561,6 +2585,31 @@ ruleset(
             "input",
             "an alternative in-frame start shown to function (orange paths)",
             path="proteinConsequencePrediction.alternativeStart",
+        ),
+        _di(
+            "ptc_distance_to_last_junction",
+            "input",
+            "nt; positive when the stop is upstream of the last exon-exon junction",
+            path="proteinConsequencePrediction.ptcDistanceToLastJunction",
+        ),
+        _di(
+            "indel_predictor",
+            "input",
+            "in-frame products (lower orange paths), e.g. MutationTaster2021",
+            path="inSilicoPrediction.predictor",
+        ),
+        _di("indel_prediction_score", "input", path="inSilicoPrediction.score"),
+        _di(
+            "indel_prediction_band",
+            "input",
+            "damaging | indeterminate | benign",
+            path="inSilicoPrediction.band",
+        ),
+        _di(
+            "indel_predictor_calibration",
+            "input",
+            "present only when the tool is calibrated; sets the +2 row",
+            path="inSilicoPrediction.calibration",
         ),
         _di(
             "critical_region_affected",

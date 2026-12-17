@@ -553,6 +553,15 @@ def test_spl_prd_init_reads_path_tables() -> None:
     assert keys["predicted_outcome"].role == "router"
     assert keys["predicted_outcome"].path == "splicePrediction.predictedOutcome"
     assert {"workflow_path", "splice_prediction", "alternative_start"} <= set(keys)
+    paths = {k: di.path for k, di in keys.items()}
+    assert paths["ptc_distance_to_last_junction"] == (
+        "proteinConsequencePrediction.ptcDistanceToLastJunction"
+    )
+    # the lower-orange in-frame rows read an in-frame indel predictor (SM 11, 12)
+    assert paths["indel_predictor"] == "inSilicoPrediction.predictor"
+    assert paths["indel_prediction_score"] == "inSilicoPrediction.score"
+    assert paths["indel_prediction_band"] == "inSilicoPrediction.band"
+    assert paths["indel_predictor_calibration"] == "inSilicoPrediction.calibration"
 
 
 def test_spl_spa_params_and_gates() -> None:
@@ -568,6 +577,8 @@ def test_spl_spa_params_and_gates() -> None:
     assert fractions == [0.0, -0.25, -1.0]
     keys = {di.key: di.path for di in node_data_items(spa)}
     assert keys["sample_source"] == "spliceAssayResult.sampleSource"
+    sample = next(di for di in node_data_items(spa) if di.key == "sample_source")
+    assert (sample.example or "").startswith("patient | engineered")
     assert keys["concordant_with_prediction"] == "spliceAssayResult.concordantWithPrediction"
 
 
@@ -581,6 +592,9 @@ def test_functional_assay_gates_and_params() -> None:
             "functionalAssayResult.measuresVbcConsequence"
         )
         assert {"controls", "calibration_source", "odds_path", "functional_score"} <= set(keys)
+        assert keys["sample_source"].role == "gate"
+        assert keys["sample_source"].path == "functionalAssayResult.sampleSource"
+        assert keys["sample_source"].example == "patient | engineered"
         assert node.params["excluded_assays"] == {
             "rna_splicing": "SPL_SPA",
             "patient_derived": "LOC_PHE",

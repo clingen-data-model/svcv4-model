@@ -1677,6 +1677,7 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "dysferlin membrane localization in HEK293T cells (immunofluorescence and 2A assays)",
+                            "sampleSource": "engineered",
                             "result": "did not reach the cell membrane",
                             "controls": {
                               "pathogenic": 3,

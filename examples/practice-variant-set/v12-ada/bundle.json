@@ -1193,6 +1193,7 @@
                               "name": "spliceAssayResult",
                               "value": {
                                 "assayType": "RT-PCR",
+                                "sampleSource": "patient",
                                 "concordantWithPrediction": true,
                                 "aberrantProductLevel": "near to complete",
                                 "sourceRecords": [
