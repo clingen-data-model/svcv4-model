@@ -16,7 +16,7 @@
 --            variant's effect matches the path; circularity (mentions_vbc and cites_same_residue
 --            are hints).
 --
--- Columns: variation_id, scv_id, position (c. HGVS on the transcript), mane_hgvs_c, aminoAcid,
+-- Columns: variation_id, scv_id, transcript_version (the version ClinVar uses), position (c. HGVS on it), mane_hgvs_c, aminoAcid,
 -- consequence, c_pos, c_offset, classification, reviewStatus, admitted_by, mentions_vbc,
 -- cites_same_residue, predictiveEvidenceOnly, codes_met, codes_source, condition_name,
 -- condition_match, submitter.
@@ -24,7 +24,7 @@
 SELECT * FROM provenance('svcv4-clinvar-gkm:inf_in_range:1.0');
 
 SELECT
-    variation_id, scv_id, hgvs_c AS position, mane_hgvs_c, aminoAcid, consequence, c_pos, c_offset,
+    variation_id, scv_id, transcript_version, hgvs_c AS position, mane_hgvs_c, aminoAcid, consequence, c_pos, c_offset,
     classification, reviewStatus, admitted_by, mentions_vbc, cites_same_residue,
     predictiveEvidenceOnly, codes_met, codes_source, condition_name, condition_match, submitter
 FROM inf_candidates(getvariable('transcript'))

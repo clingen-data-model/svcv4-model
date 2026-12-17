@@ -11,7 +11,7 @@
 -- Curator:   whether the variant disrupts the same splice event, and that its splice prediction
 --            is no stronger than the VBC's; circularity (mentions_vbc, cites_same_residue).
 --
--- Columns: variation_id, scv_id, exonAndMotif (e.g. 'c.5005+1'), position, mane_hgvs_c,
+-- Columns: variation_id, scv_id, exonAndMotif (e.g. 'c.5005+1'), transcript_version, position, mane_hgvs_c,
 -- consequence, c_offset, classification, reviewStatus, admitted_by, mentions_vbc,
 -- cites_same_residue, predictiveEvidenceOnly, codes_met, codes_source, condition_name,
 -- condition_match, submitter.
@@ -22,7 +22,7 @@ SELECT
     variation_id, scv_id,
     'c.' || c_pos || CASE WHEN c_offset > 0 THEN '+' || c_offset
                           WHEN c_offset < 0 THEN c_offset::VARCHAR ELSE '' END AS exonAndMotif,
-    hgvs_c AS position, mane_hgvs_c, consequence, c_offset,
+    transcript_version, hgvs_c AS position, mane_hgvs_c, consequence, c_offset,
     classification, reviewStatus, admitted_by, mentions_vbc, cites_same_residue,
     predictiveEvidenceOnly, codes_met, codes_source, condition_name, condition_match, submitter
 FROM inf_candidates(getvariable('transcript'))

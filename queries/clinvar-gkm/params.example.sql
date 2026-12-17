@@ -27,8 +27,9 @@ SET VARIABLE vbc_hgvs = ['NM_000277.3:c.865G>A', 'c.865G>A', 'p.Gly289Arg', 'p.G
 SET VARIABLE condition_ids = ['clinvar.trait:3795'];
 
 -- 'strict': only SCVs at 3 or 4 stars count (the SM 19 wording).
--- 'fallback': a 1 or 2 star SCV also counts when the variant's aggregate for the same condition
---             is criteria-provided and not conflicting.
+-- 'fallback': a 1 or 2 star SCV also counts when the variant has no 3 or 4 star SCV for the
+--             condition, and its aggregate for the condition is criteria-provided, not
+--             conflicting, and on the same side (P/LP, VUS or B/LB).
 SET VARIABLE star_rule = 'strict';
 
 -- Window parameters. Each query reads only its own; see its header.

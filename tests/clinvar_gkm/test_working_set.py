@@ -118,3 +118,51 @@ def test_predictive_evidence_only(fixture_release):
     assert rows
     # The VCEP summary applies PVS1 and PM2_supporting; it names PS4 only as not met.
     assert all(r["predictiveEvidenceOnly"] is True for r in rows), [r["codes_met"] for r in rows]
+
+
+def test_fallback_does_not_overrule_expert_panel(fixture_release):
+    # PAH c.969+6T>A (clinvar:102916): the ClinGen PAH expert panel says VUS. Lab P/LP submissions
+    # must not be admitted under fallback, since a 3-4 star submission exists for the condition.
+    rows = eligible("clinvar:102916", {**PAH, "star_rule": "fallback"}, fixture_release)
+    lab_plp = [r for r in rows if r["classification"] in ("P", "LP")]
+    assert lab_plp
+    assert {r["admitted_by"] for r in lab_plp} == {None}
+
+
+def test_fallback_keeps_submission_classification(fixture_release):
+    rows = eligible("clinvar:3711572", {**PAH, "star_rule": "fallback"}, fixture_release)
+    columns = run_sql("DESCRIBE gv_eligible", PAH, fixture_release)
+    assert "classification_1" not in [c["column_name"] for c in columns]
+    assert {r["classification"] for r in rows} == {"P"}
+
+
+def test_fallback_needs_criteria_provided_submission(fixture_release):
+    rows = run_sql(
+        "SELECT * FROM gv_eligible WHERE admitted_by = 'fallback_concordant'",
+        {**PAH, "star_rule": "fallback"},
+        fixture_release,
+    )
+    assert rows and all(1 <= r["scv_stars"] <= 2 for r in rows)
+
+
+def test_setup_survives_duplicate_gene_symbol(fixture_release, tmp_path):
+    # Some symbols (e.g. BTBD8) have two rows in gene.parquet.
+    import duckdb
+
+    for f in fixture_release.iterdir():
+        if f.name != "gene.parquet":
+            (tmp_path / f.name).symlink_to(f)
+    src, dst = fixture_release / "gene.parquet", tmp_path / "gene.parquet"
+    duckdb.sql(
+        f"COPY (SELECT * FROM '{src}' UNION ALL "
+        f"SELECT * REPLACE ('ncbigene:999' AS id) FROM '{src}' WHERE name = 'PAH') TO '{dst}'"
+    )
+    assert gv_row("clinvar:102882", PAH, tmp_path)["c_pos"] == 865
+
+
+def test_transcript_version_reported(fixture_release):
+    from tests.clinvar_gkm.conftest import run_query
+
+    params = {**PAH, "mane_transcript": "NM_000277.2", "codon": 289, "vbc_alt_aa": "Arg"}
+    rows = run_query("inf_same_codon", params, fixture_release)
+    assert rows and {r["transcript_version"] for r in rows} == {"NM_000277.3"}

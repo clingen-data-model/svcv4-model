@@ -45,20 +45,39 @@ CREATE OR REPLACE TEMP VIEW cv_sequence_reference AS
 ------------------------------------------------------------------------------------------------
 
 -- cv_class: a ClinVar classification name as P, LP, VUS, LB, B or other.
--- A compound takes its less certain side.
+-- A compound ("A/B") takes its less certain side; parts that are not pathogenicity terms (risk
+-- alleles, say) are ignored; a compound that spans sides is other.
 --   cv_class('Pathogenic/Likely pathogenic') -> 'LP'
+--   cv_class('Pathogenic/Likely risk allele') -> 'P'
 --   cv_class('Conflicting classifications of pathogenicity') -> 'other'
+CREATE OR REPLACE TEMP MACRO cv_class_term(term) AS (
+    CASE
+        WHEN term IN ('pathogenic', 'pathogenic, low penetrance') THEN 'P'
+        WHEN term IN ('likely pathogenic', 'likely pathogenic, low penetrance') THEN 'LP'
+        WHEN term = 'uncertain significance' OR term LIKE 'vus%' THEN 'VUS'
+        WHEN term = 'likely benign' THEN 'LB'
+        WHEN term = 'benign' THEN 'B'
+    END
+);
+CREATE OR REPLACE TEMP MACRO cv_class_terms(name) AS (
+    list_filter([cv_class_term(trim(p)) FOR p IN string_split(lower(trim(name)), '/')],
+                lambda c: c IS NOT NULL)
+);
 CREATE OR REPLACE TEMP MACRO cv_class(name) AS (
     CASE
-        WHEN lower(trim(name)) LIKE 'pathogenic/likely pathogenic%' THEN 'LP'
-        WHEN lower(trim(name)) LIKE 'benign/likely benign%' THEN 'LB'
-        WHEN lower(trim(name)) IN ('pathogenic', 'pathogenic, low penetrance') THEN 'P'
-        WHEN lower(trim(name)) IN ('likely pathogenic', 'likely pathogenic, low penetrance') THEN 'LP'
-        WHEN lower(trim(name)) = 'uncertain significance' THEN 'VUS'
-        WHEN lower(trim(name)) = 'likely benign' THEN 'LB'
-        WHEN lower(trim(name)) = 'benign' THEN 'B'
+        WHEN name IS NULL OR len(cv_class_terms(name)) = 0 THEN 'other'
+        WHEN list_bool_and([c IN ('P', 'LP') FOR c IN cv_class_terms(name)])
+            THEN CASE WHEN list_contains(cv_class_terms(name), 'LP') THEN 'LP' ELSE 'P' END
+        WHEN list_bool_and([c IN ('B', 'LB') FOR c IN cv_class_terms(name)])
+            THEN CASE WHEN list_contains(cv_class_terms(name), 'LB') THEN 'LB' ELSE 'B' END
+        WHEN list_bool_and([c = 'VUS' FOR c IN cv_class_terms(name)]) THEN 'VUS'
         ELSE 'other'
     END
+);
+
+-- class_side: P and LP are one side, B and LB the other, VUS its own.
+CREATE OR REPLACE TEMP MACRO class_side(c) AS (
+    CASE WHEN c IN ('P', 'LP') THEN 'P/LP' WHEN c IN ('B', 'LB') THEN 'B/LB' WHEN c = 'VUS' THEN 'VUS' END
 );
 
 -- cv_stars: ClinVar's review status as stars. Takes the aggregate wording (VCV and RCV) and the
@@ -92,35 +111,44 @@ CREATE OR REPLACE TEMP MACRO list_distinct_ordered(l) AS (
     list_filter(l, lambda x, i: list_position(l, x) = i)
 );
 
+-- acmg_codes_in: every ACMG 2015 code in a text, in the order they first appear, without repeats,
+-- with any strength suffix kept (one part or several: PM3_very_strong, PM5_PTC_Strong).
+CREATE OR REPLACE TEMP MACRO acmg_codes_in(text) AS (
+    list_distinct_ordered(regexp_extract_all(text,
+        '\b(?:PVS1|PS[1-4]|PM[1-6]|PP[1-5]|BA1|BS[1-4]|BP[1-7])(?:_[A-Za-z]+)*\b'))
+);
+
 -- acmg_applied_line: the part of an evidence summary that lists the codes applied, or NULL.
 -- VCEP summaries give it as a "...criteria applied: ..." line, or close with an
--- "In summary, ... : <codes>" sentence.
+-- "In summary, ... : <codes>" sentence. "PMID:" colons are not list markers.
 --   acmg_applied_line('... PAH-specific ACMG/AMP criteria applied: PM2, PP3.') -> ' PM2, PP3.'
 --   acmg_applied_line('In summary, ... for RS1 Version 1.0.0: PVS1 and PM2_supporting.')
 --     -> ' PVS1 and PM2_supporting.'
 CREATE OR REPLACE TEMP MACRO acmg_applied_line(text) AS (
     coalesce(
-        nullif(regexp_extract(text, '(?i)criteria applied[^:\n]*:([^\n]*)', 1), ''),
-        nullif(regexp_extract(text, '(?i)in summary[^:\n]*:([^\n]*)', 1), ''))
+        nullif(regexp_extract(regexp_replace(text, '(?i)PMIDs?:', 'PMID', 'g'),
+                              '(?i)criteria applied[^:\n]*:([^\n]*)', 1), ''),
+        nullif(regexp_extract(regexp_replace(text, '(?i)PMIDs?:', 'PMID', 'g'),
+                              '(?i)in summary[^:\n]*:([^\n]*)', 1), ''))
 );
 
--- acmg_codes: the ACMG 2015 codes in an evidence summary, in the order they first appear, without
--- repeats, with any strength suffix kept. When the summary has a "criteria applied:" list, only
--- that list is read, since the narrative can also name codes that were not applied.
+-- acmg_codes: the codes an evidence summary applies. When the summary has an applied list with
+-- codes in it, only that list is read, since the narrative can also name codes that were not
+-- applied; otherwise every code in the text.
 --   acmg_codes('... criteria applied: PP4_Moderate, PS1, PM2.') -> ['PP4_Moderate', 'PS1', 'PM2']
 --   acmg_codes('reported in >12 individuals (PS4) ... absent (PM2)') -> ['PS4', 'PM2']
 CREATE OR REPLACE TEMP MACRO acmg_codes(text) AS (
-    list_distinct_ordered(regexp_extract_all(
-        coalesce(acmg_applied_line(text), text),
-        '\b(?:PVS1|PS[1-4]|PM[1-6]|PP[1-5]|BA1|BS[1-4]|BP[1-7])(?:_[A-Za-z]+)?\b'))
+    CASE WHEN len(acmg_codes_in(acmg_applied_line(text))) > 0
+         THEN acmg_codes_in(acmg_applied_line(text))
+         ELSE acmg_codes_in(text) END
 );
 
 -- acmg_codes_source: where acmg_codes found its codes.
---   'applied list' (a "criteria applied:" list), 'narrative', or NULL when there are none.
+--   'applied list', 'narrative', or NULL when there are none.
 CREATE OR REPLACE TEMP MACRO acmg_codes_source(text) AS (
     CASE
-        WHEN len(acmg_codes(text)) = 0 OR text IS NULL THEN NULL
-        WHEN acmg_applied_line(text) IS NOT NULL THEN 'applied list'
+        WHEN text IS NULL OR len(acmg_codes(text)) = 0 THEN NULL
+        WHEN len(acmg_codes_in(acmg_applied_line(text))) > 0 THEN 'applied list'
         ELSE 'narrative'
     END
 );
@@ -150,10 +178,13 @@ CREATE OR REPLACE TEMP MACRO mentions_any(text, terms) AS (
 --   "Other variant(s) that disrupt this residue have been determined to be pathogenic"
 --   "a different missense change at the same codon"   "at the same amino acid position"
 --   "the same amino acid change as a previously established pathogenic variant"
+-- It is also true when the summary applies PS1 or PM5, which rest on another variant at the
+-- same codon.
 CREATE OR REPLACE TEMP MACRO cites_same_residue(text) AS (
     regexp_matches(text,
         '(?i)(disrupts? this (amino acid )?residue|at the same (amino acid )?(residue|codon|position)'
         || '|same amino acid change|same codon)')
+    OR list_has_any([acmg_base_code(c) FOR c IN acmg_codes(text)], ['PS1', 'PM5'])
 );
 
 -- grantham: the Grantham (1974) distance between two amino acids, by three-letter code.
@@ -259,9 +290,9 @@ CREATE OR REPLACE TEMP TABLE gv_variation AS
 SELECT v.*
 FROM cv_variation v
 WHERE v.name LIKE '%(' || getvariable('gene_symbol') || '):%'
-   OR list_contains(
+   OR list_has_any(
         flatten([[x.gene FOR x IN e.value_object_array] FOR e IN v.extensions IF e.name = 'clinvarGeneList']),
-        (SELECT id FROM cv_gene WHERE name = getvariable('gene_symbol')));
+        (SELECT list(id) FROM cv_gene WHERE name = getvariable('gene_symbol')));
 
 -- Each variation's c. HGVS on the requested transcripts: one per transcript, preferring MANE
 -- Select, then the latest transcript version.
@@ -393,10 +424,14 @@ WHERE p.id LIKE 'RCV%-G-PATH';
 -- other conditions stay in, so a mismatch is visible, but they are never admitted.
 --   condition_match   the submission's condition is in condition_ids (a set: any member is).
 --   admitted_by   'svcv4_star_3_4': the condition matches and the SCV has 3 or 4 stars.
---                 'fallback_concordant': star_rule is 'fallback', and the variant's aggregate for a
---                 condition in condition_ids is criteria-provided and not conflicting.
+--                 'fallback_concordant': star_rule is 'fallback', the SCV has 1 or 2 stars, no
+--                 submission for the condition has 3 or 4, and the variant's aggregate for a
+--                 condition in condition_ids is criteria-provided, not conflicting, and on the
+--                 same side as the SCV (P/LP, VUS or B/LB).
 --                 NULL: not admitted; shown for context.
---   reviewStatus  the admitting record's stars, as the bundles write them ('3 stars').
+--   classification   the SCV's own.
+--   reviewStatus  the admitting record's stars, as the bundles write them ('3 stars'); under
+--                 fallback, the aggregate's.
 --   mentions_vbc, cites_same_residue   hints for the curator's circularity check.
 --   predictiveEvidenceOnly   for an LP: no clinical or functional code among codes_met.
 CREATE OR REPLACE TEMP TABLE gv_eligible AS
@@ -405,28 +440,40 @@ WITH matched AS (
         AS condition_match
     FROM gv_scv s
 ),
+expert AS (
+    SELECT DISTINCT variation_id FROM matched WHERE condition_match AND scv_stars >= 3
+),
 fallback AS (
     SELECT variation_id, cv_class(arg_max(classification, stars)) AS rcv_class, max(stars) AS rcv_stars
     FROM gv_rcv
     WHERE list_has_any(condition_traits, getvariable('condition_ids'))
       AND stars >= 1 AND NOT conflicting
     GROUP BY variation_id
+),
+admitted AS (
+    SELECT
+        m.*,
+        CASE WHEN NOT m.condition_match THEN NULL
+             WHEN m.scv_stars >= 3 THEN 'svcv4_star_3_4'
+             WHEN coalesce(getvariable('star_rule'), 'strict') = 'fallback'
+              AND m.scv_stars BETWEEN 1 AND 2
+              AND m.variation_id NOT IN (SELECT variation_id FROM expert)
+              AND class_side(m.classification) = class_side(f.rcv_class)
+                 THEN 'fallback_concordant'
+        END AS admitted_by,
+        f.rcv_stars
+    FROM matched m LEFT JOIN fallback f USING (variation_id)
 )
 SELECT
-    m.*,
-    CASE WHEN NOT m.condition_match THEN NULL
-         WHEN m.scv_stars >= 3 THEN 'svcv4_star_3_4'
-         WHEN coalesce(getvariable('star_rule'), 'strict') = 'fallback' AND f.variation_id IS NOT NULL
-             THEN 'fallback_concordant'
-    END AS admitted_by,
-    CASE WHEN admitted_by = 'fallback_concordant' THEN f.rcv_class ELSE m.classification END AS classification,
-    stars_text(CASE WHEN admitted_by = 'fallback_concordant' THEN f.rcv_stars ELSE m.scv_stars END) AS reviewStatus,
-    mentions_any(m.summary, getvariable('vbc_hgvs')) AS mentions_vbc,
-    cites_same_residue(m.summary) AS cites_same_residue,
-    CASE WHEN classification <> 'LP' OR len(m.codes_met) = 0 THEN NULL
-         ELSE NOT list_has_any([acmg_base_code(c) FOR c IN m.codes_met], clinical_or_functional_codes())
+    a.* EXCLUDE (rcv_stars),
+    stars_text(CASE WHEN a.admitted_by = 'fallback_concordant' THEN a.rcv_stars ELSE a.scv_stars END)
+        AS reviewStatus,
+    mentions_any(a.summary, getvariable('vbc_hgvs')) AS mentions_vbc,
+    cites_same_residue(a.summary) AS cites_same_residue,
+    CASE WHEN a.classification <> 'LP' OR len(a.codes_met) = 0 THEN NULL
+         ELSE NOT list_has_any([acmg_base_code(c) FOR c IN a.codes_met], clinical_or_functional_codes())
     END AS predictiveEvidenceOnly
-FROM matched m LEFT JOIN fallback f USING (variation_id);
+FROM admitted a;
 
 ------------------------------------------------------------------------------------------------
 -- Part 3. Record lookups by variation id, in any gene

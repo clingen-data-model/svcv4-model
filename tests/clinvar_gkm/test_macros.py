@@ -20,6 +20,11 @@ def scalar(sql: str, release_dir, params: dict | None = None):
         ("Uncertain Significance", "VUS"),
         ("Benign/Likely benign", "LB"),
         ("Benign", "B"),
+        ("Pathogenic/Pathogenic, low penetrance", "P"),
+        ("Likely pathogenic/Pathogenic, low penetrance", "LP"),
+        ("Pathogenic/Likely risk allele", "P"),
+        ("Uncertain significance/Uncertain risk allele", "VUS"),
+        ("VUS-high", "VUS"),
         ("Conflicting classifications of pathogenicity", "other"),
         ("drug response", "other"),
     ],
@@ -82,6 +87,38 @@ def test_acmg_codes_summary_sentence(fixture_release):
     assert scalar("acmg_codes_source(getvariable('t'))", fixture_release, params) == "applied list"
 
 
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        (
+            "criteria applied: PM3_very_strong, PP3, PM2_Supporting.",
+            ["PM3_very_strong", "PP3", "PM2_Supporting"],
+        ),
+        (
+            "criteria applied: PS4_Very_Strong, PM5_PTC_Strong.",
+            ["PS4_Very_Strong", "PM5_PTC_Strong"],
+        ),
+        ("criteria applied: PVS1_protein_strong, PM2.", ["PVS1_protein_strong", "PM2"]),
+    ],
+)
+def test_acmg_codes_multi_part_suffix(fixture_release, text, expected):
+    assert scalar("acmg_codes(getvariable('t'))", fixture_release, {"t": text}) == expected
+
+
+def test_acmg_codes_ignores_pmid_colon(fixture_release):
+    # An "In summary" sentence that reaches a "PMID:" colon must not hide the codes.
+    text = (
+        "Found de novo in two probands (PS2; PMID: 123). Segregates (PP1). Specific phenotype "
+        "(PP4). In summary, this variant meets criteria to be classified as pathogenic "
+        "(PMID: 456)."
+    )
+    assert scalar("acmg_codes(getvariable('t'))", fixture_release, {"t": text}) == [
+        "PS2",
+        "PP1",
+        "PP4",
+    ]
+
+
 def test_mentions_any(fixture_release):
     text = "'... (c.865G>A; p.Gly289Arg) ...'"
     assert scalar(f"mentions_any({text}, ['c.865G>A'])", fixture_release) is True
@@ -98,6 +135,9 @@ def test_cites_same_residue(fixture_release):
     assert scalar("cites_same_residue(getvariable('t'))", fixture_release, params) is True
     assert scalar("cites_same_residue('absent from gnomAD (PM2)')", fixture_release) is False
     assert scalar("cites_same_residue(NULL)", fixture_release) is None
+    # A summary that applies PS1 or PM5 rests on another variant at the same codon.
+    applied = "criteria applied: PP4_Moderate, PS3, PM2, PM5, PP3."
+    assert scalar("cites_same_residue(getvariable('t'))", fixture_release, {"t": applied}) is True
 
 
 @pytest.mark.parametrize(

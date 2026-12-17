@@ -53,3 +53,6 @@ def test_pah_cnv_overlap(fixture_release):
     assert all("ncbigene:5053" in r["genes_overlapped"] for r in rows if r["genes_overlapped"])
     assert all(r["overlap_start"] <= r["overlap_end"] for r in rows)
     assert not any("gain" in r["variation_type"].lower() for r in rows)
+    assert all(r["length"] >= 50 for r in rows)
+    small = run_query("inf_cnv_overlap", {**params, "min_length": 1}, fixture_release)
+    assert len(small) > len(rows)

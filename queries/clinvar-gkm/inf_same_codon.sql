@@ -14,7 +14,7 @@
 -- distance no greater than the VBC's; a B/LB at a different amino acid needs one no smaller;
 -- anything else is MIS_INF_OTHER. It is a suggestion; admitted_by says whether the variant counts.
 --
--- Columns: variation_id, scv_id, hgvs_c, aminoAcid, aa ('same' | 'distinct'), granthamDistance,
+-- Columns: variation_id, scv_id, transcript_version, hgvs_c, aminoAcid, aa ('same' | 'distinct'), granthamDistance,
 -- vbcGranthamDistance, classification, reviewStatus, admitted_by, mentions_vbc,
 -- cites_same_residue, predictiveEvidenceOnly, codes_met, codes_source, condition_name,
 -- condition_match, submitter, suggested_leaf.
@@ -32,7 +32,7 @@ WITH candidate AS (
       AND list_contains(c.consequence, 'missense_variant')
 )
 SELECT
-    variation_id, scv_id, hgvs_c, aminoAcid, aa, granthamDistance, vbcGranthamDistance,
+    variation_id, scv_id, transcript_version, hgvs_c, aminoAcid, aa, granthamDistance, vbcGranthamDistance,
     classification, reviewStatus, admitted_by, mentions_vbc, cites_same_residue,
     predictiveEvidenceOnly, codes_met, codes_source, condition_name, condition_match, submitter,
     CASE

@@ -8,7 +8,7 @@
 -- Curator:   the frequencies come from gnomAD, joined on vrs_allele_id; which variants are
 --            credible for the DAFT.
 --
--- Columns: variation_id, name, hgvs_c, hgvs_p (MANE), classification (P when any submission
+-- Columns: variation_id, name, transcript_version, hgvs_c, hgvs_p (MANE), classification (P when any submission
 -- says P, else LP), reviewStatus (the highest), admitted_by (svcv4_star_3_4 before
 -- fallback_concordant; NULL when none is admitted), vrs_allele_id.
 
@@ -29,6 +29,7 @@ WITH plp AS (
 SELECT
     p.variation_id,
     g.name,
+    g.transcript_version,
     g.hgvs_c,
     g.hgvs_p,
     p.classification,

@@ -8,14 +8,14 @@
 -- Curator:   whether an extension is equivalent to the VBC's, and the polyA signal; circularity
 --            (mentions_vbc and cites_same_residue are hints).
 --
--- Columns: variation_id, scv_id, position, aminoAcid, extension_length, consequence,
+-- Columns: variation_id, scv_id, transcript_version, position, aminoAcid, extension_length, consequence,
 -- classification, reviewStatus, admitted_by, mentions_vbc, cites_same_residue,
 -- predictiveEvidenceOnly, codes_met, codes_source, condition_name, condition_match, submitter.
 
 SELECT * FROM provenance('svcv4-clinvar-gkm:inf_stop_lost:1.0');
 
 SELECT
-    variation_id, scv_id, hgvs_c AS position, aminoAcid, ext_length(aminoAcid) AS extension_length,
+    variation_id, scv_id, transcript_version, hgvs_c AS position, aminoAcid, ext_length(aminoAcid) AS extension_length,
     consequence, classification, reviewStatus, admitted_by, mentions_vbc, cites_same_residue,
     predictiveEvidenceOnly, codes_met, codes_source, condition_name, condition_match, submitter
 FROM inf_candidates(NULL)

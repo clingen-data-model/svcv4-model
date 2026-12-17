@@ -7,13 +7,15 @@
 --            whole-gene deletion of a non-coding RNA gene (SM 17), with SM 19 for who counts.
 -- Reads:     grch38_chrom (a RefSeq accession, e.g. 'NC_000012.12'), grch38_start and
 --            grch38_end (1-based, inclusive, as genome browsers show them), cnv_direction
---            ('loss' | 'gain' | 'any'), and the working-set parameters.
+--            ('loss' | 'gain' | 'any'), min_length (default 50 bp, so small indels, which
+--            inf_in_range covers, stay out), and the working-set parameters.
 -- Curator:   whether a duplication is in tandem, and NMD (SM 13, SM 14); whether the other genes a
 --            variant touches matter (multi_gene).
 --
 -- A variant whose ends ClinVar gives only as ranges is placed at its widest known extent.
 --
 -- Columns: variation_id, scv_id, name, variation_type, direction, location_start, location_end (1-based),
+-- length,
 -- overlap_start, overlap_end, genes_overlapped, multi_gene, classification, reviewStatus,
 -- admitted_by, mentions_vbc, codes_met, codes_source, condition_name, condition_match, submitter.
 
@@ -38,6 +40,7 @@ cnv AS (
     SELECT DISTINCT ON (g.variation_id)
         g.variation_id, g.name, g.variation_type, g.genes,
         ml.location_start, ml.location_end,
+        ml.location_end - ml.location_start + 1 AS length,
         CASE WHEN g.variation_type = 'Deletion' OR g.variation_type ILIKE '%loss%' THEN 'loss'
              WHEN g.variation_type = 'Duplication' OR g.variation_type ILIKE '%gain%' THEN 'gain'
         END AS direction
@@ -48,7 +51,7 @@ cnv AS (
 )
 SELECT
     c.variation_id, e.scv_id, c.name, c.variation_type, c.direction,
-    c.location_start, c.location_end,
+    c.location_start, c.location_end, c.length,
     greatest(c.location_start, getvariable('grch38_start')) AS overlap_start,
     least(c.location_end, getvariable('grch38_end')) AS overlap_end,
     c.genes AS genes_overlapped,
@@ -58,6 +61,7 @@ SELECT
 FROM cnv c
 JOIN gv_eligible e USING (variation_id)
 WHERE c.direction IS NOT NULL
+  AND c.length >= coalesce(getvariable('min_length'), 50)
   AND coalesce(getvariable('cnv_direction'), 'any') IN ('any', c.direction)
   AND NOT is_vbc(c.variation_id, NULL, NULL)
 ORDER BY c.location_start, e.admitted_by NULLS LAST, c.variation_id, e.scv_id;

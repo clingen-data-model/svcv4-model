@@ -53,7 +53,7 @@ An evidence line can cite the query id and the release as how a record was made.
 |---|---|---|
 | `release_dir` | `'/data/clinvar-gkm/1.3/2026-12-08'` | every query |
 | `gene_symbol` | `'PAH'` | the gene working set: variants ClinVar names `(PAH):`, or that list the gene |
-| `mane_transcript` | `'NM_000277.3'` | positions come from ClinVar's c. HGVS on this transcript. The version may differ from ClinVar's |
+| `mane_transcript` | `'NM_000277.3'` | positions come from ClinVar's c. HGVS on this transcript. The version may differ from ClinVar's; each row's `transcript_version` shows the one ClinVar used |
 | `extra_transcripts` | `['NM_004572.4']` | other transcripts to read positions on, e.g. one with an alternative exon |
 | `vbc_clinvar_id` | `'clinvar:458082'` | the VBC's record. Leave it unset for a VBC ClinVar does not have |
 | `vbc_hgvs` | `['c.865G>A', 'p.Gly289Arg']` | spotting the VBC, and summaries that name it |
@@ -75,10 +75,10 @@ arithmetic.
 | `condition_lookup` | a MONDO id or a condition name | none directly; sets `condition_ids` | candidate trait ids, names, MONDO mappings, how often the gene's submissions use each | which traits fit the MDE |
 | `vbc_record` | the VBC, by id or HGVS | the VBC's identity; CLN_CCS "reported P/LP elsewhere" (SM 4) | the VBC's submissions, aggregate and stars | — |
 | `inf_same_codon` | the VBC's codon, missense only | MIS_INF, all six leaves (SM 6) | `classification`, `reviewStatus`, `aminoAcid`, `granthamDistance`, `vbcGranthamDistance`, a suggested leaf | whether it acts through splicing (then SPL_INF) |
-| `inf_in_range` | a c. range, with a consequence filter | NUL_INF, CDS_INF, SPL_INF (same exon or intron), REG_INF, NCG_INF; PRD_INIT reference points | as above, plus `position`, `consequence` | NMD, exon numbering, repeat direction, mechanism |
+| `inf_in_range` | a c. range, with a consequence filter | NUL_INF, CDS_INF, SPL_INF (same exon or intron), REG_INF upstream of the CDS; PRD_INIT reference points | as above, plus `position`, `consequence` | NMD, exon numbering, repeat direction, mechanism |
 | `inf_splice_site` | the same exon boundary, at chosen offsets | SPL_INF (SM 6, 11, 12) | `exonAndMotif`, `classification`, … | same splice event; prediction no stronger than the VBC's |
 | `inf_stop_lost` | other stop-lost variants | NUL_INF, CDS_INF (SM 16) | `classification`, extension length | equivalent extension, polyA |
-| `inf_cnv_overlap` | deletions, duplications and CNVs overlapping a GRCh38 range | NUL_INF, CDS_INF (SM 13, 14); a whole RNA gene (SM 17) | overlap, genes touched, `classification` | tandem status, NMD |
+| `inf_cnv_overlap` | deletions, duplications and CNVs of 50 bp or more (`min_length`) overlapping a GRCh38 range | NUL_INF, CDS_INF (SM 13, 14); a whole RNA gene (SM 17) | overlap, genes touched, `classification` | tandem status, NMD |
 | `classified_variant_summary` | counts per exon or region the curator lists | PRD_MECH_EXON_REL and the exon-relevance steps (SM 18) | `classifiedVariantSummaryRecord` settings and counts | — |
 | `gene_plp_list` | every P/LP in the gene for the MDE | POP_FRQ, when the DAFT comes from known pathogenic variants (SM 3) | variant list with stars and VRS allele ids | frequencies (from gnomAD) |
 | `case_variant_lookup` | ClinVar ids named in a case, any gene | CLN_AFF biallelic second allele; CLN_ALT SAME_ONE and SAME_REC (SM 4) | classification, stars, condition | phase and case details |
@@ -98,7 +98,12 @@ arithmetic.
 | SPL_INF: B/LB in the same exon or intron (SM 12) | `inf_in_range`, `'synonymous'` or `'any'`, `include_intronic` for an intron | the exon, or the intron's flanking exon ends |
 | NUL_INF / CDS_INF: exon deletion or duplication (SM 13, 14) | `inf_cnv_overlap`; and `inf_in_range`, `'ptc'` over the exons removed | the exons' GRCh38 span |
 | NUL_INF / CDS_INF: stop lost (SM 16) | `inf_stop_lost` | none |
-| REG_INF / NCG_INF (SM 17) | `inf_in_range`, `'any'`; `inf_cnv_overlap` for a whole RNA gene | the regulatory region or the RNA gene |
+| REG_INF (SM 17), promoter or 5′ UTR | `inf_in_range`, `'any'` | the region in c. coordinates (`c.-N`) |
+| NCG_INF (SM 17), a whole RNA gene deleted | `inf_cnv_overlap` | the RNA gene's GRCh38 span |
+
+Two windows are not covered yet. The queries read c. HGVS only, so variants in a non-coding RNA
+gene (written `n.`) have no position. A 3′ UTR position (`c.*N`) has no position either. For
+these, look the variants up in ClinVar directly.
 | Exon relevance (SM 18) | `classified_variant_summary` | one range per exon or region |
 
 ## Which submissions count
@@ -110,11 +115,11 @@ not rest on the VBC. Every informative-variant row carries these columns:
 | Column | Meaning |
 |---|---|
 | `condition_match` | the submission's condition is in `condition_ids` (for a set, any member is). Submissions for other conditions are shown, never admitted |
-| `admitted_by` | `svcv4_star_3_4`: a 3- or 4-star submission. `fallback_concordant`: only with `star_rule = 'fallback'`, a 1- or 2-star submission whose aggregate for the same condition is criteria-provided and not conflicting. Empty: not admitted, shown for context |
+| `admitted_by` | `svcv4_star_3_4`: a 3- or 4-star submission. `fallback_concordant`: only with `star_rule = 'fallback'`, a 1- or 2-star submission for a variant that has no 3- or 4-star submission for the condition, whose aggregate for the condition is criteria-provided, not conflicting, and on the same side (P/LP, VUS or B/LB). Empty: not admitted, shown for context |
 | `reviewStatus` | the admitting record's stars, e.g. `3 stars` |
-| `codes_met`, `codes_source` | the ACMG/AMP 2015 codes in the evidence summary. `applied list` when the summary lists them ("…criteria applied: …", or a closing "In summary, …: PVS1 and PM2_supporting"); `narrative` when they are picked out of the text, which can also name codes that were not met |
+| `codes_met`, `codes_source` | the ACMG/AMP 2015 codes in the evidence summary, with their strength suffixes. `applied list` when the summary lists them ("…criteria applied: …", or a closing "In summary, …: PVS1 and PM2_supporting"); `narrative` when they are picked out of the text, which can also name codes that were not met |
 | `mentions_vbc` | the summary names the VBC as written in `vbc_hgvs` |
-| `cites_same_residue` | the summary rests on other variants at the same residue or codon |
+| `cites_same_residue` | the summary rests on other variants at the same residue or codon: it says so, or it applies PS1 or PM5 |
 | `predictiveEvidenceOnly` | for an LP: none of `codes_met` is clinical or functional (the list is in `clinical_or_functional_codes()` in `setup.sql`) |
 
 `star_rule` is `strict` by default, which is SM 19's wording. `fallback` is a reading still open
