@@ -230,7 +230,7 @@ ClinGen's gene-disease validity of DICER1 for DICER1-related tumor predispositio
 | Class and total | VUS (illustrative), no total | VUS-Low, 0.0 |
 | PFD family | NUL, LoF weight uncertain | CDS (SM 15 orange path): CDS_PRD_INIT 0.0 for a 1.2% loss (Figure 5) × exon relevance 1.0; CDS_FXN and CDS_INF ND |
 | [POP_FRQ](#l-POP) | 0.0 | 0.0: group maximum FAF 2.9e−6 against a DAFT of 4.4e−4 |
-| Probands | Both excluded, no case records | Two case records. Proband 1 on CLN_UAF_DOM_LOW 0.0; proband 2 on an NA CLN_ALT line with notCountedReason |
+| Probands | Both excluded, no case records | Two case records. Proband 1 on CLN_UAF_DOM_LOW 0.0; proband 2 on an NA CLN_ALT line, with the reason on the outcome's description |
 | [LOC](#l-LOC) | Not mentioned | ND: no diagnostic yield and no relatives |
 | Line shape | Codes as outcomes, flat lines | Codes on specifiedBy, HOD and PFD on the Statement, full tree to the leaves |
 
