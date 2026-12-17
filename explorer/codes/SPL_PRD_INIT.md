@@ -5,7 +5,7 @@ The path sets the points. On the NMD, uncertain and unlikely paths they are a fi
 It holds these data items:
 
 - `splicePrediction`, one per tool: the `predictor`, its `version`, its `scores`, whose keys differ by predictor, and the `predictedOutcome` (likely, indeterminate or unlikely, or for a likely effect the predicted product), which picks the path;
-- `proteinConsequencePrediction`: `workflowPath` (the splice path), the `predictedSpliceProduct`, `nmdPredicted` and the stop's distance to the last exon-exon junction (`ptcDistanceToLastJunction`), the fraction of protein altered, and whether a critical domain or a region with some evidence in the disease (`regionWithSomeEvidenceAffected`) is affected;
+- `proteinConsequencePrediction`: `workflowPath` (the splice path), the `predictedSpliceProduct`, `nmdPredicted` and the stop's distance to the last exon-exon junction (`ptcDistanceToLastJunction`), the fraction of protein altered, and how the change meets a critical domain or a region with some evidence in the disease (`criticalDomainImpact`: entire, portion, some evidence or unknown);
 - `inSilicoPrediction`, on the in-frame rows: the in-frame indel `predictor`, its `score`, its `band` (damaging, indeterminate or benign) and, for a calibrated tool, its `calibration`;
 - `criticalRegion`, when a critical region is used: the region and the evidence tying it to the mechanism (`mechanismEvidence`).
 

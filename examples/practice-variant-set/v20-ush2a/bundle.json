@@ -1641,8 +1641,7 @@
                                 "nmdPredicted": false,
                                 "alteredResidues": "4099-4711",
                                 "proteinFractionAltered": 0.118,
-                                "criticalDomainAffected": false,
-                                "initialPointsRow": "removes more than 10% of the protein",
+                                "criticalDomainImpact": "unknown",
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:PVS-V20-USH2A.vep",
                                   "#/evidence/svcv4.record:USH2A.transcripts"

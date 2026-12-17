@@ -1569,23 +1569,9 @@
                                 "ptcExon": "9/9",
                                 "alteredResidues": "472-480",
                                 "proteinFractionAltered": 0.019,
-                                "criticalDomainAffected": true,
+                                "criticalDomainImpact": "portion",
                                 "newStopCodon": 594,
                                 "extensionBeyondNativeStop": 113,
-                                "candidatePaths": [
-                                  {
-                                    "workflowPath": "violet: NMD not predicted",
-                                    "initialPoints": 4.0,
-                                    "basis": "alters part of a critical domain experimentally implicated in the mechanism",
-                                    "selected": true
-                                  },
-                                  {
-                                    "workflowPath": "lower green: extension, non-stop decay not predicted",
-                                    "initialPoints": 2.0,
-                                    "basis": "extension of 30 or more amino acids; no data that the added residues are deleterious",
-                                    "selected": false
-                                  }
-                                ],
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:PVS-V9-RUNX1.vep",
                                   "#/evidence/svcv4.record:RUNX1.transcripts"

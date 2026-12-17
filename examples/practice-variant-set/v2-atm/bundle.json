@@ -1316,7 +1316,7 @@
                                     "predictedSpliceProduct": "exon 33 skipped (96 nt, in frame), p.(Asp1637_Leu1668del)",
                                     "nmdPredicted": false,
                                     "proteinFractionAltered": 0.0105,
-                                    "criticalDomainAffected": true,
+                                    "criticalDomainImpact": "portion",
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:PVS-V2-ATM.spliceai",
                                       "#/evidence/svcv4.record:PVS-V2-ATM.pangolin",
