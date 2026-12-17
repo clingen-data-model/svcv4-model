@@ -1,0 +1,358 @@
+{
+ "label": "derived from the bundle; may be regenerated",
+ "derived": true,
+ "note": "Parquet tables derived from the JSON bundle listed under inputs by gkm-bundle-parquet 2.0.0 (table spec sections 2.0). The bundle is the record; these files may be regenerated.",
+ "build_date": "2026-12-17T05:21:47Z",
+ "source_release": "2026-12-15",
+ "release": "2026-12-15",
+ "builder": "gkm-bundle-parquet 2.0.0",
+ "dataset": "clinvar_2026_12_15_v2_7_3",
+ "files": [
+  {
+   "name": "allele.parquet",
+   "size": 702161232,
+   "sha256": "30ea072a6a399803ac459809e6a427133332643cf4eca7408b0e01fa9442ed74"
+  },
+  {
+   "name": "changeEvent.parquet",
+   "size": 52210768,
+   "sha256": "6c63477e5277a8c69cd5a70d352539bd4ef9a146d3914bdc50c2d0162c5203ca"
+  },
+  {
+   "name": "condition.parquet",
+   "size": 2072122,
+   "sha256": "3a81eeae2067654b78683d44c0a407d83d3c1edbe0de438f676f701585b7f9de"
+  },
+  {
+   "name": "conditionSet.parquet",
+   "size": 4988008,
+   "sha256": "2289d8926629170a28b0345b3fdfe4e3496d9184ec7cda8df1f9a94217470fd1"
+  },
+  {
+   "name": "copyNumberChange.parquet",
+   "size": 3271346,
+   "sha256": "6db5c395d11d0b124c59e524f7cf88ab7f98d598d44a5cc7b45b022f3359acb6"
+  },
+  {
+   "name": "copyNumberCount.parquet",
+   "size": 4897789,
+   "sha256": "f24d52d690785d7a57cfa3af8d3bda5969b9cdcb19ed36284286a2f00a6530c9"
+  },
+  {
+   "name": "evidenceLine.parquet",
+   "size": 265591488,
+   "sha256": "6f17f79eacad9a3da6260d11fb7843491782b4966737f0440ecd15c6ec657296"
+  },
+  {
+   "name": "gene.parquet",
+   "size": 3386851,
+   "sha256": "16f905fee119be8b83cb489a4b27ed8d2dfe3b70e9c307784ec32834179df376"
+  },
+  {
+   "name": "location.parquet",
+   "size": 428100677,
+   "sha256": "7cd85b552a5f0a29c30f77ab9fbf23f8ad00cb4fec5c96fa24be9ceaa6728ae6"
+  },
+  {
+   "name": "propositionClinvarCustom.parquet",
+   "size": 2450718,
+   "sha256": "c3ceaf2b06abb778e1ba3e2285997b5337f54bbea337e367e87b7974deb49ff8"
+  },
+  {
+   "name": "propositionOncogenicity.parquet",
+   "size": 153598,
+   "sha256": "e49b77ec28851c1d6d61507d25e60f3d3ab6fdf977457d2bbda7c74d6b4fa7f8"
+  },
+  {
+   "name": "propositionPathogenicity.parquet",
+   "size": 402421793,
+   "sha256": "a608f6d59d88130cfec1d9fa9dbbf15292b2c245497a92d8d571e920f8c1bdc6"
+  },
+  {
+   "name": "propositionSomaticClinicalImpact.parquet",
+   "size": 146805,
+   "sha256": "d90f9b291176bbcbb45cceece29c1001b0c10c5a5df191a8dcec7ba776a30e74"
+  },
+  {
+   "name": "rcv.parquet",
+   "size": 251141761,
+   "sha256": "8663c6087baa0b0d10d875a1ce9294d2e350879766e9586e184d8e6d6aa4d8d3"
+  },
+  {
+   "name": "root_values.parquet",
+   "size": 1239,
+   "sha256": "bbf463ffa616cf407a8acaaced7f350d1b6fcc5605d62da10238e63a6e52236d"
+  },
+  {
+   "name": "scv.parquet",
+   "size": 787527160,
+   "sha256": "2939dcdf487d13902ad612105715d9e68667d787e9972c0a8a1fb62d5d2b884f"
+  },
+  {
+   "name": "sequenceReference.parquet",
+   "size": 19744,
+   "sha256": "cfdadab5fafb56cc5180ea9b1555c11fe1336c07236193ef5cc4ade9029a07f6"
+  },
+  {
+   "name": "submitter.parquet",
+   "size": 139488,
+   "sha256": "194bae3410e17233e4bf4e514ea43017213853ee3549ae43368f1c23f4bcd37b"
+  },
+  {
+   "name": "therapy.parquet",
+   "size": 5087,
+   "sha256": "5d56fda963838d828161325438cfc07fffdc8dca122b924c41e44eaf753fb3d5"
+  },
+  {
+   "name": "therapyGroup.parquet",
+   "size": 5588,
+   "sha256": "8f7fd22fb8e479f9f96dd32ca26fd3982bd3ae42cc8dedb93655f79681fe4074"
+  },
+  {
+   "name": "variation.parquet",
+   "size": 1665296203,
+   "sha256": "53b5df430bfe577e9dbce84cd01b67e4a8065a69031aba129233340b824391b9"
+  },
+  {
+   "name": "vcv.parquet",
+   "size": 205244005,
+   "sha256": "114a7f0f41fc324afb5531c2257e84093ffe05db4088912fd4988b8f454e2949"
+  }
+ ],
+ "tool_version": "2.0.0",
+ "table_spec": {
+  "name": "sections",
+  "version": "2.0",
+  "builtin": true,
+  "sha256": "663dd2c7034c5b6a8eefe2a98a5e59fa7f148167d0a3d6685645c50e9e6971af",
+  "schema_set_sha256": "a44b2411d34321869e7407f0c79afb7ab9f5ea50fb243cc0a660d8be8579e44f",
+  "column_set_sha256": "bb7648aef8485d50c68bf156319663e2db6d1f34380a90b035475c7cbf36570f",
+  "file": "table-spec.json",
+  "policy_version": "2.0",
+  "column_set_kind": "default",
+  "projection": null
+ },
+ "table_spec_version": "2.0",
+ "table_spec_status": "released",
+ "bundle_schema_version": "1.3.0",
+ "schema_version": "1.3.0",
+ "duckdb_version": "1.5.4",
+ "source_bundle_sha256": "19227ea60d0fb5d5e07ec6ccadb2abab1e5a1230e5f2dca96c9c052526a52f92",
+ "inputs": {
+  "full": {
+   "source": "https://data.clinvar-gkm.org/v1/1.3/weekly/clinvar-gkm_2026-1215.json.gz",
+   "name": "clinvar-gkm_2026-1215.json.gz",
+   "expected_sha256": "19227ea60d0fb5d5e07ec6ccadb2abab1e5a1230e5f2dca96c9c052526a52f92",
+   "sha256_source": "explicit",
+   "sha256": "19227ea60d0fb5d5e07ec6ccadb2abab1e5a1230e5f2dca96c9c052526a52f92",
+   "size": 5356264831,
+   "schema_version": "1.3.0"
+  }
+ },
+ "sections": {
+  "allele": 4624512,
+  "changeEvent": 2318458,
+  "condition": 23484,
+  "conditionSet": 101274,
+  "copyNumberChange": 31806,
+  "copyNumberCount": 47634,
+  "evidenceLine": 21670593,
+  "gene": 93042,
+  "location": 4234748,
+  "propositionClinvarCustom": 187960,
+  "propositionOncogenicity": 12238,
+  "propositionPathogenicity": 28054494,
+  "propositionSomaticClinicalImpact": 12607,
+  "rcv": 12138261,
+  "scv": 6907046,
+  "sequenceReference": 216,
+  "submitter": 3634,
+  "therapy": 38,
+  "therapyGroup": 10,
+  "variation": 4718227,
+  "vcv": 9220424
+ },
+ "tables": {
+  "allele": {
+   "file": "allele.parquet",
+   "rows": 4624512,
+   "sha256": "30ea072a6a399803ac459809e6a427133332643cf4eca7408b0e01fa9442ed74",
+   "size": 702161232
+  },
+  "changeEvent": {
+   "file": "changeEvent.parquet",
+   "rows": 2318458,
+   "sha256": "6c63477e5277a8c69cd5a70d352539bd4ef9a146d3914bdc50c2d0162c5203ca",
+   "size": 52210768
+  },
+  "condition": {
+   "file": "condition.parquet",
+   "rows": 23484,
+   "sha256": "3a81eeae2067654b78683d44c0a407d83d3c1edbe0de438f676f701585b7f9de",
+   "size": 2072122
+  },
+  "conditionSet": {
+   "file": "conditionSet.parquet",
+   "rows": 101274,
+   "sha256": "2289d8926629170a28b0345b3fdfe4e3496d9184ec7cda8df1f9a94217470fd1",
+   "size": 4988008
+  },
+  "copyNumberChange": {
+   "file": "copyNumberChange.parquet",
+   "rows": 31806,
+   "sha256": "6db5c395d11d0b124c59e524f7cf88ab7f98d598d44a5cc7b45b022f3359acb6",
+   "size": 3271346
+  },
+  "copyNumberCount": {
+   "file": "copyNumberCount.parquet",
+   "rows": 47634,
+   "sha256": "f24d52d690785d7a57cfa3af8d3bda5969b9cdcb19ed36284286a2f00a6530c9",
+   "size": 4897789
+  },
+  "evidenceLine": {
+   "file": "evidenceLine.parquet",
+   "rows": 21670593,
+   "sha256": "6f17f79eacad9a3da6260d11fb7843491782b4966737f0440ecd15c6ec657296",
+   "size": 265591488
+  },
+  "gene": {
+   "file": "gene.parquet",
+   "rows": 93042,
+   "sha256": "16f905fee119be8b83cb489a4b27ed8d2dfe3b70e9c307784ec32834179df376",
+   "size": 3386851
+  },
+  "location": {
+   "file": "location.parquet",
+   "rows": 4234748,
+   "sha256": "7cd85b552a5f0a29c30f77ab9fbf23f8ad00cb4fec5c96fa24be9ceaa6728ae6",
+   "size": 428100677
+  },
+  "propositionClinvarCustom": {
+   "file": "propositionClinvarCustom.parquet",
+   "rows": 187960,
+   "sha256": "c3ceaf2b06abb778e1ba3e2285997b5337f54bbea337e367e87b7974deb49ff8",
+   "size": 2450718
+  },
+  "propositionOncogenicity": {
+   "file": "propositionOncogenicity.parquet",
+   "rows": 12238,
+   "sha256": "e49b77ec28851c1d6d61507d25e60f3d3ab6fdf977457d2bbda7c74d6b4fa7f8",
+   "size": 153598
+  },
+  "propositionPathogenicity": {
+   "file": "propositionPathogenicity.parquet",
+   "rows": 28054494,
+   "sha256": "a608f6d59d88130cfec1d9fa9dbbf15292b2c245497a92d8d571e920f8c1bdc6",
+   "size": 402421793
+  },
+  "propositionSomaticClinicalImpact": {
+   "file": "propositionSomaticClinicalImpact.parquet",
+   "rows": 12607,
+   "sha256": "d90f9b291176bbcbb45cceece29c1001b0c10c5a5df191a8dcec7ba776a30e74",
+   "size": 146805
+  },
+  "rcv": {
+   "file": "rcv.parquet",
+   "rows": 12138261,
+   "sha256": "8663c6087baa0b0d10d875a1ce9294d2e350879766e9586e184d8e6d6aa4d8d3",
+   "size": 251141761
+  },
+  "root_values": {
+   "file": "root_values.parquet",
+   "rows": 3,
+   "sha256": "bbf463ffa616cf407a8acaaced7f350d1b6fcc5605d62da10238e63a6e52236d",
+   "size": 1239
+  },
+  "scv": {
+   "file": "scv.parquet",
+   "rows": 6907046,
+   "sha256": "2939dcdf487d13902ad612105715d9e68667d787e9972c0a8a1fb62d5d2b884f",
+   "size": 787527160
+  },
+  "sequenceReference": {
+   "file": "sequenceReference.parquet",
+   "rows": 216,
+   "sha256": "cfdadab5fafb56cc5180ea9b1555c11fe1336c07236193ef5cc4ade9029a07f6",
+   "size": 19744
+  },
+  "submitter": {
+   "file": "submitter.parquet",
+   "rows": 3634,
+   "sha256": "194bae3410e17233e4bf4e514ea43017213853ee3549ae43368f1c23f4bcd37b",
+   "size": 139488
+  },
+  "therapy": {
+   "file": "therapy.parquet",
+   "rows": 38,
+   "sha256": "5d56fda963838d828161325438cfc07fffdc8dca122b924c41e44eaf753fb3d5",
+   "size": 5087
+  },
+  "therapyGroup": {
+   "file": "therapyGroup.parquet",
+   "rows": 10,
+   "sha256": "8f7fd22fb8e479f9f96dd32ca26fd3982bd3ae42cc8dedb93655f79681fe4074",
+   "size": 5588
+  },
+  "variation": {
+   "file": "variation.parquet",
+   "rows": 4718227,
+   "sha256": "53b5df430bfe577e9dbce84cd01b67e4a8065a69031aba129233340b824391b9",
+   "size": 1665296203
+  },
+  "vcv": {
+   "file": "vcv.parquet",
+   "rows": 9220424,
+   "sha256": "114a7f0f41fc324afb5531c2257e84093ffe05db4088912fd4988b8f454e2949",
+   "size": 205244005
+  }
+ },
+ "started_at": "2026-12-17T03:59:52+00:00",
+ "ended_at": "2026-12-17T04:47:56+00:00",
+ "generated_at": "2026-12-17T04:47:56+00:00",
+ "records_sha256": "cb74826475f4690d32ee80cfa5654563019d37dc3c9f66adadb98396aa5136fa",
+ "source_root": [
+  "schema_version",
+  "release",
+  "line",
+  "kind",
+  "sequenceReference",
+  "location",
+  "allele",
+  "copyNumberCount",
+  "copyNumberChange",
+  "gene",
+  "variation",
+  "condition",
+  "conditionSet",
+  "therapy",
+  "therapyGroup",
+  "submitter",
+  "propositionPathogenicity",
+  "propositionOncogenicity",
+  "propositionSomaticClinicalImpact",
+  "propositionClinvarCustom",
+  "evidenceLine",
+  "scv",
+  "vcv",
+  "rcv",
+  "changeEvent"
+ ],
+ "round_trip": {
+  "promise": "record-identical",
+  "source_layout": "line"
+ },
+ "source": {
+  "name": "ClinVar",
+  "publisher": "National Center for Biotechnology Information (NCBI), U.S. National Library of Medicine",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
+  "data_use_policy": "https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/#disclaimer",
+  "citation": "Landrum MJ, et al. ClinVar: updates to support classifications of both germline and somatic variants. Nucleic Acids Res. 2025;53(D1):D1313-D1321. doi:10.1093/nar/gkae1090"
+ },
+ "attribution": "Derived from NCBI's ClinVar. If you use or redistribute these data, attribute ClinVar as the data source and cite it; cite ClinVar-GKM (doi:10.5281/zenodo.18343663) if you used these files.",
+ "disclaimer": "ClinVar's disclaimer applies: the information is not intended for direct diagnostic use or medical decision-making without review by a genetics professional. ClinVar-GKM is not an NCBI, NLM or NIH product and is not endorsed by them.",
+ "license": {
+  "id": "CC0-1.0",
+  "scope": "CC0 covers ClinGen's contribution (the code and this published transformation) only. It adds no restriction, and it cannot grant rights that NCBI or ClinVar's submitters hold."
+ },
+ "data_use": "https://clinvar-gkm.org/data-use/"
+}
