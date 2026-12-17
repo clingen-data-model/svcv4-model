@@ -65,6 +65,11 @@ def test_initial_points_patterns_read_the_table_inputs() -> None:
     assert cds["protein_fraction_altered"] == "proteinConsequencePrediction.proteinFractionAltered"
     assert cds["repeat_polymorphic"] == "simpleSequenceRepeat.polymorphicInControls"
     assert cds["indel_prediction_score"] == "inSilicoPrediction.score"
+    assert cds["indel_prediction_band"] == "inSilicoPrediction.band"
+    assert cds["indel_predictor_calibration"] == "inSilicoPrediction.calibration"
+    assert nul["ptc_distance_to_last_junction"] == (
+        "proteinConsequencePrediction.ptcDistanceToLastJunction"
+    )
     assert cds["triplosensitivity"] == "proteinConsequencePrediction.triplosensitivity"
 
 

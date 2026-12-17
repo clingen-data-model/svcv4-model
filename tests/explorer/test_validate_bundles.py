@@ -135,6 +135,7 @@ def test_unscored_line_may_be_not_evaluated(tmp_path: Path) -> None:
     def not_evaluated(line: dict) -> None:
         line["evidenceOutcome"]["primaryCoding"]["code"] = "NE"
         line["evidenceOutcome"]["name"] = "not evaluated"
+        line["name"] = "LOC_PHE(NE)"
 
     result = run(with_line(tmp_path, "LOC_PHE", not_evaluated))
     assert result.returncode == 0, result.stdout
@@ -149,13 +150,19 @@ def test_unscored_line_rejects_other_codes(tmp_path: Path) -> None:
     assert "(LOC_PHE): no score and no evidenceOutcome coded ND, NA or NE" in result.stdout
 
 
-def test_unscored_line_has_no_name(tmp_path: Path) -> None:
-    def name(line: dict) -> None:
-        line["name"] = "LOC_PHE(ND)"
-
-    result = run(with_line(tmp_path, "LOC_PHE", name))
+def test_unscored_line_needs_its_name(tmp_path: Path) -> None:
+    result = run(with_line(tmp_path, "LOC_PHE", lambda x: x.pop("name")))
     assert result.returncode == 1
-    assert "(LOC_PHE): a line with no score carries a name" in result.stdout
+    assert "(LOC_PHE): name None, expected 'LOC_PHE(ND)'" in result.stdout
+
+
+def test_unscored_line_name_matches_outcome(tmp_path: Path) -> None:
+    def rename(line: dict) -> None:
+        line["name"] = "LOC_PHE(NA)"
+
+    result = run(with_line(tmp_path, "LOC_PHE", rename))
+    assert result.returncode == 1
+    assert "(LOC_PHE): name 'LOC_PHE(NA)', expected 'LOC_PHE(ND)'" in result.stdout
 
 
 #: A nonsense variantConsequence with every core field; NMD predicted, so rescue is asked.

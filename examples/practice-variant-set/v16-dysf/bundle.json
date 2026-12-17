@@ -1197,6 +1197,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_HMZ(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
@@ -1676,6 +1677,7 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "dysferlin membrane localization in HEK293T cells (immunofluorescence and 2A assays)",
+                            "sampleSource": "engineered",
                             "result": "did not reach the cell membrane",
                             "controls": {
                               "pathogenic": 3,
@@ -1857,6 +1859,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -1879,6 +1882,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -1900,6 +1904,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(NA)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1921,6 +1926,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

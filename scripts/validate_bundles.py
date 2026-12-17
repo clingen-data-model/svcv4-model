@@ -136,9 +136,9 @@ def outcome(line: dict) -> str | None:
     return oc.get("primaryCoding", {}).get("code") if oc else None
 
 
-def line_name(code: str, score: float) -> str:
-    """A scored line's name: the code, then the score as JSON writes it."""
-    return f"{code}({json.dumps(score)})"
+def line_name(code: str, result: float | str) -> str:
+    """A line's name: the code, then the score as JSON writes it, or the outcome code."""
+    return f"{code}({result if isinstance(result, str) else json.dumps(result)})"
 
 
 def child_lines(line: dict) -> list[dict]:
@@ -186,8 +186,8 @@ def check_scores(line: dict, path: str, errors: list[str], notes: list[str]) -> 
         coding = line.get("evidenceOutcome", {}).get("primaryCoding", {})
         if coding.get("system") != "SVCv4" or oc not in UNSCORED_OUTCOMES:
             errors.append(f"{path} ({code}): no score and no evidenceOutcome coded ND, NA or NE")
-        if "name" in line:
-            errors.append(f"{path} ({code}): a line with no score carries a name")
+        elif (name := line.get("name")) != (want := line_name(code, oc)):
+            errors.append(f"{path} ({code}): name {name!r}, expected {want!r}")
     kids = child_lines(line)
     scored = [k for k in kids if score_of(k) is not None]
     if selects:
