@@ -3752,6 +3752,12 @@
                         "role": "gate"
                       },
                       {
+                        "example": "patient | engineered",
+                        "key": "sample_source",
+                        "path": "functionalAssayResult.sampleSource",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
@@ -4139,6 +4145,12 @@
                             "role": "input"
                           },
                           {
+                            "example": "nt; positive when the stop is upstream of the last exon-exon junction",
+                            "key": "ptc_distance_to_last_junction",
+                            "path": "proteinConsequencePrediction.ptcDistanceToLastJunction",
+                            "role": "input"
+                          },
+                          {
                             "example": null,
                             "key": "non_stop_decay_predicted",
                             "path": "proteinConsequencePrediction.nonStopDecayPredicted",
@@ -4206,6 +4218,12 @@
                         "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
                         "key": "assay_type",
                         "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "patient | engineered",
+                        "key": "sample_source",
+                        "path": "functionalAssayResult.sampleSource",
                         "role": "gate"
                       },
                       {
@@ -4530,7 +4548,19 @@
                             "role": "input"
                           },
                           {
-                            "example": "whole-gene duplication: evidence the gene is or is not triplosensitive",
+                            "example": "damaging | indeterminate | benign",
+                            "key": "indel_prediction_band",
+                            "path": "inSilicoPrediction.band",
+                            "role": "input"
+                          },
+                          {
+                            "example": "present only when the tool is calibrated; sets the +2 row",
+                            "key": "indel_predictor_calibration",
+                            "path": "inSilicoPrediction.calibration",
+                            "role": "input"
+                          },
+                          {
+                            "example": "not triplosensitive | known triplosensitive; absent: no evidence either way",
                             "key": "triplosensitivity",
                             "path": "proteinConsequencePrediction.triplosensitivity",
                             "role": "input"
@@ -4585,6 +4615,12 @@
                         "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
                         "key": "assay_type",
                         "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "patient | engineered",
+                        "key": "sample_source",
+                        "path": "functionalAssayResult.sampleSource",
                         "role": "gate"
                       },
                       {
@@ -4875,6 +4911,36 @@
                                 "role": "input"
                               },
                               {
+                                "example": "nt; positive when the stop is upstream of the last exon-exon junction",
+                                "key": "ptc_distance_to_last_junction",
+                                "path": "proteinConsequencePrediction.ptcDistanceToLastJunction",
+                                "role": "input"
+                              },
+                              {
+                                "example": "in-frame products (lower orange paths), e.g. MutationTaster2021",
+                                "key": "indel_predictor",
+                                "path": "inSilicoPrediction.predictor",
+                                "role": "input"
+                              },
+                              {
+                                "example": null,
+                                "key": "indel_prediction_score",
+                                "path": "inSilicoPrediction.score",
+                                "role": "input"
+                              },
+                              {
+                                "example": "damaging | indeterminate | benign",
+                                "key": "indel_prediction_band",
+                                "path": "inSilicoPrediction.band",
+                                "role": "input"
+                              },
+                              {
+                                "example": "present only when the tool is calibrated; sets the +2 row",
+                                "key": "indel_predictor_calibration",
+                                "path": "inSilicoPrediction.calibration",
+                                "role": "input"
+                              },
+                              {
                                 "example": "a critical domain, or a region with some evidence in the mechanism, altered",
                                 "key": "critical_region_affected",
                                 "path": "proteinConsequencePrediction.criticalDomainAffected",
@@ -4921,7 +4987,7 @@
                             "role": "input"
                           },
                           {
-                            "example": "patient RNA or a controlled construct; some paths take constructs only",
+                            "example": "patient | engineered; some paths take engineered constructs only",
                             "key": "sample_source",
                             "path": "spliceAssayResult.sampleSource",
                             "role": "gate"
@@ -4982,6 +5048,12 @@
                         "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
                         "key": "assay_type",
                         "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "patient | engineered",
+                        "key": "sample_source",
+                        "path": "functionalAssayResult.sampleSource",
                         "role": "gate"
                       },
                       {
@@ -5304,6 +5376,12 @@
                         "role": "gate"
                       },
                       {
+                        "example": "patient | engineered",
+                        "key": "sample_source",
+                        "path": "functionalAssayResult.sampleSource",
+                        "role": "gate"
+                      },
+                      {
                         "example": null,
                         "key": "assay_result",
                         "path": "functionalAssayResult.result",
@@ -5614,6 +5692,12 @@
                         "example": "RNA splicing assays count under SPL_SPA, patient samples under LOC_PHE",
                         "key": "assay_type",
                         "path": "functionalAssayResult.assayType",
+                        "role": "gate"
+                      },
+                      {
+                        "example": "patient | engineered",
+                        "key": "sample_source",
+                        "path": "functionalAssayResult.sampleSource",
                         "role": "gate"
                       },
                       {

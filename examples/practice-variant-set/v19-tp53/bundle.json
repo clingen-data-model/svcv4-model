@@ -1517,6 +1517,7 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "transactivation in yeast",
+                            "sampleSource": "engineered",
                             "result": "non-functional",
                             "calibratedStrength": "strong, combined with the other two assays",
                             "calibrationSource": "#/evidence/svcv4.record:TP53-Li-Fraumeni-syndrome.assay-calibration",
@@ -1534,6 +1535,7 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "growth suppression in human cells",
+                            "sampleSource": "engineered",
                             "result": "loss of function",
                             "calibratedStrength": "strong, combined with the other two assays",
                             "calibrationSource": "#/evidence/svcv4.record:TP53-Li-Fraumeni-syndrome.assay-calibration",
@@ -1551,6 +1553,7 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "growth suppression in human cells",
+                            "sampleSource": "engineered",
                             "result": "loss of function",
                             "calibratedStrength": "strong, combined with the other two assays",
                             "calibrationSource": "#/evidence/svcv4.record:TP53-Li-Fraumeni-syndrome.assay-calibration",

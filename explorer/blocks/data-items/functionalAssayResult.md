@@ -24,6 +24,9 @@ functional codes of each family (`MIS_FXN`, `NUL_FXN`, `CDS_FXN`, `SPL_FXN`,
   with the MDE's pathogenic variants.
 - `measuresVbcConsequence` — whether the assay can measure the VBC's molecular
   consequence.
+- `sampleSource` — `patient` when the assay used material from a person who
+  carries the VBC, `engineered` when it used a construct, an edited cell line
+  or a model organism.
 - `sourceRecords` — the study record the result came from, an
   `ExperimentalVariantFunctionalImpactStudyResult`.
 

@@ -105,6 +105,10 @@ parent code**:
 | NMD predicted, **rescue** by alt-Met *(orange)* | **`CDS`** | −1.0 … +6.0 | `[−1, +6]` |
 | **No** NMD *(escapes; downstream loss; violet)* | **`CDS`** | 0.0 … +6.0 (first row that applies) | `[0, +6]` |
 
+The line records the prediction (`nmdPredicted`) and the fact behind it, the stop's distance to the
+last exon-exon junction (`ptcDistanceToLastJunction`, in nucleotides, positive when the stop is
+upstream of it).
+
 1. **`_PRD`** — initial points (from the NMD prediction) **× SM 18**, capped to the branch range.
    The initial points are one leaf code, `NUL_PRD_INIT` or `CDS_PRD_INIT`: a fixed award on a
    `NUL` path, or on a `CDS` path the first row of the path's ordered table that applies (the
@@ -176,7 +180,8 @@ On the SM 11 orange paths, when `SPL_PRD` is `0.0` or below the assay gives `0.0
 prints "≤0.0"; the text says "−1.0 or 0.0"). "Near-complete" means 100% aberrant product in vitro,
 or 50% in a patient sample with a second working allele. Patient RNA counts on the canonical
 yellow and orange paths; SM 6 blue, SM 11 blue and violet, and SM 12 violet take controlled
-constructs only (SM 6 violet allows patient RNA with a caution). A product that differs from the
+constructs only (SM 6 violet allows patient RNA with a caution). The line item's `sampleSource`
+says which: `patient` or `engineered`. A product that differs from the
 prediction sends the analyst back to the path choice. A calibrated assay may adjust the table.
 
 ## `MIS` — missense (dual path, take-higher)
@@ -381,7 +386,7 @@ directions → sum; distinct functions → the most disease-relevant). Functiona
 minigene / edited splice sites) are **not** `*_FXN` — they are `SPL_SPA`, handled in the splice
 flow diagrams (SM 6/11/12). Assays of samples from affected individuals are phenotype evidence
 (`LOC_PHE`, SM 5), unless three or more unrelated individuals with the VBC show the same
-abnormality.
+abnormality. The line item's `sampleSource` says which: `patient` or `engineered`.
 
 Some paths narrow the line: violet `SPL_FXN` and the SM 15 functional-alternative-start
 `CDS_FXN` take benign points only (`−8` to `0`); SM 10 in-frame indels take only assays of the

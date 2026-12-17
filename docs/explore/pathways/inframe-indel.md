@@ -58,7 +58,9 @@ For a **non-repeat** InDel, initial points come from a table keyed on the fracti
 of protein removed (`protein_fraction_reduced`; `+6.0` for >50% removed or a
 critical domain removed) and an indel **in-silico predictor** (`in_silico_predictor`
 — CADD / CAPICE / PROVEAN / MutationTaster2021 / …): a **calibrated** tool reaches
-`+2.0`, an **uncalibrated** one `+1.0 to −1.0` (`in_silico_calibrated`). Positive
+`+2.0`, an **uncalibrated** one `+1.0 to −1.0` (`in_silico_calibrated`). On the
+evidence line, `inSilicoPrediction` records the `predictor`, its `score`, its `band`
+(damaging, indeterminate or benign) and, for a calibrated tool, its `calibration`. Positive
 points are then reduced by the
 [Molecular Mechanism & Exon Relevance](../../reference/rules/pfd.md#molecular-mechanism-exon-relevance-sm-18)
 matrix (SM 18); the result is coded `CDS_PRD_ −1.0 to +6.0`.

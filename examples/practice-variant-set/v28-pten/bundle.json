@@ -1165,7 +1165,7 @@
                               "type": "DataItem",
                               "name": "spliceAssayResult",
                               "value": {
-                                "sampleSource": "proband RNA",
+                                "sampleSource": "patient",
                                 "concordantWithPrediction": true,
                                 "aberrantProductLevel": "none",
                                 "sourceRecords": [
