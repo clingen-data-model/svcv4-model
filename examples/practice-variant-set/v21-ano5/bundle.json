@@ -1462,8 +1462,7 @@
                                     "predictedSpliceProduct": "exon 4 skipped (42 nt, in frame), r.139_180del, p.(Pro47_Met60del)",
                                     "nmdPredicted": false,
                                     "proteinFractionAltered": 0.0153,
-                                    "criticalDomainAffected": false,
-                                    "regionWithSomeEvidenceAffected": true,
+                                    "criticalDomainImpact": "some evidence",
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:PVS-V21-ANO5.spliceai",
                                       "#/evidence/svcv4.record:PVS-V21-ANO5.pangolin",

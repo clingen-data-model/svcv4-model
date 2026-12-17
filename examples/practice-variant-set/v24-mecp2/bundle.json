@@ -1496,25 +1496,7 @@
                                 "deletedResidues": "58 residues; 303-360 as the PVS tab places them, 305-362 by the HGVS 3' rule",
                                 "proteinLength": 498,
                                 "proteinFractionAltered": 0.116,
-                                "criticalDomainAffected": true,
-                                "criticalDomainExtent": "entire",
-                                "candidateRows": [
-                                  {
-                                    "initialPoints": 6.0,
-                                    "selected": true,
-                                    "basis": "removes the entire critical region the VCEP names in the TRD (residues 314-318)"
-                                  },
-                                  {
-                                    "initialPoints": 4.0,
-                                    "selected": false,
-                                    "basis": "removes part of the TRD as the PVS tab gives it (residues 285-313, NM_004992 numbering)"
-                                  },
-                                  {
-                                    "initialPoints": 2.0,
-                                    "selected": false,
-                                    "basis": "removes more than 10% of the protein (11.6%)"
-                                  }
-                                ],
+                                "criticalDomainImpact": "entire",
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:PVS-V24-MECP2.vep",
                                   "#/evidence/svcv4.record:MECP2.trd-critical-region"

@@ -1258,10 +1258,11 @@ _pat(
             path="proteinConsequencePrediction.proteinFractionAltered",
         ),
         _di(
-            "critical_domain_affected",
+            "critical_domain_impact",
             "input",
-            "an entire or partial critical domain (SM 7)",
-            path="proteinConsequencePrediction.criticalDomainAffected",
+            "entire | portion | some evidence | unknown: how the change meets a critical domain "
+            "(SM 7) or a region with some evidence in the mechanism",
+            path="proteinConsequencePrediction.criticalDomainImpact",
         ),
         _di(
             "alt_start_functional",
@@ -2612,10 +2613,11 @@ ruleset(
             path="inSilicoPrediction.calibration",
         ),
         _di(
-            "critical_region_affected",
+            "critical_domain_impact",
             "input",
-            "a critical domain, or a region with some evidence in the mechanism, altered",
-            path="proteinConsequencePrediction.criticalDomainAffected",
+            "entire | portion | some evidence | unknown: how the change meets a critical domain "
+            "(SM 7) or a region with some evidence in the mechanism",
+            path="proteinConsequencePrediction.criticalDomainImpact",
         ),
     ],
 )

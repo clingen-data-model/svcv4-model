@@ -272,3 +272,34 @@ def test_stale_pending_entry_fails(tmp_path: Path) -> None:
     result = run(with_consequence(tmp_path, pending))
     assert result.returncode == 1
     assert "lists nonsense gate rescuePredicted, which the item carries" in result.stdout
+
+
+def with_item(tmp_path: Path, value: dict) -> Path:
+    """The tiny bundle with a proteinConsequencePrediction item on its NUL line."""
+    item = {"type": "DataItem", "name": "proteinConsequencePrediction", "value": value}
+    return with_line(tmp_path, "NUL", lambda x: x.setdefault("hasEvidenceItems", []).append(item))
+
+
+def test_critical_domain_impact_passes(tmp_path: Path) -> None:
+    result = run(with_item(tmp_path, {"criticalDomainImpact": "portion"}))
+    assert result.returncode == 0, result.stdout
+
+
+def test_critical_domain_impact_outside_its_set_fails(tmp_path: Path) -> None:
+    result = run(with_item(tmp_path, {"criticalDomainImpact": "part"}))
+    assert result.returncode == 1
+    assert "criticalDomainImpact 'part' not in" in result.stdout
+
+
+def test_retired_critical_domain_field_fails(tmp_path: Path) -> None:
+    result = run(with_item(tmp_path, {"criticalDomainAffected": True}))
+    assert result.returncode == 1
+    assert "criticalDomainAffected is retired; use criticalDomainImpact" in result.stdout
+
+
+def test_rule_rows_on_a_line_item_fail(tmp_path: Path) -> None:
+    rows = [{"initialPoints": 6.0, "selected": True}]
+    result = run(with_item(tmp_path, {"candidateRows": rows}))
+    assert result.returncode == 1
+    for field in ("candidateRows", "initialPoints", "selected"):
+        assert f"proteinConsequencePrediction.{field} restates the rule" in result.stdout

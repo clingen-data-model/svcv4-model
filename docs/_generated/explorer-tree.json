@@ -4494,9 +4494,9 @@
                             "role": "input"
                           },
                           {
-                            "example": "an entire or partial critical domain (SM 7)",
-                            "key": "critical_domain_affected",
-                            "path": "proteinConsequencePrediction.criticalDomainAffected",
+                            "example": "entire | portion | some evidence | unknown: how the change meets a critical domain (SM 7) or a region with some evidence in the mechanism",
+                            "key": "critical_domain_impact",
+                            "path": "proteinConsequencePrediction.criticalDomainImpact",
                             "role": "input"
                           },
                           {
@@ -4941,9 +4941,9 @@
                                 "role": "input"
                               },
                               {
-                                "example": "a critical domain, or a region with some evidence in the mechanism, altered",
-                                "key": "critical_region_affected",
-                                "path": "proteinConsequencePrediction.criticalDomainAffected",
+                                "example": "entire | portion | some evidence | unknown: how the change meets a critical domain (SM 7) or a region with some evidence in the mechanism",
+                                "key": "critical_domain_impact",
+                                "path": "proteinConsequencePrediction.criticalDomainImpact",
                                 "role": "input"
                               }
                             ],

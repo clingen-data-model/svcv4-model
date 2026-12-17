@@ -1062,8 +1062,7 @@
                                     "predictedSpliceProduct": "exon 4 skipped (144 nt, in frame), r.219_362del, p.(Cys75_Gly122del)",
                                     "nmdPredicted": false,
                                     "proteinFractionAltered": 0.132,
-                                    "criticalDomainAffected": true,
-                                    "criticalDomainExtent": "entire",
+                                    "criticalDomainImpact": "entire",
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:PVS-V12-ADA.spliceai",
                                       "#/evidence/svcv4.record:PVS-V12-ADA.pangolin",

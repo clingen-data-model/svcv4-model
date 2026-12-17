@@ -34,6 +34,9 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
    next most permissive one (SM 4).
 7. Codes: every ``specifiedBy`` on a line is a registered code (``RULESETS``), and
    its ``name`` is that code.
+8. Line items hold the facts a rule tests, not the rule: no row points, chosen rows or
+   paths (``RULE_FIELDS``), and no retired names (``RETIRED_ITEM_FIELDS``).
+   ``criticalDomainImpact`` holds one of ``CRITICAL_DOMAIN_IMPACT``.
 
 Upstream schemas are read from ``$GKS_SCHEMA_DIR`` (default: the vendored copy in
 ``schemas/vendor/gks``, va-spec tag 1.1.0).
@@ -351,6 +354,56 @@ def check_codes(line: dict, path: str, errors: list[str]) -> None:
             check_codes(item, f"{path}/hasEvidenceItems/{i}", errors)
 
 
+# A rule's rows, their points and the one it picks belong to the rule (the code list), not
+# to the curator's data.
+RULE_FIELDS = {"candidatePaths", "candidateRows", "initialPoints", "initialPointsRow", "selected"}
+RETIRED_ITEM_FIELDS = {
+    "proteinConsequencePrediction": {
+        "criticalDomainAffected": "criticalDomainImpact",
+        "criticalDomainExtent": "criticalDomainImpact",
+        "regionWithSomeEvidenceAffected": "criticalDomainImpact",
+    },
+}
+CRITICAL_DOMAIN_IMPACT = {"entire", "portion", "some evidence", "unknown"}
+
+
+def _keys(obj: object) -> set[str]:
+    if isinstance(obj, dict):
+        return set(obj).union(*(_keys(v) for v in obj.values()))
+    if isinstance(obj, list):
+        return set().union(*(_keys(v) for v in obj))
+    return set()
+
+
+def check_line_items(line: dict, path: str, errors: list[str]) -> None:
+    code = (line.get("specifiedBy") or {}).get("name")
+    key = "hasEvidenceLines" if "hasEvidenceLines" in line else "hasEvidenceItems"
+    for i, item in enumerate(line.get(key, [])):
+        if not isinstance(item, dict):
+            continue
+        at = f"{path}/{key}/{i}"
+        if item.get("type") == "EvidenceLine":
+            check_line_items(item, at, errors)
+            continue
+        if item.get("type") != "DataItem":
+            continue
+        value = item.get("value")
+        if not isinstance(value, dict):
+            continue
+        name = item.get("name")
+        for field in sorted(_keys(value) & RULE_FIELDS):
+            errors.append(f"{at} ({code}): {name}.{field} restates the rule; give the facts")
+        for field, use in RETIRED_ITEM_FIELDS.get(name, {}).items():
+            if field in value:
+                errors.append(f"{at} ({code}): {name}.{field} is retired; use {use}")
+        impact = value.get("criticalDomainImpact")
+        if impact is not None and impact not in CRITICAL_DOMAIN_IMPACT:
+            errors.append(
+                f"{at} ({code}): criticalDomainImpact {impact!r} not in "
+                f"{sorted(CRITICAL_DOMAIN_IMPACT)}"
+            )
+
+
 def validate(
     slug: str, registry: Registry, by_name: dict[str, str], root: Path = PVS
 ) -> tuple[list[str], list[str], list[str]]:
@@ -407,6 +460,7 @@ def validate(
         schema_check(st2, f"#/classification/{sid}", "Statement")
         check_scores(st, f"#/classification/{sid}", errors, notes)
         check_codes(st, f"#/classification/{sid}", errors)
+        check_line_items(st, f"#/classification/{sid}", errors)
         check_routing(
             st,
             f"#/classification/{sid}",
