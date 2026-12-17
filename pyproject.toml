@@ -44,6 +44,7 @@ dev = [
     "pytest~=8.3",
     "ruff~=0.6",
     "jsonschema~=4.23",
+    "duckdb~=1.5",
 ]
 docs = [
     "mkdocs~=1.6",
