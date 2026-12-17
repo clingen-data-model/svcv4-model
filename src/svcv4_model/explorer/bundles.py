@@ -7,6 +7,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from svcv4_model.assessment import UNSCORED_OUTCOMES
+
 SUPPORTED_BUNDLE_FORMATS = frozenset({"0.1.0"})
 
 
@@ -19,7 +21,7 @@ class LineRef:
     pointer: str
     parent_code: str | None
     parent_anchor: str | None
-    status: str  # scored | ND | NA | not selected
+    status: str  # scored | ND | NA | NE | not selected
     score: float | None
     n_child_lines: int
     data_items: tuple[dict, ...]
@@ -53,12 +55,12 @@ def selected_code(line: dict) -> str | None:
 
 
 def _status(slug: str, line: dict, parent: dict | None) -> str:
-    """``ND`` / ``NA`` for an unscored line with that coded outcome; ``not selected`` for a
-    family line whose ``select_one`` parent selected another child; else ``scored``."""
+    """``ND`` / ``NA`` / ``NE`` for an unscored line with that coded outcome; ``not selected``
+    for a family line whose ``select_one`` parent selected another child; else ``scored``."""
     score = line.get("scoreOfEvidenceProvided", line.get("score"))
     if score is None and "evidenceOutcome" in line:
         code = line["evidenceOutcome"]["primaryCoding"]["code"]
-        if code not in ("ND", "NA"):
+        if code not in UNSCORED_OUTCOMES:
             raise ValueError(f"{slug}: unexpected evidenceOutcome code {code!r}")
         return code
     picked = selected_code(parent) if parent else None

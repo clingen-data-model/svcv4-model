@@ -287,7 +287,7 @@ schema files.
   with modeled content: the field list (`PopulationEvidence`), the POP_FRQ band
   table (§3.1) and POP_HMZ rule (§3.3) as *documented scoring* (state clearly the
   model captures inputs and does not compute points), and a link to
-  [SM 3](https://docs.google.com/document/d/1XON2eq4HSM-guWlqitEnb8PghY0quNbA7_1WmmxvLj8/edit).
+  SM 3.
   Update the stale "POP_HMZ source not read yet" line.
 - **`docs/reference/concepts.md`** — Cohort Allele Frequency and DAFT entries flip
   from "Not yet modeled" to modeled, pointing at `PopulationEvidence`

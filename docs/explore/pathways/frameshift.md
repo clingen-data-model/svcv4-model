@@ -53,6 +53,10 @@ The parent code reuses `PfdParentCode` (`NUL` / `CDS`) and **follows from**
 `parent_code` records that resolved code and should be kept consistent with the
 branch.
 
+The branches are not all exclusive: for a frameshift whose new stop lies past the native
+stop, the violet path and the NSD or extension path are both assessed and the more
+pathogenic result applies; the two are never summed (the PFD selection rule).
+
 ## Predictive (`*_PRD_`)
 
 The **yellow** branch awards a fixed **+6.0** (predicted NMD); the **green NSD**
@@ -75,7 +79,8 @@ matrix (SM 18); the result is coded `*_PRD_` per the branch's range above.
     SM 9 instructs that the green (NSD / extension) branches be **compared** against
     the NMD-not-predicted (violet) path and the **more pathogenic** result applied.
     The two are **not additive** — the analyst selects a single
-    `prediction_outcome`; the comparison is documented, not computed.
+    `prediction_outcome`; the reference scorer scores the selected branch only, and
+    the comparison is stated in PFD's description in the registry.
 
 ## Functional (`*_FXN_`) and informative (`*_INF_`)
 
@@ -85,9 +90,7 @@ branches the functional data must confirm **loss of transcript/protein**, not a
 truncated/elongated-protein effect. `INF` reuses the generic
 [Informative Variants](../../reference/rules/pfd.md#informative-variants-sm-19) module
 (`InformativeVariantsEvidence`, SM 19): +2.0 first P / +1.0 first LP / +1.0 each
-additional (negatives for B/LB), coded `−8.0 to +8.0`. (SM 9's text in the
-violet-branch `CDS_INF_` step has a source typo reading `IMP_INF_+8.0`; the correct
-upper bound is `CDS_INF_+8.0` — all INF caps are `−8.0 to +8.0`.) The **position**
+additional (negatives for B/LB), coded `−8.0 to +8.0`. The **position**
 eligibility differs per branch: same-exon-as-PTC same-NMD (yellow); a P/LP PTC
 between the VBC and the alternate start (orange); a PTC downstream of the VBC but
 upstream of the normal stop (violet); a termination codon downstream of the polyA

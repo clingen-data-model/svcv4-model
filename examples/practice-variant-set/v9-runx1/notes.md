@@ -206,7 +206,7 @@ The DAFT calculator inputs, a gene–disease record every RUNX1 classification f
 
 The annotation behind variantConsequence and proteinConsequencePrediction. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown. VEP gives no NMD or non-stop decay call; both were worked from the Ensembl cDNA.
 
-The SpliceAI deltas behind spliceImpactPredicted false: every delta is 0.002 or less.
+The SpliceAI deltas behind spliceImpactPredicted unlikely: every delta is 0.002 or less.
 
 The Pangolin scores, a second predictor agreeing with SpliceAI.
 
@@ -220,15 +220,7 @@ The Myeloid Malignancy VCEP's classification of c.1412_1413del, Likely Pathogeni
 
 Same shape as clinvar.submission:SCV004176269.2.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[RUNX1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Hereditary Cancer GCEP, 2018-06-04) |
-
-</div>
+ClinGen's gene-disease validity of RUNX1 for hereditary thrombocytopenia and hematologic cancer predisposition syndrome: Definitive, autosomal dominant (Hereditary Cancer GCEP, 2018-06-04). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -266,4 +258,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - MDE term.\*\* The PVS tab, ClinGen's validity curation and the VCEP's ClinVar condition use MONDO:0011071. ClinGen's dosage curation uses its RUNX1-specific child, MONDO:0100083, so the dosage record has no condition. Should the MDE be the RUNX1-specific term?
 - New fields.\*\* proteinConsequencePrediction gains alteredResidues, newStopCodon, extensionBeyondNativeStop and candidatePaths; informativeVariant gains predictiveEvidenceOnly; the VEP record gains nonStopDecay. CDS_PRD_INIT is the leaf name, as on FOXG1 and in the registry.
 - Penetrance qualifier.\*\* 0.85 is entered as Typified by high penetrance (HP:4000158), as for LDLR, NF1 and ATM.
-- sumed, not stated in the sources: the HPO codes; that the proband and the seven relatives are heterozygous; that the relatives are affected with the MDE itself. Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and the cDNA used to place the new stop codons (Ensembl 116); ClinGen dosage and gene-disease validity; the VRS Alleles and the VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); the VWRPY literature and Sorrell et al. 2012 (Europe PMC). Left as placeholders: the case report, the gene-disease validity record. Not in the sources, so left out: sex, ages, testing method, the relatives' relationships, whether a non-genetic cause was excluded.
+- sumed, not stated in the sources: the HPO codes; that the proband and the seven relatives are heterozygous; that the relatives are affected with the MDE itself. Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts and the cDNA used to place the new stop codons (Ensembl 116); ClinGen dosage and gene-disease validity; the VRS Alleles and the VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); the VWRPY literature and Sorrell et al. 2012 (Europe PMC). Left as placeholders: the case report. Not in the sources, so left out: sex, ages, testing method, the relatives' relationships, whether a non-genetic cause was excluded.

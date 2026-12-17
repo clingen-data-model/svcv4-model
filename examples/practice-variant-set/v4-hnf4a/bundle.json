@@ -685,7 +685,7 @@
         "phenotypeDefinition": "Neonatal hypoglycemia responsive to diazoxide, or hyperinsulinemic hypoglycemia; other MODY genes negative",
         "testingMethod": "MODY gene panel",
         "diagnosticYield": {
-          "range": "35-50%",
+          "estimate": "35-50%",
           "low": 0.35,
           "high": 0.5
         }
@@ -1372,6 +1372,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:HNF4A-monogenic-diabetes.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:HNF4A-monogenic-diabetes.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of HNF4A for monogenic diabetes, autosomal dominant: Definitive, from the Monogenic Diabetes GCEP, 27 February 2019.",
+      "value": {
+        "gene": "#/concepts/HGNC:5024",
+        "condition": "#/concepts/MONDO:0015967",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 6"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_98cb808e-02d3-4378-8e6b-9b1b2883cc65-2019-02-27T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1429,7 +1453,7 @@
         "#/evidence/clinvar.submission:SCV004812231.1",
         "#/evidence/clinvar.submission:SCV004812234.1",
         "#/evidence/clinvar.submission:SCV005050166.1",
-        "[HNF4A gene-disease validity record]"
+        "#/evidence/svcv4.record:HNF4A-monogenic-diabetes.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1600,7 +1624,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYield": 0.35,
+                        "diagnosticYieldBand": "33 to 50%",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:HNF4A-hyperinsulinemic-hypoglycemia.diagnostic-yield"
@@ -1730,6 +1754,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_175914.5",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001589",
@@ -1888,7 +1913,8 @@
                                   "#/evidence/svcv4.record:HNF4A.clingen-dosage",
                                   "#/evidence/clinvar.submission:SCV004812229.1",
                                   "#/evidence/clinvar.submission:SCV004812231.1",
-                                  "#/evidence/clinvar.submission:SCV004812234.1"
+                                  "#/evidence/clinvar.submission:SCV004812234.1",
+                                  "#/evidence/svcv4.record:HNF4A-monogenic-diabetes.validity"
                                 ]
                               }
                             }
@@ -1898,6 +1924,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "NUL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:NUL_FXN:4.0",
@@ -1950,7 +1977,7 @@
                             "variant": "#/variants/clinvar:3068531",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "position": "exon 4, upstream of the VBC",
                             "predictedFate": "NMD",
@@ -1966,7 +1993,7 @@
                             "variant": "#/variants/clinvar:1457657",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "position": "exon 4, upstream of the VBC",
                             "predictedFate": "NMD",
@@ -1982,7 +2009,7 @@
                             "variant": "#/variants/clinvar:450787",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "position": "exon 4, upstream of the VBC",
                             "predictedFate": "NMD",

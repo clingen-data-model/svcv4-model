@@ -1014,6 +1014,29 @@
           }
         }
       ]
+    },
+    "svcv4.record:MECP2-Rett-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:MECP2-Rett-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of MECP2 for Rett syndrome, X-linked: Definitive, from the Rett and Angelman-like Disorders GCEP, 2 May 2018.",
+      "value": {
+        "gene": "#/concepts/HGNC:6990",
+        "condition": "#/concepts/MONDO:0010726",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 5"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_2df006ff-5ab4-4926-9b72-48909b09e608-2018-05-02T132629.570Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1072,7 +1095,7 @@
         "#/evidence/svcv4.record:MECP2.clingen-dosage",
         "#/evidence/clinvar.submission:SCV001592909.7",
         "#/evidence/clinvar.submission:SCV001492857.6",
-        "[MECP2 gene-disease validity record]"
+        "#/evidence/svcv4.record:MECP2-Rett-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1147,6 +1170,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_HMZ(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
@@ -1251,6 +1275,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_DNV(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_DNV:4.0",
@@ -1272,6 +1297,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -1291,6 +1317,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -1310,6 +1337,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1358,6 +1386,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_001110792.2",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001822",
@@ -1366,6 +1395,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "in-frame indel"
                 ],
@@ -1551,7 +1581,7 @@
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:MECP2.transcripts",
                                   "#/evidence/svcv4.record:MECP2.clingen-dosage",
-                                  "[MECP2 gene-disease validity record]"
+                                  "#/evidence/svcv4.record:MECP2-Rett-syndrome.validity"
                                 ]
                               }
                             }
@@ -1561,6 +1591,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "CDS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:CDS_FXN:4.0",
@@ -1582,6 +1613,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "CDS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CDS_INF:4.0",
@@ -1606,7 +1638,7 @@
                         "variant": "#/variants/clinvar:1076937",
                         "classification": "P",
                         "reviewStatus": "1 star",
-                        "circularityChecked": true,
+                        "circularity": "none found",
                         "distinctFromVbc": true,
                         "deletedResidues": "319-321",
                         "withinVbc": true,
@@ -1624,7 +1656,7 @@
                         "variant": "#/variants/clinvar:1006548",
                         "classification": "P",
                         "reviewStatus": "1 star",
-                        "circularityChecked": true,
+                        "circularity": "none found",
                         "distinctFromVbc": true,
                         "deletedResidues": "313-324",
                         "withinVbc": true,

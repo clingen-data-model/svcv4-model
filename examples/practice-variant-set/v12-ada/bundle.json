@@ -632,6 +632,30 @@
           "pmid": "3182793"
         }
       ]
+    },
+    "svcv4.record:ADA-ADA-SCID.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:ADA-ADA-SCID.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of ADA for severe combined immunodeficiency, autosomal recessive, T cell-negative, B cell-negative, NK cell-negative, due to adenosine deaminase deficiency, autosomal recessive: Definitive, from the SCID-CID GCEP, 19 November 2020.",
+      "value": {
+        "gene": "#/concepts/HGNC:186",
+        "condition": "#/concepts/MONDO:0007064",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_664ba77c-3db6-47da-941e-316ac819432a-2020-11-19T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -687,7 +711,7 @@
         "#/evidence/svcv4.record:ADA.transcripts",
         "#/evidence/svcv4.record:ADA.exon4-region",
         "#/evidence/svcv4.record:PVS-V12-ADA.splice-assays",
-        "[ADA gene-disease validity record]"
+        "#/evidence/svcv4.record:ADA-ADA-SCID.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -768,6 +792,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_HMZ(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
@@ -854,6 +879,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -873,6 +899,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -892,6 +919,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -940,6 +968,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000022.4",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001574",
@@ -949,7 +978,7 @@
                 "met1Affected": false,
                 "extent": "within one intron",
                 "intronPosition": -2,
-                "spliceImpactPredicted": true,
+                "spliceImpactPredicted": "likely",
                 "entryWorkflows": [
                   "canonical splice"
                 ],
@@ -1138,7 +1167,7 @@
                                     ],
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:ADA.transcripts",
-                                      "[ADA gene-disease validity record]"
+                                      "#/evidence/svcv4.record:ADA-ADA-SCID.validity"
                                     ]
                                   }
                                 }
@@ -1164,6 +1193,7 @@
                               "name": "spliceAssayResult",
                               "value": {
                                 "assayType": "RT-PCR",
+                                "sampleSource": "patient",
                                 "concordantWithPrediction": true,
                                 "aberrantProductLevel": "near to complete",
                                 "sourceRecords": [
@@ -1177,6 +1207,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1198,6 +1229,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

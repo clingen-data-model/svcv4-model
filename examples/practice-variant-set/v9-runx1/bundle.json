@@ -1031,6 +1031,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of RUNX1 for hereditary thrombocytopenia and hematologic cancer predisposition syndrome, autosomal dominant: Definitive, from the Hereditary Cancer GCEP, 4 June 2018.",
+      "value": {
+        "gene": "#/concepts/HGNC:10471",
+        "condition": "#/concepts/MONDO:0011071",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 5"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_06aed341-58db-459b-a750-7142e29b420b-2018-06-04T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1088,7 +1112,7 @@
         "#/evidence/svcv4.record:RUNX1.vwrpy-motif",
         "#/evidence/clinvar.submission:SCV004176269.2",
         "#/evidence/clinvar.submission:SCV005205688.2",
-        "[RUNX1 gene-disease validity record]"
+        "#/evidence/svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1241,6 +1265,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -1459,6 +1484,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_001754.5",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001589",
@@ -1467,7 +1493,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": false,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "nmdPredicted": false,
                 "nonStopDecayPredicted": false,
                 "entryWorkflows": [
@@ -1634,7 +1660,7 @@
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:RUNX1.transcripts",
                                   "#/evidence/svcv4.record:RUNX1.clingen-dosage",
-                                  "[RUNX1 gene-disease validity record]"
+                                  "#/evidence/svcv4.record:RUNX1-hereditary-thrombocytopenia-hematologic-cancer.validity"
                                 ]
                               }
                             }
@@ -1644,6 +1670,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "CDS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:CDS_FXN:4.0",
@@ -1665,6 +1692,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "CDS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CDS_INF:4.0",

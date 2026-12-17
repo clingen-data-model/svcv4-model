@@ -204,10 +204,13 @@ def test_a_pattern_is_reused_across_distinct_rulesets() -> None:
     nul_er = resolve("svcv4:PRD_MECH_EXON_REL:4.0")
     assert mis_er.method_type == nul_er.method_type == "exon-relevance-assessment"
     assert mis_er.id != nul_er.id
-    # same pattern, different config: missense configures no mechanism type;
-    # the null family configures a "LOF" mechanism-classification type
+    # same pattern, different config: missense configures no mechanism type; the
+    # mechanism step configures "LOF" (NUL/CDS/SPL) and "CONSISTENT_WITH_EFFECT" (REG/NCG)
     assert mis_er.params["mechanism_bands"] == []
-    assert [b["mechanism_type"] for b in nul_er.params["mechanism_bands"]] == ["LOF"]
+    assert [b["mechanism_type"] for b in nul_er.params["mechanism_bands"]] == [
+        "LOF",
+        "CONSISTENT_WITH_EFFECT",
+    ]
 
 
 def test_hierarchy_is_navigable() -> None:
@@ -348,6 +351,7 @@ def test_pfd_routes_by_variant_consequence() -> None:
         ASSESSMENT_TYPES,
         PFD_ENTRY_GATES,
         PFD_ROUTE_MAP,
+        VARIANT_CONSEQUENCE_CORE_FIELDS,
     )
     from svcv4_model.inputs import MolecularConsequence
 
@@ -365,7 +369,8 @@ def test_pfd_routes_by_variant_consequence() -> None:
     assert route is PFD_ROUTE_MAP
     assert route["missense"] == ["MIS", "SPL"]  # both assessed, one applies
     assert route["canonical splice"] == ["SPL"]
-    assert route["in-frame indel"] == ["CDS"]
+    assert route["in-frame indel"] == ["CDS", "SPL"]  # SM 10: splice effect -> SPL too
+    assert route["exon duplication"] == ["NUL", "CDS", "SPL"]  # SM 14 expert path
     assert set(route["frameshift"]) == {"NUL", "CDS"}  # resolved by a within-workflow branch
     # one entry type per variant-type value, in the bundle vocabulary
     assert len(route) == len(MolecularConsequence)
@@ -382,33 +387,238 @@ def test_pfd_routes_by_variant_consequence() -> None:
     for gates in PFD_ENTRY_GATES.values():
         assert set(gates) <= gate_fields
         for when in gates.values():
-            assert when is None or set(when) <= set(gates)
+            assert when is None or set(when) <= set(gates) | set(VARIANT_CONSEQUENCE_CORE_FIELDS)
 
 
 def test_required_gates_follow_their_conditions() -> None:
     from svcv4_model.assessment import required_gates
 
-    assert required_gates("missense", {}) == ["spliceImpactPredicted"]
-    assert required_gates("nonsense", {"nmdPredicted": False}) == ["nmdPredicted"]
-    assert required_gates("nonsense", {"nmdPredicted": True}) == [
+    nuclear = {"mitochondrial": False}
+    assert required_gates("missense", {}) == ["spliceImpactPredicted", "met1Affected"]
+    assert required_gates("nonsense", {**nuclear, "nmdPredicted": False}) == ["nmdPredicted"]
+    assert required_gates("nonsense", {**nuclear, "nmdPredicted": True}) == [
         "nmdPredicted",
         "rescuePredicted",
     ]
-    assert required_gates("exon deletion", {"wholeGene": True}) == ["wholeGene"]
+    # SM 22: no NMD in the mitochondrial genome
+    assert required_gates("nonsense", {"mitochondrial": True}) == []
+    assert required_gates("exon deletion", {"wholeGene": True}) == ["geneType", "wholeGene"]
     assert required_gates("exon deletion", {"wholeGene": False}) == [
+        "geneType",
         "wholeGene",
         "firstCodingExonDeleted",
     ]
     assert required_gates(
-        "exon deletion", {"wholeGene": False, "firstCodingExonDeleted": False}
-    ) == ["wholeGene", "firstCodingExonDeleted", "nmdPredicted"]
+        "exon deletion", {**nuclear, "wholeGene": False, "firstCodingExonDeleted": False}
+    ) == ["geneType", "wholeGene", "firstCodingExonDeleted", "nmdPredicted"]
+    assert required_gates(
+        "exon deletion", {"wholeGene": False, "firstCodingExonDeleted": True}
+    ) == ["geneType", "wholeGene", "firstCodingExonDeleted", "alternativeStart"]
+    assert required_gates("start lost", {}) == ["met1Affected", "alternativeStart"]
+    assert required_gates("in-frame indel", {}) == ["framePreserved", "spliceImpactPredicted"]
+    assert required_gates("exon duplication", {"wholeGene": False}) == [
+        "geneType",
+        "wholeGene",
+        "molecularlyTandem",
+        "bothBreakpointsInCds",
+    ]
+    assert required_gates(
+        "exon duplication", {**nuclear, "wholeGene": False, "bothBreakpointsInCds": True}
+    ) == ["geneType", "wholeGene", "molecularlyTandem", "bothBreakpointsInCds", "nmdPredicted"]
     with pytest.raises(KeyError):
         required_gates("single- or multi-exon deletion", {})
 
 
-def test_combination_caps_are_not_provisional() -> None:
-    """Every bundle carries scored lines for the combination caps (decided 2026-12-03)."""
-    for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA", "SPL_PRD_SPA_FXN"):
-        assert not resolve(f"svcv4:{code}:4.0").provisional, code
+def test_held_prd_fxn_values_are_provisional() -> None:
+    """The SMs give the held PRD+FXN value no evidence code of its own (SM 6 MIS_FXN), so
+    the x_PRD_FXN lines are provisional codes (2026-12-16)."""
+    for code in ("MIS_PRD_FXN", "NUL_PRD_FXN", "CDS_PRD_FXN", "SPL_PRD_SPA_FXN"):
+        assert resolve(f"svcv4:{code}:4.0").provisional, code
+    assert not resolve("svcv4:SPL_PRD_SPA:4.0").provisional
     master = [r for r in RULESETS.values() if r.namespace == MASTER_NAMESPACE]
-    assert sum(r.provisional for r in master) == 95
+    assert sum(r.provisional for r in master) == 97
+
+
+def test_missense_caps() -> None:
+    """SM 6 and manuscript Table 3: MIS −8..+9; MIS_PRD + MIS_FXN held at −8..+6."""
+    mis = ASSESSMENT_TYPES[resolve("svcv4:MIS:4.0").method_type]
+    assert (mis.score_min, mis.score_max) == (-8.0, 9.0)
+    assert resolve("svcv4:MIS_PRD_FXN:4.0").params == {
+        "cap_min": -8.0,
+        "cap_max": 6.0,
+        "path_caps": {},
+    }
+
+
+def test_reg_and_ncg_inf_have_case_types() -> None:
+    for fam in ("REG", "NCG"):
+        inf = resolve(f"svcv4:{fam}_INF:4.0")
+        assert not inf.provisional
+        assert [c.code for c in children(inf.id)] == [
+            f"{fam}_INF_PLP",
+            f"{fam}_INF_VUS",
+            f"{fam}_INF_BLB",
+        ]
+    assert resolve("svcv4:NCG_INF:4.0").params["cap_max"] == 3.0
+
+
+def test_shared_prd_steps_read_their_own_axes() -> None:
+    """PRD_EXON_REL has no mechanism axis; PRD_MECH has no exon axis (SM 6, SM 13)."""
+
+    def keys(code: str) -> set[str]:
+        return {di.key for di in node_data_items(resolve(f"svcv4:{code}:4.0"))}
+
+    exon = {"exon_relevance", "mane_status", "exon_known_irrelevant"}
+    exon |= {"exon_has_established_pathogenic"}
+    mech = {"mechanism_type", "mechanism_class", "gene_disease_validity"}
+    assert keys("PRD_EXON_REL") == {"initial_points"} | exon
+    assert keys("PRD_MECH") == {"initial_points"} | mech
+    assert keys("PRD_MECH_EXON_REL") == {"initial_points"} | exon | mech
+
+
+def test_missense_only_inf_items_sit_on_mis_inf() -> None:
+    def keys(code: str) -> set[str]:
+        return {di.key for di in node_data_items(resolve(f"svcv4:{code}:4.0"))}
+
+    mis_only = {"aa", "grantham_distance", "vbc_grantham_distance", "motif_qualifying"}
+    assert mis_only <= keys("MIS_INF")
+    gates = {"distinct_from_vbc", "classified_under_svcv4", "prediction_only"}
+    gates |= {"mde_mechanism", "in_path_window", "circularity"}
+    for code in ("MIS_INF", "NUL_INF", "CDS_INF", "SPL_INF", "REG_INF", "NCG_INF"):
+        assert gates <= keys(code), code
+        if code != "MIS_INF":
+            assert not mis_only & keys(code), code
+    assert "effect_mechanism" in keys("MIS_INF") & keys("SPL_INF")
+
+
+def test_held_caps_by_family_and_path() -> None:
+    """Manuscript Table 3 held caps, with the paths that cap more narrowly (SPLFXN-4..11)."""
+
+    def caps(code: str) -> tuple[float, float, dict]:
+        p = resolve(f"svcv4:{code}:4.0").params
+        return p["cap_min"], p["cap_max"], p["path_caps"]
+
+    assert caps("MIS_PRD_FXN")[:2] == (-8.0, 6.0)
+    nul = caps("NUL_PRD_FXN")
+    assert nul[:2] == (-8.0, 10.0)
+    assert nul[2]["frameshift.nsd"] == nul[2]["stop_lost.yellow"] == (-8.0, 9.0)
+    cds = caps("CDS_PRD_FXN")
+    assert cds[:2] == (-8.0, 9.0)
+    assert cds[2]["inframe_indel.repeat"] == (-8.0, 8.0)
+    assert cds[2]["start_lost.violet"] == (-8.0, 0.0)
+    assert caps("REG_PRD_FXN")[:2] == caps("NCG_PRD_FXN")[:2] == (-8.0, 9.0)
+    spa = caps("SPL_PRD_SPA")
+    assert spa[:2] == (-6.0, 6.0)
+    assert spa[2]["canonical_splice.yellow"] == (0.0, 6.0)
+    assert spa[2]["missense.upper_orange"] == (-1.0, 6.0)
+    assert spa[2]["intronic_synonymous.blue"] == (-2.0, 2.0)
+    assert spa[2]["intronic_synonymous.lilac"] == (-3.0, 0.0)
+    held = caps("SPL_PRD_SPA_FXN")
+    assert held[:2] == (-8.0, 9.0)
+    assert held[2]["canonical_splice.violet"] == (-8.0, 0.0)
+
+
+def test_family_rollup_ranges_and_path_caps() -> None:
+    """NUL, CDS and SPL −8..+10 (Table 3); narrower on some paths (SM 13-15, SM 6/11/12)."""
+    for fam in ("NUL", "CDS", "SPL"):
+        pat = ASSESSMENT_TYPES[resolve(f"svcv4:{fam}:4.0").method_type]
+        assert (pat.score_min, pat.score_max) == (-8.0, 10.0), fam
+    assert resolve("svcv4:NUL:4.0").params["path_caps"] == {"exon_duplication.blue": (-1.0, 6.0)}
+    assert resolve("svcv4:CDS:4.0").params["path_caps"]["exon_deletion.grey"] == (-8.0, 0.0)
+    assert resolve("svcv4:SPL:4.0").params["path_caps"]["missense.violet"] == (-8.0, 0.0)
+
+
+def test_splice_ranges() -> None:
+    """Table 3: SPL_PRD −1..+6, SPL_SPA −6..+3, held SPL_PRD + SPL_SPA −6..+6."""
+
+    def rng(code: str) -> tuple[float | None, float | None]:
+        pat = ASSESSMENT_TYPES[resolve(f"svcv4:{code}:4.0").method_type]
+        return pat.score_min, pat.score_max
+
+    assert rng("SPL_PRD") == (-1.0, 6.0)
+    assert rng("SPL_PRD_INIT") == (-1.0, 6.0)
+    assert rng("SPL_SPA") == (-6.0, 3.0)
+    assert rng("SPL_PRD_SPA") == (-6.0, 6.0)
+
+
+def test_spl_prd_init_reads_path_tables() -> None:
+    init = resolve("svcv4:SPL_PRD_INIT:4.0")
+    assert init.method_type == "initial-points-by-path-assessment"
+    routing = init.params["splice_routing"]
+    assert (routing["likely_above"], routing["unlikely_below"]) == (0.2, 0.1)
+    tables = init.params["path_tables"]
+    assert [r["points"] for r in tables["canonical_splice.yellow"]] == [6.0]
+    assert [r["points"] for r in tables["missense.upper_orange"]] == [-1.0, 3.0, 2.0, 1.0, 0.0]
+    keys = {di.key: di for di in node_data_items(init)}
+    assert keys["predicted_outcome"].role == "router"
+    assert keys["predicted_outcome"].path == "splicePrediction.predictedOutcome"
+    assert {"workflow_path", "splice_prediction", "alternative_start"} <= set(keys)
+    paths = {k: di.path for k, di in keys.items()}
+    assert paths["ptc_distance_to_last_junction"] == (
+        "proteinConsequencePrediction.ptcDistanceToLastJunction"
+    )
+    # the lower-orange in-frame rows read an in-frame indel predictor (SM 11, 12)
+    assert paths["indel_predictor"] == "inSilicoPrediction.predictor"
+    assert paths["indel_prediction_score"] == "inSilicoPrediction.score"
+    assert paths["indel_prediction_band"] == "inSilicoPrediction.band"
+    assert paths["indel_predictor_calibration"] == "inSilicoPrediction.calibration"
+
+
+def test_spl_spa_params_and_gates() -> None:
+    spa = resolve("svcv4:SPL_SPA:4.0")
+    p = spa.params
+    assert p["zero_when_prd_not_positive"] == [
+        "canonical_splice.upper_orange",
+        "canonical_splice.lower_orange",
+    ]
+    assert "canonical_splice.violet" in p["construct_only_paths"]
+    assert "missense.violet" not in p["construct_only_paths"]  # SM 6 allows patient RNA
+    fractions = [r["prd_fraction"] for r in p["path_tables"]["canonical_splice.yellow"]]
+    assert fractions == [0.0, -0.25, -1.0]
+    keys = {di.key: di.path for di in node_data_items(spa)}
+    assert keys["sample_source"] == "spliceAssayResult.sampleSource"
+    sample = next(di for di in node_data_items(spa) if di.key == "sample_source")
+    assert (sample.example or "").startswith("patient | engineered")
+    assert keys["concordant_with_prediction"] == "spliceAssayResult.concordantWithPrediction"
+
+
+def test_functional_assay_gates_and_params() -> None:
+    """SM 20 Fig 1 gates and the shared FXN config on all six x_FXN codes."""
+    for fam in ("MIS", "NUL", "CDS", "SPL", "REG", "NCG"):
+        node = resolve(f"svcv4:{fam}_FXN:4.0")
+        keys = {di.key: di for di in node_data_items(node)}
+        assert keys["mechanism_consistent"].role == "gate"
+        assert keys["measures_vbc_consequence"].path == (
+            "functionalAssayResult.measuresVbcConsequence"
+        )
+        assert {"controls", "calibration_source", "odds_path", "functional_score"} <= set(keys)
+        assert keys["sample_source"].role == "gate"
+        assert keys["sample_source"].path == "functionalAssayResult.sampleSource"
+        assert keys["sample_source"].example == "patient | engineered"
+        assert node.params["excluded_assays"] == {
+            "rna_splicing": "SPL_SPA",
+            "patient_derived": "LOC_PHE",
+        }
+        assert "LOC_PHE" in (node.description or ""), fam
+    limits = resolve("svcv4:SPL_FXN:4.0").params["path_limits"]
+    assert limits["canonical_splice.violet"]["max"] == 0.0
+    cds = resolve("svcv4:CDS_FXN:4.0").params["path_limits"]
+    assert cds["start_lost.violet"]["max"] == 0.0
+    assert cds["exon_duplication.violet"]["not_applicable"]
+    assert cds["inframe_indel.repeat"]["readouts"]
+    nul = resolve("svcv4:NUL_FXN:4.0").params["path_limits"]
+    assert nul["exon_duplication.blue"]["not_applicable"]
+    assert "SPL_FXN_NA" in (resolve("svcv4:SPL_FXN:4.0").description or "")
+
+
+def test_held_values_say_they_are_not_codes() -> None:
+    for code in (
+        "MIS_PRD_FXN",
+        "NUL_PRD_FXN",
+        "CDS_PRD_FXN",
+        "SPL_PRD_SPA",
+        "SPL_PRD_SPA_FXN",
+        "REG_PRD_FXN",
+        "NCG_PRD_FXN",
+    ):
+        assert "not an SVCv4 evidence code" in (resolve(f"svcv4:{code}:4.0").description or "")

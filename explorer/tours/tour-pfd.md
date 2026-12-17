@@ -62,7 +62,7 @@ comparison stays visible.
 {{ window: example-fbn1 #/classification/svcv4.classification:PVS-EXAMPLE-FBN1/hasEvidenceLines/1/hasEvidenceItems/2 }}
 
 - Codes: [`MIS`](codes/MIS.md) · [`SPL`](codes/SPL.md)
-- Foundations: [Results: scored, ND, NA, not selected](../foundations/evidence/evidence-lines.md#results-scored-nd-na-not-selected)
+- Foundations: [Results: scored, ND, NA, NE, not selected](../foundations/evidence/evidence-lines.md#results-scored-nd-na-ne-not-selected)
 
 ## 4. Leaf lines
 

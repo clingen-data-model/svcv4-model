@@ -188,15 +188,7 @@ The LCA/eoRD VCEP's classification of c.111C\>T p.Phe37=, Benign, expert panel (
 
 SpliceAI for c.111C\>T: largest delta 0.076, so its predicted splice impact is unlikely, the same as the VBC's.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[AIPL1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive (ClinGen Retina GCEP, 2023) |
-
-</div>
+ClinGen's gene-disease validity of AIPL1 for AIPL1-related retinopathy: Definitive, autosomal recessive (Retina GCEP, 2023-02-02). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -230,6 +222,6 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Exon relevance.\*\* SM 12 does not weigh mechanism or exon relevance on the lilac path, so PRD_MECH_EXON_REL is NA, as on PAH. The PVS tab says the exon is in clinically relevant transcripts. Two Ensembl models put the VBC in an intron; on one (ENST00000570466) it is c.97-13C\>T, which is why VEP's most severe consequence is a polypyrimidine tract change. That model is not used. ClinGen has no dosage curation for AIPL1.
 - Predictor chosen in advance.\*\* SM 12 asks for one splice tool used consistently. The page uses SpliceAI (largest delta 0.039, acceptor loss) and records Pangolin (−0.033) beside it, as on FBN1 and PAH. Both say unlikely.
 - The VBC in ClinVar.\*\* Its only SCV is Likely benign from Labcorp (SCV003451933.4, one star); the VCEP has not classified it. It is not used here.
-- New names (affects FOXG1, NF1, ATM, PAH).\*\* SPL_INF_BLB is an SPL_INF case type, like CDS_INF_BLB on FOXG1 and SPL_INF_PLP on ATM. homozygousObservation is a new data item name, with karyotypicSex, ageMatchedPenetranceNearComplete and affectedExpectedInDatabase. informativeVariant gains consequence, exon, sameExonAsVbc, predictedSpliceImpact and spliceScore. It still has no field for the MDE the variant was classified for (affects HNF4A).
+- New names (affects FOXG1, NF1, ATM, PAH).\*\* SPL_INF_BLB is an SPL_INF case type, like CDS_INF_BLB on FOXG1 and SPL_INF_PLP on ATM. homozygousObservation is a new data item name, with karyotypicSex, ageMatchedPenetrance and affectedExpectedInDatabase. informativeVariant gains consequence, exon, sameExonAsVbc, spliceImpactPredicted and spliceScore. It still has no field for the MDE the variant was classified for (affects HNF4A).
 - Penetrance qualifier.\*\* 1.00 is entered as Typified by complete penetrance (HP:0034950), the first page to use it.
-- sumed, not stated in the sources: that the PVS tab's "near 100% penetrant and early onset" meets SM 3 Table 7's conditions for both homozygotes. Looked up: gnomAD v4.1 counts, homozygote groups and ages (gnomAD browser API); SpliceAI and Pangolin for the VBC and for c.111C\>T, c.651A\>G, c.756C\>T and c.51G\>A (Broad SpliceAI Lookup); VEP and the transcripts (Ensembl 116); the VRS Alleles and the LCA/eoRD VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); AIPL1's gene-disease validity (ClinGen, Definitive for AR AIPL1-related retinopathy, Retina GCEP, 2023); the MONDO and HPO labels (OLS). Left as placeholders: the validity record, the specification document. Not in the sources, so left out: any proband, relatives, diagnostic yield, splice or functional assays.
+- sumed, not stated in the sources: that the PVS tab's "near 100% penetrant and early onset" meets SM 3 Table 7's conditions for both homozygotes. Looked up: gnomAD v4.1 counts, homozygote groups and ages (gnomAD browser API); SpliceAI and Pangolin for the VBC and for c.111C\>T, c.651A\>G, c.756C\>T and c.51G\>A (Broad SpliceAI Lookup); VEP and the transcripts (Ensembl 116); the VRS Alleles and the LCA/eoRD VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); AIPL1's gene-disease validity (ClinGen, Definitive for AR AIPL1-related retinopathy, Retina GCEP, 2023); the MONDO and HPO labels (OLS). Left as placeholders: the specification document. Not in the sources, so left out: any proband, relatives, diagnostic yield, splice or functional assays.

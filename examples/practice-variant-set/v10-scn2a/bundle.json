@@ -208,7 +208,7 @@
         "condition": "#/concepts/MONDO:0100038",
         "phenotypeDefinition": "SCN2A-related epilepsy in children (onset up to 30 months)",
         "deNovoRate": {
-          "range": ">50%",
+          "band": ">50%",
           "value": 0.83,
           "deNovo": 60,
           "inherited": 12,
@@ -248,7 +248,7 @@
         ],
         "phenotypeDefinition": "Epileptic encephalopathy",
         "diagnosticYield": {
-          "range": "~1%"
+          "estimate": "~1%"
         }
       }
     },
@@ -488,6 +488,30 @@
         "spliceGain": 0.001,
         "spliceLoss": -0.041
       }
+    },
+    "svcv4.record:SCN2A-complex-neurodevelopmental-disorder.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:SCN2A-complex-neurodevelopmental-disorder.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of SCN2A for complex neurodevelopmental disorder, autosomal dominant: Definitive, from the Epilepsy GCEP, 7 May 2019.",
+      "value": {
+        "gene": "#/concepts/HGNC:10588",
+        "condition": "#/concepts/MONDO:0100038",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 6"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_2a1b7361-5c9e-4803-844d-ad6606a0acdb-2019-05-07T160000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -544,7 +568,7 @@
         "#/evidence/svcv4.record:SCN2A.transcripts",
         "#/evidence/svcv4.record:PVS-V10-SCN2A.spliceai",
         "#/evidence/svcv4.record:PVS-V10-SCN2A.pangolin",
-        "[SCN2A gene-disease validity record]"
+        "#/evidence/svcv4.record:SCN2A-complex-neurodevelopmental-disorder.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -756,7 +780,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYieldBand": "<33%",
+                        "diagnosticYieldBand": "under 33% or unknown",
                         "sourceRecords": [
                           "#/evidence/svcv4.record:SCN2A-epileptic-encephalopathy.diagnostic-yield"
                         ]
@@ -766,6 +790,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -814,6 +839,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_001040142.2",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001583",
@@ -822,7 +848,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "missense"
                 ],
@@ -930,7 +956,8 @@
                                   }
                                 ],
                                 "sourceRecords": [
-                                  "#/evidence/svcv4.record:SCN2A.transcripts"
+                                  "#/evidence/svcv4.record:SCN2A.transcripts",
+                                  "#/evidence/svcv4.record:SCN2A-complex-neurodevelopmental-disorder.validity"
                                 ]
                               }
                             }
@@ -940,6 +967,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "MIS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:MIS_FXN:4.0",
@@ -961,6 +989,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "MIS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:MIS_INF:4.0",
@@ -1092,6 +1121,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -1114,6 +1144,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -1135,6 +1166,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1156,6 +1188,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

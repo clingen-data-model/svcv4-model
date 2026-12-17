@@ -116,23 +116,32 @@
       "title": "AnimalModelType",
       "type": "string"
     },
+    "Circularity": {
+      "description": "Whether an informative variant's classification rests on the VBC (SM 19).",
+      "enum": [
+        "none found",
+        "found",
+        "could not be checked"
+      ],
+      "title": "Circularity",
+      "type": "string"
+    },
     "ExonDuplicationOutcome": {
-      "description": "Which of the six scored duplication/gain branches (or whole-gene NA) applies (SM 14).",
+      "description": "Which duplication/gain path applies (SM 14).\n\n``BREAKPOINT_OUTSIDE_CDS`` is the green path, reached by tandem and unproven gains alike\nwhen at least one breakpoint lies outside the CDS start and end points.",
       "enum": [
         "TANDEM_NMD",
         "TANDEM_NO_NMD",
-        "TANDEM_TERMINAL_EXON",
         "GAIN_NMD",
         "GAIN_NO_NMD",
-        "GAIN_TERMINAL_EXON",
-        "WHOLE_GENE_NA"
+        "BREAKPOINT_OUTSIDE_CDS",
+        "WHOLE_GENE"
       ],
       "title": "ExonDuplicationOutcome",
       "type": "string"
     },
     "ExonDuplicationPredictiveEvidence": {
       "additionalProperties": false,
-      "description": "The duplication/gain predictive (PRD) step of a branch (SM 14).\n\nTandem NMD starts at +6.0; gain NMD at +4.0; the tandem/gain no-NMD branches derive\ninitial points from the fraction of ORF duplicated (upper orange) or protein disrupted\n(violet) or the criticality of the duplicated amino acids; the terminal-exon branches\naward no initial points (SM 18 not applicable). Positive points are reduced by the\nSM 18 matrix on the branches that award them.",
+      "description": "The duplication/gain predictive (PRD) step of a branch (SM 14).\n\nTandem NMD starts at +6.0; gain NMD at +4.0; the tandem/gain no-NMD branches derive\ninitial points from the fraction of ORF duplicated (upper orange) or protein disrupted\n(violet) or the criticality of the duplicated amino acids; the green path has no table.\nPositive points are reduced by the SM 18 matrix on the branches that award them.",
       "properties": {
         "adjusted_points": {
           "anyOf": [
@@ -160,6 +169,19 @@
           "description": "Predictive basis (e.g. tandem NMD; % ORF duplicated; critical domain).",
           "title": "Basis"
         },
+        "both_breakpoints_in_cds": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Both breakpoints of the VBC lie inside the start and end points of the CDS. False sends tandem and gain alike to the green path.",
+          "title": "Both Breakpoints In Cds"
+        },
         "duplicated_domain_critical": {
           "anyOf": [
             {
@@ -172,19 +194,6 @@
           "default": null,
           "description": "Duplicated amino acids alter a proven critical disease-relevant domain.",
           "title": "Duplicated Domain Critical"
-        },
-        "includes_terminal_exon_or_utr": {
-          "anyOf": [
-            {
-              "type": "boolean"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Duplication includes the first exon, last exon, or either UTR.",
-          "title": "Includes Terminal Exon Or Utr"
         },
         "initial_points": {
           "anyOf": [
@@ -237,6 +246,18 @@
           "default": null,
           "description": "Fraction of ORF duplicated / protein disrupted (the >50%..<10% table).",
           "title": "Orf Fraction Duplicated"
+        },
+        "triplosensitivity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Triplosensitivity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whole-gene duplication: evidence the gene is or is not triplosensitive. With NOT_TRIPLOSENSITIVE, ``initial_points`` holds the analyst's -1.0 to -4.0."
         }
       },
       "title": "ExonDuplicationPredictiveEvidence",
@@ -250,6 +271,55 @@
         "FEW"
       ],
       "title": "ExonRelevance",
+      "type": "string"
+    },
+    "ExpertAssignedCode": {
+      "additionalProperties": false,
+      "description": "One analyst-assigned code and its points on the SM 14 green path.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ExpertCode",
+          "description": "The code assigned."
+        },
+        "points": {
+          "description": "The points the analyst assigned.",
+          "title": "Points",
+          "type": "number"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why these points were assigned.",
+          "title": "Rationale"
+        }
+      },
+      "required": [
+        "code",
+        "points"
+      ],
+      "title": "ExpertAssignedCode",
+      "type": "object"
+    },
+    "ExpertCode": {
+      "description": "Codes an analyst may assign on the SM 14 green path (a breakpoint outside the CDS).\nIndividuals with the same breakpoints are captured as Cases (CLN_*), not here.",
+      "enum": [
+        "CDS_PRD",
+        "NUL_PRD",
+        "SPL_PRD",
+        "SPL_SPA",
+        "CDS_FXN",
+        "NUL_FXN",
+        "CDS_INF",
+        "NUL_INF"
+      ],
+      "title": "ExpertCode",
       "type": "string"
     },
     "FunctionalAssayEvidence": {
@@ -323,18 +393,17 @@
           "title": "Attributes",
           "type": "object"
         },
-        "circularity_checked": {
+        "circularity": {
           "anyOf": [
             {
-              "type": "boolean"
+              "$ref": "#/$defs/Circularity"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "description": "Whether the analyst confirmed the VBC was not used as evidence for this variant's classification (circularity avoided).",
-          "title": "Circularity Checked"
+          "description": "Whether this variant's classification rests on the VBC: none found, found, or could not be checked. Only none found passes the gate."
         },
         "classification": {
           "anyOf": [
@@ -348,6 +417,32 @@
           "default": null,
           "description": "The informative variant's own pathogenicity classification."
         },
+        "classified_on_prediction_alone": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The classification rests on predictive data alone. An LP so classified does not count (SM 19).",
+          "title": "Classified On Prediction Alone"
+        },
+        "classified_under_svcv4": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Classified under SVCv4 standards. SM 19 accepts such a variant, or a ClinVar three- or four-star one.",
+          "title": "Classified Under Svcv4"
+        },
         "distinct_evidence_from_vbc": {
           "anyOf": [
             {
@@ -358,10 +453,10 @@
             }
           ],
           "default": null,
-          "description": "Whether it reached its classification via different evidence codes/weights than the VBC \u2014 required for it to count (SM 19).",
+          "description": "Whether it reached its classification via different evidence codes/weights than the VBC. SM 19 recommends it; the baseline requires it.",
           "title": "Distinct Evidence From Vbc"
         },
-        "grantham": {
+        "grantham_distance": {
           "anyOf": [
             {
               "type": "number"
@@ -371,8 +466,8 @@
             }
           ],
           "default": null,
-          "description": "Grantham score of this variant's amino-acid change. On distinct-AA groups the difference VBC_grantham \u2212 this (passed via evaluate) selects the group.",
-          "title": "Grantham"
+          "description": "Grantham distance of this variant's amino-acid change. On distinct-AA groups the difference vbc_grantham_distance \u2212 this (passed via evaluate) selects the group.",
+          "title": "Grantham Distance"
         },
         "id": {
           "anyOf": [
@@ -386,6 +481,31 @@
           "default": null,
           "description": "Identifier for the informative variant.",
           "title": "Id"
+        },
+        "in_path_window": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the variant lies in the window the VBC's path sets (e.g. the same codon for missense, the same exon with NMD predicted for a nonsense VBC). False excludes it.",
+          "title": "In Path Window"
+        },
+        "mde_mechanism": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MolecularMechanism"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Molecular mechanism of the MDE this variant is classified against. A variant from a gain-of-function MDE does not count for a VBC in a loss-of-function MDE (SM 19)."
         },
         "similarity_basis": {
           "anyOf": [
@@ -409,7 +529,7 @@
             }
           ],
           "default": null,
-          "description": "ClinVar review star rating, for external classifications (usable only at 3-4 stars with circularity avoided).",
+          "description": "ClinVar review star rating, for external classifications (usable only at 3-4 stars with no circularity found).",
           "title": "Star Rating"
         },
         "transcript": {
@@ -693,6 +813,16 @@
       "title": "SimilarityBasis",
       "type": "string"
     },
+    "Triplosensitivity": {
+      "description": "Dosage evidence for a whole-gene duplication (SM 14; e.g. the ClinGen dosage map).\n\n``NOT_TRIPLOSENSITIVE``: evidence the gene is not triplosensitive (CDS_PRD -1.0 to -4.0,\nby the analyst). ``KNOWN_TRIPLOSENSITIVE`` (e.g. PMP22, PLP1): an expert evaluates it.\n``NO_EVIDENCE``: neither; SM 14 gives both CDS_PRD 0.0 and NA, open with the authors.",
+      "enum": [
+        "NO_EVIDENCE",
+        "NOT_TRIPLOSENSITIVE",
+        "KNOWN_TRIPLOSENSITIVE"
+      ],
+      "title": "Triplosensitivity",
+      "type": "string"
+    },
     "VariantClassification": {
       "description": "A variant's pathogenicity classification. Introduced for informative\nvariants (SM 19), whose scoring keys on P/LP vs B/LB. Not (yet) applied to\nthe placeholder ``classification`` strings on other Case sub-models.",
       "enum": [
@@ -707,8 +837,16 @@
     }
   },
   "additionalProperties": false,
-  "description": "A single/multi-exon duplication/gain (NUL_/CDS_) assessment (SM 14).\n\nOne entity for all six scored branches plus the whole-gene NA outcome, parameterized by\n``prediction_outcome``; reuses the SM 18/19/20 submodules and the shared ``PfdParentCode``\n(NUL/CDS). Permissive superset; the per-branch pipeline and its caps are documented, not\ncomputed. ``functional`` is left unset on the gain paths (blue/violet/green), where SM 14\ncodes functional data as NA.",
+  "description": "A single/multi-exon duplication/gain (NUL_/CDS_) assessment (SM 14).\n\nOne entity for every path, parameterized by ``prediction_outcome``; reuses the SM 18/19/20\nsubmodules and the shared ``PfdParentCode`` (NUL/CDS). Permissive superset; the per-path\npipeline and its caps are documented, not computed. ``functional`` is left unset on the\ngain table paths (blue/violet), where SM 14 codes functional data as NA. The green path\nrecords ``expert_assigned`` codes instead of a table value.",
   "properties": {
+    "expert_assigned": {
+      "description": "Analyst-assigned codes and points on the green path (no table).",
+      "items": {
+        "$ref": "#/$defs/ExpertAssignedCode"
+      },
+      "title": "Expert Assigned",
+      "type": "array"
+    },
     "functional": {
       "anyOf": [
         {
@@ -832,7 +970,7 @@
         }
       ],
       "default": null,
-      "description": "Which of the six scored branches (or whole-gene NA) applies."
+      "description": "Which duplication path applies."
     },
     "predictive": {
       "anyOf": [

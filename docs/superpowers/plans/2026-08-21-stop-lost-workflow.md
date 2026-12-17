@@ -520,13 +520,13 @@ cross-cutting scoring computation are still to come.
 - [ ] **Step 4: Update spec-alignment.md SM 16 row** (line 25). OLD:
 
 ```markdown
-| 16 | [Stop Loss Variants](https://docs.google.com/document/d/1OqEbx2FtQ2mL-7y3n6mpmQwCWuFIysFT_Vyo5lw3kWA/edit) | `NUL_*`, `CDS_*` | Not yet modeled |
+| 16 | Stop Loss Variants | `NUL_*`, `CDS_*` | Not yet modeled |
 ```
 
 NEW:
 
 ```markdown
-| 16 | [Stop Loss Variants](https://docs.google.com/document/d/1OqEbx2FtQ2mL-7y3n6mpmQwCWuFIysFT_Vyo5lw3kWA/edit) | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `StopLostAssessment` captures the two branches split on non-stop decay (NSD predicted → `NUL_`; no NSD → `CDS_`, with a four-tier interference/extension predictive scale), reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [Stop-Lost](../workflows/pfd/stop-lost.md) |
+| 16 | Stop Loss Variants | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `StopLostAssessment` captures the two branches split on non-stop decay (NSD predicted → `NUL_`; no NSD → `CDS_`, with a four-tier interference/extension predictive scale), reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [Stop-Lost](../workflows/pfd/stop-lost.md) |
 ```
 
 - [ ] **Step 5: Update known-gaps.md PFD row** (line 26) — append the Stop-Lost clause and drop "the other variant-type workflows" from "What remains". OLD (two fragments):

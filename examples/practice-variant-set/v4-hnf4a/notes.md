@@ -240,15 +240,7 @@ Same shape as clinvar.submission:SCV004812229.1.
 
 Same shape as clinvar.submission:SCV004812229.1.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[HNF4A gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive |
-
-</div>
+ClinGen's gene-disease validity of HNF4A for monogenic diabetes: Definitive, autosomal dominant (Monogenic Diabetes GCEP, 2019-02-27). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -277,4 +269,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - sease-relevant transcripts: of HNF4A's 17 protein-coding transcripts in Ensembl 116, the 8 that end before exon 4 are listed in transcriptRelevance.notRelevant, which is what lets exonRelevanceTier be All. SM 24 and the PVS tab only state that exon 4 is in all disease-relevant transcripts; is "ends before the VBC's exon" the reason to give?
 - oteinConsequencePrediction has no field for where the PTC falls (exon 5 of 10, \>50 nt before the last junction), so this draft puts it in workflowPath only.
 - formativeVariant has no field for the MDE it was classified for, which SM 19 gates on. Its source record carries it: the VCEP Statement's object is ClinVar's Monogenic diabetes (MedGen C3888631), which ClinVar maps to MONDO:0015967 only as a relatedMatch, although the VCEP submitted it with a MONDO:0015967 xref. Is that the same MDE for SM 19, and should the data item point to the condition?
-- sumed, not stated in the sources: the HPO codes for the proband's phenotypes. Looked up: NM_175914.5 is MANE Select (its RefSeq record); the VCEP variants, their SCVs, review status and conditions, and every variant's VRS Allele (ClinVar-GKM 1.2, release 2026-11-22). circularityChecked rests on the VCEP summaries, which apply PVS1, PS4, PP1, PP4 and PM2 and cite no other variant. Left as placeholders: the gnomAD release and allele number at the site. Not in the sources, so left out: the relatives' relationships.
+- sumed, not stated in the sources: the HPO codes for the proband's phenotypes. Looked up: NM_175914.5 is MANE Select (its RefSeq record); the VCEP variants, their SCVs, review status and conditions, and every variant's VRS Allele (ClinVar-GKM 1.2, release 2026-11-22). circularity rests on the VCEP summaries, which apply PVS1, PS4, PP1, PP4 and PM2 and cite no other variant. Left as placeholders: the gnomAD release and allele number at the site. Not in the sources, so left out: the relatives' relationships.

@@ -199,15 +199,7 @@ The SpliceAI deltas behind SPL_PRD_INIT: every delta is 0.039 or less, under SM 
 
 The Pangolin scores behind SPL_PRD_INIT, a second predictor agreeing with SpliceAI.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[SCN2A gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Epilepsy GCEP, 2019-05-07) |
-
-</div>
+ClinGen's gene-disease validity of SCN2A for complex neurodevelopmental disorder: Definitive, autosomal dominant (Epilepsy GCEP, 2019-05-07). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -240,4 +232,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Predictor chosen in advance.\*\* The PVS tab gives REVEL 0.977 and BayesDel 0.52. The page uses REVEL, as on FBN1, NF1 and PAH. Both give +4.0.
 - Exon relevance with alternative exons.\*\* SCN2A has alternatively spliced exons 5N and 5A near the VBC, but the VBC is in MANE exon 9, downstream of them. Every full-length protein-coding model in Ensembl 116 holds it, including the MANE Plus Clinical transcript; the two models without it are partial models that end before it. So All, × 1.0.
 - Penetrance qualifier.\*\* 0.50 is entered as Typified by moderate penetrance (HP:4000159), as for HNF4A.
-- sumed, not stated in the sources: the HPO codes (the PVS tab's "early infantile developmental and epileptic encephalopathy" as Epileptic encephalopathy HP:0200134 and Global developmental delay HP:0001263); that both parents were tested; that the proband is heterozygous. Looked up: the de novo rate (Zeng et al. 2022 abstract; the Berecki et al. 2022 figure is from a search summary of the full text, not checked against it); gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); ClinGen dosage and gene-disease validity; the VRS Allele and the codon 370 SCVs (ClinVar-GKM 1.2, release 2026-11-22); the VCEP's evidence summary (ClinGen Evidence Repository). Left as placeholders: the case report, the gene-disease validity record. Not in the sources, so left out: sex, ages, age at onset, whether a non-genetic cause was excluded, the parents' affected status.
+- sumed, not stated in the sources: the HPO codes (the PVS tab's "early infantile developmental and epileptic encephalopathy" as Epileptic encephalopathy HP:0200134 and Global developmental delay HP:0001263); that both parents were tested; that the proband is heterozygous. Looked up: the de novo rate (Zeng et al. 2022 abstract; the Berecki et al. 2022 figure is from a search summary of the full text, not checked against it); gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); ClinGen dosage and gene-disease validity; the VRS Allele and the codon 370 SCVs (ClinVar-GKM 1.2, release 2026-11-22); the VCEP's evidence summary (ClinGen Evidence Repository). Left as placeholders: the case report. Not in the sources, so left out: sex, ages, age at onset, whether a non-genetic cause was excluded, the parents' affected status.

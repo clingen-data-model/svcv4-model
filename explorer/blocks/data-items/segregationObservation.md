@@ -13,6 +13,12 @@ observations on a case-type line is its count.
   related to the proband.
 - `affectedStatus` — whether the relative is affected by the MDE.
 - `genotype` — whether, and how, the relative carries the VBC.
+- `multipleLoci` — whether more than one locus is known to cause the trait. A
+  single-locus trait is `LOC_SEG` NA.
+- `phenocopyRateLow` — whether the phenocopy rate is zero or very low. An
+  affected relative counts only when it is.
+- `ageMatchedPenetrance` — whether penetrance at the relative's age is near
+  100%. An unaffected relative counts only when it is.
 - `sourceRecords` — the case records the values were taken from.
 
 The mode of inheritance in the Proposition's `modeOfInheritanceQualifier`
@@ -22,7 +28,7 @@ dominant MDE, `LOC_SEG_AR_AFF_BIAL` for an affected relative with both copies
 under a recessive one, and `LOC_SEG_XL_UNAFF_MALE_WT` for an unaffected male
 without the VBC under an X-linked one. `LOC_SEG_NONSEG_AFF` and
 `LOC_SEG_NONSEG_UNAFF` hold a relative whose genotype and status do not fit
-the VBC causing the disease.
+the VBC causing the disease; a single one ends the counting.
 
 The family is curated from published pedigrees and clinical laboratory data.
 The curator judges each relative's affected status against the MDE, taking

@@ -1137,6 +1137,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:DICER1-tumor-predisposition.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:DICER1-tumor-predisposition.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of DICER1 for DICER1-related tumor predisposition, autosomal dominant: Definitive, from the Hereditary Cancer GCEP, 5 July 2023.",
+      "value": {
+        "gene": "#/concepts/HGNC:17098",
+        "condition": "#/concepts/MONDO:0100216",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 9"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_aeabfc3b-63a9-40f2-9c71-41b079fee4e2-2023-07-05T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1206,7 +1230,7 @@
         "#/evidence/svcv4.record:DICER1.clingen-dosage",
         "#/evidence/clinvar.submission:SCV002141320.5",
         "#/evidence/clinvar.submission:SCV005755988.2",
-        "[DICER1 gene-disease validity record]"
+        "#/evidence/svcv4.record:DICER1-tumor-predisposition.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1298,6 +1322,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_AFF(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_AFF:4.0",
@@ -1367,6 +1392,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_ALT(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_ALT:4.0",
@@ -1415,6 +1441,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -1434,6 +1461,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -1453,6 +1481,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1501,6 +1530,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_177438.3",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0002012",
@@ -1509,8 +1539,8 @@
                 "met1Affected": true,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
-                "rescuePredicted": true,
+                "spliceImpactPredicted": "unlikely",
+                "alternativeStart": "predicted",
                 "entryWorkflows": [
                   "start lost"
                 ],
@@ -1626,8 +1656,8 @@
                                     }
                                   ]
                                 },
-                                "proteinFractionLost": 0.012,
-                                "criticalRegionLost": false,
+                                "proteinFractionAltered": 0.012,
+                                "criticalDomainAffected": false,
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:PVS-V15-DICER1.vep",
                                   "#/evidence/svcv4.record:DICER1.alternative-starts",
@@ -1663,7 +1693,7 @@
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:DICER1.transcripts",
                                   "#/evidence/svcv4.record:DICER1.clingen-dosage",
-                                  "[DICER1 gene-disease validity record]"
+                                  "#/evidence/svcv4.record:DICER1-tumor-predisposition.validity"
                                 ]
                               }
                             }
@@ -1673,6 +1703,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "CDS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:CDS_FXN:4.0",
@@ -1694,6 +1725,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "CDS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CDS_INF:4.0",

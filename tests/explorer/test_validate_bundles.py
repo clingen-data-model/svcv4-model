@@ -128,22 +128,48 @@ def test_unscored_line_needs_coded_outcome(tmp_path: Path) -> None:
 
     result = run(with_line(tmp_path, "LOC_PHE", uncode))
     assert result.returncode == 1
-    assert "(LOC_PHE): no score and no evidenceOutcome coded ND or NA" in result.stdout
+    assert "(LOC_PHE): no score and no evidenceOutcome coded ND, NA or NE" in result.stdout
 
 
-def test_unscored_line_has_no_name(tmp_path: Path) -> None:
-    def name(line: dict) -> None:
-        line["name"] = "LOC_PHE(ND)"
+def test_unscored_line_may_be_not_evaluated(tmp_path: Path) -> None:
+    def not_evaluated(line: dict) -> None:
+        line["evidenceOutcome"]["primaryCoding"]["code"] = "NE"
+        line["evidenceOutcome"]["name"] = "not evaluated"
+        line["name"] = "LOC_PHE(NE)"
 
-    result = run(with_line(tmp_path, "LOC_PHE", name))
+    result = run(with_line(tmp_path, "LOC_PHE", not_evaluated))
+    assert result.returncode == 0, result.stdout
+
+
+def test_unscored_line_rejects_other_codes(tmp_path: Path) -> None:
+    def other(line: dict) -> None:
+        line["evidenceOutcome"]["primaryCoding"]["code"] = "XX"
+
+    result = run(with_line(tmp_path, "LOC_PHE", other))
     assert result.returncode == 1
-    assert "(LOC_PHE): a line with no score carries a name" in result.stdout
+    assert "(LOC_PHE): no score and no evidenceOutcome coded ND, NA or NE" in result.stdout
+
+
+def test_unscored_line_needs_its_name(tmp_path: Path) -> None:
+    result = run(with_line(tmp_path, "LOC_PHE", lambda x: x.pop("name")))
+    assert result.returncode == 1
+    assert "(LOC_PHE): name None, expected 'LOC_PHE(ND)'" in result.stdout
+
+
+def test_unscored_line_name_matches_outcome(tmp_path: Path) -> None:
+    def rename(line: dict) -> None:
+        line["name"] = "LOC_PHE(NA)"
+
+    result = run(with_line(tmp_path, "LOC_PHE", rename))
+    assert result.returncode == 1
+    assert "(LOC_PHE): name 'LOC_PHE(NA)', expected 'LOC_PHE(ND)'" in result.stdout
 
 
 #: A nonsense variantConsequence with every core field; NMD predicted, so rescue is asked.
 CONSEQUENCE = {
     "genesAffected": "one",
     "geneType": "protein-coding",
+    "mitochondrial": False,
     "transcript": "#/concepts/NM_000001.1",
     "transcriptStatus": "MANE Select",
     "molecularConsequence": "SO:0001587",
@@ -202,10 +228,36 @@ def test_unknown_entry_type_fails(tmp_path: Path) -> None:
 
 def test_family_outside_the_route_fails(tmp_path: Path) -> None:
     result = run(
-        with_consequence(tmp_path, entryWorkflows=["missense"], spliceImpactPredicted=False)
+        with_consequence(
+            tmp_path,
+            entryWorkflows=["missense"],
+            spliceImpactPredicted="unlikely",
+            met1Affected=False,
+        )
     )
     assert result.returncode == 1
     assert "family line NUL is not routed by ['missense']" in result.stdout
+
+
+def test_gate_value_outside_its_set_fails(tmp_path: Path) -> None:
+    result = run(with_consequence(tmp_path, spliceImpactPredicted=False))
+    assert result.returncode == 1
+    assert "spliceImpactPredicted is False; expected one of" in result.stdout
+
+
+def test_mitochondrial_vbc_is_not_asked_nmd(tmp_path: Path) -> None:
+    result = run(
+        with_consequence(tmp_path, mitochondrial=True, nmdPredicted=None, rescuePredicted=None)
+    )
+    assert result.returncode == 0, result.stdout
+
+
+def test_whole_noncoding_gene_deletion_routes_to_nul(tmp_path: Path) -> None:
+    gates = {"nmdPredicted": None, "rescuePredicted": None, "singleGeneOnly": True}
+    whole = with_consequence(
+        tmp_path, entryWorkflows=["non-coding gene"], geneType="ncRNA", wholeGene=True, **gates
+    )
+    assert run(whole).returncode == 0, run(whole).stdout
 
 
 def test_listed_gate_is_pending(tmp_path: Path) -> None:

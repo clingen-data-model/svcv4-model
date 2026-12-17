@@ -1051,6 +1051,30 @@
           }
         }
       ]
+    },
+    "svcv4.record:RS1-X-linked-retinoschisis.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:RS1-X-linked-retinoschisis.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of RS1 for X-linked retinoschisis, X-linked: Definitive, from the Retina GCEP, 18 December 2020.",
+      "value": {
+        "gene": "#/concepts/HGNC:10457",
+        "condition": "#/concepts/MONDO:0010725",
+        "modeOfInheritance": "#/concepts/HP:0001417",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 8"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_061adaaf-8b09-42e4-ae31-9b9c03d6e944-2020-12-18T165803.135Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1107,7 +1131,7 @@
         "#/evidence/clinvar.submission:SCV006555208.1",
         "#/evidence/clinvar.submission:SCV006081023.1",
         "#/evidence/clinvar.submission:SCV006080973.1",
-        "[RS1 gene-disease validity record]"
+        "#/evidence/svcv4.record:RS1-X-linked-retinoschisis.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1248,6 +1272,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -1267,6 +1292,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -1286,6 +1312,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1334,6 +1361,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000330.4",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001572",
@@ -1455,7 +1483,7 @@
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:RS1.transcripts",
                                   "#/evidence/svcv4.record:RS1.clingen-dosage",
-                                  "[RS1 gene-disease validity record]",
+                                  "#/evidence/svcv4.record:RS1-X-linked-retinoschisis.validity",
                                   "#/evidence/clinvar.submission:SCV006555208.1",
                                   "#/evidence/clinvar.submission:SCV006081023.1",
                                   "#/evidence/clinvar.submission:SCV006080973.1"
@@ -1468,6 +1496,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "NUL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:NUL_FXN:4.0",
@@ -1520,7 +1549,7 @@
                             "variant": "#/variants/clinvar:4279570",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "predictiveEvidenceOnly": false,
                             "position": "exon 2, codon 21 (p.Gly21Ter)",
@@ -1538,7 +1567,7 @@
                             "variant": "#/variants/clinvar:99020",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "predictiveEvidenceOnly": false,
                             "position": "exon 2, codon 23 (p.Ser23Ter)",
@@ -1556,7 +1585,7 @@
                             "variant": "#/variants/clinvar:99021",
                             "classification": "LP",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "predictiveEvidenceOnly": true,
                             "position": "exon 2, codon 26 (p.Glu26Ter)",

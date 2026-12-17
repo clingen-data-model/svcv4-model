@@ -305,6 +305,30 @@
         "spliceGain": 0.044,
         "spliceLoss": -0.024
       }
+    },
+    "svcv4.record:MYOC-open-angle-glaucoma.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:MYOC-open-angle-glaucoma.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of MYOC for open-angle glaucoma, autosomal dominant: Definitive, from the Glaucoma and Neuro-Ophthalmology GCEP, 17 February 2022.",
+      "value": {
+        "gene": "#/concepts/HGNC:7610",
+        "condition": "#/concepts/MONDO:0005338",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 10"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_fe5896cf-ec59-431e-bf95-02de61729269-2022-02-17T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -357,7 +381,7 @@
         "#/evidence/svcv4.record:PVS-V27-MYOC.revel",
         "#/evidence/svcv4.record:PVS-V27-MYOC.spliceai",
         "#/evidence/svcv4.record:PVS-V27-MYOC.pangolin",
-        "[MYOC gene-disease validity record]"
+        "#/evidence/svcv4.record:MYOC-open-angle-glaucoma.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -435,6 +459,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_HMZ(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
@@ -456,6 +481,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "CLN(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:CLN:4.0",
@@ -475,6 +501,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_AFF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_AFF:4.0",
@@ -496,6 +523,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -515,6 +543,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -534,6 +563,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -582,6 +612,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000261.2",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001583",
@@ -590,7 +621,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "missense"
                 ],
@@ -669,6 +700,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "PRD_EXON_REL(NA)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:PRD_EXON_REL:4.0",
@@ -691,6 +723,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "MIS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:MIS_FXN:4.0",
@@ -712,6 +745,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "MIS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:MIS_INF:4.0",
@@ -843,6 +877,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -865,6 +900,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -886,6 +922,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -907,6 +944,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

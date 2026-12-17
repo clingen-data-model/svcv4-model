@@ -659,6 +659,30 @@
         "donorGain": 0.0,
         "donorLoss": 0.013
       }
+    },
+    "svcv4.record:PTEN-PHTS.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:PTEN-PHTS.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of PTEN for PTEN hamartoma tumor syndrome, autosomal dominant: Definitive, from the Hereditary Cancer GCEP, 5 April 2024.",
+      "value": {
+        "gene": "#/concepts/HGNC:9588",
+        "condition": "#/concepts/MONDO:0017623",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 10"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_2e9e89c0-8d1b-4276-bd6f-90c7b7190ffb-2024-04-05T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -714,7 +738,7 @@
         "#/evidence/svcv4.record:PVS-V28-PTEN.splice-assay",
         "#/evidence/clinvar.submission:SCV001335269.1",
         "#/evidence/svcv4.record:PVS-V28-PTEN.spliceai-c802-51_802-14del",
-        "[PTEN gene-disease validity record]"
+        "#/evidence/svcv4.record:PTEN-PHTS.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -810,6 +834,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_AFF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_AFF:4.0",
@@ -881,6 +906,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -900,6 +926,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -919,6 +946,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -967,6 +995,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000314.8",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001630",
@@ -974,7 +1003,7 @@
                 "location": "intron",
                 "intronPosition": -3,
                 "extent": "within one intron",
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "intronic"
                 ],
@@ -1098,6 +1127,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -1135,7 +1165,7 @@
                               "type": "DataItem",
                               "name": "spliceAssayResult",
                               "value": {
-                                "sampleSource": "proband RNA",
+                                "sampleSource": "patient",
                                 "concordantWithPrediction": true,
                                 "aberrantProductLevel": "none",
                                 "sourceRecords": [
@@ -1149,6 +1179,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1201,12 +1232,12 @@
                             "variant": "#/variants/clinvar:220416",
                             "classification": "B",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "consequence": "intronic",
                             "intron": "7/8",
                             "sameIntronAsVbc": true,
-                            "predictedSpliceImpact": "unlikely",
+                            "spliceImpactPredicted": "unlikely",
                             "spliceScore": 0.06,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV001335269.1",

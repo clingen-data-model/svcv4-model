@@ -129,12 +129,14 @@
         }
       },
       "additionalVariantExists": "FALSE",
-      "reportedIn": {
-        "type": "Document",
-        "pmid": "30236257",
-        "doi": "10.1016/j.bja.2018.06.028",
-        "title": "Genetic epidemiology of malignant hyperthermia in the UK"
-      }
+      "reportedIn": [
+        {
+          "type": "Document",
+          "pmid": "30236257",
+          "doi": "10.1016/j.bja.2018.06.028",
+          "title": "Genetic epidemiology of malignant hyperthermia in the UK"
+        }
+      ]
     },
     "svcv4.record:PVS-V30-RYR1.gnomad": {
       "type": "CohortAlleleFrequencyStudyResult",
@@ -337,6 +339,30 @@
         "spliceGain": 0.003,
         "spliceLoss": -0.001
       }
+    },
+    "svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of RYR1 for malignant hyperthermia, susceptibility to, 1, autosomal dominant: Definitive, from the General GCEP, 25 November 2020.",
+      "value": {
+        "gene": "#/concepts/HGNC:10483",
+        "condition": "#/concepts/MONDO:0007783",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 8"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_bcd5e6ba-ef77-434c-9ec6-47f72f597bfe-2020-11-25T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -390,7 +416,7 @@
         "#/evidence/svcv4.record:PVS-V30-RYR1.revel",
         "#/evidence/svcv4.record:PVS-V30-RYR1.spliceai",
         "#/evidence/svcv4.record:PVS-V30-RYR1.pangolin",
-        "[RYR1 gene-disease validity record]"
+        "#/evidence/svcv4.record:RYR1-malignant-hyperthermia-susceptibility-1.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -464,6 +490,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_HMZ(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
@@ -550,6 +577,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -569,6 +597,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -588,6 +617,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -636,6 +666,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000540.3",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001583",
@@ -644,7 +675,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "missense"
                 ],
@@ -723,6 +754,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "PRD_EXON_REL(NA)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:PRD_EXON_REL:4.0",
@@ -745,6 +777,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "MIS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:MIS_FXN:4.0",
@@ -766,6 +799,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "MIS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:MIS_INF:4.0",
@@ -897,6 +931,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -919,6 +954,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -940,6 +976,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -961,6 +998,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

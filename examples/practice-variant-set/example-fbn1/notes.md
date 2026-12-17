@@ -204,15 +204,7 @@ The SpliceAI deltas behind SPL_PRD_INIT, all far below any splice-altering thres
 
 The Pangolin scores behind SPL_PRD_INIT, the second predictor SM 24 shows.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[FBN1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive |
-
-</div>
+ClinGen's gene-disease validity of FBN1 for Marfan syndrome: Definitive, autosomal dominant (Hereditary Cardiovascular Disease GCEP, 2025-12-19). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 

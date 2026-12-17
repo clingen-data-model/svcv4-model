@@ -192,7 +192,7 @@ drift gate: `git diff --quiet -- schemas/json docs/workflows/case-model.md`.
   the two fields: the co-occurrence likelihood bucket (`CompoundHetVariant`,
   biallelic row-selection) and `non_genetic_etiology_excluded` (`CaseTesting`
   refinement factor), each noted as *captured; scoring documented, not computed*.
-  Link [SM 4](https://docs.google.com/document/d/17XnPmgTpzgQ8hfzOZNCcXIBwnNwbVkP0KIv3Dw5Bz_M/edit).
+  Link SM 4.
 - **`docs/reference/known-gaps.md`** — remove the "gnomAD co-occurrence-likelihood
   bucket" and "'Non-genetic etiology excluded' flag" model-gap rows.
 - **`docs/reference/spec-alignment.md`** — the SM 4 row already reads "Modeled";

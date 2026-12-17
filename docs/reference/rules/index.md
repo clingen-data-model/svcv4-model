@@ -2,8 +2,8 @@
 
 !!! warning "Rules as documented"
 
-    SVCv4 rules as documented in the October 2026 drafts; the rules are owned by the
-    specification (CSpec), not this model.
+    SVCv4 rules as documented in the October 2026 drafts and the November 2026 review version;
+    the rules are owned by the specification (CSpec), not this model.
 
 These pages hold the scoring tables of the SVCv4 Supplementary Materials as this project read
 them: the points per cell, how cells add up, and the caps and gates between codes. They are the
@@ -17,7 +17,7 @@ instead.
 | [POP](pop.md) | `POP_FRQ`, `POP_HMZ` | SM 3 |
 | [CLN](cln.md) | `CLN_AFF`, `CLN_DNV`, `CLN_ALT`, `CLN_UAF`, `CLN_CCS` | SM 4 |
 | [LOC](loc.md) | `LOC_PHE`, `LOC_SEG` | SM 5 |
-| [PFD](pfd.md) | `NUL`, `CDS`, `SPL`, `MIS` and their sub-codes; provisional `REG`, `NCG` | SM 6–17, SM 7, 18, 19, 20 |
+| [PFD](pfd.md) | `NUL`, `CDS`, `SPL`, `MIS`, `REG`, `NCG` and their sub-codes | SM 6–17, SM 7, 18, 19, 20 |
 
 The [reference scorer](../scoring.md) implements these tables to re-check the practice examples.
 It is not authoritative.
@@ -38,8 +38,9 @@ deliberate.
 
 | Gate | Set by | Effect when it trips | Do this first |
 | --- | --- | --- | --- |
-| **POP_FRQ gate** | `pop_frq_points` (from the POP assessment) | If `pop_frq_points` is **not** `0.0` or `−1.0` (the variant is too common), `CLN_AFF` and `CLN_DNV` become **NA** — affected/de-novo probands won't be scored. | Do **POP first**. If the variant fails the frequency gate, don't collect affected/de-novo case evidence for scoring. |
-| **Gene-disease validity gate** | `gene_disease_validity` (see [below](#gene-disease-validity)) | Below **Moderate** (or unclassified), the PFD molecular-mechanism multiplier (SM 18) is treated as Uncertain and can zero the mechanism-scaled predictive/functional contribution; it also caps which final tiers are reachable. | Record gene-disease validity **before** investing in predictive/functional (PFD) collection for a weakly-validated gene↔MDE pair. |
+| **POP_FRQ gate** | `pop_frq_points` (from the POP assessment) | If `pop_frq_points` is **not** `0.0` or `−1.0` (the variant is too common), `CLN_AFF` and `CLN_DNV` become **NA** — affected/de-novo probands won't be scored. At `−3.0`, SM 3 Figure 1 lets case-control and confirmed de novo evidence be applied with caution. | Do **POP first**. If the variant fails the frequency gate, don't collect affected/de-novo case evidence for scoring. |
+| **High-frequency stop** | `pop_frq_points` on `SVCV4` | At 15× the DAFT or more, unless another source calls the VBC P/LP, `POP_FRQ` is `−6.0` and every other code is **NA** (SM 3 Figure 1; the prose makes the stop optional). | Check the frequency before anything else; a variant this common may need nothing more. |
+| **Gene-disease validity gate** | `gene_disease_validity` (see [below](#gene-disease-validity)) | Below **Moderate** (or unclassified), the PFD molecular-mechanism multiplier (SM 18) is treated as Uncertain and can zero the predictive contribution; it also limits the highest reachable class (manuscript Table 2). | Record gene-disease validity **before** investing in predictive/functional (PFD) collection for a weakly-validated gene↔MDE pair. |
 | **CLN_CCS exclusivity** | A variant-specific case-control study (`CLN_CCS`) being used | When `CLN_CCS` scores above 0, all other clinical codes are **NA except `CLN_DNV`** — `CLN_AFF`, `CLN_UAF`, and `CLN_ALT` won't be scored. | Decide whether a case-control study is your clinical evidence **before** compiling individual probands you can't also score. |
 | **Non-segregation flip** | An observed non-segregation in a family (`LOC_SEG`) | A non-segregation **zeroes `LOC_PHE`** and **flips `LOC_SEG` to `−4.0`** (benign evidence) for the relevant MOI. | Confirm segregation and parental relationships early; a single non-segregation overrides accumulated locus support. |
 
@@ -56,11 +57,13 @@ Limited, Disputed, Refuted, or Not Classified) is recorded up front. It is not a
 evidence input like MOI; it is a **precondition** that gates scoring and outcomes in two distinct
 places, independent of how much variant-level evidence is accumulated:
 
-- **Downstream — which classification tiers are reachable.** A `Limited`
-  validity classification blocks a `Pathogenic`/`Likely Pathogenic` outcome
-  outright, no matter the evidence score; a `Disputed` or `Refuted`
-  classification blocks reporting entirely. This is a gate evaluated *after*
-  the points-based scoring, bounding what the score is allowed to conclude.
+- **Downstream — which classification tiers are reachable** (manuscript Table 2).
+  `Definitive` and `Strong` allow every class; `Moderate` allows up to `Likely
+  Pathogenic`; `Limited` allows up to VUS-high (lower by judgement). Below
+  `Limited`, the variant is not classified and is reported as a variant in a gene
+  of uncertain significance. This is a gate evaluated *after* the points-based
+  scoring, bounding what the score is allowed to conclude. The code list keeps
+  these limits on `SVCV4` (`gdv_max_classification`).
 - **Upstream — whether molecular-mechanism evidence counts at all.** Per SM 18,
   the molecular-mechanism multiplier that scales predictive points in the PFD
   (Predictive & Functional Data) workflows may only be applied for MDEs at
@@ -78,13 +81,19 @@ classification for this pair (SM 18 notes such an MDE must then be assessed manu
 
 A `score` is a **computed** value, not a fixed annotation. Cross-code rules make one line's score
 depend on *other* lines' values: the **`POP_FRQ` gate** zeroes `CLN_AFF` / `CLN_DNV` unless the
-VBC's `POP_FRQ` score is `0.0` or `−1.0`; **`CLN_CCS` exclusivity** silences its siblings;
+VBC's `POP_FRQ` score is `0.0` or `−1.0`, and at 15× the DAFT or more the high-frequency stop can
+make every other code NA; **`CLN_CCS` exclusivity** silences its siblings;
 **category caps** bound sums; the take-higher `MIS` vs `SPL` choice picks one path. So when a
 curator revises **previously collected evidence** — say a new gnomAD release lifts the VBC's FAF
 and flips `POP_FRQ` from `−1.0` to `−3.0` — the change **ripples**: `CLN_AFF` and `CLN_DNV` drop
 to NA, the `CLN` subtotal shifts, and the (VBC, MDE) total and classification band can move with
 it. A scoring engine must **re-evaluate every dependent code whenever any input changes**, and a
 reviewer can trace exactly *why* a code is NA back to the input that gated it.
+
+A code that is not scored carries a coded result instead of a score, and counts 0: **NA** (not
+applicable: not relevant to the variant and the MDE's mechanism), **ND** (no data: none is
+available now, though some could arise) or **NE** (not evaluated: the curator did not search). See
+[evidence lines](../../foundations/evidence/evidence-lines.md#results-scored-nd-na-ne-not-selected).
 
 ## The (VBC, MDE) total → classification
 

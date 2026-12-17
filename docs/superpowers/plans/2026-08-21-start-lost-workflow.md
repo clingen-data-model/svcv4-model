@@ -506,13 +506,13 @@ are still to come.
 - [ ] **Step 4: Update spec-alignment.md SM 15 row** (line 24). OLD:
 
 ```markdown
-| 15 | [Start Loss Variants](https://docs.google.com/document/d/1mn-IsUQSzV5traLH5G8KDa3DE1Q3OueTPfsDV9qBRvA/edit) | `NUL_*`, `CDS_*` | Not yet modeled |
+| 15 | Start Loss Variants | `NUL_*`, `CDS_*` | Not yet modeled |
 ```
 
 NEW:
 
 ```markdown
-| 15 | [Start Loss Variants](https://docs.google.com/document/d/1mn-IsUQSzV5traLH5G8KDa3DE1Q3OueTPfsDV9qBRvA/edit) | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `StartLostAssessment` captures the three branches (no/blocked alt-start → `NUL_`; potential-unproven alt-start → `CDS_`; experimentally-functional alt-start → `CDS_`), reusing SM 18/19/20; informative variants restricted to the +1/+2/+3 MET positions; the criticality axis (SM 7) is deferred. See [Start-Lost](../workflows/pfd/start-lost.md) |
+| 15 | Start Loss Variants | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `StartLostAssessment` captures the three branches (no/blocked alt-start → `NUL_`; potential-unproven alt-start → `CDS_`; experimentally-functional alt-start → `CDS_`), reusing SM 18/19/20; informative variants restricted to the +1/+2/+3 MET positions; the criticality axis (SM 7) is deferred. See [Start-Lost](../workflows/pfd/start-lost.md) |
 ```
 
 - [ ] **Step 5: Update known-gaps.md PFD row** (line 26) — append the Start-Lost clause. OLD (fragment):

@@ -64,6 +64,7 @@ def test_cln_aff_paths_follow_the_spec_example():
     assert paths == {
         "moi": "proposition.modeOfInheritanceQualifier",
         "pop_frq_points": "line:POP_FRQ.score",
+        "exon_relevance": "transcriptRelevance.exonRelevanceTier",
     }
     assert _effective("CLN_AFF_BIAL_EXCL_HOM")["case_group"] == (
         "affectedCaseObservation.phenotypeSpecificity"
@@ -114,7 +115,7 @@ def test_counting_code_paths_are_still_declared(code: str):
 
 def test_node_data_items_add_to_the_pattern():
     keys = [di.key for di in node_data_items(RULESETS["svcv4:CLN_UAF_DOM_LOW:4.0"])]
-    assert keys == ["case_group", "count", "vbc_zygosity"]
+    assert keys == ["case_group", "count", "vbc_zygosity", "second_allele"]
     with pytest.raises(ValueError, match="data items repeat a key"):
         ruleset(
             "TEST_DUP_ITEMS",
@@ -149,7 +150,7 @@ def test_leaves_without_subcodes_read_their_own_paths():
     assert _effective("POP_HMZ")["homozygote_count"] == "homozygoteTally.count"
     assert _effective("POP_HMZ")["moi"] == "proposition.modeOfInheritanceQualifier"
     assert _effective("LOC_PHE")["testing.diagnostic_yield_for_phenotypes"] == (
-        "locusPhenotypeSpecificity.diagnosticYield"
+        "locusPhenotypeSpecificity.diagnosticYieldBand"
     )
 
 
@@ -201,7 +202,8 @@ def test_derived_copies_keep_the_master_data_items(derived) -> None:
     assert override.data_items == master.data_items
 
 
-#: Master nodes whose long descriptions predate the one-line descriptions (Q8).
+#: Master nodes whose descriptions carry numbers: the long ones that predate the one-line
+#: descriptions (Q8), and CLN and CLN_CCS, which state a threshold and a table.
 LONG_DESCRIPTIONS = frozenset(
     {
         "MIS_PRD_INIT",
@@ -210,6 +212,14 @@ LONG_DESCRIPTIONS = frozenset(
         "NUL_INF",
         "CDS_INF",
         "SPL_INF",
+        "CLN",
+        "CLN_CCS",
+        # the SM 17 eligibility rules and caps, as the other INF codes state theirs
+        "REG_INF",
+        "NCG_INF",
+        "PFD",
+        "REG_PRD_INIT",
+        "NCG_PRD_INIT",
     }
 )
 MASTER = [rs for rs in RULESETS.values() if rs.namespace == "svcv4"]

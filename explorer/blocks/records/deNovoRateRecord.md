@@ -4,7 +4,7 @@ The record is a plain VA-Spec `DataItem` with `name` `deNovoRateRecord`. It belo
 
 - `condition` and `gene` — the disease (MDE) and gene the rate applies to;
 - `phenotypeDefinition` — how the cohort the rate was measured in was defined;
-- `deNovoRate` — the rate, as a value and as a range, with the cohort size and the counts of de novo and inherited cases behind it.
+- `deNovoRate` — the rate, as a value and as its SM 4 band (`band`), with the cohort size and the counts of de novo and inherited cases behind it.
 
 **Where it comes from.** Published cohort studies of the disease, cited in `reportedIn`.
 

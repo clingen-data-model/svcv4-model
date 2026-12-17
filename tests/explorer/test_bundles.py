@@ -44,6 +44,16 @@ def test_status_and_score():
     assert _find(lines, "CLN_AFF").parent_code == "CLN"
 
 
+def test_not_evaluated_status():
+    bundles = copy.deepcopy(load_bundles(ROOT))
+    for slug, bundle in bundles.items():
+        for x in index_lines({slug: bundle}):
+            if x.code == "LOC_PHE":
+                x.line["evidenceOutcome"]["primaryCoding"]["code"] = "NE"
+    loc = _find(index_lines(bundles), "LOC_PHE")
+    assert loc.status == "NE" and loc.score is None
+
+
 def _resolve(bundle, pointer):
     node = bundle
     for part in pointer.removeprefix("#/").split("/"):

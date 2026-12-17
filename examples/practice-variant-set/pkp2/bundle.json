@@ -682,6 +682,30 @@
           ]
         }
       ]
+    },
+    "svcv4.record:PKP2-arrhythmogenic-right-ventricular-cardiomyopathy.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:PKP2-arrhythmogenic-right-ventricular-cardiomyopathy.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of PKP2 for arrhythmogenic right ventricular cardiomyopathy, autosomal dominant: Definitive, from the Arrhythmogenic Right Ventricular Cardiomyopathy GCEP, 8 March 2018.",
+      "value": {
+        "gene": "#/concepts/HGNC:9024",
+        "condition": "#/concepts/MONDO:0016587",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_6f97b6cd-5225-4076-b67a-2f609908e6fe-2018-03-08T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -748,7 +772,7 @@
         "#/evidence/svcv4.record:PKP2.exon-expression",
         "#/evidence/svcv4.record:PKP2.clinvar-alt-exon-variants",
         "#/evidence/svcv4.record:PKP2.clingen-dosage",
-        "[PKP2 gene-disease validity record]"
+        "#/evidence/svcv4.record:PKP2-arrhythmogenic-right-ventricular-cardiomyopathy.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -829,6 +853,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_HMZ(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
@@ -850,6 +875,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "CLN(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:CLN:4.0",
@@ -869,6 +895,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_AFF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_AFF:4.0",
@@ -901,6 +928,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_UAF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_UAF:4.0",
@@ -922,6 +950,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -941,6 +970,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -973,6 +1003,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1021,13 +1052,14 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_001005242.3",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001627",
                 "changeType": "substitution",
                 "location": "intron",
                 "intron": "5/12",
-                "spliceImpactPredicted": true,
+                "spliceImpactPredicted": "likely",
                 "intronPosition": -2006,
                 "entryWorkflows": [
                   "intronic"
@@ -1045,6 +1077,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_004572.4",
                 "transcriptStatus": "RefSeq, not MANE",
                 "molecularConsequence": "SO:0001587",
@@ -1053,7 +1086,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": true,
+                "spliceImpactPredicted": "likely",
                 "nmdPredicted": true,
                 "rescuePredicted": false,
                 "entryWorkflows": [
@@ -1171,7 +1204,7 @@
                                   "#/evidence/svcv4.record:PKP2.exon-expression",
                                   "#/evidence/svcv4.record:PKP2.clinvar-alt-exon-variants",
                                   "#/evidence/svcv4.record:PKP2.clingen-dosage",
-                                  "[PKP2 gene-disease validity record]"
+                                  "#/evidence/svcv4.record:PKP2-arrhythmogenic-right-ventricular-cardiomyopathy.validity"
                                 ]
                               }
                             }
@@ -1181,6 +1214,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "NUL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:NUL_FXN:4.0",
@@ -1202,6 +1236,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "NUL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:NUL_INF:4.0",
@@ -1371,7 +1406,7 @@
                                       "#/evidence/svcv4.record:PKP2.exon-expression",
                                       "#/evidence/svcv4.record:PKP2.clinvar-alt-exon-variants",
                                       "#/evidence/svcv4.record:PKP2.clingen-dosage",
-                                      "[PKP2 gene-disease validity record]"
+                                      "#/evidence/svcv4.record:PKP2-arrhythmogenic-right-ventricular-cardiomyopathy.validity"
                                     ],
                                     "spliceAffectedExon": "NM_004572.4 exon 6, its donor"
                                   }
@@ -1382,6 +1417,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -1403,6 +1439,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1424,6 +1461,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

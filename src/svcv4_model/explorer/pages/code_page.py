@@ -34,7 +34,7 @@ from svcv4_model.explorer.pages.code_shape import data_items_section, line_shape
 #: Codes with a "Rules as documented" page, `reference/rules/<code>.md`; the first one on a
 #: code's trail names its page.
 RULE_FAMILIES = ("POP", "CLN", "LOC", "PFD")
-STATUSES = ("scored", "ND", "NA", "not selected")
+STATUSES = ("scored", "ND", "NA", "NE", "not selected")
 
 
 def _backref_links(ctx: Context, code: str) -> str:
@@ -177,9 +177,10 @@ def _outcomes(ctx: Context, info: CodeInfo) -> list[str]:
     out = [
         "## Outcomes without a score",
         "",
-        f"A `{code}` line carries no score when it is **ND** (no data) or **NA** (not applicable). "
-        "Each is a coded `evidenceOutcome` in the `SVCv4` system, with code `ND` or `NA`. "
-        + scored,
+        f"A `{code}` line carries no score when it is **ND** (no data: none is available now), "
+        "**NA** (not applicable: not relevant to the variant and the MDE's mechanism) or **NE** "
+        "(not evaluated: not searched). Each is a coded `evidenceOutcome` in the `SVCv4` "
+        "system, with code `ND`, `NA` or `NE`. " + scored,
         "",
     ]
     if ctx.published:

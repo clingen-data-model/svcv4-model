@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "RegulatoryImpactCriterion": {
+      "description": "A ``REG_PRD`` initial-points criterion (SM 17 Figure 4), in figure order.\n\nThe figure's last row (no predicted impact, benign impact, or no prediction \u2192 0.0) applies\nwhen none of these does, so it has no member.",
+      "enum": [
+        "TSS_AND_500BP_UPSTREAM",
+        "PARTIAL_PROMOTER_UTR_OR_ELEMENT",
+        "CRITICAL_MOTIF",
+        "UPSTREAM_AUG_CREATED",
+        "PREDICTED_DAMAGING"
+      ],
+      "title": "RegulatoryImpactCriterion",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The PRD predictive step of an SM 17 assessment (permissive superset).",
+  "properties": {
+    "adjusted_points": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Points after the mechanism \u00d7 region-relevance matrix.",
+      "title": "Adjusted Points"
+    },
+    "basis": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Free-text basis for the predictive evidence.",
+      "title": "Basis"
+    },
+    "initial_points": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Initial points when the criteria are not captured, or the expert's value on the distal-CRE path.",
+      "title": "Initial Points"
+    },
+    "mechanism_consistent_with_effect": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The MDE mechanism is consistent with the VBC's predicted or measured direction of effect (e.g. reduced expression scored against a loss-of-function mechanism). False \u2192 the 'Uncertain or Inconsistent' column (0%).",
+      "title": "Mechanism Consistent With Effect"
+    },
+    "ncrna_critical_region_implicated": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "NCG_PRD: the VBC removes/alters a critical motif, structure or region of the RNA experimentally implicated in the molecular mechanism (+2.0); False = role unknown (0.0).",
+      "title": "Ncrna Critical Region Implicated"
+    },
+    "regulatory_criteria": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/RegulatoryImpactCriterion"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The REG_PRD Figure 4 criteria the VBC meets (any order). The first that applies, top to bottom, sets the initial points; an empty list means none applies (0.0). None = not captured.",
+      "title": "Regulatory Criteria"
+    }
+  },
+  "title": "RegulatoryNoncodingPredictiveEvidence",
+  "type": "object"
+}

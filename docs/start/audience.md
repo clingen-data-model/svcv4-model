@@ -47,13 +47,13 @@ collected.
 Anyone who reads or ingests an SVCv4 classification.
 
 **What you need:** how to read a `Statement` and walk down its lines, and what
-ND and NA mean.
+ND, NA and NE mean.
 
 1. [SVCv4 Standards in brief](svcv4-in-brief.md): the classification bands
    and the Summary Table.
 2. [The problem](the-problem.md): what each level of detail lets you answer.
 3. [How to read this site](reading-this-site.md): badges, markers, pointers,
-   and ND / NA.
+   and ND / NA / NE.
 4. The [code map](../explore/map.md): follow a classification from the top
    down.
 5. The [Glossary](../reference/glossary.md) for terms such as VBC and MDE.

@@ -33,10 +33,22 @@ result.provenance        # the audit trail, step by step
   the parent total at −4.0; violet is benignity-only).
 - **Stop-Lost** (SM 16) — `reference_score_stop_lost`, two branches.
 - **Exon Deletion** (SM 13) — `reference_score_exon_deletion`, six branches (the whole-gene
-  branch applies SM 18 mechanism-only; the grey functional-alt-start branch is benignity-only).
-- **Exon Duplication** (SM 14) — `reference_score_exon_duplication`, six scored branches + a
-  whole-gene-NA outcome (the gain paths code functional data as NA; the shared helper skips
-  FXN on those branches via `BranchSpec.fxn_na`). **All six NUL_/CDS_ scorers are now modeled.**
+  branch applies SM 18 mechanism-only; the grey functional-alt-start branch is benignity-only;
+  the blue branch takes the first row that applies, its points from the code list).
+- **Exon Duplication** (SM 14) — `reference_score_exon_duplication`, six scored branches + the
+  whole gene, scored by the gene's triplosensitivity: shown not to be triplosensitive, the
+  analyst's points held to the code list's `−4.0` to `−1.0`; known triplosensitive, the expert
+  path; no evidence either way, `CDS_NA` (whether it is `0.0` instead is open with the authors).
+  The gain paths code functional data as NA; the shared helper skips FXN on those branches via
+  `BranchSpec.fxn_na`. **All six NUL_/CDS_ scorers are now modeled.**
+- **Regulatory and non-coding RNA gene** (SM 17) — `reference_score_regulatory_noncoding`, four
+  paths on the same pipeline: promoter or UTR and distal element (`REG`), other variants in a
+  non-coding RNA gene (`NCG`), and a whole RNA gene deletion (the SM 13 whole-gene `NUL` path).
+  The initial-point rows, the held `+9.0` and the informative caps (`±8` REG, `±3` NCG) are read
+  from the code list; `REG_PRD` is held at 0 or above while the `−1` floor is open. A distal
+  element is NA without a validated gene link and Moderate+ validity. A VBC that also reaches
+  coding sequence is scored on both paths; `reference_keep_higher_pathogenicity` keeps the
+  higher.
 - **Canonical Splice** (SM 11) — `reference_score_canonical_splice`, five paths. The first
   `SPL_` scorer: it uses a separate `score_spl_workflow` helper whose pipeline adds an
   **SPL_SPA** (splice-assay) step and records **two** held values (`PRD+SPA`, `PRD+SPA+FXN`);
@@ -65,8 +77,8 @@ result.provenance        # the audit trail, step by step
   `scoring/hod/`). Two benignity-only codes: **POP_FRQ** (FAF/DAFT fold bands `<1.5×`/`5×`/`15×`
   → `0/−1/−3/−6`, each band's lower edge inclusive — a flagged SM 3 boundary gap) and **POP_HMZ**
   (`−0.5`/observation from the 2nd, **`−1.0` for AD** per SM 3 Table 7; X-linked counts
-  hemizygotes — needs the `moi`). `parent_code="POP"` is a grouping label (not an SVCv4 parent
-  code); `parent_total` sums the two.
+  hemizygotes — needs the `moi`). `parent_code="POP"` is the SVCv4 parent code; `parent_total` sums
+  the two (Table 3 caps POP at −10 to 0, which cannot bind).
 - **Clinical Observations** (SM 4) — `reference_score_cln_uaf` (Table 5) + `reference_score_cln_alt`
   (Table 4) benign codes, and the pathogenic **CLN_AFF**: `reference_score_cln_aff_mono` (Table 1,
   monoallelic — phenotype consistency × testing-thoroughness tier) + `reference_score_cln_aff_biallelic`
@@ -76,17 +88,23 @@ result.provenance        # the audit trail, step by step
   aggregation. Shared `_classify` normalizes the placeholder variant `classification` (see
   known-gaps). **CLN_DNV** (`reference_score_cln_dnv`, Table 3) is the de-novo code — additive on
   CLN_AFF, by phenotype consistency × parental confirmation; biallelic disorders (`moi ∈ {AR, XLR}`)
-  fold `SPECIFIC`→`CONSISTENT`, and the `+7.0` region caveat is un-applied (no VBC-region field,
-  see known-gaps). **CLN_CCS** (`reference_score_cln_ccs`) is the case-control code — a standalone
+  fold `SPECIFIC`→`CONSISTENT`; an unconfirmed case is binned by `mde.de_novo_rate_percent`, and
+  a VBC outside coding and adjacent intronic regions (`vbc.region`) takes the `NONCOD` row. The
+  cell points are read from the code list, and the transcript gate (All / Most / Few) applies to
+  CLN_AFF and CLN_DNV. The CLN_AFF cancer hotspot row
+  (`reference_score_cln_aff_hotspot`, `vbc.cancer_hotspot_report_count`: `≥10` `+2.0`, `2–9`
+  `+1.0`) is scored once per variant. **CLN_CCS** (`reference_score_cln_ccs`) is the case-control code — a standalone
   `CaseControlStudyEvidence` (like POP, not a `Case`): `OR>5.0` + a robust study (`≥5`
   case-variant obs, `≥100` cases, matched controls) → `+4.0`; a CI including 1.0 vetoes it; a
   failing gate → `_ND`; a low OR indicates benignity but SM 4 assigns no CLN_CCS benign value
   (see known-gaps); the exclusivity rule (other CLN NA except CLN_DNV) is deferred to aggregation.
   **This completes the CLN codes** (UAF, ALT, AFF, DNV, CCS).
 - **Locus specificity — phenotype** (SM 5) — `reference_score_loc_phe`, the first **LOC** code.
-  `parent_code="LOC"` is a grouping label; the single sub-code **LOC_PHE** bands
-  `testing.diagnostic_yield_for_phenotypes` (`<33→0 / 33-50→+1 / 51-67→+2 / 68-81→+3 / ≥82→+4`; the
-  `+2` band and the `(81,82)` boundary are inferred — see known-gaps). An observed
+  `parent_code="LOC"` is the SVCv4 parent code; the single sub-code **LOC_PHE** scores
+  `testing.diagnostic_yield_for_phenotypes`, which holds the line's `diagnosticYieldBand` (one of the
+  five SM 5 rows, e.g. `51 to 67%`); a bare figure or range is banded instead
+  (`<33→0 / 33-50→+1 / 51-67→+2 / 68-81→+3 / ≥82→+4`; the `+2` band and the `(81,82)` boundary are
+  inferred — see known-gaps). Points come from the code list's `specificity_table`. An observed
   **non-segregation** zeroes the points (the two-case rule: an affected VBC-absent relative, or —
   except under AR — an unaffected VBC-carrier at near-100% penetrance); under AR a rule-(a)
   non-segregation zeroes with a caveat. Absent/unparseable yield → `_ND`.

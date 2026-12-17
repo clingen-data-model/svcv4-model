@@ -176,7 +176,7 @@ Expected: `CLEAN`.
 
 - [ ] **Step 2:** Add the non-genetic-etiology field: `testing.non_genetic_etiology_excluded` (TriState) records whether a non-genetic cause was excluded — one of SM 4's CLN_AFF refinement factors alongside testing thoroughness and alternative-variant presence.
 
-- [ ] **Step 3:** Ensure an SM 4 link exists on the page: `https://docs.google.com/document/d/17XnPmgTpzgQ8hfzOZNCcXIBwnNwbVkP0KIv3Dw5Bz_M/edit` (add if absent).
+- [ ] **Step 3:** Ensure an SM 4 link exists on the page: the SM document (add if absent).
 
 ### Task 4: `known-gaps.md` — remove the two rows
 

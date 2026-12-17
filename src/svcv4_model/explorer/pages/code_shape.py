@@ -135,7 +135,9 @@ def _item_stub(name: str, fields: list[list[str]]) -> dict:
     for parts in fields:
         node = value
         for p in parts[:-1]:
-            node = node.setdefault(p, {})
+            if not isinstance(node.get(p), dict):  # a field read whole and by one key
+                node[p] = {}
+            node = node[p]
         node.setdefault(parts[-1], "<…>")
     value["…"] = "…"
     return {"type": "DataItem", "name": name, "value": value}

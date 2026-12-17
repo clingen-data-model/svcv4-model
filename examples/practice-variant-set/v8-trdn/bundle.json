@@ -877,6 +877,30 @@
           ]
         }
       ]
+    },
+    "svcv4.record:TRDN-cpvt.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:TRDN-cpvt.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of TRDN for catecholaminergic polymorphic ventricular tachycardia, autosomal recessive: Definitive, from the Catecholaminergic Polymorphic Ventricular Tachycardia GCEP, 20 January 2021.",
+      "value": {
+        "gene": "#/concepts/HGNC:12261",
+        "condition": "#/concepts/MONDO:0017990",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_a86167e8-9010-488d-b5bb-1f29e805bd91-2021-01-20T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -943,7 +967,7 @@
         "#/evidence/svcv4.record:TRDN.exon-expression",
         "#/evidence/svcv4.record:TRDN.clinvar-lof-variants",
         "#/evidence/svcv4.record:TRDN.clingen-dosage",
-        "[TRDN gene-disease validity record]"
+        "#/evidence/svcv4.record:TRDN-cpvt.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1021,6 +1045,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_HMZ(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
@@ -1055,6 +1080,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_AFF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_AFF:4.0",
@@ -1127,6 +1153,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -1146,6 +1173,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -1165,6 +1193,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1213,6 +1242,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_006073.4",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001587",
@@ -1221,7 +1251,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "nmdPredicted": true,
                 "rescuePredicted": false,
                 "entryWorkflows": [
@@ -1338,7 +1368,7 @@
                                   "#/evidence/svcv4.record:TRDN.exon-expression",
                                   "#/evidence/svcv4.record:TRDN.clinvar-lof-variants",
                                   "#/evidence/svcv4.record:TRDN.clingen-dosage",
-                                  "[TRDN gene-disease validity record]"
+                                  "#/evidence/svcv4.record:TRDN-cpvt.validity"
                                 ]
                               }
                             }
@@ -1348,6 +1378,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "NUL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:NUL_FXN:4.0",
@@ -1369,6 +1400,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "NUL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:NUL_INF:4.0",

@@ -277,7 +277,7 @@
         "locusHeterogeneity": 0.2,
         "allelicHeterogeneity": 0.15,
         "onset": "early",
-        "homozygotesExpectedInPopulationDatabases": false
+        "affectedExpectedInDatabase": false
       },
       "specifiedBy": {
         "type": "Method",
@@ -528,6 +528,30 @@
         "donorGain": 0.0,
         "donorLoss": 0.001
       }
+    },
+    "svcv4.record:AIPL1-aipl1-related-retinopathy.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:AIPL1-aipl1-related-retinopathy.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of AIPL1 for AIPL1-related retinopathy, autosomal recessive: Definitive, from the Retina GCEP, 2 February 2023.",
+      "value": {
+        "gene": "#/concepts/HGNC:359",
+        "condition": "#/concepts/MONDO:0100438",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 9"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_594ca712-dbb5-408b-8aba-68dbfaf7f778-2023-02-02T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -581,7 +605,7 @@
         "#/evidence/svcv4.record:PVS-V13-AIPL1.pangolin",
         "#/evidence/clinvar.submission:SCV006336905.1",
         "#/evidence/svcv4.record:PVS-V13-AIPL1.spliceai-c111CT",
-        "[AIPL1 gene-disease validity record]"
+        "#/evidence/svcv4.record:AIPL1-aipl1-related-retinopathy.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -677,7 +701,7 @@
                         "count": 2,
                         "dataset": "gnomAD",
                         "version": "4.1",
-                        "ageMatchedPenetranceNearComplete": true,
+                        "ageMatchedPenetrance": "near 100%",
                         "affectedExpectedInDatabase": false,
                         "observations": [
                           {
@@ -717,6 +741,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "CLN(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:CLN:4.0",
@@ -736,6 +761,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -755,6 +781,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -774,6 +801,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -822,6 +850,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_014336.5",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001819",
@@ -830,7 +859,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "synonymous"
                 ],
@@ -954,6 +983,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -976,6 +1006,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -997,6 +1028,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1049,12 +1081,12 @@
                             "variant": "#/variants/clinvar:99789",
                             "classification": "B",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "consequence": "synonymous",
                             "exon": "2/6",
                             "sameExonAsVbc": true,
-                            "predictedSpliceImpact": "unlikely",
+                            "spliceImpactPredicted": "unlikely",
                             "spliceScore": 0.076,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV006336905.1",

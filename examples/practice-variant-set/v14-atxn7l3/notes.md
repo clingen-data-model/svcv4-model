@@ -172,21 +172,13 @@ The LoF mechanism level behind transcriptRelevance's mechanismClass Suspected an
 
 The annotation behind variantConsequence and proteinConsequencePrediction. Release 116 from Ensembl's REST service; only the MANE Select transcript is shown. VEP gives no NMD call here; the stop codon was placed from the Ensembl CDS.
 
-The SpliceAI deltas behind spliceImpactPredicted false: every delta is 0.024 or less, far under SM 6's 0.2 threshold.
+The SpliceAI deltas behind spliceImpactPredicted unlikely: every delta is 0.024 or less, far under SM 6's 0.2 threshold.
 
 The Pangolin scores, a second predictor agreeing with SpliceAI.
 
 The transcript facts behind transcriptRelevance: ATXN7L3's 23 protein-coding transcripts in Ensembl 116. 21 hold the VBC, in the exon matching MANE exon 4 (numbered 3 or 4 by model), and 19 of those also hold all of MANE exon 5. The other 2 are partial models holding only the gene's 3' exons.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[ATXN7L3 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Strong, autosomal dominant (GenCC: Ambry Genetics for MONDO:0100038, 2024-07-31; PanelApp Australia for MONDO:0100500, 2025-01-17). ClinGen has no curation. |
-
-</div>
+The gene-disease validity of ATXN7L3 for complex neurodevelopmental disorder: Strong, autosomal dominant (Ambry Genetics through GenCC, 2024-07-31). ClinGen has not curated ATXN7L3, so this is the GenCC submission for the MDE itself. SVCV4 reads its classification to limit the class (manuscript Table 2); Strong limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -222,4 +214,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - Mechanism record (new).\*\* The PVS tab's GenCC LoF level is a new molecularMechanismRecord in the evidence section, which transcriptRelevance cites for mechanismClass Suspected. On ACTC1 and NF1 the ClinGen dosage record played this part; ATXN7L3 has no dosage curation. Is a record of its own right, or should the level sit in the gene-disease validity record?
 - LOC ND.\*\* The PVS tab gives no diagnostic yield and no relatives, so LOC_PHE and LOC_SEG are ND, and so is LOC, as on FOXG1. A yield for ATXN7L3 in exome-tested NDD would be far under 33%, so LOC_PHE would be 0.0 if scored; the total does not change.
 - Penetrance qualifier.\*\* The PVS tab's 50% is a cautious DAFT input rather than a measured penetrance. It is entered as Typified by moderate penetrance (HP:4000159), which HPO defines as 20% to under 80%. Leave the qualifier out instead?
-- sumed, not stated in the sources: the HPO codes ("expressive language disorder" as Expressive language delay, "learning disability" as Specific learning disability); that the proband is heterozygous; that both parents were tested; where the new stop falls (codon 126, exon 5, worked from the Ensembl CDS). Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); GenCC validity calls; MONDO terms (OLS); the VRS Allele and the exon 4 LoF submissions (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report, the gene-disease validity record. Not in the sources, so left out: sex, age, the parents' affected status, whether a non-genetic cause was excluded, and the facial dysmorphism the MDE name includes (the PVS tab does not list it for the proband).
+- sumed, not stated in the sources: the HPO codes ("expressive language disorder" as Expressive language delay, "learning disability" as Specific learning disability); that the proband is heterozygous; that both parents were tested; where the new stop falls (codon 126, exon 5, worked from the Ensembl CDS). Looked up: gnomAD v4.1 coverage (gnomAD browser API) and the site's allele number (gnomAD v4.1 all-sites allele number files); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); GenCC validity calls; MONDO terms (OLS); the VRS Allele and the exon 4 LoF submissions (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report. Not in the sources, so left out: sex, age, the parents' affected status, whether a non-genetic cause was excluded, and the facial dysmorphism the MDE name includes (the PVS tab does not list it for the proband).

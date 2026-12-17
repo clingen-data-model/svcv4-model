@@ -313,6 +313,30 @@
         "spliceGain": 0.003,
         "spliceLoss": -0.01
       }
+    },
+    "svcv4.record:GP1BA-bernard-soulier-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:GP1BA-bernard-soulier-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of GP1BA for Bernard-Soulier syndrome, autosomal recessive: Definitive, from the Hemostasis/Thrombosis GCEP, 27 May 2020.",
+      "value": {
+        "gene": "#/concepts/HGNC:4439",
+        "condition": "#/concepts/MONDO:0009276",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_7e3aa94f-1e87-4806-bc47-2f8c40e3d1bc-2020-05-27T160000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -365,7 +389,7 @@
         "#/evidence/svcv4.record:PVS-V23-GP1BA.revel",
         "#/evidence/svcv4.record:PVS-V23-GP1BA.spliceai",
         "#/evidence/svcv4.record:PVS-V23-GP1BA.pangolin",
-        "[GP1BA gene-disease validity record]"
+        "#/evidence/svcv4.record:GP1BA-bernard-soulier-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -461,7 +485,7 @@
                         "count": 0,
                         "dataset": "gnomAD",
                         "version": "4.1",
-                        "ageMatchedPenetranceNearComplete": true,
+                        "ageMatchedPenetrance": "near 100%",
                         "affectedExpectedInDatabase": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:PVS-V23-GP1BA.gnomad",
@@ -475,6 +499,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "CLN(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:CLN:4.0",
@@ -494,6 +519,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -513,6 +539,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -532,6 +559,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -580,6 +608,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000173.7",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001583",
@@ -588,7 +617,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "missense"
                 ],
@@ -667,6 +696,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "PRD_EXON_REL(NA)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:PRD_EXON_REL:4.0",
@@ -689,6 +719,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "MIS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:MIS_FXN:4.0",
@@ -710,6 +741,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "MIS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:MIS_INF:4.0",
@@ -841,6 +873,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -863,6 +896,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -884,6 +918,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -905,6 +940,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

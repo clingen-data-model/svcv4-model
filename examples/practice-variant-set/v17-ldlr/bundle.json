@@ -1004,6 +1004,30 @@
           "pmid": "17335829"
         }
       ]
+    },
+    "svcv4.record:LDLR-familial-hypercholesterolemia.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:LDLR-familial-hypercholesterolemia.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of LDLR for hypercholesterolemia, familial, 1, semidominant: Definitive, from the General GCEP, 24 February 2021.",
+      "value": {
+        "gene": "#/concepts/HGNC:6547",
+        "condition": "#/concepts/MONDO:0007750",
+        "modeOfInheritance": "#/concepts/HP:0032113",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 8"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_81788cfe-7520-4821-b80b-3ee0b2018909-2021-02-24T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1063,7 +1087,7 @@
         "#/evidence/svcv4.record:LDLR.transcripts",
         "#/evidence/svcv4.record:LDLR.clingen-dosage",
         "#/evidence/svcv4.record:PVS-v17-LDLR.splice-assays",
-        "[LDLR gene-disease validity record]"
+        "#/evidence/svcv4.record:LDLR-familial-hypercholesterolemia.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1305,7 +1329,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYield": 0.6,
+                        "diagnosticYieldBand": "51 to 67%",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:LDLR-homozygous-FH.diagnostic-yield"
@@ -1316,6 +1340,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1364,6 +1389,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000527.5",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001819",
@@ -1372,7 +1398,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": true,
+                "spliceImpactPredicted": "likely",
                 "entryWorkflows": [
                   "synonymous"
                 ],
@@ -1510,7 +1536,8 @@
                                     ],
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:LDLR.transcripts",
-                                      "#/evidence/svcv4.record:LDLR.clingen-dosage"
+                                      "#/evidence/svcv4.record:LDLR.clingen-dosage",
+                                      "#/evidence/svcv4.record:LDLR-familial-hypercholesterolemia.validity"
                                     ]
                                   }
                                 }
@@ -1536,7 +1563,8 @@
                               "name": "spliceAssayResult",
                               "value": {
                                 "assayType": "minigene",
-                                "sample": "minigene",
+                                "sampleSource": "engineered",
+                                "concordantWithPrediction": true,
                                 "aberrantProductLevel": "near to complete",
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:PVS-v17-LDLR.splice-assays"
@@ -1548,6 +1576,7 @@
                               "name": "spliceAssayResult",
                               "value": {
                                 "assayType": "RT-PCR",
+                                "concordantWithPrediction": true,
                                 "aberrantProductLevel": "near to complete",
                                 "sourceRecords": [
                                   "#/evidence/svcv4.record:PVS-v17-LDLR.splice-assays"
@@ -1560,6 +1589,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1581,6 +1611,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

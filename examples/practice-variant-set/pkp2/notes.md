@@ -212,15 +212,7 @@ What ClinVar holds for the extra exon, as counts from ClinVar-GKM 1.2: mostly VU
 
 ClinGen's dosage curation of PKP2: haploinsufficiency score 3, sufficient evidence, with ARVC as its disease. With the PVS tab and the Definitive gene-disease validity, it is behind mechanismClass Established.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[PKP2 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive, autosomal dominant (ClinGen Arrhythmogenic Right Ventricular Cardiomyopathy GCEP, 2018-03-08) |
-
-</div>
+ClinGen's gene-disease validity of PKP2 for arrhythmogenic right ventricular cardiomyopathy: Definitive, autosomal dominant (Arrhythmogenic Right Ventricular Cardiomyopathy GCEP, 2018-03-08). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -258,4 +250,4 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - New sub-records.\*\* classifiedVariantSummaryRecord (as on TRDN) lists the exon's LoF variants with their ClinVar calls; exonExpressionRecord adds maneExonsPext and repeatOverlap; the SpliceAI and Pangolin records carry positions and REF/ALT scores in ancillaryResults. Are these the right places?
 - Statement direction for a VUS.\*\* As on ACTC1 and TRDN: direction neutral, vus_low with a broadMatch to variant_of_uncertain_significance. The score is exactly 0.0.
 - Penetrance qualifier.\*\* 0.30 is entered as Typified by moderate penetrance (HP:4000159), which HPO defines as 20% to under 80%, as on TNNI3.
-- sumed, not stated in the sources: that the VBC is assessed for one MDE, ARVC; that "suspected ARVC" means no clinical diagnostic criteria were met. Looked up: gnomAD v4.1 frequency, coverage, pext and GTEx transcript expression (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts, RefSeq cross-references and the CDS that places the stop codon (Ensembl 116); the ClinGen Allele Registry record; UCSC RepeatMasker; ClinGen dosage and gene-disease validity; the ClinVar variants in the exon (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report, the gene-disease validity record, the specification document. Not in the sources, so left out: the individual's zygosity, sex, age, phenotypes, testing method and gene coverage, and any relatives.
+- sumed, not stated in the sources: that the VBC is assessed for one MDE, ARVC; that "suspected ARVC" means no clinical diagnostic criteria were met. Looked up: gnomAD v4.1 frequency, coverage, pext and GTEx transcript expression (gnomAD browser API); SpliceAI and Pangolin (Broad SpliceAI Lookup); VEP, transcripts, RefSeq cross-references and the CDS that places the stop codon (Ensembl 116); the ClinGen Allele Registry record; UCSC RepeatMasker; ClinGen dosage and gene-disease validity; the ClinVar variants in the exon (ClinVar-GKM 1.2, release 2026-11-22). Left as placeholders: the case report, the specification document. Not in the sources, so left out: the individual's zygosity, sex, age, phenotypes, testing method and gene coverage, and any relatives.

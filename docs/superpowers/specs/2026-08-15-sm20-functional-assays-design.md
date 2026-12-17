@@ -284,7 +284,7 @@ inline as `$defs`). `export_case_views.py` and `case-model.md` are **unaffected*
   range 0.0–+4.0); the fidelity gate; the multiple-assay combination rules; the
   `*_FXN` adds-to-`*_PRD` note; and the **splice-assay carve-out** (`SPL_SPA`, not
   `_FXN`). Link
-  [SM 20](https://docs.google.com/document/d/1X68otBl4YvdXlP1bOD83JO4kIod0Ol5BoLB4CLxqijA/edit).
+  SM 20.
   Update the "remaining shared sub-modules (Functional Assays, Determining Critical
   Amino Acids)" sentence to drop Functional Assays (leaving only Determining
   Critical Amino Acids), and note **all three shared submodules are now modeled**.

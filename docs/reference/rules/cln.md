@@ -19,14 +19,15 @@ code page. Attribute names in the cross-reference tables are the `Case` fields o
 
 ## `CLN` — category roll-up
 
-`CLN` is a **grouping label** (⬦ not an official SVCv4 code) collecting five codes — pathogenic
-**`CLN_AFF`**, **`CLN_DNV`**, **`CLN_CCS`** and benign **`CLN_ALT`**, **`CLN_UAF`**. The category
-total is the **sum of the sub-codes that survive two cross-code override rules**.
+`CLN` is the Clinical Observations evidence concept (parent code; no cap), collecting five codes
+— pathogenic **`CLN_AFF`**, **`CLN_DNV`**, **`CLN_CCS`** and benign **`CLN_ALT`**, **`CLN_UAF`**
+(manuscript Table 3). The category total is the **sum of the sub-codes that survive two cross-code
+override rules**.
 
 Both rules are *removals*, applied to the summed CLN sub-codes (order-independent):
 
-**1 — `CLN_CCS` exclusivity** (SM 4). When a `CLN_CCS` code is present — *regardless of its value,
-even 0.0* — mark **`CLN_AFF`, `CLN_ALT`, `CLN_UAF` as NA**; keep only **`CLN_CCS` + `CLN_DNV`**. A
+**1 — `CLN_CCS` exclusivity** (SM 4). When `CLN_CCS` scores positive points (any value above
+0.0), mark **`CLN_AFF`, `CLN_ALT`, `CLN_UAF` as NA**; keep only **`CLN_CCS` + `CLN_DNV`**. A
 robust case-control study supersedes individual proband counting.
 
 **2 — `POP_FRQ` gate** (SM 4 Fig 1 / L27). The pathogenic **counting** codes **`CLN_AFF` +
@@ -34,6 +35,12 @@ robust case-control study supersedes individual proband counting.
 the VBC is common enough to earn `−3.0` or `−6.0` from `POP_FRQ`, **`CLN_AFF` and `CLN_DNV` are NA
 (zeroed)**: a common variant's presence in affected probands is not pathogenic evidence. **Benign
 codes (`CLN_UAF`, `CLN_ALT`) are *not* POP-gated.**
+
+**Transcript gate** (SM 4 Tables 1–3). `CLN_AFF` and `CLN_DNV` points are assigned only when the
+exon containing the VBC is in **all** clinically relevant transcripts; when it is in **most**, the
+points are **halved**, and when it is in **few**, the rows do not apply. The code list reads the
+tier as a gate (`transcriptRelevance.exonRelevanceTier`) with `transcript_gate`
+`{All: 1.0, Most: 0.5, Few: 0.0}` on both codes.
 
 ## `CLN_AFF` — affected observations
 
@@ -49,9 +56,13 @@ tables**, where MOI determines which are populated (SM 4 L28/L77/L80):
 | AR | — | ✔ |
 | **XLR** | ✔ affected males | ✔ affected females |
 | **Semidominant** | ✔ heterozygotes | ✔ biallelic individuals |
+| **Mitochondrial** | ✔ weighed by heteroplasmy | — |
 
 For most MOIs only one table's cells are used; for **XLR** and **semidominant** cells from both
-can, and they are summed. **The per-cell scores are identical either way** — only which cells are
+can, and they are summed. For a **mitochondrial** MDE the analyst checks that the heteroplasmy level
+fits the tissue and the severity before assigning points. SM 4 Table 1's footnote has hemizygous
+cover X and Y, but no Y-linked MDE is routed; whether Y-linked MDEs are in scope is open with the
+authors. **The per-cell scores are identical either way** — only which cells are
 non-empty changes.
 
 1. **Cell** — each unique (phenotype × other causes × second-variant) **cell** yields a per-case
@@ -88,7 +99,7 @@ is scored under [`CLN_ALT`](#cln_alt-alternate-cause), and one whose phenotype i
 with the MDE under [`CLN_UAF`](#cln_uaf-unaffected-observations).
 
 § The hotspot rows count reports in a cancer hotspot database. Whether they are scored once per
-variant or once per proband is not yet settled.
+variant or once per proband is not yet settled; the reference scorer scores them once per variant.
 
 ### Biallelic — Table 2 *(when the MDE is biallelic-inherited)*
 
@@ -161,8 +172,8 @@ cell for the proband; this model places it in the `OPEN` row, as the
 | `CLN_AFF_MONO_SPEC_OPEN` | `pheno_specificity_for_mde`=SPECIFIC · *open*‖ |
 | `CLN_AFF_MONO_CONS_EXCL` | `pheno_specificity_for_mde`=CONSISTENT · `covers_all_genes_relevant_to_mde`=TRUE · `non_genetic_etiology_excluded`=TRUE · no P/LP or VUS add'l |
 | `CLN_AFF_MONO_CONS_OPEN` | `pheno_specificity_for_mde`=CONSISTENT · *open*‖ |
-| `CLN_AFF_MONO_HOT_MANY` | a cancer hotspot database count of 10 or more *(no `Case` attribute yet)* |
-| `CLN_AFF_MONO_HOT_FEW` | a cancer hotspot database count of 2 to 9 *(no `Case` attribute yet)* |
+| `CLN_AFF_MONO_HOT_MANY` | `vbc.cancer_hotspot_report_count` of 10 or more |
+| `CLN_AFF_MONO_HOT_FEW` | `vbc.cancer_hotspot_report_count` of 2 to 9 |
 
 ‖ *open* = `covers_all_genes_relevant_to_mde`≠TRUE **or** `non_genetic_etiology_excluded`≠TRUE
 **or** a VUS in `additional_variants[].classification`.
@@ -242,11 +253,11 @@ a single **`CLN_AFF_BIAL_EXCL_HOM`** (homozygous · other causes excluded → `+
 
 ## `CLN_DNV` — de novo observations
 
-Evidence Code Cap **0 to +12** (SM 4 Table 3). Scored **per de-novo proband** and **additive on
-`CLN_AFF`** — a de-novo affected proband is counted under *both* codes (SM 4: a PTPN11 de-novo
-Noonan proband earns `CLN_AFF (+1.0)` **and** `CLN_DNV (+7.0)`). The same proband appears as a case
-under a `CLN_AFF` cell and under a `CLN_DNV` cell. Cross-proband sum, floored at 0 and capped at
-+12.
+Evidence Code Cap **≥ 0, no cap** (manuscript Table 3). Scored **per de-novo proband** and
+**additive on `CLN_AFF`** — a de-novo affected proband is counted under *both* codes (SM 4: an NF1
+de-novo proband with confirmed parentage and the full range of features earns `CLN_AFF (+1.0)`
+**and** `CLN_DNV (+7.0)`). The same proband appears as a case under a `CLN_AFF` cell and under a
+`CLN_DNV` cell. Cross-proband sum, ≥ 0, no cap.
 
 **De-novo eligibility (the gate).** A proband is eligible only when **both parents are unaffected
 for the MDE and both parental samples tested negative for the VBC** (SM 4: *"No evidence should be
@@ -268,13 +279,21 @@ reachable.)
    adjacent intronic regions the `NONCOD` cells replace the phenotype rows.
 2. **Aggregation** — for each cell, `n × per-case` summed across that cell's eligible de-novo
    probands.
-3. **Roll-up** — `CLN_DNV` = Σ of the cells across probands, floored at 0 and **capped at +12**
-   (Evidence Code Cap); the raw sum is retained alongside the capped score.
+3. **Roll-up** — `CLN_DNV` = Σ of the cells across probands, **≥ 0, no cap** (manuscript
+   Table 3).
 
 Table 3: rows = phenotype consistency, columns = parentage confirmation, with the unconfirmed
 column split by de novo rate. The **SPECIFIC row is mono-allelic only** — biallelic disorders fold
 `SPECIFIC → CONSISTENT` (Table 2 has no SPECIFIC tier), so the `SPEC_*` cells are reachable only for
 monoallelic MOIs.
+
+**Which MOIs apply** (SM 4 De novo §; `moi_applicability` on `CLN_DNV`):
+
+| Parentage | MOIs |
+|---|---|
+| confirmed | AD, SD, AR (the `CONSISTENT` row only), XLD, XLR |
+| not confirmed | AD, SD, XLD, XLR males only |
+| *(never)* | mitochondrial |
 
 | Case-type code | phenotype | parentage | de novo rate | per-case |
 |---|---|---|---|---|
@@ -295,22 +314,22 @@ Eleven cells. Biallelic-SPECIFIC probands land in the `CONS_*` cells. The consis
 scored under `CLN_UAF`. The de novo rate is the share of cases of the MDE in which the causative
 variant arose de novo; it is needed only when parentage is not confirmed. Post-zygotic mosaic
 events use the **same weights** (SM 4 caveats: exclude CHIP variants, monogenic mosaic entities
-only, watch revertants) — a mosaic proband resolves to the same cells, not new codes. (The
-reference scorer still uses a single unconfirmed value per row, `+2.0` / `+1.0`, from the
-October drafts.)
+only, watch revertants) — a mosaic proband resolves to the same cells, not new codes. The
+reference scorer reads each cell's points from the code list.
 
 | Code | pheno row | `confirmed_parental_relationship` | `relatives[]` (both parents) | MOI |
 |---|---|---|---|---|
-| `CLN_DNV_SPEC_CONF`       | `SPECIFIC`     | `TRUE`   | genotyped, VBC-absent, unaffected | mono |
-| `CLN_DNV_SPEC_UNCONF_*`   | `SPECIFIC`     | ≠ `TRUE` | genotyped, VBC-absent, unaffected | mono |
-| `CLN_DNV_CONS_CONF`       | `CONSISTENT` † | `TRUE`   | genotyped, VBC-absent, unaffected | any |
-| `CLN_DNV_CONS_UNCONF_*`   | `CONSISTENT` † | ≠ `TRUE` | genotyped, VBC-absent, unaffected | any |
-| `CLN_DNV_NONCOD_CONF`     | *(either)*     | `TRUE`   | genotyped, VBC-absent, unaffected | any |
-| `CLN_DNV_NONCOD_UNCONF`   | *(either)*     | ≠ `TRUE` | genotyped, VBC-absent, unaffected | any |
+| `CLN_DNV_SPEC_CONF`       | `SPECIFIC`     | `TRUE`   | genotyped, VBC-absent, unaffected | mono, not MT |
+| `CLN_DNV_SPEC_UNCONF_*`   | `SPECIFIC`     | ≠ `TRUE` | genotyped, VBC-absent, unaffected | AD, SD, XLD, XLR male |
+| `CLN_DNV_CONS_CONF`       | `CONSISTENT` † | `TRUE`   | genotyped, VBC-absent, unaffected | any but MT |
+| `CLN_DNV_CONS_UNCONF_*`   | `CONSISTENT` † | ≠ `TRUE` | genotyped, VBC-absent, unaffected | AD, SD, XLD, XLR male |
+| `CLN_DNV_NONCOD_CONF`     | *(either)*     | `TRUE`   | genotyped, VBC-absent, unaffected | any but MT |
+| `CLN_DNV_NONCOD_UNCONF`   | *(either)*     | ≠ `TRUE` | genotyped, VBC-absent, unaffected | AD, SD, XLD, XLR male |
 
 † includes biallelic probands whose `pheno_specificity_for_mde` is `SPECIFIC` (folded). The rate
-band (`_HIGH` / `_MID` / `_LOW` / `_NONE`) and the VBC's region have no `Case` attribute yet; the
-practice examples record the band on the de novo observation.
+band (`_HIGH` / `_MID` / `_LOW` / `_NONE`) follows `mde.de_novo_rate_percent` and the `NONCOD` row
+`vbc.region` in the workflow parameters; the practice examples record the band on the de novo
+observation (`deNovoRateBand`), and the code list reads the region there too (`vbcRegion`).
 
 ## `CLN_ALT` — alternate cause
 
@@ -347,8 +366,8 @@ There is **no `CLN_ALT_OTHER_REC` cell** — the `−1.0` row is same-gene only 
 
 ## `CLN_UAF` — unaffected observations
 
-**Benignity-only (≤ 0)** (SM 4 Table 5). Scored **per well-phenotyped unaffected individual**, then
-**summed** across individuals. An unaffected individual only counts if they are **within the age
+**Benignity-only (≤ 0)** (SM 4 Table 5). Scored **per well-phenotyped unaffected individual**
+(unrelated, one per family), then **summed** across individuals. An unaffected individual only counts if they are **within the age
 range of the penetrance estimate** (age-matched); if penetrance is unknown, or the individual is
 younger than the penetrance window, no points are awarded.
 
@@ -409,7 +428,7 @@ frequency in a cohort of affected cases vs unaffected controls. Operates on a st
 **case-control study**, not a per-proband case (like `POP_FRQ`, one assessment per study).
 `CLN_CCS` is a leaf code: its odds-ratio outcomes are part of its rule, not cells.
 
-**Exclusivity.** When `CLN_CCS` is applied — *regardless of the point value* — **all other CLN
+**Exclusivity.** When `CLN_CCS` scores positive points, whatever the value, **all other CLN
 codes are marked NA except `CLN_DNV`** (SM 4). That override is an aggregation-layer rule, applied
 when the CLN category is combined.
 
@@ -429,7 +448,7 @@ cases**, and **matched controls**. If not, or if no odds ratio is given → `CLN
 |---|---|---|
 | significant | robust · **OR > 5.0** · CI **excludes** 1.0 | **+4.0** |
 | not significant | robust · OR ≤ 5.0, **or** CI includes 1.0, **or** OR ≤ 1.0 | **0.0** |
-| `CLN_CCS` | roll-up | **0 or +4.0** |
+| `CLN_CCS` | roll-up | **0 or +4.0**; cap to be set (manuscript Table 3) |
 | *(no code → `_ND`)* | not robust, or no odds ratio | — |
 
 `OR > 5.0` is **strict**. A CI that includes 1.0 vetoes the award even when OR > 5 (SM 4's example:

@@ -664,7 +664,7 @@
         "condition": "#/concepts/MONDO:0018975",
         "phenotypeDefinition": "Clinical diagnosis of neurofibromatosis type 1",
         "diagnosticYield": {
-          "range": ">82%",
+          "estimate": ">82%",
           "low": 0.82
         }
       }
@@ -1288,6 +1288,30 @@
         "donorGain": 0.027,
         "donorLoss": 0.755
       }
+    },
+    "svcv4.record:NF1-neurofibromatosis-type-1.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:NF1-neurofibromatosis-type-1.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of NF1 for neurofibromatosis type 1, autosomal dominant: Definitive, from the General GCEP, 5 March 2019.",
+      "value": {
+        "gene": "#/concepts/HGNC:7765",
+        "condition": "#/concepts/MONDO:0018975",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_367a3958-ce81-47fa-a505-a451ca67aab5-2019-03-05T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1350,7 +1374,7 @@
         "#/evidence/clinvar.submission:SCV001540478.5",
         "#/evidence/svcv4.record:PVS-V6-NF1.spliceai-c3496GA",
         "#/evidence/svcv4.record:PVS-V6-NF1.spliceai-c3496GT",
-        "[NF1 gene-disease validity record]"
+        "#/evidence/svcv4.record:NF1-neurofibromatosis-type-1.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1615,7 +1639,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYieldBand": ">82%",
+                        "diagnosticYieldBand": "82% or more",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:NF1-neurofibromatosis-type-1.diagnostic-yield"
@@ -1626,6 +1650,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1674,6 +1699,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_001042492.3",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001583",
@@ -1682,7 +1708,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": true,
+                "spliceImpactPredicted": "likely",
                 "entryWorkflows": [
                   "missense"
                 ],
@@ -1761,6 +1787,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "PRD_EXON_REL(NA)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:PRD_EXON_REL:4.0",
@@ -1783,6 +1810,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "MIS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:MIS_FXN:4.0",
@@ -1804,6 +1832,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "MIS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:MIS_INF:4.0",
@@ -1998,7 +2027,8 @@
                                     ],
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:NF1.transcripts",
-                                      "#/evidence/svcv4.record:NF1.clingen-dosage"
+                                      "#/evidence/svcv4.record:NF1.clingen-dosage",
+                                      "#/evidence/svcv4.record:NF1-neurofibromatosis-type-1.validity"
                                     ]
                                   }
                                 }
@@ -2008,6 +2038,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -2029,6 +2060,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -2081,10 +2113,11 @@
                             "variant": "#/variants/clinvar:651126",
                             "classification": "P",
                             "reviewStatus": "1 star",
-                            "circularityChecked": false,
+                            "circularity": "could not be checked",
                             "distinctFromVbc": true,
                             "position": "exon 26, last base (c.3496), the VBC's own base",
-                            "predictedSpliceImpact": "donor loss, exon 26 skipped",
+                            "spliceImpactPredicted": "likely",
+                            "predictedSpliceProduct": "exon 26 skipped (donor loss)",
                             "splicePredictionNotStrongerThanVbc": true,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV000946415.7",
@@ -2099,10 +2132,11 @@
                             "variant": "#/variants/clinvar:1042357",
                             "classification": "P",
                             "reviewStatus": "1 star",
-                            "circularityChecked": false,
+                            "circularity": "could not be checked",
                             "distinctFromVbc": true,
                             "position": "exon 26, last base (c.3496), the VBC's own base",
-                            "predictedSpliceImpact": "donor loss, exon 26 skipped",
+                            "spliceImpactPredicted": "likely",
+                            "predictedSpliceProduct": "exon 26 skipped (donor loss)",
                             "splicePredictionNotStrongerThanVbc": true,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV001540478.5",

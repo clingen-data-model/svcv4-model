@@ -561,13 +561,13 @@ workflows, and Determining Critical Amino Acids (SM 7) are still to come.
 In `docs/reference/spec-alignment.md`, replace the SM 6 row:
 
 ```markdown
-| 6 | [Missense Variants](https://docs.google.com/document/d/1eerqnL0kRq1se341-pxHxNI7HrPP9_kDlLL4eDvt-Gk/edit) | `MIS_*`, `SPL_*` (missense path) | Not yet modeled — see [Predictive & Functional Data](../workflows/pfd/index.md) |
+| 6 | Missense Variants | `MIS_*`, `SPL_*` (missense path) | Not yet modeled — see [Predictive & Functional Data](../workflows/pfd/index.md) |
 ```
 
 with:
 
 ```markdown
-| 6 | [Missense Variants](https://docs.google.com/document/d/1eerqnL0kRq1se341-pxHxNI7HrPP9_kDlLL4eDvt-Gk/edit) | `MIS_*`, `SPL_*` (missense path) | **Partially modeled (inputs)** — the amino-acid (`MIS_`) path is modeled as `MissenseAminoAcidAssessment` (typed predictor, transcript relevance, the four MIS_INF Grantham categories); the splice (`SPL_`) paths and the MIS/SPL comparison are pending. See [Missense](../workflows/pfd/missense.md) |
+| 6 | Missense Variants | `MIS_*`, `SPL_*` (missense path) | **Partially modeled (inputs)** — the amino-acid (`MIS_`) path is modeled as `MissenseAminoAcidAssessment` (typed predictor, transcript relevance, the four MIS_INF Grantham categories); the splice (`SPL_`) paths and the MIS/SPL comparison are pending. See [Missense](../workflows/pfd/missense.md) |
 ```
 
 - [ ] **Step 5: Update the "Full PFD modeling" row in `known-gaps.md`**

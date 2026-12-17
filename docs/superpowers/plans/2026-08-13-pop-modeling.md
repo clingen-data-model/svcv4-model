@@ -177,7 +177,7 @@ Pure docs. Verification is `mkdocs build --strict` + targeted greps. External SM
 
 - [ ] **Step 3:** Add the POP_FRQ band table (spec §3.1) and the POP_HMZ rule (spec §3.3, −0.5/occurrence from the 2nd), each labeled as *documented scoring from SM 3, not computed here*. Include the boundary-ambiguity caveat from spec §3.1.
 
-- [ ] **Step 4:** Link "Supplementary Material 3" → `https://docs.google.com/document/d/1XON2eq4HSM-guWlqitEnb8PghY0quNbA7_1WmmxvLj8/edit`. Update the stale line that says POP_HMZ's source "hasn't been read into this project yet."
+- [ ] **Step 4:** Link "Supplementary Material 3" → the SM document. Update the stale line that says POP_HMZ's source "hasn't been read into this project yet."
 
 - [ ] **Step 5: Verify.** `grep -in "been read\|Not yet modeled" docs/workflows/hod/pop.md` returns nothing (the stale line is "…material hasn't **been read** into this project yet").
 

@@ -19,6 +19,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from svcv4_model.mechanism import ExonRelevance
+
 
 class Workflow(StrEnum):
     """The evidence-assessment workflows.
@@ -39,13 +41,30 @@ class Workflow(StrEnum):
 
 
 class MOI(StrEnum):
-    """Mode of inheritance. CLN_ALT_SAME does not yet support AR/XLR."""
+    """Mode of inheritance. CLN_ALT_SAME does not yet support AR/XLR.
+
+    ``MT`` is mitochondrial inheritance. SM 4 scores it on CLN_AFF Table 1 and excludes it
+    from de novo evidence (CLN_DNV).
+    """
 
     AD = "AD"
     AR = "AR"
     XLD = "XLD"
     XLR = "XLR"
     SD = "SD"
+    MT = "MT"
+
+
+class VbcRegion(StrEnum):
+    """Where the VBC sits relative to the coding sequence (SM 4 CLN_DNV).
+
+    ``CODING`` is coding or adjacent intronic: within the −16 position at the splice acceptor
+    and the +5 position at the splice donor. ``NON_CODING`` is anything beyond those
+    positions, where de novo events are more frequent; SM 4 Table 3 gives it its own row.
+    """
+
+    CODING = "CODING"
+    NON_CODING = "NON_CODING"
 
 
 class GeneDiseaseValidity(StrEnum):
@@ -228,8 +247,9 @@ class CaseTesting(BaseModel):
     diagnostic_yield_for_phenotypes: str | None = Field(
         default=None,
         description=(
-            "Diagnostic yield for the phenotype(s), e.g. `100%`, `50%`. Supporting "
-            "evidence is captured as notes only this phase, not as structured values."
+            "Diagnostic yield for the phenotype(s): the band as the LOC_PHE line records it "
+            "(one of the five SM 5 rows, e.g. `51 to 67%`), or a figure such as `90%`. "
+            "Supporting evidence is captured as notes only this phase, not as structured values."
         ),
     )
     covers_all_genes_relevant_to_mde: TriState | None = Field(
@@ -310,6 +330,29 @@ class Vbc(BaseModel):
 
     id: str | None = Field(default=None, description="Identifier for the variant being considered.")
     gene: Gene | None = Field(default=None, description="The gene the VBC is in.")
+    region: VbcRegion | None = Field(
+        default=None,
+        description=(
+            "Coding (incl. adjacent intronic, within −16 acceptor / +5 donor) or non-coding. "
+            "Selects the SM 4 Table 3 non-coding de novo row. None = not captured."
+        ),
+    )
+    exon_in_relevant_transcripts: ExonRelevance | None = Field(
+        default=None,
+        description=(
+            "Whether the exon(s) containing the VBC are present in ALL, MOST or FEW of the "
+            "clinically relevant transcripts. Gates SM 4 Tables 1-3: full points for ALL, "
+            "halved for MOST, the row does not apply otherwise. None = not captured."
+        ),
+    )
+    cancer_hotspot_report_count: int | None = Field(
+        default=None,
+        ge=0,
+        description=(
+            "How many times the VBC is reported in a cancer hotspot database (somatic). "
+            "Feeds the SM 4 Table 1 hotspot row: >=10 +2.0, 2-9 +1.0. None = not captured."
+        ),
+    )
 
 
 class Mde(BaseModel):
@@ -325,6 +368,16 @@ class Mde(BaseModel):
         default=None, description="Disease CURIE (e.g. `MONDO:0007254`, `OMIM:114480`)."
     )
     label: str | None = Field(default=None, description="Human-readable disease label.")
+    de_novo_rate_percent: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=100.0,
+        description=(
+            "The MDE's overall de novo rate: the percentage of cases shown to be de novo. "
+            "Bins the SM 4 Table 3 points for a de novo with unconfirmed parentage. "
+            "None = unknown."
+        ),
+    )
 
 
 class CompoundHetVariant(BaseModel):

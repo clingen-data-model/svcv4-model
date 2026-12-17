@@ -482,13 +482,13 @@ Acids (SM 7) are still to come.
 In `docs/reference/spec-alignment.md`, replace the SM 8 row:
 
 ```markdown
-| 8 | [Nonsense Variants](https://docs.google.com/document/d/1LFqIBpmw_plE8CFmRLbS2aeUYMibpVpxDjkbzJPHQsA/edit) | `NUL_*`, `CDS_*` | Not yet modeled |
+| 8 | Nonsense Variants | `NUL_*`, `CDS_*` | Not yet modeled |
 ```
 
 with:
 
 ```markdown
-| 8 | [Nonsense Variants](https://docs.google.com/document/d/1LFqIBpmw_plE8CFmRLbS2aeUYMibpVpxDjkbzJPHQsA/edit) | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `NonsenseAssessment` captures the three branches (NMD+no-rescue → `NUL_`; NMD+rescue → `CDS_`; no-NMD → `CDS_`), reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [Nonsense](../workflows/pfd/nonsense.md) |
+| 8 | Nonsense Variants | `NUL_*`, `CDS_*` | **Modeled (inputs)** — `NonsenseAssessment` captures the three branches (NMD+no-rescue → `NUL_`; NMD+rescue → `CDS_`; no-NMD → `CDS_`), reusing SM 18/19/20; the criticality axis (SM 7) is deferred. See [Nonsense](../workflows/pfd/nonsense.md) |
 ```
 
 - [ ] **Step 5: Update the "Full PFD modeling" row in `known-gaps.md`**

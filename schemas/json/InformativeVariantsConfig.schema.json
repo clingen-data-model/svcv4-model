@@ -2,7 +2,7 @@
   "$defs": {
     "InfGroup": {
       "additionalProperties": false,
-      "description": "One informative-variant scoring group (SM 19).\n\nA variant joins the FIRST group whose criteria it meets: ``clinical``\n(significant P/LP \u00b7 not_significant B/LB \u00b7 any), ``aa`` (same \u00b7 distinct \u00b7 any),\nand ``grantham`` \u2014 the sign of ``VBC_grantham \u2212 informative_grantham``\n(``non_negative`` \u2265 0, INF no more severe than the VBC \u00b7 ``non_positive`` \u2264 0,\nINF at least as severe as the VBC \u00b7 any). The group scores\n``count \u00d7 points_per_variant``, plus ``definitive_bonus`` once if any member\ncarries ``definitive_classification`` (Path or Benign \u2014 the 'established' call).",
+      "description": "One informative-variant scoring group (SM 19).\n\nA variant joins the FIRST group whose criteria it meets: ``clinical``\n(significant P/LP \u00b7 not_significant B/LB \u00b7 any), ``aa`` (same \u00b7 distinct \u00b7 any),\nand ``grantham`` \u2014 the sign of ``vbc_grantham_distance \u2212 grantham_distance``\n(``non_negative`` \u2265 0, INF no more severe than the VBC \u00b7 ``non_positive`` \u2264 0,\nINF at least as severe as the VBC \u00b7 any). The group scores\n``count \u00d7 points_per_variant``, plus ``definitive_bonus`` once if any member\ncarries ``definitive_classification`` (Path or Benign \u2014 the 'established' call).",
       "properties": {
         "aa": {
           "default": "any",
@@ -80,8 +80,21 @@
     }
   },
   "additionalProperties": false,
-  "description": "Configuration behind an ``informative-variants-assessment`` code (SM 19).\n\n``groups`` is the ordered set of scoring groups \u2014 the per-family, modifiable\naxis. A variant counts only if its review ranking is at least\n``min_star_rating`` (default 3 = expert panel / 3-star); duplicate\nclassifications of one variant collapse to the highest-ranked, most\nclinically-significant call. Group sums add and cap to ``[cap_min, cap_max]``.\n\n**API.** ``evaluate(variants, vbc_grantham=None)`` \u2192 points, or **None** when\nno qualifying informative variants were found (the code reads ``*_INF_ND``).\n``classify(variant, vbc_grantham)`` \u2192 the group name (or None).",
+  "description": "Configuration behind an ``informative-variants-assessment`` code (SM 19).\n\n``groups`` is the ordered set of scoring groups \u2014 the per-family, modifiable\naxis. Duplicate classifications of one variant collapse to the highest-ranked,\nmost clinically-significant call. Group sums add and cap to ``[cap_min, cap_max]``,\nor to the path's own cap in ``path_caps``.\n\nEligibility (SM 19). A variant counts only if its review ranking is at least\n``min_star_rating`` (3 = expert panel / 3-star) or, with\n``accept_svcv4_classified``, it was classified under SVCv4 standards. The two\n``require_*`` gates need the analyst's confirmation (distinct evidence from the\nVBC; VBC not used for the variant's classification). The ``exclude_*`` gates drop\na variant only when the fact is captured: an LP classified on prediction alone; a\nvariant from a gain-of-function MDE when the VBC's MDE is loss-of-function. A\nvariant outside its path window (``in_path_window`` False) never counts. On a\npath in ``benign_only_paths`` only B/LB variants count.\n\n**API.** ``evaluate(variants, vbc_grantham_distance=None)`` \u2192 points, or **None** when\nno qualifying informative variants were found (the code reads ``*_INF_ND``).\n``classify(variant, vbc_grantham_distance)`` \u2192 the group name (or None).",
   "properties": {
+    "accept_svcv4_classified": {
+      "default": true,
+      "title": "Accept Svcv4 Classified",
+      "type": "boolean"
+    },
+    "benign_only_paths": {
+      "description": "Paths on which only B/LB informative variants count.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Benign Only Paths",
+      "type": "array"
+    },
     "cap_max": {
       "default": 8.0,
       "title": "Cap Max",
@@ -91,6 +104,16 @@
       "default": -8.0,
       "title": "Cap Min",
       "type": "number"
+    },
+    "exclude_gof_mde_for_lof_vbc": {
+      "default": true,
+      "title": "Exclude Gof Mde For Lof Vbc",
+      "type": "boolean"
+    },
+    "exclude_lp_prediction_only": {
+      "default": true,
+      "title": "Exclude Lp Prediction Only",
+      "type": "boolean"
     },
     "groups": {
       "items": {
@@ -109,13 +132,31 @@
       "title": "Motif Points",
       "type": "number"
     },
+    "path_caps": {
+      "additionalProperties": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "description": "Paths that cap these points more narrowly, as [min, max].",
+      "title": "Path Caps",
+      "type": "object"
+    },
     "require_circularity_check": {
-      "default": false,
+      "default": true,
       "title": "Require Circularity Check",
       "type": "boolean"
     },
     "require_distinct_evidence": {
-      "default": false,
+      "default": true,
       "title": "Require Distinct Evidence",
       "type": "boolean"
     }

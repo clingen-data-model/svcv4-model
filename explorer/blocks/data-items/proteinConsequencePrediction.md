@@ -12,17 +12,25 @@ Which branch applies:
 - `nmdPredicted`, `nonStopDecayPredicted`, `extensionBeyondNativeStop` — the
   inputs: whether nonsense-mediated decay or non-stop decay is predicted, and
   whether the protein is extended past its native stop.
+- `ptcDistanceToLastJunction` — the fact behind the NMD prediction: the
+  distance in nucleotides from the premature stop to the last exon-exon
+  junction, positive when the stop is upstream of it.
 - `workflowPath` — the branch taken: `nmd`, `non_stop_decay`, `no_nmd` or
   `extension`. `candidatePaths` lists the branches considered, each with its
   `workflowPath` and whether it was `selected`.
 
 What is lost:
 
-- `proteinFractionLost` — the fraction of the protein removed.
-- `criticalDomainAffected`, `criticalRegionLost`, `criticalDomainExtent` —
+- `proteinFractionAltered` — the fraction of the protein removed, duplicated
+  or disrupted; for an alternative start, the part before it.
+- `criticalDomainAffected`, `criticalDomainExtent` —
   whether a critical domain or region is lost, and how much of it.
 - `regionWithSomeEvidenceAffected` — whether the change alters a region with
   some evidence of importance, read with the molecular mechanism.
+- `similarVariantInterference` — for an extended protein, functional evidence
+  that similar variants interfere with function.
+- `triplosensitivity` — for a whole-gene duplication, `known triplosensitive`
+  or `not triplosensitive`; left out when there is no evidence either way.
 
 Rescue by another start codon, under `alternativeStart`:
 

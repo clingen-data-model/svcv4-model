@@ -245,15 +245,7 @@ SpliceAI for c.3496G\>A: donor loss 0.756, no higher than the VBC's.
 
 Same shape as clinvar.submission:SCV000946415.7.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[NF1 gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive |
-
-</div>
+ClinGen's gene-disease validity of NF1 for neurofibromatosis type 1: Definitive, autosomal dominant (General GCEP, 2019-03-05). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -275,12 +267,12 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - **No worked answer.** Every score on this page comes from reading the SMs, not from SM 24. The ones most worth checking: SPL_PRD_INIT +3.0 (SM 6 yellow path), SPL_INF +3.0, LOC_PHE +4.0 for the \>82% band (SM 5), and CLN_DNV +7.0 on top of CLN_AFF for the same proband (SM 4 allows both).
 - SPL_INF against SM 19's review-status bar.\*\* SM 19 counts an informative variant only if it is classified under SVCv4 or is three- or four-star in ClinVar. c.3496G\>A and c.3496G\>T are both one star; NF1 has no VCEP. The PVS tab says to count them, so this page does, with reviewStatus "1 star" on each item. Under SM 19 as written, SPL_INF would be ND and SPL +3.0 (still Pathogenic, +16.5). Which should the page follow? Is this the review-status question raised for FBN1's MIS_INF and LDLR's SPL_INF?
 - Which ClinVar classification counts (affects HNF4A).\*\* SM 6 and SM 19 want the informative variant classified for the same MDE. Each variant has several SCVs: c.3496G\>A is P (Labcorp, NF1), P (Ambry, hereditary cancer and cardiovascular) and LP (GeneDx, condition not given); c.3496G\>T is P (Labcorp, NF1) and LP (Juno, five conditions including NF1). Only Labcorp's are for NF1 alone, so both count as P: +2.0 for the first, +1.0 for the second. HNF4A's informative variants each had one VCEP SCV, so this did not come up. informativeVariant still has no field for the condition the variant was classified for.
-- Circularity.\*\* Both Labcorp SCVs lean on other variants at the same base or residue from internal data, which may include the VBC. circularityChecked is false on both items: it could not be checked. Should an item that fails the check still count?
+- Circularity.\*\* Both Labcorp SCVs lean on other variants at the same base or residue from internal data, which may include the VBC. circularity is "could not be checked" on both items. Should an item that fails the check still count?
 - Splice-acting informative variants and MIS_INF.\*\* The only P/LP missense variants at codon 1166 are the two at the VBC's base, which act through splicing; SM 6 sends them to SPL_INF, not MIS_INF. The other codon changes (c.3497G\>C, c.3497G\>T, c.3497_3498delinsAT) are VUS. So MIS_INF is ND. A variant can feed only one of the two families.
 - PRD_EXON_REL NA (affects FBN1).\*\* SM 6 skips exon relevance when the in silico score is 0 or below, so the line is NA, as FBN1's PRD_MECH_EXON_REL was for a negative score. The product takes MIS_PRD_INIT alone.
 - SPL_PRD cap (affects FBN1, LDLR).\*\* On the yellow path SM 6 caps SPL_PRD at 0 to +3.0 and SPL_PRD plus SPL_SPA at 0 to +6.0. FBN1's violet path reached −1.0, so the caps differ by path, which the registry's single SPL_PRD range of 0 to +6 does not show. LDLR's synonymous path is SM 12's, whose caps have not been checked against SM 6's.
 - RNA evidence on an informative variant.\*\* GeneDx reports RNA studies of c.3496G\>A showing exon 26 skipped (PMID 24789688). That supports the VBC's predicted product but is not an assay of the VBC, so SPL_SPA is ND. SM 6 has no place for it except through SPL_INF.
-- LOC_PHE band, no number (affects HNF4A, LDLR, FBN1).\*\* The PVS tab gives only the band, so locusPhenotypeSpecificity carries diagnosticYieldBand "\>82%" where the earlier pages carry diagnosticYield as a number. One attribute or two?
+- LOC_PHE band, no number (affects HNF4A, LDLR, FBN1).\*\* The PVS tab gives only the band, so locusPhenotypeSpecificity carries diagnosticYieldBand "82% or more". Settled 2026-12-16: every scored LOC_PHE line carries the band, one of the five SM 5 rows; the figure, range and wording stay on the yield record.
 - LOC_PHE across probands.\*\* It is judged on proband 1's clinical NF1 diagnosis. Proband 3 (CALMs, inguinal freckling, Lisch nodules) is SPECIFIC but its yield is not given. The case pointer question from FBN1 applies.
 - Clinical diagnosis in the case record.\*\* Proband 1 has a clinical diagnosis of NF1. The record carries it as clinicalDiagnosis, pointing to the MDE, beside the three features. Neither the case model nor the earlier pages has that attribute. Keep it, or record only the features?
 - gnomAD absent, with coverage (affects HNF4A).\*\* gnomAD v4.1 has no call at the site, but the site is well covered (mean depth 46.8 in exomes and 30.4 in genomes). locusCount is the site's allele number from gnomAD v4.1's all-sites files (1,461,806 in exomes, 152,154 in genomes). The coverage is under qualityMeasures. POP_FRQ's alleleFrequency item has alleleCount 0 and no faf, where HNF4A's had faf 0.0.

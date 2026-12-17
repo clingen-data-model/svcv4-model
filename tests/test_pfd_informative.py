@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from svcv4_model.informative import (
+    Circularity,
     InformativeVariant,
     InformativeVariantsEvidence,
     SimilarityBasis,
@@ -19,7 +20,7 @@ def _maximal_variant() -> InformativeVariant:
         similarity_basis=SimilarityBasis.SAME_EXON,
         distinct_evidence_from_vbc=True,
         star_rating=3,
-        circularity_checked=True,
+        circularity=Circularity.NONE_FOUND,
     )
 
 

@@ -1048,6 +1048,30 @@
         "spliceGain": 0.006,
         "spliceLoss": -0.05
       }
+    },
+    "svcv4.record:TP53-Li-Fraumeni-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:TP53-Li-Fraumeni-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of TP53 for Li-Fraumeni syndrome, autosomal dominant: Definitive, from the Hereditary Cancer GCEP, 22 March 2024.",
+      "value": {
+        "gene": "#/concepts/HGNC:11998",
+        "condition": "#/concepts/MONDO:0018875",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 10"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_78494aba-bb52-4b33-bf1d-ebbb5374df4b-2024-03-22T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1109,7 +1133,7 @@
         "#/evidence/svcv4.record:PVS-V19-TP53.spliceai-c641AG",
         "#/evidence/svcv4.record:PVS-V19-TP53.spliceai",
         "#/evidence/svcv4.record:PVS-V19-TP53.pangolin",
-        "[TP53 gene-disease validity record]"
+        "#/evidence/svcv4.record:TP53-Li-Fraumeni-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1198,6 +1222,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "CLN_AFF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:CLN_AFF:4.0",
@@ -1269,6 +1294,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -1288,6 +1314,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -1307,6 +1334,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1355,6 +1383,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000546.6",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001583",
@@ -1363,7 +1392,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "missense"
                 ],
@@ -1461,7 +1490,8 @@
                                 "maneStatus": "MANE Select",
                                 "exonKnownIrrelevant": false,
                                 "sourceRecords": [
-                                  "#/evidence/svcv4.record:TP53.transcripts"
+                                  "#/evidence/svcv4.record:TP53.transcripts",
+                                  "#/evidence/svcv4.record:TP53-Li-Fraumeni-syndrome.validity"
                                 ]
                               }
                             }
@@ -1487,6 +1517,7 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "transactivation in yeast",
+                            "sampleSource": "engineered",
                             "result": "non-functional",
                             "calibratedStrength": "strong, combined with the other two assays",
                             "calibrationSource": "#/evidence/svcv4.record:TP53-Li-Fraumeni-syndrome.assay-calibration",
@@ -1504,6 +1535,7 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "growth suppression in human cells",
+                            "sampleSource": "engineered",
                             "result": "loss of function",
                             "calibratedStrength": "strong, combined with the other two assays",
                             "calibrationSource": "#/evidence/svcv4.record:TP53-Li-Fraumeni-syndrome.assay-calibration",
@@ -1521,6 +1553,7 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "growth suppression in human cells",
+                            "sampleSource": "engineered",
                             "result": "loss of function",
                             "calibratedStrength": "strong, combined with the other two assays",
                             "calibrationSource": "#/evidence/svcv4.record:TP53-Li-Fraumeni-syndrome.assay-calibration",
@@ -1570,11 +1603,11 @@
                             "variant": "#/variants/clinvar:376615",
                             "classification": "P",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": true,
+                            "circularity": "none found",
                             "distinctFromVbc": true,
                             "aminoAcid": "p.His214Arg",
-                            "grantham": 29,
-                            "vbcGrantham": 99,
+                            "granthamDistance": 29,
+                            "vbcGranthamDistance": 99,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV001142540.3",
                               "#/evidence/svcv4.record:PVS-V19-TP53.spliceai-c641AG"
@@ -1699,6 +1732,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -1721,6 +1755,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -1742,6 +1777,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1763,6 +1799,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

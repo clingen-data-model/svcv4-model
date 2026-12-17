@@ -2,8 +2,8 @@
 
 !!! warning "Rules as documented"
 
-    SVCv4 rules as documented in the October 2026 drafts; the rules are owned by the
-    specification (CSpec), not this model.
+    SVCv4 rules as documented in the October 2026 drafts and the November 2026 review version;
+    the rules are owned by the specification (CSpec), not this model.
 
 The scoring tables for the Population (POP) codes, [`POP_FRQ`](../../explore/codes/POP_FRQ.md)
 and [`POP_HMZ`](../../explore/codes/POP_HMZ.md), as written in SVCv4 Supplementary Material 3.
@@ -16,10 +16,10 @@ rule, not codes of their own.
 
 ## `POP` — category roll-up
 
-`POP` is a **grouping label** (⬦ not an official SVCv4 code), not a scored cell — it collects two
-independent, **benignity-only**, **per-variant** codes: **`POP_FRQ`** (allele frequency vs DAFT)
-and **`POP_HMZ`** (homozygous / hemizygous occurrences). The category total is their **sum**; SM 3
-sets **no combined POP cap**.
+`POP` is the SVCv4 parent code for population observations (Table 3 cap −10 to 0). It collects
+two independent, **benignity-only**, **per-variant** codes: **`POP_FRQ`** (allele frequency vs
+DAFT) and **`POP_HMZ`** (homozygous / hemizygous occurrences). The category total is their
+**sum**. Table 3 caps POP at −10 to 0, which cannot bind (−6 + −4).
 
 ## `POP_FRQ` — population frequency
 
@@ -37,7 +37,7 @@ band.
 The DAFT is an estimated ceiling for how common a truly pathogenic variant for
 the specific MDE could plausibly be. A VCEP/community-curated threshold is
 preferred when available; otherwise SVCv4
-([Supplementary Material 3](https://docs.google.com/document/d/1XON2eq4HSM-guWlqitEnb8PghY0quNbA7_1WmmxvLj8/edit))
+(Supplementary Material 3)
 defines three derivation methods, recorded in `daft_method`:
 
 | `daft_method` | When |
@@ -45,12 +45,22 @@ defines three derivation methods, recorded in `daft_method`:
 | `VCEP_CURATED` | An expert-consensus threshold exists (preferred). |
 | `CALCULATOR` | Data support prevalence, penetrance, and locus/allelic heterogeneity estimates. |
 | `BINNING` | Sparse data or X-linked inheritance — DAFT read from lookup tables by inheritance. |
-| `PATHOGENIC_VARIANTS` | ≥ 10 known P/LP variants; also a cross-check on the other methods. |
+| `PATHOGENIC_VARIANTS` | ≥ 10 known P/LP variants with frequency data; also a cross-check on the other methods. |
 
 The calculator takes the phenotype prevalence as "1 in X" (use the smallest reasonable X), the
 expected penetrance (use the lowest reasonable estimate), the fraction of cases attributable to
 this locus, and the fraction of disease alleles this variant could represent. The inheritance
 pattern is the fifth input.
+
+The pathogenic-variants method anchors the DAFT on the highest Grpmax FAF among the known P/LP
+variants, leaving out outliers more than 5× the others, and adds gnomAD pLoF variants when loss of
+function is the mechanism. With fewer than 10 such variants, SM 3 asks the curator to reconsider
+the method.
+
+For a semidominant MDE, use the calculator's monoallelic setting. For a gene with both dominant and
+recessive disease where the two are not clearly separated, compute both DAFTs and use the higher.
+SM 21 also allows dominant and recessive disease to be merged into one semidominant MDE; who
+decides that is open with the authors (N4).
 
 ### As written in SM 3
 
@@ -63,9 +73,8 @@ pattern is the fifth input.
 | > 5× and < 15× | −3.0 |
 | ≥ 15× | −6.0 |
 
-These inequalities are reproduced from SM 3, which does not crisply assign the exact boundary
-values; its worked example (FBN1-related Marfan, DAFT 0.0000118) treats the top band as inclusive
-(FAF ≥ 0.000177 → −6.0).
+These inequalities are reproduced from the SM 3 prose. Figure 1 and the FBN1 worked example make
+every lower edge inclusive; the prose is strict.
 
 ### The bands
 
@@ -74,12 +83,12 @@ values; its worked example (FBN1-related Marfan, DAFT 0.0000118) treats the top 
 2. **No aggregation** — a single per-variant assessment: no `n × per-case` multiplier, no summation
    across probands.
 3. **Roll-up** — `POP_FRQ` = the selected band (0.0 … –6.0); it feeds the **POP** category subtotal
-   alongside `POP_HMZ` (SM 3 sets no combined POP cap).
+   alongside `POP_HMZ` (Table 3 caps POP at −10 to 0, which cannot bind).
 
 Only `POP_FRQ` is an official SVCv4 code (the bands are its rule); SVCv4 writes the band as a point value
 (`POP_FRQ_-3.0`), which this model avoids (no code ends in a number). The strength labels are
-proposed descriptors. Bands are **lower-edge-inclusive** here (SM 3 prose uses strict `>`/`<` at
-the exact multiples — a documented boundary assumption).
+proposed descriptors. Bands are **lower-edge-inclusive**, as in Figure 1 (the SM 3 prose uses
+strict `>`/`<` at the exact multiples).
 
 | Band | FAF vs DAFT (fold) | Points | Official? | SM 3 (Figure 1) |
 |---|---|---|---|---|
@@ -90,8 +99,11 @@ the exact multiples — a documented boundary assumption).
 | `POP_FRQ`      | the selected band     | **0.0 … –6.0** | ✅ | Figure 1 |
 
 Every variant is assessable — **absent-in-database is `faf = 0.0` → the none band (+0.0)**, not
-"no data". `_ND` (no code) is reserved for when FAF or DAFT cannot be computed: a non-robust AF
-from a low allele number, or FAF undefined at allele count 1 (SM 3 caveats), or `daft ≤ 0`.
+"no data". gnomAD gives no FAF at an allele count of 1; an allele count of 1 scores 0.0 (SM 3).
+`_ND` (no code) is reserved for when FAF or DAFT cannot be computed: a non-robust AF from a low
+allele number (for example a site with a gnomAD low-complexity-region flag, as in SM 3's MSH2
+example), or `daft ≤ 0`. Whether a FAF set aside for a technical reason is ND, NA or NE is open
+with the authors.
 
 | Band | fold = `faf / daft` |
 |---|---|
@@ -99,17 +111,20 @@ from a low allele number, or FAF undefined at allele count 1 (SM 3 caveats), or 
 | supporting | 1.5 – < 5 |
 | moderate   | 5 – < 15 |
 | strong     | ≥ 15 |
+| none (allele count 1) | no FAF; scores 0.0 |
 | *(no band → `_ND`)* | `faf` or `daft` missing, or `daft ≤ 0` |
 
 ## `POP_HMZ` — homozygous / hemizygous occurrences
 
-**Benignity-only (≤ 0)** (SM 3 Table 7). **Per-variant**, like `POP_FRQ` — read from an
+**Benignity-only (≤ 0)**, capped at −4.0 (Table 3; SM 3 Table 7 gives no cap). **Per-variant**,
+like `POP_FRQ` — read from an
 unselected population database, not per proband. The presence of **homozygous** (or, for X-linked,
 **hemizygous**) individuals in the database is benign evidence *when the MDE's penetrance and
 severity would preclude affected individuals from that database*.
 
-**Eligibility gate.** `hmz_eligible` must hold — the MDE is near-100% penetrant and affected
-individuals are not expected in population databases. If the phenotype is mild enough that carriers
+**Eligibility gate.** Both must hold: age-matched penetrance is near 100%
+(`age_matched_penetrance`), and affected individuals are not expected in population databases
+(`hmz_eligible`). If the phenotype is mild enough that carriers
 could appear (SM 3's F8 example: 89 hemizygotes but only mild factor-VIII reduction → **not**
 eligible), no points are awarded.
 
@@ -127,13 +142,14 @@ each). This is distinct from `CLN_UAF`, which requires explicit clinical details
 1. **Weight** — the MDE's inheritance selects one per-occurrence **weight**.
 2. **Aggregation** — the **`n − 1` multiplier**: `weight × (count − 1)`; the first occurrence
    scores 0.
-3. **Roll-up** — `POP_HMZ` = that result (≤ 0); feeds the **POP** category alongside `POP_FRQ`.
+3. **Roll-up** — `POP_HMZ` = that result, capped at −4.0; feeds the **POP** category alongside
+   `POP_FRQ`.
 
 | Weight | inheritance · genotype | per-occurrence (from the 2nd) |
 |---|---|---|
 | dominant      | Autosomal Dominant · homozygous          | **−1.0** |
 | other         | Semidominant / AR / X-linked · homo/hemi | **−0.5** |
-| `POP_HMZ`     | roll-up = `weight × (count − 1)`         | **≤ 0** |
+| `POP_HMZ`     | roll-up = `weight × (count − 1)`         | **−4.0 … 0** |
 
 Only one weight applies per MDE (set by its MOI). SD, AR, and X-linked share the `−0.5` weight → one
 "other" weight (point-identical); only Autosomal Dominant homozygous is `−1.0`.
@@ -143,10 +159,4 @@ Only one weight applies per MDE (set by its MOI). SD, AR, and X-linked share the
 | dominant | AD        | `homozygote_count` |
 | other    | SD / AR   | `homozygote_count` |
 | other    | XLD / XLR | `homozygote_count + hemizygote_count` |
-| *(none → `_ND`)* | any | `hmz_eligible` not TRUE, or no count |
-
-!!! note "SM 3 prose vs Table 7"
-
-    SM 3's prose text lumps AD with AR at −0.5, but **Table 7** (the explicit point-value table)
-    assigns Autosomal Dominant −1.0. This project follows Table 7; the conflict is logged as a
-    [known gap](../known-gaps.md).
+| *(none → `_ND`)* | any | `hmz_eligible` not TRUE, `age_matched_penetrance` not near 100%, or no count |

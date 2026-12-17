@@ -336,13 +336,13 @@ with:
 Replace the SM 6 row:
 
 ```markdown
-| 6 | [Missense Variants](https://docs.google.com/document/d/1eerqnL0kRq1se341-pxHxNI7HrPP9_kDlLL4eDvt-Gk/edit) | `MIS_*`, `SPL_*` (missense path) | **Modeled (inputs)** — both the amino-acid (`MIS_`) path (`MissenseAminoAcidAssessment`) and the splice (`SPL_`) paths (`MissenseSpliceAssessment`, five prediction outcomes reusing SM 18/19/20) are modeled; only the `MIS_`-vs-`SPL_` comparison ("take the higher") is pending. See [Missense](../workflows/pfd/missense.md) |
+| 6 | Missense Variants | `MIS_*`, `SPL_*` (missense path) | **Modeled (inputs)** — both the amino-acid (`MIS_`) path (`MissenseAminoAcidAssessment`) and the splice (`SPL_`) paths (`MissenseSpliceAssessment`, five prediction outcomes reusing SM 18/19/20) are modeled; only the `MIS_`-vs-`SPL_` comparison ("take the higher") is pending. See [Missense](../workflows/pfd/missense.md) |
 ```
 
 with:
 
 ```markdown
-| 6 | [Missense Variants](https://docs.google.com/document/d/1eerqnL0kRq1se341-pxHxNI7HrPP9_kDlLL4eDvt-Gk/edit) | `MIS_*`, `SPL_*` (missense path) | **Modeled (inputs)** — the full Missense workflow: the amino-acid (`MIS_`) path (`MissenseAminoAcidAssessment`), the splice (`SPL_`) paths (`MissenseSpliceAssessment`, five prediction outcomes reusing SM 18/19/20), and the `MIS_`-vs-`SPL_` comparison (`MissenseAssessment`). Only the SM 7 motif-variant special case remains. See [Missense](../workflows/pfd/missense.md) |
+| 6 | Missense Variants | `MIS_*`, `SPL_*` (missense path) | **Modeled (inputs)** — the full Missense workflow: the amino-acid (`MIS_`) path (`MissenseAminoAcidAssessment`), the splice (`SPL_`) paths (`MissenseSpliceAssessment`, five prediction outcomes reusing SM 18/19/20), and the `MIS_`-vs-`SPL_` comparison (`MissenseAssessment`). Only the SM 7 motif-variant special case remains. See [Missense](../workflows/pfd/missense.md) |
 ```
 
 - [ ] **Step 4: Update the "Full PFD modeling" row in `known-gaps.md`**

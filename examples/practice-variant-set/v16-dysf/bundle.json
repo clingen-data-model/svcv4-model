@@ -525,7 +525,7 @@
         ],
         "phenotypeDefinition": "Progressive limb-girdle weakness over at least 6 months, and reduced expression or membrane localization of full-length dysferlin in skeletal muscle (western blot or immunohistochemistry) or blood monocytes",
         "diagnosticYield": {
-          "range": ">82%",
+          "estimate": ">82%",
           "low": 0.82
         }
       }
@@ -1034,6 +1034,30 @@
         "donorGain": 0.004,
         "donorLoss": 0.148
       }
+    },
+    "svcv4.record:DYSF-ar-lgmd.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:DYSF-ar-lgmd.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of DYSF for autosomal recessive limb-girdle muscular dystrophy, autosomal recessive: Definitive, from the Muscular Dystrophies and Myopathies GCEP, 14 November 2024.",
+      "value": {
+        "gene": "#/concepts/HGNC:3097",
+        "condition": "#/concepts/MONDO:0015152",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 11"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_94042756-2e7a-4cfa-812c-1b88b703eeea-2024-11-14T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -1095,7 +1119,7 @@
         "#/evidence/svcv4.record:PVS-V16-DYSF.pangolin",
         "#/evidence/clinvar.submission:SCV004511316.3",
         "#/evidence/svcv4.record:PVS-V16-DYSF.spliceai-c5626GC",
-        "[DYSF gene-disease validity record]"
+        "#/evidence/svcv4.record:DYSF-ar-lgmd.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1173,6 +1197,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_HMZ(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
@@ -1252,7 +1277,7 @@
                               "phase": "in trans",
                               "phaseConfidence": "HIGH",
                               "genotypeLikelihood": 7.95e-06,
-                              "circularityChecked": false
+                              "circularity": "could not be checked"
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V16-DYSF.proband-1",
@@ -1296,7 +1321,7 @@
                               "phase": "in trans",
                               "phaseConfidence": "LOW",
                               "genotypeLikelihood": 7.95e-06,
-                              "circularityChecked": false
+                              "circularity": "could not be checked"
                             },
                             "sourceRecords": [
                               "#/evidence/svcv4.record:PVS-V16-DYSF.proband-2",
@@ -1375,7 +1400,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYieldBand": ">82%",
+                        "diagnosticYieldBand": "82% or more",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:DYSF-ar-lgmd.diagnostic-yield"
@@ -1508,6 +1533,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_001130987.2",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001583",
@@ -1516,7 +1542,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "missense"
                 ],
@@ -1624,7 +1650,8 @@
                                   }
                                 ],
                                 "sourceRecords": [
-                                  "#/evidence/svcv4.record:DYSF.transcripts"
+                                  "#/evidence/svcv4.record:DYSF.transcripts",
+                                  "#/evidence/svcv4.record:DYSF-ar-lgmd.validity"
                                 ]
                               }
                             }
@@ -1650,6 +1677,7 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "dysferlin membrane localization in HEK293T cells (immunofluorescence and 2A assays)",
+                            "sampleSource": "engineered",
                             "result": "did not reach the cell membrane",
                             "controls": {
                               "pathogenic": 3,
@@ -1702,12 +1730,11 @@
                             "variant": "#/variants/clinvar:2885593",
                             "classification": "LP",
                             "reviewStatus": "1 star",
-                            "circularityChecked": true,
-                            "circularityAvoided": false,
+                            "circularity": "found",
                             "distinctFromVbc": true,
                             "aminoAcid": "p.Asp1876His",
-                            "grantham": 81,
-                            "granthamVbc": 23,
+                            "granthamDistance": 81,
+                            "vbcGranthamDistance": 23,
                             "sourceRecords": [
                               "#/evidence/clinvar.submission:SCV004511316.3",
                               "#/evidence/svcv4.record:PVS-V16-DYSF.spliceai-c5626GC"
@@ -1832,6 +1859,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -1854,6 +1882,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -1875,6 +1904,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(NA)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1896,6 +1926,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

@@ -464,6 +464,30 @@
         "spliceGain": 0.003,
         "spliceLoss": -0.028
       }
+    },
+    "svcv4.record:MSH2-lynch-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:MSH2-lynch-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of MSH2 for Lynch syndrome, autosomal dominant: Definitive, from the Hereditary Cancer GCEP, 20 June 2022.",
+      "value": {
+        "gene": "#/concepts/HGNC:7325",
+        "condition": "#/concepts/MONDO:0005835",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 9"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_0f3acd9a-e2e5-498a-8974-399969ffa2d1-2022-06-20T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -519,7 +543,7 @@
         "#/evidence/svcv4.record:MSH2.clingen-dosage",
         "#/evidence/svcv4.record:PVS-V25-MSH2.spliceai",
         "#/evidence/svcv4.record:PVS-V25-MSH2.pangolin",
-        "[MSH2 gene-disease validity record]"
+        "#/evidence/svcv4.record:MSH2-lynch-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -597,6 +621,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "POP_HMZ(NA)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:POP_HMZ:4.0",
@@ -618,6 +643,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "CLN(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:CLN:4.0",
@@ -637,6 +663,7 @@
             },
             {
               "type": "EvidenceLine",
+              "name": "LOC(ND)",
               "specifiedBy": {
                 "type": "Method",
                 "id": "svcv4:LOC:4.0",
@@ -656,6 +683,7 @@
               "hasEvidenceItems": [
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_PHE(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_PHE:4.0",
@@ -675,6 +703,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -723,6 +752,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000251.3",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001583",
@@ -731,7 +761,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "missense"
                 ],
@@ -810,6 +840,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "PRD_EXON_REL(NA)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:PRD_EXON_REL:4.0",
@@ -848,8 +879,9 @@
                           "name": "functionalAssayResult",
                           "value": {
                             "assayType": "MAVE: MSH2 deep mutational scan, 6-thioguanine selection in MSH2-null HAP1 cells",
+                            "sampleSource": "engineered",
                             "scoreSet": "urn:mavedb:00000050-a-1",
-                            "calibration": "urn:mavedb:calibration-28a6e100-3026-45fc-8a8a-bc808c4f1a66",
+                            "calibrationSource": "#/evidence/svcv4.record:MSH2.mave-calibration",
                             "functionalScore": -3.662,
                             "functionalClass": "normal",
                             "oddsPath": 0.043,
@@ -869,6 +901,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "MIS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:MIS_INF:4.0",
@@ -1000,6 +1033,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -1022,6 +1056,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -1043,6 +1078,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(NA)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1064,6 +1100,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",

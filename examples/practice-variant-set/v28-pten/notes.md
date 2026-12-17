@@ -198,15 +198,7 @@ The PTEN VCEP's classification of c.802-51_802-14del, Benign, expert panel (3 st
 
 SpliceAI for c.802-51_802-14del: largest delta 0.060, so its predicted splice impact is unlikely, the same as the VBC's.
 
-Not yet drafted. These stay as placeholder strings in hasEvidence and sourceRecords until each gets an evidence entry:
-
-<div class="tablewrap">
-
-| Record | Type | What it gives |
-|----|----|----|
-| \[PTEN gene-disease validity record\] | Svcv4GeneDiseaseValidityRecord | Definitive (ClinGen Hereditary Cancer GCEP, 2024) |
-
-</div>
+ClinGen's gene-disease validity of PTEN for PTEN hamartoma tumor syndrome: Definitive, autosomal dominant (Hereditary Cancer GCEP, 2024-04-05). SVCV4 reads its classification to limit the class (manuscript Table 2); Definitive limits nothing.
 
 ## Changes from the older fixture {#s-changes-from-the-older-fixture}
 
@@ -238,6 +230,6 @@ Not yet drafted. These stay as placeholder strings in hasEvidence and sourceReco
 - CLN_AFF ND, LOC ND.\*\* No affected person carries the VBC, so CLN_AFF is ND, as on TP53. The PVS tab gives no diagnostic yield and no relatives, so LOC_PHE and LOC_SEG are ND.
 - Exon relevance and mechanism.\*\* SM 12 does not weigh them on the lilac path, so PRD_MECH_EXON_REL is NA, as on AIPL1. The PVS tab says LoF is established; ClinGen's dosage score for PTEN is 3. All PTEN transcripts in Ensembl 116 that reach exon 8 share its acceptor.
 - Predictor chosen in advance.\*\* SM 12 asks for one splice tool used consistently. The page uses SpliceAI (largest delta 0.072, acceptor gain 46 nt into exon 8) and records Pangolin (0.036) beside it, as on AIPL1. Both say unlikely.
-- New names (affects AIPL1, ADA).\*\* SPL_INF_BLB is an SPL_INF case type, as on AIPL1. spliceAssayResult gains sampleSource; the splice assay record gains sample (a pointer to the case) and abnormalSplicingObserved. informativeVariant gains intron and sameIntronAsVbc, beside AIPL1's exon and sameExonAsVbc. variantConsequence gains intronPosition.
+- New names (affects AIPL1, ADA).\*\* SPL_INF_BLB is an SPL_INF case type, as on AIPL1. spliceAssayResult gains sampleSource (patient: RNA from the proband); the splice assay record gains sample (a pointer to the case) and abnormalSplicingObserved. informativeVariant gains intron and sameIntronAsVbc, beside AIPL1's exon and sameExonAsVbc. variantConsequence gains intronPosition.
 - Penetrance qualifier.\*\* 0.1 is entered as Typified by low penetrance (HP:4000160), as on DICER1.
-- sumed, not stated in the sources: the HPO code Neoplasm for "unaffected" and for the family history; that the proband is heterozygous; the HL7 sex code for "female". Looked up: gnomAD v4.1 counts, filters and coverage (gnomAD browser API); SpliceAI and Pangolin for the VBC and c.802-51_802-14del, and SpliceAI for the VCEP's other intronic B/LB variants (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); the VRS Alleles and the PTEN VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); PTEN's gene-disease validity (ClinGen, Definitive for PHTS, Hereditary Cancer GCEP, 2024) and dosage (ClinGen); the MONDO and HPO labels (OLS). Left as placeholders: the case report, the splice assay report, the validity record, the specification document. Not in the sources, so left out: the assay method, tissue and NMD inhibition; the proband's testing method; relatives; diagnostic yield; functional assays.
+- sumed, not stated in the sources: the HPO code Neoplasm for "unaffected" and for the family history; that the proband is heterozygous; the HL7 sex code for "female". Looked up: gnomAD v4.1 counts, filters and coverage (gnomAD browser API); SpliceAI and Pangolin for the VBC and c.802-51_802-14del, and SpliceAI for the VCEP's other intronic B/LB variants (Broad SpliceAI Lookup); VEP and transcripts (Ensembl 116); the VRS Alleles and the PTEN VCEP SCVs (ClinVar-GKM 1.2, release 2026-11-22); PTEN's gene-disease validity (ClinGen, Definitive for PHTS, Hereditary Cancer GCEP, 2024) and dosage (ClinGen); the MONDO and HPO labels (OLS). Left as placeholders: the case report, the splice assay report, the specification document. Not in the sources, so left out: the assay method, tissue and NMD inhibition; the proband's testing method; relatives; diagnostic yield; functional assays.

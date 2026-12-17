@@ -35,7 +35,7 @@ backed by curated data items, backed by collected records.
 | Page | What it covers |
 |---|---|
 | [Statement](evidence/statement.md) | the classification itself, and the root of the code tree |
-| [Evidence lines](evidence/evidence-lines.md) | one line per code: combining and leaf lines, `specifiedBy`, scores, ND and NA |
+| [Evidence lines](evidence/evidence-lines.md) | one line per code: combining and leaf lines, `specifiedBy`, scores, ND, NA and NE |
 | [Data items](evidence/data-items.md) | the curated values on a leaf line, and how they point to records |
 | [Records and the bundle](evidence/records-and-bundle.md) | the four sections of a bundle, ids, pointers and the bundle format version |
 

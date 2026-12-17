@@ -9,6 +9,16 @@
       "title": "AminoAcidRelation",
       "type": "string"
     },
+    "Circularity": {
+      "description": "Whether an informative variant's classification rests on the VBC (SM 19).",
+      "enum": [
+        "none found",
+        "found",
+        "could not be checked"
+      ],
+      "title": "Circularity",
+      "type": "string"
+    },
     "InformativeVariant": {
       "additionalProperties": false,
       "description": "A single distinct variant (not the VBC) informative for the VBC's\nclassification. Only distinct variants count; observation counts are\nirrelevant (SM 19).",
@@ -33,18 +43,17 @@
           "title": "Attributes",
           "type": "object"
         },
-        "circularity_checked": {
+        "circularity": {
           "anyOf": [
             {
-              "type": "boolean"
+              "$ref": "#/$defs/Circularity"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "description": "Whether the analyst confirmed the VBC was not used as evidence for this variant's classification (circularity avoided).",
-          "title": "Circularity Checked"
+          "description": "Whether this variant's classification rests on the VBC: none found, found, or could not be checked. Only none found passes the gate."
         },
         "classification": {
           "anyOf": [
@@ -58,6 +67,32 @@
           "default": null,
           "description": "The informative variant's own pathogenicity classification."
         },
+        "classified_on_prediction_alone": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The classification rests on predictive data alone. An LP so classified does not count (SM 19).",
+          "title": "Classified On Prediction Alone"
+        },
+        "classified_under_svcv4": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Classified under SVCv4 standards. SM 19 accepts such a variant, or a ClinVar three- or four-star one.",
+          "title": "Classified Under Svcv4"
+        },
         "distinct_evidence_from_vbc": {
           "anyOf": [
             {
@@ -68,10 +103,10 @@
             }
           ],
           "default": null,
-          "description": "Whether it reached its classification via different evidence codes/weights than the VBC \u2014 required for it to count (SM 19).",
+          "description": "Whether it reached its classification via different evidence codes/weights than the VBC. SM 19 recommends it; the baseline requires it.",
           "title": "Distinct Evidence From Vbc"
         },
-        "grantham": {
+        "grantham_distance": {
           "anyOf": [
             {
               "type": "number"
@@ -81,8 +116,8 @@
             }
           ],
           "default": null,
-          "description": "Grantham score of this variant's amino-acid change. On distinct-AA groups the difference VBC_grantham \u2212 this (passed via evaluate) selects the group.",
-          "title": "Grantham"
+          "description": "Grantham distance of this variant's amino-acid change. On distinct-AA groups the difference vbc_grantham_distance \u2212 this (passed via evaluate) selects the group.",
+          "title": "Grantham Distance"
         },
         "id": {
           "anyOf": [
@@ -96,6 +131,31 @@
           "default": null,
           "description": "Identifier for the informative variant.",
           "title": "Id"
+        },
+        "in_path_window": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the variant lies in the window the VBC's path sets (e.g. the same codon for missense, the same exon with NMD predicted for a nonsense VBC). False excludes it.",
+          "title": "In Path Window"
+        },
+        "mde_mechanism": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MolecularMechanism"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Molecular mechanism of the MDE this variant is classified against. A variant from a gain-of-function MDE does not count for a VBC in a loss-of-function MDE (SM 19)."
         },
         "similarity_basis": {
           "anyOf": [
@@ -119,7 +179,7 @@
             }
           ],
           "default": null,
-          "description": "ClinVar review star rating, for external classifications (usable only at 3-4 stars with circularity avoided).",
+          "description": "ClinVar review star rating, for external classifications (usable only at 3-4 stars with no circularity found).",
           "title": "Star Rating"
         },
         "transcript": {
@@ -138,6 +198,17 @@
       },
       "title": "InformativeVariant",
       "type": "object"
+    },
+    "MolecularMechanism": {
+      "description": "The MDE's molecular mechanism of disease that an assay must faithfully\nrecapitulate to count (SM 20).",
+      "enum": [
+        "LOSS_OF_FUNCTION",
+        "INCREASED_FUNCTION",
+        "TOXIC_GAIN_OF_FUNCTION",
+        "DOMINANT_NEGATIVE"
+      ],
+      "title": "MolecularMechanism",
+      "type": "string"
     },
     "SimilarityBasis": {
       "description": "Why a variant is informative for the VBC (SM 19) \u2014 variant-type dependent.",

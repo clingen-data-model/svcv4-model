@@ -13,6 +13,14 @@ cause the same phenotype, it is much weaker evidence.
   inverse of the number of genes known to cause it. The registry names this
   path, but the practice variant bundles keep gene-level values on the
   `locusPhenotypeRecord` instead.
+- `nonSegregationObserved` — whether a non-segregation was seen in the family.
+  One is enough to zero `LOC_PHE`.
+- `semanticSimilarity` — for an ultra-rare disorder with no yield data, how
+  closely the patient's phenotype matches the disease's, which can give up to
+  +2.0.
+- `patientSampleAssay` — data from the patient's own samples, such as an
+  RNA-seq or proteomic outlier or a validated episignature, which count as
+  phenotype specificity.
 - `sourceRecords` — the `locusPhenotypeRecord` the yield was taken from, and
   the `CaseObservation` record of the patient whose phenotype is being
   matched.

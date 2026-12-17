@@ -61,7 +61,7 @@ informative variants.
 
 `NUL_FXN` has no score. Its `evidenceOutcome` is coded `ND`: no functional
 data was found. See
-[Results: scored, ND, NA, not selected](../foundations/evidence/evidence-lines.md#results-scored-nd-na-not-selected).
+[Results: scored, ND, NA, NE, not selected](../foundations/evidence/evidence-lines.md#results-scored-nd-na-ne-not-selected).
 
 - Codes: [`NUL_PRD_FXN`](codes/NUL_PRD_FXN.md) · [`NUL_PRD`](codes/NUL_PRD.md) ·
   [`NUL_FXN`](codes/NUL_FXN.md) · [`NUL_INF`](codes/NUL_INF.md)

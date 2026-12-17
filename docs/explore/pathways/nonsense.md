@@ -51,7 +51,8 @@ The **yellow** branch awards a fixed **+6.0** for a predicted NMD event. The
 **orange** and **violet** branches instead read initial points from a table keyed on
 the **fraction of protein lost** (`protein_fraction_reduced`) — and, as an
 alternative axis, the **criticality of the deleted amino acids**, which leans on
-Critical Amino Acids and is **deferred** (see the cross-reference note below). The
+[Determining Critical Amino Acids (SM 7)](../../reference/spec-alignment.md) and is
+**deferred**. The
 `alternative_met_rescue` flag records the rescue-codon evidence that distinguishes
 the orange branch. Positive initial points are then reduced by the
 [Molecular Mechanism & Exon Relevance](../../reference/rules/pfd.md#molecular-mechanism-exon-relevance-sm-18)
@@ -80,11 +81,3 @@ is **`+10.0` for yellow** but **`+9.0` for orange/violet**, even though all thre
 
 **Gain-of-function** truncation effects (when NMD is not induced) are explicitly out
 of scope in SM 8 and are not modeled here.
-
-!!! note "SM 7 vs SM 11 cross-reference"
-
-    SM 8's text cites "Supplementary Material 11" for Determining Critical Amino
-    Acids, but in this project's [Spec coverage](../../reference/spec-alignment.md)
-    Critical Amino Acids is **SM 7** (SM 11 is Canonical Splice Variants). Treat
-    **SM 7** as the canonical reference; the critical-domain criticality axis is
-    deferred to that increment.

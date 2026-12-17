@@ -16,6 +16,7 @@ Fields the source did not report are left out of the record rather than filled w
 
 - `affectedCaseObservation` (`CLN_AFF`): phenotype specificity for the disease (SPECIFIC, CONSISTENT or INCONSISTENT), whether testing was thorough or limited and other causes were excluded, zygosity and any second allele;
 - `deNovoCaseObservation` (`CLN_DNV`): whether parentage was confirmed, and phenotype specificity;
+- the `CLN_AFF` and `CLN_DNV` case types also read the record's `sex` directly, which decides the table or case type under X-linked recessive inheritance;
 - `unaffectedIndividualObservation` (`CLN_UAF`): age-matched penetrance and zygosity;
 - `alternativeCauseObservation` (`CLN_ALT`): another variant that may explain the phenotype;
 - `segregationObservation` (`LOC_SEG`): a relative's affected status and genotype;

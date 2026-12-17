@@ -369,7 +369,7 @@
         ],
         "phenotypeDefinition": "Classic ataxia telangiectasia, with raised serum AFP",
         "diagnosticYield": {
-          "range": ">90%",
+          "estimate": ">90%",
           "low": 0.9
         }
       }
@@ -901,6 +901,30 @@
         "donorGain": 0.156,
         "donorLoss": 0.584
       }
+    },
+    "svcv4.record:ATM-ataxia-telangiectasia.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:ATM-ataxia-telangiectasia.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of ATM for ataxia telangiectasia, autosomal recessive: Definitive, from the Hereditary Cancer GCEP, 27 July 2021.",
+      "value": {
+        "gene": "#/concepts/HGNC:795",
+        "condition": "#/concepts/MONDO:0008840",
+        "modeOfInheritance": "#/concepts/HP:0000007",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 7"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_02a69e27-77dc-41bd-83d2-dda9c224ee43-2021-07-27T205239.729Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -960,7 +984,7 @@
         "#/evidence/svcv4.record:ATM.critical-region",
         "#/evidence/clinvar.submission:SCV005627256.1",
         "#/evidence/svcv4.record:PVS-V2-ATM.spliceai-c5005p1GT",
-        "[ATM gene-disease validity record]"
+        "#/evidence/svcv4.record:ATM-ataxia-telangiectasia.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -1138,7 +1162,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYieldBand": ">82%",
+                        "diagnosticYieldBand": "82% or more",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:ATM-ataxia-telangiectasia.diagnostic-yield"
@@ -1149,6 +1173,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -1197,6 +1222,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000051.4",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001575",
@@ -1206,7 +1232,7 @@
                 "met1Affected": false,
                 "extent": "within one intron",
                 "intronPosition": 1,
-                "spliceImpactPredicted": true,
+                "spliceImpactPredicted": "likely",
                 "entryWorkflows": [
                   "canonical splice"
                 ],
@@ -1453,7 +1479,8 @@
                                     ],
                                     "sourceRecords": [
                                       "#/evidence/svcv4.record:ATM.transcripts",
-                                      "#/evidence/svcv4.record:ATM.clingen-dosage"
+                                      "#/evidence/svcv4.record:ATM.clingen-dosage",
+                                      "#/evidence/svcv4.record:ATM-ataxia-telangiectasia.validity"
                                     ]
                                   }
                                 }
@@ -1463,6 +1490,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -1484,6 +1512,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1536,7 +1565,7 @@
                             "variant": "#/variants/clinvar:371636",
                             "classification": "LP",
                             "reviewStatus": "3 stars",
-                            "circularityChecked": false,
+                            "circularity": "could not be checked",
                             "distinctFromVbc": true,
                             "sameSpliceEvent": true,
                             "spliceScore": 0.584,

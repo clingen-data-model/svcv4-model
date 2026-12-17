@@ -17,13 +17,16 @@ Checks, per ``examples/practice-variant-set/<slug>/bundle.json``:
    lines, the family it selected, and its score equals that child's. Every other
    scored line carries no ``evidenceOutcome``. A scored line's ``name`` is
    ``CODE(score)``, the score as its JSON text (``CLN_AFF_MONO_CONS_EXCL(0.5)``).
-   A line with no score carries an ``evidenceOutcome`` coded ``ND`` or ``NA`` in
+   A line with no score carries an ``evidenceOutcome`` coded ``ND``, ``NA`` or ``NE`` in
    ``SVCv4``, and no ``name``. No line carries a ``svcv4Contributing`` extension
    (dropped 2026-12-09; the selection is the ``select_one`` line's outcome).
 5. Routing: each ``variantConsequence`` on a ``PFD`` line carries the core fields and,
    for each of its ``entryWorkflows`` (an entry type of PFD's route map), the gate
    fields that entry type branches on (``PFD_ENTRY_GATES`` in the registry); the
-   ``PFD`` line's family lines are among the families its entry types route to.
+   ``PFD`` line's family lines are among the families its entry types route to, given
+   its gate values (``routed_families``: some families are reached only when a gate
+   says so, ``PFD_ROUTE_CONDITIONS``). A gate with a set of values
+   (``PFD_GATE_VALUES``, e.g. ``spliceImpactPredicted``) holds one of them.
 6. Record shapes: no retired field names (``RETIRED_FIELDS``); a case record's
    ``excludedPhenotypes`` holds features (HPO), and diseases ruled out go in
    ``excludedDiagnoses``; a ``variantCooccurrenceRecord`` holds the one gnomAD row a
@@ -63,10 +66,13 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 from svcv4_model.assessment import (
+    PFD_GATE_VALUES,
     PFD_ROUTE_MAP,
     RULESETS,
+    UNSCORED_OUTCOMES,
     VARIANT_CONSEQUENCE_CORE_FIELDS,
     required_gates,
+    routed_families,
 )
 from svcv4_model.scoring.classification import reference_classify
 
@@ -130,9 +136,9 @@ def outcome(line: dict) -> str | None:
     return oc.get("primaryCoding", {}).get("code") if oc else None
 
 
-def line_name(code: str, score: float) -> str:
-    """A scored line's name: the code, then the score as JSON writes it."""
-    return f"{code}({json.dumps(score)})"
+def line_name(code: str, result: float | str) -> str:
+    """A line's name: the code, then the score as JSON writes it, or the outcome code."""
+    return f"{code}({result if isinstance(result, str) else json.dumps(result)})"
 
 
 def child_lines(line: dict) -> list[dict]:
@@ -178,10 +184,10 @@ def check_scores(line: dict, path: str, errors: list[str], notes: list[str]) -> 
             errors.append(f"{path} ({code}): name {name!r}, expected {want!r}")
     if s is None:
         coding = line.get("evidenceOutcome", {}).get("primaryCoding", {})
-        if coding.get("system") != "SVCv4" or oc not in ("ND", "NA"):
-            errors.append(f"{path} ({code}): no score and no evidenceOutcome coded ND or NA")
-        if "name" in line:
-            errors.append(f"{path} ({code}): a line with no score carries a name")
+        if coding.get("system") != "SVCv4" or oc not in UNSCORED_OUTCOMES:
+            errors.append(f"{path} ({code}): no score and no evidenceOutcome coded ND, NA or NE")
+        elif (name := line.get("name")) != (want := line_name(code, oc)):
+            errors.append(f"{path} ({code}): name {name!r}, expected {want!r}")
     kids = child_lines(line)
     scored = [k for k in kids if score_of(k) is not None]
     if selects:
@@ -241,6 +247,11 @@ def check_routing(
             missing = [f for f in VARIANT_CONSEQUENCE_CORE_FIELDS if f not in value]
             if missing:
                 errors.append(f"{at}: variantConsequence lacks core field(s) {missing}")
+            for field, allowed in PFD_GATE_VALUES.items():
+                if field in value and value[field] not in allowed:
+                    errors.append(
+                        f"{at}: {field} is {value[field]!r}; expected one of {list(allowed)}"
+                    )
             for entry in value.get("entryWorkflows", []):
                 if entry not in PFD_ROUTE_MAP:
                     errors.append(
@@ -248,7 +259,7 @@ def check_routing(
                         f"{sorted(PFD_ROUTE_MAP)}"
                     )
                     continue
-                routed |= set(PFD_ROUTE_MAP[entry])
+                routed |= set(routed_families(entry, value))
                 asked = required_gates(entry, value)
                 for field in asked:
                     if field in value:

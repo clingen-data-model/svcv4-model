@@ -624,13 +624,13 @@ still to come.
 In `docs/reference/spec-alignment.md`, replace the SM 11 row:
 
 ```markdown
-| 11 | [Canonical Splice Variants](https://docs.google.com/document/d/1LGSPW90-n0EbqGjfLKQ2MpTHPK8Ai-hUuMAkqqhyi80/edit) | `SPL_*` | Not yet modeled |
+| 11 | Canonical Splice Variants | `SPL_*` | Not yet modeled |
 ```
 
 with:
 
 ```markdown
-| 11 | [Canonical Splice Variants](https://docs.google.com/document/d/1LGSPW90-n0EbqGjfLKQ2MpTHPK8Ai-hUuMAkqqhyi80/edit) | `SPL_*` | **Modeled (inputs)** — `CanonicalSpliceAssessment` captures the five color paths → `SPL_`, reusing the shared `Splice*` vocabulary (hoisted to `splice.py`) and SM 18/19/20; the criticality axis (SM 7) is deferred. See [Canonical Splice](../workflows/pfd/canonical-splice.md) |
+| 11 | Canonical Splice Variants | `SPL_*` | **Modeled (inputs)** — `CanonicalSpliceAssessment` captures the five color paths → `SPL_`, reusing the shared `Splice*` vocabulary (hoisted to `splice.py`) and SM 18/19/20; the criticality axis (SM 7) is deferred. See [Canonical Splice](../workflows/pfd/canonical-splice.md) |
 ```
 
 - [ ] **Step 5: Update the "Full PFD modeling" row in `known-gaps.md`**

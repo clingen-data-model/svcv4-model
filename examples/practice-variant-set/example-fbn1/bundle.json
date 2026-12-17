@@ -287,7 +287,7 @@
         ],
         "phenotypeDefinition": "Isolated ectopia lentis",
         "diagnosticYield": {
-          "range": "60-85%",
+          "estimate": "60-85%",
           "low": 0.6,
           "high": 0.85
         }
@@ -531,6 +531,30 @@
         "spliceGain": 0.016,
         "spliceLoss": -0.044
       }
+    },
+    "svcv4.record:FBN1-marfan-syndrome.validity": {
+      "type": "DataItem",
+      "id": "svcv4.record:FBN1-marfan-syndrome.validity",
+      "name": "geneDiseaseValidityRecord",
+      "description": "ClinGen gene-disease validity of FBN1 for Marfan syndrome, autosomal dominant: Definitive, from the Hereditary Cardiovascular Disease GCEP, 19 December 2025.",
+      "value": {
+        "gene": "#/concepts/HGNC:3603",
+        "condition": "#/concepts/MONDO:0007947",
+        "modeOfInheritance": "#/concepts/HP:0000006",
+        "classification": "Definitive"
+      },
+      "specifiedBy": {
+        "type": "Method",
+        "name": "ClinGen gene-disease validity SOP, version 11"
+      },
+      "reportedIn": [
+        {
+          "type": "Document",
+          "urls": [
+            "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_d3fc0bea-4d6e-449e-885c-b204e6a0b2bf-2025-12-19T170000.000Z"
+          ]
+        }
+      ]
     }
   },
   "classification": {
@@ -588,7 +612,7 @@
         "#/evidence/svcv4.record:FBN1.clingen-dosage",
         "#/evidence/svcv4.record:PVS-EXAMPLE-FBN1.spliceai",
         "#/evidence/svcv4.record:PVS-EXAMPLE-FBN1.pangolin",
-        "[FBN1 gene-disease validity record]"
+        "#/evidence/svcv4.record:FBN1-marfan-syndrome.validity"
       ],
       "hasEvidenceLines": [
         {
@@ -839,7 +863,7 @@
                       "type": "DataItem",
                       "name": "locusPhenotypeSpecificity",
                       "value": {
-                        "diagnosticYield": 0.6,
+                        "diagnosticYieldBand": "51 to 67%",
                         "nonSegregationObserved": false,
                         "sourceRecords": [
                           "#/evidence/svcv4.record:FBN1-ectopia-lentis.diagnostic-yield"
@@ -850,6 +874,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "LOC_SEG(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:LOC_SEG:4.0",
@@ -898,6 +923,7 @@
               "value": {
                 "genesAffected": "one",
                 "geneType": "protein-coding",
+                "mitochondrial": false,
                 "transcript": "#/concepts/NM_000138.5",
                 "transcriptStatus": "MANE Select",
                 "molecularConsequence": "SO:0001583",
@@ -906,7 +932,7 @@
                 "met1Affected": false,
                 "extent": "within one exon",
                 "framePreserved": true,
-                "spliceImpactPredicted": false,
+                "spliceImpactPredicted": "unlikely",
                 "entryWorkflows": [
                   "missense"
                 ],
@@ -1014,7 +1040,8 @@
                                   }
                                 ],
                                 "sourceRecords": [
-                                  "#/evidence/svcv4.record:FBN1.transcripts"
+                                  "#/evidence/svcv4.record:FBN1.transcripts",
+                                  "#/evidence/svcv4.record:FBN1-marfan-syndrome.validity"
                                 ]
                               }
                             }
@@ -1024,6 +1051,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "MIS_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:MIS_FXN:4.0",
@@ -1045,6 +1073,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "MIS_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:MIS_INF:4.0",
@@ -1176,6 +1205,7 @@
                             },
                             {
                               "type": "EvidenceLine",
+                              "name": "PRD_MECH_EXON_REL(NA)",
                               "specifiedBy": {
                                 "type": "Method",
                                 "id": "svcv4:PRD_MECH_EXON_REL:4.0",
@@ -1198,6 +1228,7 @@
                         },
                         {
                           "type": "EvidenceLine",
+                          "name": "SPL_SPA(ND)",
                           "specifiedBy": {
                             "type": "Method",
                             "id": "svcv4:SPL_SPA:4.0",
@@ -1219,6 +1250,7 @@
                     },
                     {
                       "type": "EvidenceLine",
+                      "name": "SPL_FXN(ND)",
                       "specifiedBy": {
                         "type": "Method",
                         "id": "svcv4:SPL_FXN:4.0",
@@ -1240,6 +1272,7 @@
                 },
                 {
                   "type": "EvidenceLine",
+                  "name": "SPL_INF(ND)",
                   "specifiedBy": {
                     "type": "Method",
                     "id": "svcv4:SPL_INF:4.0",
