@@ -470,3 +470,31 @@ FROM pp p
 JOIN cv_scv s ON s.proposition = p.id
 LEFT JOIN vcv v ON v.variation_id = p.subject
 ORDER BY variation_id, scv_id;
+
+------------------------------------------------------------------------------------------------
+-- Part 4. Informative-variant candidates
+------------------------------------------------------------------------------------------------
+
+-- is_vbc: is this row the VBC itself (by its ClinVar id, or by how the VBC is written)?
+CREATE OR REPLACE TEMP MACRO is_vbc(variation_id, hgvs_c, transcript_version) AS (
+    coalesce(variation_id = getvariable('vbc_clinvar_id'), false)
+    OR coalesce(list_has_any([hgvs_c, transcript_version || ':' || hgvs_c],
+                             getvariable('vbc_hgvs')), false)
+);
+
+-- inf_candidates: the submissions for the MDE's conditions (gv_eligible) on variants with a
+-- position on the transcript given, minus the VBC. The inf_* queries each add their own window.
+-- Pass the transcript with or without its version; NULL means the MANE transcript.
+--   SELECT * FROM inf_candidates(NULL) WHERE codon = 289
+CREATE OR REPLACE TEMP MACRO inf_candidates(transcript) AS TABLE
+SELECT
+    g.variation_id, g.name, g.variation_type, g.transcript_version,
+    g.hgvs_c, g.hgvs_p AS aminoAcid, g.c_pos, g.c_offset, g.codon, g.ref_aa, g.alt_aa,
+    g.consequence,
+    e.scv_id, e.submitter, e.classification, e.reviewStatus, e.admitted_by,
+    e.mentions_vbc, e.cites_same_residue, e.predictiveEvidenceOnly,
+    e.codes_met, e.codes_source, e.condition_name
+FROM gv g
+JOIN gv_eligible e USING (variation_id)
+WHERE g.transcript = accession(coalesce(transcript, getvariable('mane_transcript')))
+  AND NOT is_vbc(g.variation_id, g.hgvs_c, g.transcript_version);
