@@ -30,12 +30,5 @@ SELECT
 FROM inf_candidates(getvariable('transcript'))
 WHERE c_pos BETWEEN getvariable('c_start') AND getvariable('c_end')
   AND (coalesce(getvariable('include_intronic'), false) OR c_offset = 0)
-  AND CASE coalesce(getvariable('consequence_filter'), 'any')
-          WHEN 'ptc' THEN list_has_any(consequence, ['stop_gained', 'frameshift_variant'])
-          WHEN 'inframe' THEN list_has_any(consequence,
-                                           ['inframe_insertion', 'inframe_deletion', 'inframe_indel'])
-          WHEN 'missense' THEN list_contains(consequence, 'missense_variant')
-          WHEN 'synonymous' THEN list_contains(consequence, 'synonymous_variant')
-          ELSE true
-      END
+  AND consequence_matches(consequence, getvariable('consequence_filter'))
 ORDER BY c_pos, c_offset, admitted_by NULLS LAST, variation_id, scv_id;

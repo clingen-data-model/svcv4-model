@@ -347,9 +347,10 @@ SELECT
     p.subject AS variation_id,
     cv_class(s.classification.name) AS classification,
     s.classification.name AS clinvar_classification,
-    cv_stars(coalesce(
+    coalesce(
         list_extract([e.value_string FOR e IN s.extensions IF e.name = 'clinvarScvReviewStatus'], 1),
-        s.quality.name)) AS scv_stars,
+        s.quality.name) AS review_status,
+    cv_stars(review_status) AS scv_stars,
     p.object AS condition_id,
     condition_traits(p.object, p.object_section) AS condition_traits,
     condition_label(p.object, p.object_section) AS condition_name,
@@ -512,4 +513,19 @@ WHERE g.transcript = accession(coalesce(transcript, getvariable('mane_transcript
 --   ext_length('p.*481Glnext*?') -> NULL
 CREATE OR REPLACE TEMP MACRO ext_length(hgvs_p) AS (
     TRY_CAST(regexp_extract(hgvs_p, 'ext(?:Ter|\*)(\d+)', 1) AS INTEGER)
+);
+
+-- consequence_matches: does a variant's list of SO consequences fit a filter?
+--   'ptc' (stop_gained, frameshift_variant), 'inframe' (in-frame insertions, deletions, indels),
+--   'missense', 'synonymous', or 'any' (also when the filter is NULL).
+--   consequence_matches(['stop_gained'], 'ptc') -> true
+CREATE OR REPLACE TEMP MACRO consequence_matches(consequence, filter) AS (
+    CASE coalesce(filter, 'any')
+        WHEN 'ptc' THEN list_has_any(consequence, ['stop_gained', 'frameshift_variant'])
+        WHEN 'inframe' THEN list_has_any(consequence,
+                                         ['inframe_insertion', 'inframe_deletion', 'inframe_indel'])
+        WHEN 'missense' THEN list_contains(consequence, 'missense_variant')
+        WHEN 'synonymous' THEN list_contains(consequence, 'synonymous_variant')
+        ELSE true
+    END
 );
