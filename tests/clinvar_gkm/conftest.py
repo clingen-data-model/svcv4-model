@@ -50,6 +50,16 @@ def run_query(name: str, params: dict, release_dir: Path) -> list[dict]:
     return run_sql((QUERIES_DIR / f"{name}.sql").read_text(), params, release_dir)
 
 
+def run_example(slug: str, query: str, release_dir: Path, **overrides) -> list[dict]:
+    """Run ``<query>.sql`` with the parameters in ``examples/<slug>.sql``, then any overrides."""
+    con = _connect({}, release_dir)
+    con.execute((QUERIES_DIR / "examples" / f"{slug}.sql").read_text())
+    for name, value in overrides.items():
+        con.execute(f"SET VARIABLE {name} = ?", [value])
+    con.execute((QUERIES_DIR / "setup.sql").read_text())
+    return _rows(con.execute((QUERIES_DIR / f"{query}.sql").read_text()))
+
+
 @pytest.fixture
 def fixture_release() -> Path:
     return FIXTURE_DIR

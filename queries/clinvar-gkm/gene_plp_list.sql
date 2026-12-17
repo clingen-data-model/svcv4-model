@@ -3,7 +3,7 @@
 -- Finds:     every variant in the gene with a P or LP submission for the MDE's conditions, one row
 --            per variant, with its VRS allele id for looking up frequencies.
 -- Serves:    POP_FRQ, when the DAFT is set from known pathogenic variants (the most common credible
---            one sets the bar; SM 2).
+--            one sets the bar; SM 3).
 -- Reads:     the working-set parameters (gene_symbol, mane_transcript, condition_ids, star_rule).
 -- Curator:   the frequencies come from gnomAD, joined on vrs_allele_id; which variants are
 --            credible for the DAFT.
