@@ -28,7 +28,7 @@ def _connect(params: dict, release_dir: Path) -> duckdb.DuckDBPyConnection:
 
 def _rows(result: duckdb.DuckDBPyConnection) -> list[dict]:
     columns = [d[0] for d in result.description]
-    return [dict(zip(columns, row)) for row in result.fetchall()]
+    return [dict(zip(columns, row, strict=True)) for row in result.fetchall()]
 
 
 def run_sql(sql: str, params: dict, release_dir: Path) -> list[dict]:
